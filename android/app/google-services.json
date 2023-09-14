@@ -1,0 +1,56 @@
+{
+  "project_info": {
+    "project_number": "529526722396",
+    "firebase_url": "https://rfn-test-default-rtdb.firebaseio.com",
+    "project_id": "rfn-test",
+    "storage_bucket": "rfn-test.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529526722396:android:aa412101d1f49c46077b99",
+        "android_client_info": {
+          "package_name": "com.maximumsecurityapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "529526722396-m6h1kdbmvdpk16n3e0dnen8ocvebg4ne.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.maximumsecurityapp",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "529526722396-u0m4hns9omnqtliroeke1thgmahma9fm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-L_jGoLJv-Gsl_LpAXtvLXWMpcjp0GtI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "529526722396-u0m4hns9omnqtliroeke1thgmahma9fm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "529526722396-o4j63ebakbiho03ch6kia3arhmv9obgp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.maximumsecurity.app",
+                "app_store_id": "123456789"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
