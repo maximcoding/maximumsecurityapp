@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>529526722396-n3puaaevahniumf4m5fu709vhod2ksg1.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.529526722396-n3puaaevahniumf4m5fu709vhod2ksg1</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>529526722396-m6h1kdbmvdpk16n3e0dnen8ocvebg4ne.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyD7c1zlGm5Q2hAaDa97FrelXv9zmO_I5r8</string>
+	<key>GCM_SENDER_ID</key>
+	<string>529526722396</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.maximumsecurityapp</string>
+	<key>PROJECT_ID</key>
+	<string>rfn-test</string>
+	<key>STORAGE_BUCKET</key>
+	<string>rfn-test.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:529526722396:ios:124e6b6cac9170d9077b99</string>
+	<key>DATABASE_URL</key>
+	<string>https://rfn-test-default-rtdb.firebaseio.com</string>
+</dict>
+</plist>
