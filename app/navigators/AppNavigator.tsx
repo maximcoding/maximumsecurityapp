@@ -1,17 +1,14 @@
-import {
-  DarkTheme,
-  DefaultTheme,
-  NavigationContainer
-} from "@react-navigation/native";
-import { createNativeStackNavigator, NativeStackScreenProps } from "@react-navigation/native-stack";
+import {NavigationContainer} from "@react-navigation/native";
+import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack";
 import React from "react";
-import { ActivityIndicator, useColorScheme } from "react-native";
+import {ActivityIndicator} from "react-native";
 import Config from "../config";
-import { navigationRef, useBackButtonHandler, useNavigationPersistence } from "./navigationUtilities";
-import { AuthNavigator } from "./AuthNavigator";
-import { useStore } from "../store/useStore";
-import { BottomTabs } from "./BottomTabs";
-import { colors } from "../theme";
+import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
+import {AuthNavigator} from "./AuthNavigator";
+import {HomeNavigator} from "./HomeNavigator";
+import {colors} from "../theme";
+import {NAVIGATIONS, SCREENS} from "../screens";
+import {useAuthStore, useThemeStore} from "../store";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -25,10 +22,9 @@ import { colors } from "../theme";
  *   https://reactnavigation.org/docs/typescript/#organizing-types
  */
 export type AppStackParamList = {
-  Home: undefined,
-  Auth: undefined,
-  Settings: undefined,
-  Reports: undefined
+  [NAVIGATIONS.Home]: undefined,
+  [SCREENS.Login]: undefined
+  [SCREENS.Signup]: undefined
 }
 
 /**
@@ -45,23 +41,23 @@ const Stack = createNativeStackNavigator<AppStackParamList>();
 const HomeStack = function AppStack() {
   return (
     <Stack.Navigator
-      screenOptions={{ headerShown: true, navigationBarColor: colors.background }}
-      initialRouteName={"Home"}
+      screenOptions={{headerShown: false, navigationBarColor: colors.background}}
+      initialRouteName={NAVIGATIONS.Home}
     >
-      <Stack.Screen name={"Home"} component={BottomTabs} />
+      <Stack.Screen name={NAVIGATIONS.Home} component={HomeNavigator}/>
     </Stack.Navigator>
   );
 };
+
 
 export interface NavigationProps extends Partial<React.ComponentProps<typeof NavigationContainer>> {
 }
 
 const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
-
 export const AppNavigator = (props: NavigationProps) => {
-  const colorScheme = useColorScheme();
-  const isAuthenticated = useStore(state => state.isAuthenticated);
+  const {isAuthenticated} = useAuthStore();
+  const {theme} = useThemeStore();
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
   const {
@@ -71,17 +67,17 @@ export const AppNavigator = (props: NavigationProps) => {
   } = useNavigationPersistence(PERSISTENCE_KEY);
 
   if (!isRestored) {
-    return <ActivityIndicator />;
+    return <ActivityIndicator/>;
   }
   return (
     <NavigationContainer
       initialState={initialState}
       onStateChange={onStateChange}
       ref={navigationRef}
-      theme={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+      theme={theme}
       {...props}
     >
-      {isAuthenticated ? <HomeStack /> : <AuthNavigator />}
+      {isAuthenticated ? <HomeStack/> : <AuthNavigator/>}
     </NavigationContainer>
   );
 };

@@ -1,22 +1,35 @@
-import React, { FC } from "react"
-import { Button, ViewStyle } from "react-native"
-import { ScreenX, Text } from "../../components";
-import { BottomTabProps } from "../../navigators/BottomTabs"
-import { SCREENS } from "../index";
+import React, {FC, FunctionComponent} from "react"
+import {Button, Text, ViewStyle} from "react-native"
+import {ScreenX} from "../../components";
+import {SCREENS} from "../index";
+import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../navigators";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {RouteProp} from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-interface DeviceDetailsScreenProps extends BottomTabProps<SCREENS.DeviceDetails> {
+
+AsyncStorage.clear();
+
+interface DeviceDetailsRouteParams {
+  deviceId: string;
 }
 
+interface DeviceDetailsRoute extends RouteProp<DevicesNavigatorParamList, SCREENS.DeviceDetails> {
+  params: DeviceDetailsRouteParams | any
+}
 
-export const DeviceDetails: FC<DeviceDetailsScreenProps> = function DeviceDetailsScreen() {
+interface DeviceDetailsScreenProps extends DevicesNavigatorProps<SCREENS.DeviceDetails> {
+  navigation: NativeStackNavigationProp<DevicesNavigatorParamList, SCREENS.DeviceDetails, undefined>,
+  route: DeviceDetailsRoute;
+}
+// yQ7neelfT8QAUE9iteZttRbtBsq2
+export const DeviceDetails: FC<any> = ({navigation, route}: DeviceDetailsScreenProps) => {
 
-
-  const onSignOut = () => {
-  }
+  const {deviceId} = route.params;
 
   return (
     <ScreenX style={$root} preset="scroll">
-      <Button title={"Sign out"} onPress={onSignOut} />
+      <Text>Device {deviceId} Details</Text>
     </ScreenX>
   )
 }

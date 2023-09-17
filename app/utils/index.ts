@@ -1,8 +1,8 @@
 // useful functions!
-export const flattenArrayOfObjects = (arr) =>
-  arr.flatMap(Object.entries).map(([k, v]) => ({ [k]: v }));
+export const flattenArrayOfObjects = (arr: any[]) =>
+  arr.flatMap(Object.entries).map(([k, v]) => ({[k]: v}));
 
-export const flattenArray = (arr) => {
+export const flattenArray = (arr: any[]) => {
   return arr.flatMap(([role, data]) => {
     return Object.entries(data).map(([unitId, code]) => ({
       role,
@@ -12,7 +12,7 @@ export const flattenArray = (arr) => {
   });
 };
 
-export const shortestTime = (dateTime) => {
+export const shortestTime = (dateTime: string) => {
   const dateObj = new Date(dateTime);
 
   const formattedTime = new Intl.DateTimeFormat("es-ES", {
@@ -24,9 +24,9 @@ export const shortestTime = (dateTime) => {
   return formattedTime;
 };
 
-export function convertTimeStrToDate(timeStr) {
+export function convertTimeStrToDate(timeStr: string) {
   const date = new Date();
   const [hours, minutes] = timeStr.split(":");
-  date.setHours(hours, minutes);
+  date.setHours(+hours, +minutes);
   return date;
 }

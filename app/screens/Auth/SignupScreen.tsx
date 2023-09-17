@@ -1,40 +1,71 @@
-import React, {FC, useEffect, useRef, useState} from "react";
-import {Text, TextInput, TextStyle, View, ViewStyle} from "react-native";
-import {colors, spacing} from "../../theme";
-import {useNavigation} from "@react-navigation/native";
+import React, {FC, useEffect, useState} from "react";
+import {Text, TextStyle, ViewStyle} from "react-native";
 import {useForm} from "react-hook-form";
 import {useTranslation} from "react-i18next";
 import {SCREENS} from "../index";
+import {TextInput} from "../../components";
+import {Screen} from "../../components/Screen";
+import {spacing} from "../../theme";
+import {palette} from "../../theme/themes";
+import {Button} from "../../components";
+import {AppStackScreenProps, navigate} from "../../navigators";
+import {useAuthStore} from "../../store";
+import {Loader} from "../../components/Loader";
+import {EmailInput} from "../../components/TextInput/EmailInput";
+import {PasswordInput} from "../../components/TextInput/PasswordInput";
 
-interface SignupScreenProps {
+interface SignupScreenProps extends AppStackScreenProps<SCREENS.Signup> {
 }
 
-export const SignupScreen: FC<SignupScreenProps> = function SignupScreen() {
+export const SignupScreen: FC<SignupScreenProps> = () => {
   const {t} = useTranslation();
-  const navigation = useNavigation();
-
-  const passwordInput = useRef<TextInput>();
-  const confirmPasswordInput = useRef<TextInput>();
+  const {
+    register, isLoading, emailError,
+    passwordError,
+    setEmailError,
+    setPasswordError,
+    clearStore
+  } = useAuthStore();
   const {handleSubmit} = useForm<FormData>();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [isAuthPasswordHidden, setIsAuthPasswordHidden] = useState(true);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [attemptsCount, setAttemptsCount] = useState(0);
 
-  function goLoginScreen() {
-    navigation.navigate(SCREENS.Login);
-  }
-
-  const validationError = () => {
-    if (email.length === 0) return "can't be blank";
+  const validateEmail = () => {
+    if (email.length === 0) return "field can't be blank";
     if (email.length < 6) return "must be at least 6 characters";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      return "must be a valid email address";
+      return "must be a valid";
     return "";
   };
+
+  const validatePassword = () => {
+    if (password.length !== confirmPassword.length) return "not match";
+    if (password.length < 6) return "must be at least 6 characters";
+    return "";
+  };
+
+  const validateConfirmPassword = () => {
+    if (confirmPassword.length !== password.length) return "not match";
+    return "";
+  };
+
+  const isValidForm = () => {
+    const emailErrorText = validateEmail();
+    const passwordErrorText = validatePassword();
+    const confirmPasswordErrorText = validateConfirmPassword();
+    setEmailError(emailErrorText);
+    setPasswordError(passwordErrorText);
+    setConfirmPasswordError(confirmPasswordErrorText);
+    return emailErrorText.trim()
+      .concat(passwordErrorText.trim())
+      .concat(confirmPasswordErrorText.trim()) === ''
+  }
 
   useEffect(() => {
     // pre-fill from keychain or storage
@@ -43,52 +74,51 @@ export const SignupScreen: FC<SignupScreenProps> = function SignupScreen() {
 
     // cleanup on unmount
     return () => {
-      setPassword("");
+      clearStore();
+      setConfirmPasswordError("")
       setEmail("");
+      setPassword("");
+      setConfirmPassword("");
     };
   }, []);
 
-  const error = isSubmitted ? validationError() : "";
-
   const onSignup = async () => {
-    // signInWithEmailAndPassword(FIREBASE_AUTH, email, password)
-  };
+    if (isValidForm()) {
+      await register(email, password);
+    }
+  }
 
+  if (isLoading) {
+    return <Loader/>
+  }
 
   return (
-    <View>
-      <Text>SIGN UP SCREEN</Text>
-    </View>
+    <Screen>
+
+      <EmailInput error={emailError} value={email} setValue={setEmail}/>
+
+      <PasswordInput
+        title={'password'}
+        placeholder={'password'}
+        value={password}
+        setValue={setPassword}
+        error={passwordError}/>
+
+      <PasswordInput
+        title={'confirmPassword'}
+        placeholder={'confirmPassword'}
+        value={confirmPassword}
+        setValue={setConfirmPassword}
+        error={confirmPasswordError}/>
+
+      <Button
+        name={'signUp'}
+        onPress={handleSubmit(onSignup)}/>
+      <Button
+        name={'login'}
+        onPress={() => navigate(SCREENS.Login)}/>
+    </Screen>
   );
 };
 
-const $root: ViewStyle = {
-  flex: 1
-};
 
-const $screenContentContainer: ViewStyle = {
-  paddingVertical: spacing.xxl,
-  paddingHorizontal: spacing.lg
-};
-
-const $signUp: TextStyle = {
-  marginBottom: spacing.sm
-};
-
-const $hint: TextStyle = {
-  color: colors.tint,
-  marginBottom: spacing.md
-};
-
-const $textField: ViewStyle = {
-  marginBottom: spacing.lg
-};
-
-const $loginButton: ViewStyle = {
-  marginTop: spacing.xs,
-  backgroundColor: colors.palette.secondary500
-};
-
-const $signupButton: ViewStyle = {
-  marginTop: spacing.xs
-};

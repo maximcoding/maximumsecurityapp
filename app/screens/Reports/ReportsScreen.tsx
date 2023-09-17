@@ -1,8 +1,7 @@
 import React, {FC, useState} from "react"
-import {Text, ViewStyle} from "react-native"
+import {ViewStyle} from "react-native"
 import {ScreenX} from "../../components";
-import {useNavigation} from "@react-navigation/native";
-import {useStore} from "../../store/useStore";
+import {useTranslation} from "react-i18next";
 
 
 interface ReportsScreenProps {
@@ -10,11 +9,9 @@ interface ReportsScreenProps {
 
 export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen() {
 
-  const navigation = useNavigation()
-  const store = useStore(store => store);
+  const {t} = useTranslation()
   return (
     <ScreenX style={$root} preset="scroll">
-      <Text>Reports Screen</Text>
     </ScreenX>
   )
 }

@@ -11,7 +11,7 @@ const palette = {
   neutral800: "#191015",
   neutral900: "#000000",
 
-  primary100: "#F4E0D9",
+  primary100: "#F3F3F3",
   primary200: "#E8C1B4",
   primary300: "#DDA28E",
   primary400: "#D28468",
@@ -59,7 +59,7 @@ export const colors = {
   /**
    * The default color of the screen background.
    */
-  background: palette.neutral200,
+  background: palette.neutral100,
   /**
    * The default border color.
    */

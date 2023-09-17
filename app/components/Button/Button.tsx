@@ -1,15 +1,46 @@
-import React from 'react';
-import {TouchableOpacity, Text} from 'react-native';
+import React, {ReactNode} from 'react';
+import {TouchableOpacity, Text, ViewStyle} from 'react-native';
+import {spacing} from "../../theme";
+import {palette} from "../../theme/themes";
+import {useTranslation} from "react-i18next";
 
 interface ButtonProps {
-  title: string;
+  style?: ViewStyle,
+  textStyle?: ViewStyle,
+  name?: string;
   onPress: () => void;
+  children?: ReactNode;
 }
 
-const Button: React.FC<ButtonProps> = ({title, onPress}) => (
-  <TouchableOpacity testID="button" onPress={onPress}>
-    <Text testID="button-text">{title}</Text>
-  </TouchableOpacity>
-);
+export const Button: React.FC<ButtonProps> = ({style, textStyle, name, onPress, children}) => {
+  const {t} = useTranslation();
+  return (
+    <TouchableOpacity
+      testID="button"
+      style={{...$buttonStyle, ...style}}
+      onPress={onPress}>
+      {children}
+      {name && <Text
+        adjustsFontSizeToFit={true}
+        numberOfLines={1}
+        style={{...$textStyle, ...textStyle}}
+        testID="button-text">{t(name ? name : 'Missing button name')}
+      </Text>}
+    </TouchableOpacity>)
 
-export default Button;
+}
+
+
+const $buttonStyle: ViewStyle = {
+  margin: spacing.xs,
+  borderWidth: 1,
+  backgroundColor: palette.button,
+  paddingVertical: spacing.md,
+  paddingHorizontal: spacing.xxl,
+  borderColor: palette.borderColor,
+  alignItems: 'center',
+};
+
+const $textStyle = {
+  color: palette.text
+}

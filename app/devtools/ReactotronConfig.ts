@@ -6,12 +6,12 @@
 import { Platform } from "react-native";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { goBack, resetRoot, navigate } from "app/navigators/navigationUtilities";
 import reactotronZustand from "reactotron-plugin-zustand";
 import { Reactotron } from "./ReactotronClient";
-import { useStore } from "../store/useStore";
 import { clear } from "../utils/storage";
 import { ArgType } from "reactotron-core-client";
+import {useAuthStore} from "../store";
+import {goBack, navigate, resetRoot} from "../navigators";
 
 Reactotron.configure({
   name: require("../../package.json").name,
@@ -26,7 +26,7 @@ Reactotron.configure({
 Reactotron.use(
   reactotronZustand({
     stores: [
-      { name: "Auth", zustand: useStore }
+      { name: "Auth", zustand: useAuthStore() }
     ]
   })
 );

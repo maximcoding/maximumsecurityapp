@@ -15,7 +15,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
  * `NavigationContainer` context. However, it's recommended to use the `useNavigation` hook whenever possible.
  * @see https://reactnavigation.org/docs/navigating-without-navigation-prop/
  *
- * The types on this reference will only let you reference top level navigators. If you have
+ * The interfaces on this reference will only let you reference top level navigators. If you have
  * nested navigators, you'll need to use the `useNavigation` with the stack navigator's ParamList type.
  */
 export const navigationRef = createNavigationContainerRef<AppStackParamList>();
@@ -124,6 +124,7 @@ export function useNavigationPersistence(persistenceKey: string) {
     AsyncStorage.setItem(persistenceKey, JSON.stringify(state));
   };
 
+
   const restoreState = async () => {
     try {
       // Only restore state if there's no deep link and we're not on web
@@ -147,9 +148,9 @@ export function useNavigationPersistence(persistenceKey: string) {
  * prop. If you have access to the navigation prop, do not use this.
  * @see https://reactnavigation.org/docs/navigating-without-navigation-prop/
  */
-export function navigate(...args: Parameters<typeof navigationRef.navigate>) {
+export function navigate(name: any, params?: any) {
   if (navigationRef.isReady()) {
-    navigationRef.navigate(...args);
+    navigationRef.navigate(name, params);
   }
 }
 

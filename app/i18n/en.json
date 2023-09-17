@@ -3,12 +3,19 @@
   "email": "Email",
   "password": "Password",
   "confirmPassword": "Confirm password",
-  "mobilePhone": "Mobile phone number",
-  "login": "Login",
-  "logout": "Logout",
-  "signIn": "SignIn",
-  "signOut": "SignOut",
+  "mobilePhone": "Mobile Phone",
+  "login": "Log In",
+  "signIn": "Sign In",
+  "signUp": "Sign Up",
+  "signOut": "Sign Out",
   "delete": "Delete",
   "edit": "Edit",
-  "add": "Add"
+  "add": "Add",
+  "devices": "Devices",
+  "processing": "Processing...",
+  "validations": {
+    "password": {
+      "notMatch": "not match"
+    }
+  }
 }

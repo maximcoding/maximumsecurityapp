@@ -1,17 +1,18 @@
-import React, { FC } from "react";
-import { ViewStyle } from "react-native";
-import { AppStackScreenProps } from "app/navigators";
-import { SCREENS } from "../index";
-import { ScreenX, Text } from "../../components";
+import React, {FC} from "react";
+import {SafeAreaView, Text, ViewStyle} from "react-native";
 
-interface SettingsScreenProps extends AppStackScreenProps<SCREENS.Settings> {
+interface SettingsScreenProps {
 }
 
+// User Settings
+// 1. selects his role
+// 2. updates personal 4 digit code
+// 3. updates personal 4 digit code exp
 export const SettingsScreen: FC<SettingsScreenProps> = () => {
   return (
-    <ScreenX style={$root} preset="scroll">
-      <Text text="settings" />
-    </ScreenX>
+    <SafeAreaView style={$root}>
+      <Text>Settings</Text>
+    </SafeAreaView>
   );
 };
 

@@ -4,17 +4,26 @@ export * from "./Devices/DeviceDetails"
 export * from "./Settings/SettingsScreen"
 export * from "./Reports/ReportsScreen"
 export * from "./Zones/ZonesScreen"
-export * from "./Auth/AuthScreen"
 
 
-export enum SCREENS {
-  Login = "Login",
-  Signup = "Signup",
+export enum NAVIGATIONS {
+  Home = "Home",
   Devices = "Devices",
-  DevicesList = "DevicesList",
-  DeviceDetails = "DeviceDetails",
+  Auth = "Auth",
   Zones = "Zones",
   Reports = "Reports",
-  ReportsList = "ReportsList",
+  Settings = "Settings"
+}
+
+export enum SCREENS {
+  Login = "Log In",
+  Signup = "Sign Up",
+  DeviceList = "Device List",
+  DeviceDetails = "Device Details",
+  AddDevice = 'Add Device',
+  Zones = "Zones",
+  Reports = "Reports",
   Settings = "Settings",
+  AddZone = 'Add Zone',
+  ZoneDetails = "Zone Details",
 }

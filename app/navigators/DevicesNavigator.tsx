@@ -1,19 +1,31 @@
 import React from "react"
-import { createNativeStackNavigator } from "@react-navigation/native-stack"
-import { DeviceDetails, SCREENS } from "../screens"
-import { Devices } from "../screens/Devices/Devices"
+import {DeviceDetails, SCREENS} from "../screens"
+import {Devices} from "../screens/Devices/Devices"
+import {createStackNavigator} from '@react-navigation/stack';
+import {AddDevice} from "../screens/Devices/AddDevice";
+import {NativeStackScreenProps} from "@react-navigation/native-stack";
 
 export type DevicesNavigatorParamList = {
-  [SCREENS.DevicesList]: undefined
+  [SCREENS.DeviceList]: undefined
   [SCREENS.DeviceDetails]: undefined
+  [SCREENS.AddDevice]: undefined
 }
 
-const Stack = createNativeStackNavigator<DevicesNavigatorParamList>()
+const RootStack = createStackNavigator();
+
+export type DevicesNavigatorProps<T extends keyof DevicesNavigatorParamList> = NativeStackScreenProps<DevicesNavigatorParamList, T>
+
+
 export const DevicesNavigator = () => {
+
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={SCREENS.DevicesList}>
-      <Stack.Screen name={SCREENS.DevicesList} component={Devices} />
-      <Stack.Screen name={SCREENS.DeviceDetails} component={DeviceDetails} />
-    </Stack.Navigator>
+    <RootStack.Navigator screenOptions={{headerShown: true}}
+                         initialRouteName={SCREENS.DeviceList}>
+      <RootStack.Screen name={SCREENS.DeviceList} component={Devices}/>
+      <RootStack.Screen name={SCREENS.DeviceDetails} component={DeviceDetails}/>
+      <RootStack.Group screenOptions={{presentation: 'modal'}}>
+        <RootStack.Screen name={SCREENS.AddDevice} component={AddDevice}/>
+      </RootStack.Group>
+    </RootStack.Navigator>
   )
 }
