@@ -24,7 +24,6 @@ export const SignupScreen: FC<SignupScreenProps> = () => {
     passwordError,
     setEmailError,
     setPasswordError,
-    clearStore
   } = useAuthStore();
   const {handleSubmit} = useForm<FormData>();
   const [password, setPassword] = useState("");
@@ -74,7 +73,6 @@ export const SignupScreen: FC<SignupScreenProps> = () => {
 
     // cleanup on unmount
     return () => {
-      clearStore();
       setConfirmPasswordError("")
       setEmail("");
       setPassword("");

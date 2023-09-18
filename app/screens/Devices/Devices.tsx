@@ -176,7 +176,7 @@ export const Devices: FC<DevicesListScreenProps> = function DevicesScreen() {
 
   return (
     <Screen>
-      <EmptyState title={'Add Device'} onPress={onPressAddDevice}/>
+      <EmptyState title={'No Devices'}  subTitle={'Click to Register'} onPress={onPressAddDevice}/>
     </Screen>
   );
 };

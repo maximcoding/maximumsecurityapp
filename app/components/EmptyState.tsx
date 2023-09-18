@@ -20,7 +20,6 @@ export const EmptyState: React.FC<ScreenEmptyProps> = ({style, title, subTitle, 
   const {t} = useTranslation()
   return (<View style={[$style, style]}>
     <Text style={$title}>{t(title || 'add item')}</Text>
-    {subTitle && <Text style={$subTitle}>{t(subTitle)}</Text>}
     <Button onPress={onPress} style={$buttonStyle}>
       <Icon
         style={$icon}
@@ -30,6 +29,7 @@ export const EmptyState: React.FC<ScreenEmptyProps> = ({style, title, subTitle, 
         color={palette.text2}
       />
     </Button>
+    {subTitle && <Text style={$subTitle}>{t(subTitle)}</Text>}
   </View>)
 }
 
@@ -40,25 +40,30 @@ const $style: ViewStyle = {
 };
 
 const $title: TextStyle = {
-  fontWeight: '500',
-  fontSize: 22,
+  fontWeight: '400',
+  fontSize: 16,
   color: palette.title,
   paddingVertical: spacing.md,
 }
 
 const $subTitle: TextStyle = {
   fontWeight: '300',
-  fontSize: 14,
+  fontSize: 13,
+  padding: spacing.md,
   color: palette.title,
 }
 
-const $icon: ViewStyle = {}
+const $icon: TextStyle = {
+  color: palette.text,
+}
 
 const $buttonStyle: ViewStyle = {
   borderRadius: 50,
   alignSelf: 'center',
   alignItems: 'center',
-  backgroundColor: palette.borderColor,
+  borderWidth: 3,
+  borderColor: palette.borderColor,
+  backgroundColor: palette.button,
   paddingHorizontal: spacing.md,
   paddingVertical: spacing.md,
 }

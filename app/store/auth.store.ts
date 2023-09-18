@@ -79,6 +79,7 @@ const AuthState = immer<AuthStore>((set, get, api) => ({
     set({isLoading: true});
     try {
       const response = await firebaseAuth.createUserWithEmailAndPassword(email, password);
+      console.log(response.user);
       get().setAuthUser(response.user);
     } catch (error: any) {
       get().setAuthError(error);

@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {TouchableOpacity, Text, ViewStyle} from 'react-native';
+import {TouchableOpacity, Text, ViewStyle, TextStyle} from 'react-native';
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
 import {useTranslation} from "react-i18next";
@@ -34,13 +34,16 @@ export const Button: React.FC<ButtonProps> = ({style, textStyle, name, onPress, 
 const $buttonStyle: ViewStyle = {
   margin: spacing.xs,
   borderWidth: 1,
+  borderRadius: 4,
   backgroundColor: palette.button,
+  borderColor: palette.borderColor,
   paddingVertical: spacing.md,
   paddingHorizontal: spacing.xxl,
-  borderColor: palette.borderColor,
   alignItems: 'center',
 };
 
-const $textStyle = {
-  color: palette.text
+const $textStyle: TextStyle = {
+  color: palette.text,
+  fontWeight: '600'
+
 }

@@ -57,6 +57,7 @@ const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 export const AppNavigator = (props: NavigationProps) => {
   const {isAuthenticated} = useAuthStore();
+  console.log('isAuthenticated', isAuthenticated);
   const {theme} = useThemeStore();
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 

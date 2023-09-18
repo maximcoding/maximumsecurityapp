@@ -7,20 +7,20 @@ export * from "./Zones/ZonesScreen"
 
 
 export enum NAVIGATIONS {
-  Home = "Home",
-  Devices = "Devices",
-  Auth = "Auth",
-  Zones = "Zones",
-  Reports = "Reports",
-  Settings = "Settings"
+  Home = "HomeNav",
+  Devices = "DevicesNav",
+  Auth = "AuthNav",
+  Zones = "ZonesNav",
+  Reports = "ReportsNav",
+  Settings = "SettingsNav"
 }
 
 export enum SCREENS {
   Login = "Log In",
   Signup = "Sign Up",
-  DeviceList = "Device List",
+  DeviceList = "Devices",
   DeviceDetails = "Device Details",
-  AddDevice = 'Add Device',
+  AddDevice = 'Device Registration',
   Zones = "Zones",
   Reports = "Reports",
   Settings = "Settings",
