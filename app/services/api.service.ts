@@ -1,0 +1,202 @@
+import database from '@react-native-firebase/database';
+import auth from "@react-native-firebase/auth";
+//
+import {IUserProfile} from "../types/UserProfile";
+import {DevicesRecord, IUserDevice} from "../store/devices.store";
+import {ErrorType} from "../store";
+
+// Persistence is disabled by default when using Realtime Database
+// database().setPersistenceEnabled(true);
+
+// local persitance size - default is 10MB of disk space to cache data
+// database().setPersistenceCacheSizeBytes(2000000); // 2MB
+
+// force the Realtime Database SDK to go offline, which can be useful for testing
+// await database().goOffline();
+
+// going online
+// await database().goOnline();
+
+const databaseRef = (path: string) => database().ref(path);
+const devices_id = (deviceId: string) => `devices/${deviceId}`;
+const devices_id_acl = (deviceId: string) => `devices/${deviceId}/acl`;
+const users_uid = (uid: any) => `users/${uid}`;
+const users_uid_acl = (uid: any) => `users/${uid}/acl`;
+const users_uid_acl_devices_id = (uid: any, deviceId: string) => users_uid_acl(uid) + '/' + devices_id(deviceId)
+
+// One-time read
+// https://rnfirebase.io/database/usage
+export const readFirebase = async (path: string) => {
+  return databaseRef(path)
+    .once('value')
+    .then((response) => response.val())
+    .catch((err) => {
+      throw err;
+    });
+};
+
+enum DBEventType {
+  value = "value",
+  childAdded = "child_added",
+  childChanged = "child_changed",
+  childMoved = "child_moved",
+  childRemoved = "child_removed"
+}
+
+export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
+
+  const dbRef = databaseRef(path);
+
+  if (onResponse) {
+    const onChildAdd = dbRef.on(DBEventType.value, snapshot => {
+      console.log('snapshot.val()', snapshot.val());
+      onResponse(snapshot.val());
+      // stop listen
+      return () => dbRef.off(DBEventType.value, onChildAdd);
+    });
+  }
+  // update
+  await dbRef.set(objValue);
+}
+
+export const updateFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
+
+  const dbRef = databaseRef(path);
+
+  if (onResponse) {
+    const onChildAdd = dbRef.on(DBEventType.childChanged, snapshot => {
+      onResponse(snapshot.val());
+      // stop listen
+      return () => dbRef.off(DBEventType.childChanged, onChildAdd);
+    });
+  }
+  // update
+  await dbRef.update(objValue);
+}
+
+
+interface IApiService {
+  signInWithEmailAndPassword: (email: string, password: string) => Promise<any>;
+  createUserWithEmailAndPassword: (email: string, password: string) => Promise<any>;
+  addUserDetails: (uid: string, userProfile: IUserProfile) => Promise<any>;
+  getDevices: (item: any) => Promise<any>;
+  getUserDevice: (id: string, deviceId: string) => Promise<any>;
+  registerDevice: (uid: string, deviceId: string, userDevice: IUserDevice) => Promise<any>;
+  updateUserDevice: (uid: string, deviceId: string, userDevice: IUserDevice) => Promise<any>;
+  removeDevice: (uid: string, deviceId: string) => Promise<any>;
+  checkUserDeviceExist: (uid: string, deviceId: string) => Promise<any>;
+  checkUserExist: (uid: string) => Promise<any>;
+  getArmedData: (deviceId: string) => Promise<any>;
+  flatMap: (value: DevicesRecord) => any;
+}
+
+class ApiService implements IApiService {
+  constructor() {
+  }
+
+  signInWithEmailAndPassword = async (email: string, password: string) => {
+    try {
+      return await auth().signInWithEmailAndPassword(email, password);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  createUserWithEmailAndPassword = async (email: string, password: string) => {
+    try {
+      return await auth().createUserWithEmailAndPassword(email, password);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  }
+  addUserDetails = async (uid: string, userProfile: IUserProfile) => {
+    try {
+      return await writeFirebase(users_uid(uid), userProfile)
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  getDevices = async (uid: string) => {
+    try {
+      return await readFirebase(`/users/${uid}/acl/`);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  getUserDevice = async (uid: string, deviceId: string): Promise<IUserDevice> => {
+    try {
+      return await readFirebase(`users/${uid}/acl/${deviceId}`);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  registerDevice = async (uid: string, deviceId: string, userDevice: IUserDevice, onResponse?: any) => {
+    const {role, code, expirationTime} = userDevice;
+    try {
+      const res = await writeFirebase(`users/${uid}/acl/${deviceId}`, userDevice, onResponse);
+      await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
+      return res;
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  updateUserDevice = async (uid: string, deviceId: string, userDevice: IUserDevice, onResponse?: any) => {
+    const {code, expirationTime} = userDevice;
+    try {
+      await updateFirebase(`devices/${deviceId}/acl/${userDevice.role}`, {code, expirationTime}, onResponse);
+      await updateFirebase(`users/${uid}/acl/${deviceId}`, userDevice, onResponse);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  removeDevice = async (uid: string, deviceId: string, onEvent?: any) => {
+    try {
+      await writeFirebase(users_uid_acl_devices_id(uid, deviceId), null, onEvent);
+      await writeFirebase(devices_id(deviceId), null, onEvent);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  checkUserDeviceExist = async (uid: string, deviceId: string) => {
+    try {
+      const response = await readFirebase(`users/${uid}/acl/${deviceId}`)
+      const unitExists = response !== null;
+      console.log('user device exist already exist: ');
+      return unitExists;
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  }
+  checkUserExist = async (uid: string) => {
+    try {
+      await readFirebase(users_uid(uid))
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  getArmedData = async (deviceId: string) => {
+    try {
+      return await readFirebase(`/${devices_id(deviceId)}/reported/configs/sysParams/arm`);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  }
+  flatMap = (value: DevicesRecord) => Object.entries(value).flatMap((r) => ({id: r[0], ...r[1]}))
+}
+
+const apiService = new ApiService();
+
+export const useApiService = () => apiService;
+
+
+

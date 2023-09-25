@@ -1,25 +1,27 @@
-import {immer} from "zustand/middleware/immer";
-import {createJSONStorage, persist} from "zustand/middleware";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {create} from "zustand";
-import {createContext} from "react";
 import {DarkTheme, DefaultTheme, Theme} from "@react-navigation/native";
-import {palette} from "../theme/themes";
-import {produce} from "immer";
+import {MyTheme, palette} from "../theme/themes";
+import {StateCreator} from "zustand/esm";
 
 
-const theme: Theme = {
-  ...DefaultTheme,
+
+let theme: Theme | undefined = {
   colors: {
     ...DefaultTheme.colors,
     ...palette,
   },
-  dark: false,
+  ...MyTheme,
+  dark: true,
 };
 
+
 type State = {
-  theme: Theme
+  theme: Theme,
   isDarkMode: boolean;
+}
+
+const initialState: State = {
+  theme: theme,
+  isDarkMode: theme.dark
 }
 
 type Actions = {
@@ -27,31 +29,17 @@ type Actions = {
   setIsDarkMode: (value: boolean) => void;
 }
 
-export type ThemeStore = State & Actions;
+export type ThemeState = State & Actions;
 
-const ThemeStore = immer<ThemeStore>((set, get, api) => ({
-  theme: theme,
-  isDarkMode: theme.dark,
+export const createThemeState: StateCreator<ThemeState> = (set, get, api) => ({
+  ...initialState,
   setIsDarkMode: (isDarkMode: boolean) => {
     set({isDarkMode})
-    set(produce((state) => state.theme.dark = isDarkMode))
+    set({isDarkMode})
   },
   toggleTheme: (): void => {
     set(({theme: get().theme.dark ? DarkTheme : DefaultTheme}));
   }
-}));
+});
 
-const UNIQUE_THEME_KEY = 'theme-storage'
 
-export const persisted = persist(ThemeStore, {
-  name: UNIQUE_THEME_KEY,
-  storage: createJSONStorage(() => AsyncStorage),
-  onRehydrateStorage: () => (state) => {
-    console.log('ThemeStore', state);
-    state?.setIsDarkMode(!!state?.theme.dark);
-  }
-})
-
-export const useThemeStore = create<ThemeStore>()(persisted)
-
-export const ThemeContext = createContext<ThemeStore | null>(null)

@@ -1,6 +1,7 @@
 export * from "./Auth/LoginScreen"
 export * from "./Auth/SignupScreen"
-export * from "./Devices/DeviceDetails"
+export * from "./Devices/PinCode/PinCodeScreen"
+export * from "./Devices/DeviceDetailsScreen"
 export * from "./Settings/SettingsScreen"
 export * from "./Reports/ReportsScreen"
 export * from "./Zones/ZonesScreen"
@@ -9,7 +10,7 @@ export * from "./Zones/ZonesScreen"
 export enum NAVIGATIONS {
   Home = "HomeNav",
   Devices = "DevicesNav",
-  Auth = "AuthNav",
+  Auth = "AuthenticationNav",
   Zones = "ZonesNav",
   Reports = "ReportsNav",
   Settings = "SettingsNav"
@@ -18,12 +19,16 @@ export enum NAVIGATIONS {
 export enum SCREENS {
   Login = "Log In",
   Signup = "Sign Up",
-  DeviceList = "Devices",
+  PinCode = "PIN Code",
+  NetworkSettings = 'Network Settings',
+  Devices = "Devices",
   DeviceDetails = "Device Details",
-  AddDevice = 'Device Registration',
+  AddDevice = 'Add Device',
   Zones = "Zones",
   Reports = "Reports",
   Settings = "Settings",
+  SelectRole = 'Select Role',
   AddZone = 'Add Zone',
   ZoneDetails = "Zone Details",
 }
+

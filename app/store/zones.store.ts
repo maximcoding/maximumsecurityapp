@@ -1,9 +1,8 @@
 import {StateCreator} from "zustand/esm";
 
-export const ZonesStore: StateCreator<any> = set => ({
-  isLoaded: false,
+export const apiStore: StateCreator<any> = (set, get, api) => ({
   zones: [],
-  setZones: (zones: any[]) => {
+  setZones: async (zones: any[]) => {
     set({zones});
   },
   setLoaded: (isLoaded: boolean) => {

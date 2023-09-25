@@ -4,6 +4,8 @@ import React from "react";
 import {palette} from "../../theme/themes";
 import {InputError} from "../InputError";
 import {InputLabel} from "./InputLabel";
+import {$buttonStyle, $inputLabel, $textStyle} from "../../shared/styles";
+import {spacing} from "../../theme";
 
 export interface EmailProps {
   error: string;
@@ -13,12 +15,15 @@ export interface EmailProps {
 
 export const EmailInput = ({error, value, setValue}: EmailProps) => {
   return (<>
-    <View style={$label}>
+    <View style={$inputLabel}>
       <InputLabel text={'email'} color={error ? palette.danger : ''}/>
       <InputError text={error}/>
     </View>
     <TextInput
-      style={error ? $textInput : {}}
+      autoCapitalize='none'
+      autoCorrect={false}
+      textContentType={'emailAddress'}
+      style={error ? $textError : $text}
       placeholder={'email'}
       value={value}
       onChangeText={setValue}
@@ -27,13 +32,14 @@ export const EmailInput = ({error, value, setValue}: EmailProps) => {
 }
 
 
-const $label: ViewStyle = {
-  flexDirection: 'row',
-  justifyContent: 'flex-start'
-};
-
-const $textInput: TextStyle = {
+const $textError: TextStyle = {
   borderColor: palette.danger,
+  color: palette.text,
+}
+
+const $text: TextStyle = {
+  color: palette.text,
+  ...$textStyle,
 }
 
 

@@ -28,6 +28,7 @@ export const TextInput: React.FC<InputProps> = ({
     <ReactTextInput
       style={{...$style, ...style}}
       value={value}
+      clearButtonMode={"while-editing"}
       placeholderTextColor={placeholderTextColor || palette.placeholder}
       placeholder={t(placeholder)}
       onChangeText={onChange}
@@ -36,9 +37,12 @@ export const TextInput: React.FC<InputProps> = ({
 }
 
 const $style: TextStyle = {
+  height: 60,
   paddingVertical: spacing.md,
   paddingHorizontal: spacing.sm,
+  marginHorizontal: spacing.md,
   margin: spacing.xs,
+  opacity: 0.8,
   color: palette.placeholder,
   backgroundColor: palette.input,
   borderColor: palette.borderColor,

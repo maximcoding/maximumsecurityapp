@@ -1,13 +1,15 @@
 import React from 'react';
 import {fireEvent, render} from '@testing-library/react-native';
-import Button from './Button';
+import {Button} from "./Button";
+import '@testing-library/jest-dom';
 
 describe('Button', () => {
   it('renders the button with the given title', () => {
     const {getByTestId} = render(<Button title="Click me" onPress={() => {
     }}/>);
     const buttonText = getByTestId('button-text');
-    expect(buttonText).toHaveTextContent('Click me');
+    // @ts-ignore
+    expect(buttonText)?.toHaveTextContent('Click me');
   });
 
   it('calls the onPress function when the button is pressed', () => {

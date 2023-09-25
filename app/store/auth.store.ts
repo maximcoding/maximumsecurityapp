@@ -1,11 +1,7 @@
-import {immer} from "zustand/middleware/immer";
-import {createJSONStorage, persist} from "zustand/middleware";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {create} from "zustand";
 import auth from "@react-native-firebase/auth";
-import {createContext, FC} from 'react'
-
-const firebaseAuth = auth();
+import {StateCreator, useStore} from 'zustand';
+import {useApiService} from "../services/api.service";
+import {useAppStore} from "./index";
 
 export interface Credentials {
   email: string,
@@ -13,13 +9,7 @@ export interface Credentials {
 }
 
 type State = {
-  isLoading: boolean;
   isAuthenticated?: boolean;
-  displayName?: string | null;
-  email?: string | null;
-  emailVerified: boolean;
-  phoneNumber?: string | null;
-  photoUrl?: string | null;
   uid?: string;
   accessToken?: string;
   refreshToken?: string;
@@ -27,129 +17,121 @@ type State = {
   authError?: any;
   emailError?: any;
   passwordError?: any;
+  phoneError?: any;
 }
 
-interface AuthFunction {
+interface ILogin {
   (email: string, password: string): void
 }
 
+interface IRegister {
+  (email: string, phone: string, password: string): void
+}
+
 type Actions = {
-  login: AuthFunction;
-  register: AuthFunction;
+  login: ILogin;
+  register: IRegister;
   logout: () => any;
   clearStore: () => any;
   setAuthUser: (user: any) => void;
   setAuthError: (authError: any) => void;
+  setPhoneError: (phoneError: any) => void;
   setEmailError: (emailError: string) => void;
   setPasswordError: (passwordError: string) => void;
 }
 
-export type AuthStore = State & Actions;
+export type AuthState = State & Actions;
 
 const InitialState: State = {
-  isLoading: false,
   isAuthenticated: false,
-  displayName: '',
-  email: '',
-  emailVerified: false,
-  phoneNumber: '',
-  photoUrl: '',
-  uid: '',
   accessToken: '',
   refreshToken: '',
-  expirationTime: null,
   authError: '',
   emailError: '',
-  passwordError: ''
+  passwordError: '',
+  phoneError: ''
 };
-const AuthState = immer<AuthStore>((set, get, api) => ({
+
+
+const {signInWithEmailAndPassword, createUserWithEmailAndPassword} = useApiService();
+
+
+export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
   ...InitialState,
   login: async (email: string, password: string) => {
+    const {setIsLoading} = useAppStore.getState();
     try {
-      set({isLoading: true});
-      const response = await firebaseAuth.signInWithEmailAndPassword(email, password);
+      setIsLoading(true);
+      const response = await signInWithEmailAndPassword(email, password);
       get().setAuthUser(response.user);
-    } catch (error) {
-      console.log('error',error);
-      get().setAuthError(error);
+    } catch (authError) {
+      get().setAuthError(authError);
+    } finally {
+      setIsLoading(false);
     }
-    set({isLoading: false});
   },
-  register: async (email: string, password: string) => {
-    set({isLoading: true});
+  register: async (email: string, phone: string, password: string) => {
+    const {setIsLoading, setUser} = useAppStore.getState();
     try {
-      const response = await firebaseAuth.createUserWithEmailAndPassword(email, password);
-      console.log(response.user);
+      setIsLoading(true);
+      const response = await createUserWithEmailAndPassword(email, password);
       get().setAuthUser(response.user);
-    } catch (error: any) {
-      get().setAuthError(error);
+    } catch (authError: any) {
+      get().setAuthError(authError);
+    } finally {
+      setIsLoading(false);
     }
-    set({isLoading: false});
   },
   logout: async () => {
     try {
-      set({isLoading: true});
       await auth().signOut();
-      set({isLoading: false});
-      get().clearStore();
-    } catch (error) {
-      get().setAuthError(error);
+      set({isAuthenticated: false});
+    } catch (authError) {
+      get().setAuthError(authError);
     }
   },
   setAuthUser: (user: any) => {
     set({
-      displayName: user.displayName,
-      email: user.email,
-      emailVerified: user.emailVerified,
-      phoneNumber: user.phoneNumber,
-      photoUrl: user.photoURL,
       uid: user.uid,
       isAuthenticated: true
     });
   },
   setAuthError: (error: any) => {
+    const {setError} = useAppStore.getState();
     switch (error?.code) {
+      case 'database/permission-denied':
+        set({emailError: 'user does not exist.'});
+        setError(error);
+        break;
       case 'auth/invalid-email':
         set({emailError: 'address is invalid.'});
+        setError(error);
         break;
       case 'auth/email-already-in-use':
         set({emailError: 'address is already in use.'});
+        setError(error);
         break;
       case 'auth/wrong-password':
         set({passwordError: 'is incorrect.'});
+        setError(error);
         break;
       case 'auth/internal-error':
         set({passwordError: 'empty password.'});
+        setError(error);
         break;
       case 'auth/user-not-found':
         set({emailError: 'not found.'});
+        setError(error);
         break;
       default:
-        console.log('register error', error);
-        console.log(error.stack);
+        setError(error);
     }
   },
+  setPhoneError: (phoneError: string) => set({phoneError}),
   setEmailError: (emailError: string) => set({emailError}),
   setPasswordError: (passwordError: string) => set({passwordError}),
   clearStore: async () => {
-    await AsyncStorage.clear();
-    set(InitialState);
-  }
-}));
+    set({...InitialState});
+  },
+});
 
-
-const UNIQUE_AUTH_KEY = 'auth-storage'
-
-export const persisted = persist(AuthState, {
-  name: UNIQUE_AUTH_KEY,
-  storage: createJSONStorage(() => AsyncStorage),
-  onRehydrateStorage: () => (state) => {
-    console.log('AuthState', state);
-  }
-})
-
-export const useAuthStore = create<AuthStore>()(persisted)
-
-type AuthStateType = ReturnType<typeof AuthState>
-
-export const AuthContext = createContext<AuthStateType | null>(null)

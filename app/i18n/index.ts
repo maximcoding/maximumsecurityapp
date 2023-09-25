@@ -1,12 +1,8 @@
 import i18n from "i18next";
-import { initReactI18next } from "react-i18next";
+import {initReactI18next} from "react-i18next";
 
 import english from "./en.json";
-import { NativeModules, Platform } from "react-native";
-
-export const translate = (a, b) => {
-  return a;
-};
+import {NativeModules, Platform} from "react-native";
 
 const resources = {
   en: {
@@ -34,4 +30,4 @@ const currentLocale =
     : NativeModules.I18nManager.localeIdentifier;
 
 const isRTL = i18n.dir() !== "ltr";
-export { currentLocale, isRTL };
+export {currentLocale, isRTL};

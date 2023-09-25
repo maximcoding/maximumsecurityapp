@@ -1,18 +1,15 @@
 import React, {FC, useEffect, useState} from "react";
-import {Text, TextStyle, ViewStyle} from "react-native";
 import {useForm} from "react-hook-form";
 import {useTranslation} from "react-i18next";
 import {SCREENS} from "../index";
-import {TextInput} from "../../components";
 import {Screen} from "../../components/Screen";
-import {spacing} from "../../theme";
-import {palette} from "../../theme/themes";
 import {Button} from "../../components";
 import {AppStackScreenProps, navigate} from "../../navigators";
-import {useAuthStore} from "../../store";
-import {Loader} from "../../components/Loader";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
+import {PhoneInput} from "../../components/TextInput/PhoneInput";
+import {ViewStyle} from "react-native";
+import {useAppStore} from "../../store";
 
 interface SignupScreenProps extends AppStackScreenProps<SCREENS.Signup> {
 }
@@ -20,11 +17,12 @@ interface SignupScreenProps extends AppStackScreenProps<SCREENS.Signup> {
 export const SignupScreen: FC<SignupScreenProps> = () => {
   const {t} = useTranslation();
   const {
-    register, isLoading, emailError,
+    register, emailError,
+    phoneError,
     passwordError,
     setEmailError,
     setPasswordError,
-  } = useAuthStore();
+  } = useAppStore(state => state);
   const {handleSubmit} = useForm<FormData>();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -52,6 +50,11 @@ export const SignupScreen: FC<SignupScreenProps> = () => {
   const validateConfirmPassword = () => {
     if (confirmPassword.length !== password.length) return "not match";
     return "";
+  };
+
+  // TODO validate phone
+  const validatePhoneNumber = () => {
+    if (!phone) return "not match";
   };
 
   const isValidForm = () => {
@@ -82,41 +85,42 @@ export const SignupScreen: FC<SignupScreenProps> = () => {
 
   const onSignup = async () => {
     if (isValidForm()) {
-      await register(email, password);
+      await register(email, phone, password);
     }
   }
 
-  if (isLoading) {
-    return <Loader/>
-  }
-
   return (
-    <Screen>
+    <Screen style={$screen}>
 
       <EmailInput error={emailError} value={email} setValue={setEmail}/>
 
       <PasswordInput
         title={'password'}
-        placeholder={'password'}
         value={password}
         setValue={setPassword}
         error={passwordError}/>
 
       <PasswordInput
         title={'confirmPassword'}
-        placeholder={'confirmPassword'}
         value={confirmPassword}
         setValue={setConfirmPassword}
         error={confirmPasswordError}/>
 
+      <PhoneInput error={phoneError} value={phone} setValue={setPhone}/>
+
       <Button
-        name={'signUp'}
+        title={'signUp'}
         onPress={handleSubmit(onSignup)}/>
       <Button
-        name={'login'}
+        title={'login'}
         onPress={() => navigate(SCREENS.Login)}/>
     </Screen>
   );
 };
+
+const $screen: ViewStyle = {
+  flex: 1,
+  justifyContent: 'center'
+}
 
 

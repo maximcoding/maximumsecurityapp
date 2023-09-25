@@ -1,10 +1,13 @@
-import { Locale, format, parseISO } from "date-fns";
+import {Locale, format, parseISO} from "date-fns";
 
 import ar from "date-fns/locale/ar-SA";
 import ko from "date-fns/locale/ko";
 import en from "date-fns/locale/en-US";
 
-import { currentLocale } from "../i18n";
+const differenceInBusinessDays = require('date-fns/differenceInBusinessDays')
+const differenceInDays = require('date-fns/differenceInDays');
+
+import {currentLocale} from "../i18n";
 
 type Options = Parameters<typeof format>[2]
 
@@ -14,10 +17,10 @@ const getLocale = (): Locale => {
 };
 
 export const formatDate = (date: string, dateFormat?: string, options?: Options) => {
-  const locale = getLocale();
-  const dateOptions = {
-    ...options,
-    locale
-  };
-  return format(parseISO(date), dateFormat ?? "MMM dd, yyyy", dateOptions);
+  // const locale = getLocale();
+  // const dateOptions = {
+  //   ...options,
+  //   locale
+  // };
+  return format(parseISO(date), dateFormat ?? "MMM dd, yyyy,hh:mm");
 };

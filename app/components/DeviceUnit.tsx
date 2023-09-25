@@ -1,0 +1,61 @@
+import React, {useState} from 'react';
+import {StyleSheet, Text, TouchableOpacity} from 'react-native';
+import {DeviceStatus} from "../types/deviceStatus";
+import {$subtitleStyle} from "../shared/styles";
+import Ionicons from "react-native-vector-icons/Ionicons";
+import {palette} from "../theme/themes";
+import {spacing} from "../theme";
+
+export interface DeviceUnitProps {
+  deviceId: string;
+  status?: DeviceStatus,
+  onPress: () => any;
+}
+
+export const DeviceUnit = ({deviceId, onPress, status}: DeviceUnitProps) => {
+
+
+  return (
+    <TouchableOpacity style={styles.device} onPress={onPress}>
+      {/*<Image source={Images.Device} style={styles.backgroundImage}/>*/}
+      <Ionicons style={styles.deviceStatus}
+                name="checkmark-circle"
+                size={24}
+                color={DeviceStatus.Armed ? palette.acid : palette.white}/>
+      <Text style={styles.deviceId}>{deviceId}</Text>
+    </TouchableOpacity>
+  );
+};
+
+export default DeviceUnit;
+
+const styles = StyleSheet.create({
+  device: {
+    backgroundColor: palette.background,
+    borderColor: palette.white,
+    borderWidth: 5,
+    color: palette.borderColor2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 300,
+    height: 200,
+    borderRadius: 10,
+    overflow: 'hidden',
+    margin: spacing.sm
+  },
+  backgroundImage: {
+    width: '100%',
+    height: '100%',
+  },
+  deviceId: {
+    position: 'absolute',
+    bottom: 10,
+    left: 10,
+    ...$subtitleStyle,
+  },
+  deviceStatus: {
+    position: 'absolute',
+    bottom: 10,
+    right: 10,
+  }
+});

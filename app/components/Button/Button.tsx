@@ -7,12 +7,12 @@ import {useTranslation} from "react-i18next";
 interface ButtonProps {
   style?: ViewStyle,
   textStyle?: ViewStyle,
-  name?: string;
+  title?: string;
   onPress: () => void;
   children?: ReactNode;
 }
 
-export const Button: React.FC<ButtonProps> = ({style, textStyle, name, onPress, children}) => {
+export const Button: React.FC<ButtonProps> = ({style, textStyle, title, onPress, children}) => {
   const {t} = useTranslation();
   return (
     <TouchableOpacity
@@ -20,11 +20,11 @@ export const Button: React.FC<ButtonProps> = ({style, textStyle, name, onPress, 
       style={{...$buttonStyle, ...style}}
       onPress={onPress}>
       {children}
-      {name && <Text
+      {title && <Text
         adjustsFontSizeToFit={true}
         numberOfLines={1}
         style={{...$textStyle, ...textStyle}}
-        testID="button-text">{t(name ? name : 'Missing button name')}
+        testID="button-text">{t(title ? title : 'Missing button name')}
       </Text>}
     </TouchableOpacity>)
 
@@ -38,7 +38,7 @@ const $buttonStyle: ViewStyle = {
   backgroundColor: palette.button,
   borderColor: palette.borderColor,
   paddingVertical: spacing.md,
-  paddingHorizontal: spacing.xxl,
+  marginHorizontal: spacing.md,
   alignItems: 'center',
 };
 

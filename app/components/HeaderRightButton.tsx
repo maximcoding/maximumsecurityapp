@@ -1,0 +1,29 @@
+import {ViewStyle} from "react-native";
+import React from "react";
+import {spacing} from "../theme";
+import {ListItemValueButton} from "./ListItemValueButton";
+
+interface HeaderRightButtonProps {
+  iconName: string;
+  title: string;
+  onPress: any;
+  navigation?: any;
+  route?: any;
+}
+
+export const HeaderRightButton = (props: HeaderRightButtonProps) => {
+
+  return (<ListItemValueButton style={$button} {...props} />)
+  // <TouchableOpacity style={$button} onPress={props.onPress}>
+  //   <Text style={$backButtonStyle}>{props.title}</Text>
+  //   <SimpleLineIcon name={props.iconName} color={palette.icon} size={IconSize.ListItem}/>
+  // </TouchableOpacity>
+};
+
+const $button: ViewStyle = {
+  paddingRight: spacing.md,
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'center'
+}
+

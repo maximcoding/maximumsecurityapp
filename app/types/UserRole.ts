@@ -1,5 +1,5 @@
 export enum UserRole {
   Operator = "oper",
   Technician = "tech",
-  Owner = "owner"
+  Owner = "own"
 }

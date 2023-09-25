@@ -10,7 +10,7 @@ export type AuthNavigatorParamList = {
 
 const Stack = createNativeStackNavigator<AuthNavigatorParamList>();
 
-export const AuthNavigator = () => {
+export const AuthNav = () => {
 
   return (
     <Stack.Navigator

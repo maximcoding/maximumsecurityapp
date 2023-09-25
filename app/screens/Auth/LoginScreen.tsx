@@ -3,16 +3,13 @@ import {AppStackScreenProps, navigate} from "../../navigators";
 import {useForm} from "react-hook-form";
 import {SCREENS} from "../index";
 import {useTranslation} from "react-i18next";
-import {Button, TextInput} from "../../components";
+import {Button} from "../../components";
 import {Screen} from "../../components/Screen";
-import {ActivityIndicator, Text, TextStyle} from "react-native";
-import {spacing} from "../../theme";
-import {palette} from "../../theme/themes";
-import {Credentials, useAuthStore} from "../../store/auth.store";
-import {useNavigation} from "@react-navigation/native";
-import {Loader} from "../../components/Loader";
+import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
+import {$screenCenter} from "../../shared/styles";
+import {useAppStore} from "../../store";
 
 interface LoginScreenProps extends AppStackScreenProps<SCREENS.Login> {
 }
@@ -21,8 +18,7 @@ interface LoginScreenProps extends AppStackScreenProps<SCREENS.Login> {
 export const LoginScreen: FC<LoginScreenProps> = () => {
 
   const {t} = useTranslation();
-  const {login, isLoading, emailError, passwordError} = useAuthStore();
-
+  const {login, emailError, passwordError, setIsLoading} = useAppStore(state => state);
   const {handleSubmit} = useForm<Credentials>();
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
@@ -45,36 +41,32 @@ export const LoginScreen: FC<LoginScreenProps> = () => {
     };
   }, []);
 
-  const onLogin = async () => await login(email, password);
-
-  if (isLoading) {
-    return <Loader/>
+  const onLogin = async () => {
+    await login(email, password);
   }
 
   return (
-    <Screen>
+    <Screen style={$screenCenter}>
       <EmailInput error={emailError}
                   value={email}
                   setValue={setEmail}/>
+
       <PasswordInput title={'password'}
                      placeholder={'password'}
                      value={password}
                      setValue={setPassword}
                      error={passwordError}/>
       <Button
-        name={'login'}
+        title={'login'}
         onPress={handleSubmit(onLogin)}/>
       <Button
         onPress={() => navigate(SCREENS.Signup)}
-        name={'signUp'}/>
+        title={'signUp'}/>
     </Screen>
   );
 };
 
-const $label: TextStyle = {
-  paddingHorizontal: spacing.xs,
-  color: palette.primary,
-}
+
 
 
 

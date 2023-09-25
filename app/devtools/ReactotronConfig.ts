@@ -10,8 +10,8 @@ import reactotronZustand from "reactotron-plugin-zustand";
 import { Reactotron } from "./ReactotronClient";
 import { clear } from "../utils/storage";
 import { ArgType } from "reactotron-core-client";
-import {useAuthStore} from "../store";
 import {goBack, navigate, resetRoot} from "../navigators";
+import {useAppStore} from "../store";
 
 Reactotron.configure({
   name: require("../../package.json").name,
@@ -26,7 +26,7 @@ Reactotron.configure({
 Reactotron.use(
   reactotronZustand({
     stores: [
-      { name: "Auth", zustand: useAuthStore() }
+      { name: "AppStore", zustand: useAppStore() }
     ]
   })
 );

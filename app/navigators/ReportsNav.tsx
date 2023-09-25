@@ -7,7 +7,7 @@ export type ReportsNavigatorParamList = {
 }
 
 const Stack = createNativeStackNavigator<ReportsNavigatorParamList>();
-export const ReportsNavigator = () => {
+export const ReportsNav = () => {
   return (
     <Stack.Navigator screenOptions={{headerShown: false}} initialRouteName={SCREENS.Reports}>
       <Stack.Screen name={SCREENS.Reports} component={ReportsScreen}/>

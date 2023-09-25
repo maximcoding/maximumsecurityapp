@@ -5,6 +5,7 @@ import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {palette} from "../theme/themes";
 import {useTranslation} from "react-i18next";
 import {spacing} from "../theme";
+import {$subtitleStyle} from "../shared/styles";
 
 
 export interface ScreenEmptyProps {
@@ -47,10 +48,8 @@ const $title: TextStyle = {
 }
 
 const $subTitle: TextStyle = {
-  fontWeight: '300',
-  fontSize: 13,
   padding: spacing.md,
-  color: palette.title,
+  ...$subtitleStyle,
 }
 
 const $icon: TextStyle = {

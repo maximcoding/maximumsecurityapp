@@ -4,11 +4,11 @@ import React from "react";
 import {ActivityIndicator} from "react-native";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
-import {AuthNavigator} from "./AuthNavigator";
-import {HomeNavigator} from "./HomeNavigator";
-import {colors} from "../theme";
+import {AuthNav} from "./AuthNav";
 import {NAVIGATIONS, SCREENS} from "../screens";
-import {useAuthStore, useThemeStore} from "../store";
+import {BottomTabs} from "./BottomTabs";
+import {useAppStore} from "../store";
+
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -38,17 +38,6 @@ export type AppStackScreenProps<T extends keyof AppStackParamList> = NativeStack
 // Documentation: https://reactnavigation.org/docs/stack-navigator/
 const Stack = createNativeStackNavigator<AppStackParamList>();
 
-const HomeStack = function AppStack() {
-  return (
-    <Stack.Navigator
-      screenOptions={{headerShown: false, navigationBarColor: colors.background}}
-      initialRouteName={NAVIGATIONS.Home}
-    >
-      <Stack.Screen name={NAVIGATIONS.Home} component={HomeNavigator}/>
-    </Stack.Navigator>
-  );
-};
-
 
 export interface NavigationProps extends Partial<React.ComponentProps<typeof NavigationContainer>> {
 }
@@ -56,9 +45,9 @@ export interface NavigationProps extends Partial<React.ComponentProps<typeof Nav
 const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 export const AppNavigator = (props: NavigationProps) => {
-  const {isAuthenticated} = useAuthStore();
-  console.log('isAuthenticated', isAuthenticated);
-  const {theme} = useThemeStore();
+
+  const {isAuthenticated, theme} = useAppStore(state => state);
+
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
   const {
@@ -78,7 +67,7 @@ export const AppNavigator = (props: NavigationProps) => {
       theme={theme}
       {...props}
     >
-      {isAuthenticated ? <HomeStack/> : <AuthNavigator/>}
+      {isAuthenticated ? <BottomTabs/> : <AuthNav/>}
     </NavigationContainer>
   );
 };

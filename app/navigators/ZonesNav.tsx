@@ -8,7 +8,7 @@ export type ZonesNavigatorParamList = {
 
 const Stack = createNativeStackNavigator<ZonesNavigatorParamList>();
 
-export const ZonesNavigator = () => {
+export const ZonesNav = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={SCREENS.Zones}>
       <Stack.Screen name={SCREENS.Zones} component={ZonesScreen} />

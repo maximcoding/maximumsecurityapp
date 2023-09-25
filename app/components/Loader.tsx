@@ -1,8 +1,6 @@
-import {Screen} from "./Screen";
-import {ActivityIndicator, Text, TextStyle, ViewStyle} from "react-native";
+import {ActivityIndicator, Text, TextStyle, View, ViewStyle} from "react-native";
 import {palette} from "../theme/themes";
 import {useTranslation} from "react-i18next";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {spacing} from "../theme";
 
 interface LoaderProps {
@@ -13,11 +11,18 @@ interface LoaderProps {
 
 export const Loader = ({text, textStyle, style, ...other}: LoaderProps) => {
   const {t} = useTranslation()
-  return (<Screen>
+  return (<View style={$center}>
     <ActivityIndicator/>
-    <Text style={$text}>{t(text || 'processing')}</Text>
-  </Screen>)
+    <Text style={$text}>{t(text || 'loading')}</Text>
+  </View>)
 }
+
+const $center: ViewStyle = {
+  flex: 1,
+  flexDirection: "column",
+  alignItems: 'center',
+  justifyContent: 'center'
+};
 
 const $text: TextStyle = {
   padding: spacing.md,
@@ -25,5 +30,3 @@ const $text: TextStyle = {
   fontSize: 16,
   textAlign: 'center'
 }
-
-AsyncStorage.clear();
