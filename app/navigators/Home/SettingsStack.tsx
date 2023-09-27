@@ -1,30 +1,19 @@
 import React from "react"
 import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack"
-import {SCREENS, SettingsScreen} from "../screens"
+import {SCREENS, SettingsScreen} from "../../screens"
 import {createStackNavigator} from "@react-navigation/stack";
-import {DevicesNavigatorParamList} from "./DevicesNav";
-import {$headerTitleStyle} from "../shared/styles";
-import {palette} from "../theme/themes";
+import {DevicesNavigatorParamList} from "./DevicesStack";
+import {StackScreenOptions} from "../options/StackScreenOptions";
 
 export type SettingsNavigatorParamList = {
   [SCREENS.Settings]: undefined
 }
 
-const headerOptions: any = {
-  headerShown: true,
-  headerTitleStyle: {
-    ...$headerTitleStyle,
-  },
-  headerStyle: {
-    backgroundColor: palette.background,
-  },
-};
-
 const Stack = createNativeStackNavigator<SettingsNavigatorParamList>()
-export const SettingsNav = () => {
+export const SettingsStack = () => {
 
   return (
-    <Stack.Navigator screenOptions={{headerShown: false}}
+    <Stack.Navigator screenOptions={StackScreenOptions}
                      initialRouteName={SCREENS.Settings}>
       <Stack.Screen name={SCREENS.Settings} component={SettingsScreen}/>
     </Stack.Navigator>

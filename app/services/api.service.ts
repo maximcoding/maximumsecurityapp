@@ -78,6 +78,7 @@ export const updateFirebase = async (path: string, objValue: any, onResponse?: (
 interface IApiService {
   signInWithEmailAndPassword: (email: string, password: string) => Promise<any>;
   createUserWithEmailAndPassword: (email: string, password: string) => Promise<any>;
+  getSounds: () => any;
   addUserDetails: (uid: string, userProfile: IUserProfile) => Promise<any>;
   getDevices: (item: any) => Promise<any>;
   getUserDevice: (id: string, deviceId: string) => Promise<any>;
@@ -191,6 +192,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
+  getSounds = async () => await readFirebase(`/sounds`);
   flatMap = (value: DevicesRecord) => Object.entries(value).flatMap((r) => ({id: r[0], ...r[1]}))
 }
 

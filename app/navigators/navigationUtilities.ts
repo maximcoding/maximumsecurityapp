@@ -4,7 +4,7 @@ import { NavigationState, createNavigationContainerRef } from "@react-navigation
 import Config from "../config";
 import type { PersistNavigationConfig } from "../config/config.base";
 import { useIsMounted } from "../utils/useIsMounted";
-import type { AppStackParamList, NavigationProps } from "./AppNavigator";
+import type { AppStackParamList, NavigationProps } from "./AppStack";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 

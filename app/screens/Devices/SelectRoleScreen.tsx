@@ -14,7 +14,6 @@ import {RouteProp} from "@react-navigation/native";
 import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../navigators";
 import {SCREENS} from "../index";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
-import {onNavigationLeave} from "../../hooks/onNavigationLeave";
 
 
 export interface SelectRoleScreenParams {

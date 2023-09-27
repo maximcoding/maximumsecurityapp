@@ -1,9 +1,9 @@
-import React, {FC, useEffect, useState} from "react"
-import {PicCodeMode, PinCodeScreenParams, SCREENS} from "../index";
-import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../navigators";
+import React, {useEffect, useState} from "react"
+import {NAVIGATIONS, PicCodeMode, PinCodeScreenParams, SCREENS} from "../index";
+import {navigate} from "../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
-import {RouteProp, useFocusEffect} from "@react-navigation/native";
-import {Alert, SafeAreaView, Share, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {RouteProp} from "@react-navigation/native";
+import {Alert, SafeAreaView, Share, Text, TouchableOpacity, View, ViewStyle} from "react-native";
 import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
 import {palette} from "../../theme/themes";
@@ -18,53 +18,56 @@ import DatePicker from "react-native-date-picker";
 import {createExpirationTime} from "../../utils/expirationTime";
 import {spacing} from "../../theme";
 import {
-  $headerTitleStyle,
   $listItem,
   $listItemTitleDisabled,
   $listItemValueDisabled,
-  $textError, $textStyle
 } from "../../shared/styles";
-import {Dialog} from "@rneui/themed";
 import {ListItemSubtitle} from "../../components/ListItemSubTitle";
 import {useErrorMessage} from "../../hooks/useErrorMessage";
+import {
+  ControlMenuTabOptions,
+  ControlMenuTabsParamList,
+  ControlMenuTabsProps
+} from "../../navigators/Home/ControlMenu/ControlMenuTabs";
+import HeaderBackButton from "../../components/HeaderBackButton";
+import {onNavigationLeave} from "../../hooks/onNavigationLeave";
 
 
-export interface DeviceDetailsScreenParams {
+export interface ControlMenuScreenParams {
   deviceId: string;
   code: number;
 }
 
-export interface DeviceDetailsScreenRoute extends RouteProp<DevicesNavigatorParamList, SCREENS.DeviceDetails> {
-  params?: DeviceDetailsScreenParams | any
+export interface ControlMenuScreenRoute extends RouteProp<ControlMenuTabsParamList, SCREENS.ControlMenu> {
+  params?: ControlMenuScreenParams | any
 }
 
-export interface DeviceDetailsScreenProps extends DevicesNavigatorProps<SCREENS.DeviceDetails> {
-  navigation: NativeStackNavigationProp<DevicesNavigatorParamList, SCREENS.DeviceDetails, undefined>,
-  route: DeviceDetailsScreenRoute;
+export interface ControlMenuScreenProps extends ControlMenuTabsProps<SCREENS.ControlMenu> {
+  navigation: NativeStackNavigationProp<ControlMenuTabsParamList, SCREENS.ControlMenu, undefined>,
+  route: ControlMenuScreenRoute;
 }
 
-export const deviceDetailsScreenOptions: any = ({route}: DeviceDetailsScreenProps) => {
-  const {deviceId} = route.params as DeviceDetailsScreenParams;
+
+export const ControlMenuOptions = ({navigation, route}: any) => {
+  const handleBackButtonPress = () => {
+    navigation.popToTop();
+    navigation.goBack(null);
+    navigate(NAVIGATIONS.DevicesStack);
+  };
+  const BackButton = () => <HeaderBackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
+  const params = route.params;
   return {
+    ...ControlMenuTabOptions,
     headerShown: true,
-    title: deviceId,
-    unmountOnBlur: true,
-    headerTransparent: false,
-    headerLeft: null,
-    headerStyle: {
-      backgroundColor: palette.background,
-    },
-    headerTintColor: palette.background,
-    headerTitleStyle: $headerTitleStyle
-  } as any
+    title: params.deviceId,
+    headerLeft: () => <BackButton/>
+  }
 }
 
-
-export const DeviceDetailsScreen: FC<any> = ({navigation, route}: DeviceDetailsScreenProps) => {
+export const ControlMenuScreen = ({navigation, route}: ControlMenuScreenProps) => {
   const {t} = useTranslation();
-
   const {deviceId, code} = route.params;
-  const {uid, getUserDevice, updateUserDevice, error, setError} = useAppStore(state => state);
+  const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useAppStore(state => state);
   const [userDevice, setUserDevice] = useState<IUserDevice>();
   const [expanded, setExpanded] = useState(false);
   const [openDatePicker, setOpenDatePicker] = useState(false);
@@ -73,18 +76,19 @@ export const DeviceDetailsScreen: FC<any> = ({navigation, route}: DeviceDetailsS
 
   const handleExpirationTimePress = () => setOpenDatePicker(true);
   const errorMessage = useErrorMessage();
+
   const handlePinCodePress = () => {
     const mode = PicCodeMode.update;
-    const pinCodeParams: PinCodeScreenParams = {deviceId, mode, code};
+    const pinCodeParams: PinCodeScreenParams = {deviceId, mode, code: parseInt(code)};
     navigate(SCREENS.PinCode, pinCodeParams);
   }
 
   const handleReportsOnPress = () => {
-    navigate(SCREENS.Reports, {deviceId})
+    navigate(NAVIGATIONS.ReportsStack, {deviceId})
   }
 
   const handleRoleOnPress = () => {
-    navigate(SCREENS.SelectRole, {deviceId, userDevice});
+    navigate(NAVIGATIONS.ReportsStack, {deviceId, userDevice});
   }
 
   const handleNetworkOnPress = () => {
@@ -144,14 +148,12 @@ export const DeviceDetailsScreen: FC<any> = ({navigation, route}: DeviceDetailsS
     init();
   }, []);
 
-  // useFocusEffect(() => reset());
-  // onNavigationLeave(reset);
-
+  onNavigationLeave(() => {
+    init();
+  });
 
   return (
     <SafeAreaView>
-
-
       <ListItem.Accordion
         icon={<SimpleLineIcon name={'arrow-down'} color={palette.icon} size={12}/>}
         bottomDivider containerStyle={$listItem}
@@ -168,8 +170,6 @@ export const DeviceDetailsScreen: FC<any> = ({navigation, route}: DeviceDetailsS
         isExpanded={expanded}
         onPress={() => setExpanded(!expanded)}
       >
-
-
         <ListItem containerStyle={$listItem} topDivider={true}>
           <SimpleLineIcon name={'clock'} color={palette.icon} size={IconSize.ListItem}/>
           <ListItem.Content>
@@ -179,7 +179,6 @@ export const DeviceDetailsScreen: FC<any> = ({navigation, route}: DeviceDetailsS
             <ListItem.Title><ListItemValue value={displayTime}/></ListItem.Title>
           </TouchableOpacity>
         </ListItem>
-
         <ListItem containerStyle={$listItem} topDivider={true}>
           <SimpleLineIcon name={'shield'} color={palette.disabled} size={IconSize.ListItem}/>
           <ListItem.Content>
@@ -190,7 +189,6 @@ export const DeviceDetailsScreen: FC<any> = ({navigation, route}: DeviceDetailsS
           </TouchableOpacity>
           <SimpleLineIcon name={'lock'} color={palette.disabled} size={IconSize.ListItem}/>
         </ListItem>
-
         <ListItem containerStyle={$listItem} topDivider={true}>
           <SimpleLineIcon name={'user'} color={palette.disabled} size={IconSize.ListItem}/>
           <ListItem.Content>
@@ -203,7 +201,6 @@ export const DeviceDetailsScreen: FC<any> = ({navigation, route}: DeviceDetailsS
           <SimpleLineIcon name={'lock'} color={palette.disabled} size={IconSize.ListItem}/>
           {/*<ListItem.Chevron/>*/}
         </ListItem>
-
       </ListItem.Accordion>
 
 
@@ -293,7 +290,8 @@ export const DeviceDetailsScreen: FC<any> = ({navigation, route}: DeviceDetailsS
       {/*  </Dialog.Actions>*/}
       {/*</Dialog>*/}
 
-    </SafeAreaView>)
+    </SafeAreaView>
+  )
 }
 
 const $errorMessage: ViewStyle = {

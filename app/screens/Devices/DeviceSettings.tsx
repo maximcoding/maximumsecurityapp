@@ -1,8 +1,8 @@
-import {Screen} from "../../../components/Screen";
-import {useAppStore} from "../../../store";
+import {Screen} from "../../components/Screen";
+import {useAppStore} from "../../store";
 import {Text} from "react-native";
 
-export const DeviceSettingsScreen = () => {
+export const DeviceSettings = () => {
   const uid = useAppStore(state => state.uid);
   return <Screen><Text>Device Settings Screen</Text></Screen>
 }

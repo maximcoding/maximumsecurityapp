@@ -1,34 +1,36 @@
 export * from "./Auth/LoginScreen"
 export * from "./Auth/SignupScreen"
-export * from "./Devices/PinCode/PinCodeScreen"
-export * from "./Devices/DeviceDetailsScreen"
+export * from "./Devices/PinCodeScreen"
+export * from "./Devices/ControlMenuScreen"
 export * from "./Settings/SettingsScreen"
-export * from "./Reports/ReportsScreen"
-export * from "./Zones/ZonesScreen"
+export * from "./Devices/Reports/ReportsScreen"
+export * from "./Devices/Zones/ZonesScreen"
 
 
 export enum NAVIGATIONS {
-  Home = "HomeNav",
-  Devices = "DevicesNav",
-  Auth = "AuthenticationNav",
-  Zones = "ZonesNav",
-  Reports = "ReportsNav",
-  Settings = "SettingsNav"
+  HomeTabs = "homeTabsNavigation",
+  DevicesStack = "devicesStackNavigation",
+  ControlMenuTabs = "controlMenuTabsNavigation",
+  AuthStack = "authStackNavigation",
+  ZonesStack = "zonesStackNavigation",
+  ReportsStack = "reportsStackNavigation",
+  SettingsStack = "settingsStackNavigation"
 }
 
 export enum SCREENS {
-  Login = "Log In",
-  Signup = "Sign Up",
-  PinCode = "PIN Code",
-  NetworkSettings = 'Network Settings',
-  Devices = "Devices",
-  DeviceDetails = "Device Details",
-  AddDevice = 'Add Device',
-  Zones = "Zones",
-  Reports = "Reports",
-  Settings = "Settings",
-  SelectRole = 'Select Role',
-  AddZone = 'Add Zone',
-  ZoneDetails = "Zone Details",
+  Login = "loginScreen",
+  Signup = "signupScreen",
+  PinCode = "pinCodeScreen",
+  Devices = "devicesScreen",
+  AddDevice = 'addDeviceScreen',
+  ControlMenu = "controlMenuScreen",
+  NetworkSettings = 'networkSettingsScreen',
+  Zones = "zonesScreen",
+  Reports = "reportsScreen",
+  Settings = "settingsScreen",
+  ClockSettings = "clockSettingsScreen",
+  SelectRole = 'selectRoleScreen',
+  AddZone = 'addZoneScreen',
+  ZoneDetails = "zoneDetailsScreen",
 }
 

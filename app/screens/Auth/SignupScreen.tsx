@@ -1,17 +1,17 @@
 import React, {FC, useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {useTranslation} from "react-i18next";
-import {SCREENS} from "../index";
+import {NAVIGATIONS, SCREENS} from "../index";
 import {Screen} from "../../components/Screen";
 import {Button} from "../../components";
-import {AppStackScreenProps, navigate} from "../../navigators";
+import {AppStackParamList, AppStackScreenProps, navigate} from "../../navigators";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
 import {ViewStyle} from "react-native";
 import {useAppStore} from "../../store";
 
-interface SignupScreenProps extends AppStackScreenProps<SCREENS.Signup> {
+interface SignupScreenProps {
 }
 
 export const SignupScreen: FC<SignupScreenProps> = () => {

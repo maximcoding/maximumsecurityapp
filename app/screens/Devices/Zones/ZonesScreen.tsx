@@ -1,7 +1,7 @@
 import React, {FC} from "react"
 import {Text, ViewStyle} from "react-native"
-import {ScreenX} from "../../components"
-import {AppStackScreenProps} from "../../navigators";
+import {ScreenX} from "../../../components"
+import {AppStackScreenProps} from "../../../navigators";
 
 interface ZonesScreenProps extends AppStackScreenProps<any> {
 }

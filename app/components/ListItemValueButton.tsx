@@ -14,7 +14,7 @@ export interface IShareButton {
   disabled?: boolean;
   onPress: () => void;
   color?: string;
-  style: TextStyle;
+  style?: TextStyle;
 }
 
 export const ListItemValueButton = ({style, title, iconName, disabled, onPress, color}: IShareButton) => {

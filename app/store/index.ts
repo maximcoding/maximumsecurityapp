@@ -59,7 +59,7 @@ export const useAppStore = create<IStore>()(
         name: 'app-storage',
         storage: createJSONStorage(() => AsyncStorage),
         onRehydrateStorage: () => (state) => {
-          console.log('app-storage:', state);
+          // console.log('app-storage:', state);
         }
       }
     ))

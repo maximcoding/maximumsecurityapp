@@ -3,6 +3,7 @@ import {ErrorType, useAppStore} from "./index";
 import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {de} from "date-fns/locale";
 
 export interface IUserDevice {
   code: number;
@@ -32,7 +33,6 @@ type Actions = {
   deleteAttempts: (deviceId: string, device: IUserDevice) => any;
 }
 
-
 // AsyncStorage.clear();
 
 export type DeviceState = State & Actions;
@@ -55,7 +55,11 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(true);
       if (uid) {
         const devices = await getDevices(uid);
-        set({devices});
+        set(state => {
+          state.devices = devices;
+          return state;
+        });
+        return devices;
       }
     } catch (error) {
       setError(error)

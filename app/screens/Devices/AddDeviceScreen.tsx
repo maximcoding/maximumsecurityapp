@@ -67,7 +67,7 @@ export const AddDeviceScreen: FC<AddDeviceScreenProps> = ({navigation, route}: A
         return;
       }
       await registerUserDevice(deviceId, userDevice);
-      navigate(SCREENS.DeviceDetails, {deviceId});
+      navigate(SCREENS.ControlMenu, {deviceId});
     }
   };
 

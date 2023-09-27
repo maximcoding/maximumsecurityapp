@@ -4,7 +4,6 @@ import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
 import {palette} from "../../theme/themes";
 import {ListItemValueButton} from "../../components/ListItemValueButton";
-import {ListItemValue} from "../../components/ListItemValue";
 import {ListItemTitle} from "../../components/ListItemTitle";
 import {Screen} from "../../components/Screen";
 import {useAppStore} from "../../store";

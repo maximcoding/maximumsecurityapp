@@ -1,11 +1,10 @@
-import React, {FC, useEffect, useState} from "react";
+import React, {FC, useCallback, useEffect, useState} from "react";
 import {EmptyState} from "../../components/EmptyState";
 import {PicCodeMode, PinCodeScreenParams, SCREENS} from "../index";
-import {HomeTabsParamList} from "../../navigators/BottomTabs";
+import {HomeTabsParamList} from "../../navigators/Home/HomeStack";
 import {FlatList, StyleSheet} from "react-native";
 import {Screen} from "../../components/Screen";
 import DeviceUnit from "../../components/DeviceUnit";
-import {onNavigationLeave} from "../../hooks/onNavigationLeave";
 import {useAppStore} from "../../store";
 import {navigate} from "../../navigators";
 import {useDeviceEmitter} from "../../hooks/useDeviceEmitter";
@@ -27,33 +26,15 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({nav
 
   const {t} = useTranslation();
   const {emitEventScreenParams} = useDeviceEmitter();
-  const {devices, getDevices} = useAppStore();
+  const {devices, getDevices} = useAppStore(state => state);
   const [isEmptyState, setIsEmptyState] = useState(false);
   const [role, setRole] = useState();
   const [alerts, setAlerts] = useState<any>([]);
 
-  useEffect(() => {
-    navigation.setOptions({
-      headerShown: !isEmptyState,
-      title: '',
-      headerRight: () => <HeaderRightButton onPress={handleAddDevice} title={t('register')} iconName={'plus'}/>
-    });
-  }, [navigation, isEmptyState]);
-
-  useEffect(() => {
-    getDevices();
-  }, [getDevices]);
-
-  useEffect(() => {
-    if (!devices) {
-      setIsEmptyState(true);
-    }
-  }, []);
-
-  const handleOnPressDelete = (deviceId: string) => {
+  const handleUnregisterUnit = (deviceId: string) => {
   }
 
-  const handleAddDevice = () => {
+  const handleAddDeviceUnit = () => {
     const mode = PicCodeMode.set;
     const pinCodeParams: PinCodeScreenParams = {
       mode,
@@ -62,20 +43,37 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({nav
     navigate(SCREENS.PinCode, pinCodeParams);
   };
 
-  const handleEnterDevice = (deviceId: string) => {
+  const handleOnPressDevice = (deviceId: string) => {
     const mode = PicCodeMode.enter;
-    const pinCodeParams: PinCodeScreenParams = {deviceId, mode};
-    navigate(SCREENS.PinCode, pinCodeParams);
+    const pinCodeParamFs: PinCodeScreenParams = {deviceId, mode};
+    navigate(SCREENS.PinCode, pinCodeParamFs);
   }
+
+  useEffect(() => {
+    navigation.setOptions({
+      headerShown: !!devices,
+      title: '',
+      headerRight: () => <HeaderRightButton onPress={handleAddDeviceUnit} title={t('register')} iconName={'plus'}/>
+    });
+  }, [navigation, isEmptyState]);
+
+
+  useEffect(() => {
+    getDevices().then((res: any) => {
+      if (!res) {
+        setIsEmptyState(true);
+      }
+    });
+  }, []);
 
 
   const renderItem = ({item}: any) => {
-    return (<DeviceUnit onPress={() => handleEnterDevice(item)} deviceId={item}/>);
+    return (<DeviceUnit onPress={() => handleOnPressDevice(item)} deviceId={item}/>);
   };
 
-  onNavigationLeave(() => {
-    // setIsEmptyState(false);
-  })
+  const renderEmptyState = () => {
+    return isEmptyState && <EmptyState title={'noDeviceUnits'} subTitle={'registerUnit'} onPress={handleAddDeviceUnit}/>;
+  }
 
   return (
     <Screen style={styles.center}>
@@ -84,7 +82,7 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({nav
         renderItem={renderItem}
         keyExtractor={(item) => item}
       />}
-      {isEmptyState && <EmptyState title={'noDevices'} subTitle={'Click to Register'} onPress={handleAddDevice}/>}
+      {renderEmptyState()}
     </Screen>
   );
 

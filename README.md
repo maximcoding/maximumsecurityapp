@@ -79,6 +79,9 @@ To learn more about React Native, take a look at the following resources:
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
 
 
+### Android Build Tutorial
+https://reactnative.dev/docs/signed-apk-android
+
 ### Android androiddebugkey
 ### Valid until: Wednesday, 1 May 2052
 SHA1: 5E:8F:16:06:2E:A3:CD:2C:4A:0D:54:78:76:BA:A6:F3:8C:AB:F6:25

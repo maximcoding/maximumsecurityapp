@@ -6,15 +6,10 @@ export const $grayedOut: ViewStyle = {
   opacity: 0.4,
 }
 
-export const $backButtonStyle: TextStyle = {
-  fontSize: typography.fontSize.small,
-  fontWeight: '500',
-  color: palette.text
-}
-
 export const $headerTitleStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   textAlign: 'center',
+  alignSelf: 'center',
   fontWeight: '500',
   color: palette.text
 }

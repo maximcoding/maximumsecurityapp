@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useLayoutEffect, useState} from "react";
-import {AppStackScreenProps, navigate} from "../../navigators";
+import {navigate} from "../../navigators";
 import {useForm} from "react-hook-form";
 import {SCREENS} from "../index";
 import {useTranslation} from "react-i18next";
@@ -11,9 +11,8 @@ import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {$screenCenter} from "../../shared/styles";
 import {useAppStore} from "../../store";
 
-interface LoginScreenProps extends AppStackScreenProps<SCREENS.Login> {
+interface LoginScreenProps {
 }
-
 
 export const LoginScreen: FC<LoginScreenProps> = () => {
 
@@ -22,8 +21,6 @@ export const LoginScreen: FC<LoginScreenProps> = () => {
   const {handleSubmit} = useForm<Credentials>();
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [attemptsCount, setAttemptsCount] = useState(0);
 
   // after component did mount
   useLayoutEffect(() => {
@@ -31,7 +28,6 @@ export const LoginScreen: FC<LoginScreenProps> = () => {
   }, []);
 
   useEffect(() => {
-    // pre-fill from keychain or storage
     setEmail("maximcoding@gmail.com");
     setPassword("Maxim123");
     // cleanup on unmount

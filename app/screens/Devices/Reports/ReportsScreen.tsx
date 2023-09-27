@@ -1,6 +1,6 @@
 import React, {FC, useState} from "react"
 import {ViewStyle} from "react-native"
-import {ScreenX} from "../../components";
+import {ScreenX} from "../../../components";
 import {useTranslation} from "react-i18next";
 
 

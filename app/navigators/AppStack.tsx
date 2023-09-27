@@ -1,14 +1,13 @@
 import {NavigationContainer} from "@react-navigation/native";
-import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack";
+import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import React from "react";
 import {ActivityIndicator} from "react-native";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
-import {AuthNav} from "./AuthNav";
+import {AuthStack} from "./Auth/AuthStack";
 import {NAVIGATIONS, SCREENS} from "../screens";
-import {BottomTabs} from "./BottomTabs";
+import {HomeStack} from "./Home/HomeStack";
 import {useAppStore} from "../store";
-
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -22,9 +21,9 @@ import {useAppStore} from "../store";
  *   https://reactnavigation.org/docs/typescript/#organizing-types
  */
 export type AppStackParamList = {
-  [NAVIGATIONS.Home]: undefined,
-  [SCREENS.Login]: undefined
-  [SCREENS.Signup]: undefined
+  [NAVIGATIONS.HomeTabs]: undefined,
+  [NAVIGATIONS.ControlMenuTabs]: undefined,
+  [NAVIGATIONS.AuthStack]: undefined;
 }
 
 /**
@@ -33,18 +32,18 @@ export type AppStackParamList = {
  */
 const exitRoutes = Config.exitRoutes;
 
+// Documentation: https://reactnavigation.org/docs/stack-navigator/
+// const Stack = createNativeStackNavigator<AppStackParamList>();
+
+export interface AppStackProps extends Partial<React.ComponentProps<typeof NavigationContainer>> {
+}
+
 export type AppStackScreenProps<T extends keyof AppStackParamList> = NativeStackScreenProps<AppStackParamList, T>
 
-// Documentation: https://reactnavigation.org/docs/stack-navigator/
-const Stack = createNativeStackNavigator<AppStackParamList>();
-
-
-export interface NavigationProps extends Partial<React.ComponentProps<typeof NavigationContainer>> {
-}
 
 const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
-export const AppNavigator = (props: NavigationProps) => {
+export const AppStack = (props: AppStackProps) => {
 
   const {isAuthenticated, theme} = useAppStore(state => state);
 
@@ -67,7 +66,7 @@ export const AppNavigator = (props: NavigationProps) => {
       theme={theme}
       {...props}
     >
-      {isAuthenticated ? <BottomTabs/> : <AuthNav/>}
+      {isAuthenticated ? <HomeStack/> : <AuthStack/>}
     </NavigationContainer>
   );
 };
