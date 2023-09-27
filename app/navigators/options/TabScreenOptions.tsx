@@ -27,8 +27,7 @@ const TabIcon = (route: any, focused: boolean, color: string, size: number) => {
   );
 };
 
-export const TabTitle = (route: any) => {
-  const {t} = useTranslation();
+export const TabTitle = (route: any, t: any) => {
   const focusedRoute = getFocusedRouteNameFromRoute(route) ?? ""
   switch (route.name) {
     case NAVIGATIONS.ControlMenuTabs:
@@ -46,7 +45,7 @@ export const TabBarStyle = (route: any) => {
   };
 }
 export const TabScreenOptions: any = ({descriptors, route}: any) => {
-
+  const {t} = useTranslation();
 
   // const {options} = descriptors[route.key];
   // const label =
@@ -57,12 +56,12 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
   //       : route.name;
   return {
     headerShown: false,
-    title: TabTitle(route),
+    title: TabTitle(route, t),
     tabBarIcon: ({focused, color, size}: any) => TabIcon(route, focused, color, size),
     tabBarActiveTintColor: palette.primary,
     tabBarInactiveTintColor: palette.disabled,
     tabBarShowLabel: true,
-    tabBarLabel: TabTitle(route),
+    tabBarLabel: TabTitle(route, t),
     // tabBarLabelPosition: 'below-icon', // 'beside-icon'
     tabBarLabelStyle: {
       fontWeight: 'bold',

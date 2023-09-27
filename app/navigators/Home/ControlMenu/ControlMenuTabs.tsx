@@ -25,16 +25,6 @@ export type ControlMenuTabsProps<T extends keyof ControlMenuTabsParamList> = Nat
 
 const Tab = createBottomTabNavigator<ControlMenuTabsParamList>();
 
-const TabTitle = (route: any, params: any) => {
-  const {t} = useTranslation();
-  const focusedRoute = getFocusedRouteNameFromRoute(route) ?? ""
-  switch (route.name) {
-    case NAVIGATIONS.ControlMenuTabs:
-      return params.deviceId;
-    default:
-      return t(route.name);
-  }
-}
 
 const TabIcon = (route: any, focused: boolean, color: string, size: number) => {
   let iconName = "home";

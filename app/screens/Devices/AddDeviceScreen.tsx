@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from "react"
-import {SCREENS} from "../index";
+import {NAVIGATIONS, SCREENS} from "../index";
 import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../navigators";
 import {Screen} from "../../components/Screen";
 import {Button, TextInput} from "../../components";
@@ -66,8 +66,12 @@ export const AddDeviceScreen: FC<AddDeviceScreenProps> = ({navigation, route}: A
         setError({code: ErrorType.AlreadyExistValidation})
         return;
       }
-      await registerUserDevice(deviceId, userDevice);
-      navigate(SCREENS.ControlMenu, {deviceId});
+      const onSuccess = () => {
+        navigation.popToTop();
+        navigation.goBack(null);
+        navigate(NAVIGATIONS.ControlMenuTabs, {deviceId});
+      };
+      await registerUserDevice(deviceId, userDevice, onSuccess);
     }
   };
 

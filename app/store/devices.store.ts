@@ -23,7 +23,7 @@ type State = {
 
 type Actions = {
   getDevices: () => any;
-  registerUserDevice: (deviceId: string, userDevice: IUserDevice) => any;
+  registerUserDevice: (deviceId: string, userDevice: IUserDevice, onSuccess: () => any) => any;
   checkUserDeviceExist: (deviceId: string) => any;
   removeUserDevice: (deviceId: string) => any
   getUserDevice: (deviceId: string) => any;
@@ -67,7 +67,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false);
     }
   },
-  registerUserDevice: async (newDeviceId: string, userDevice: IUserDevice) => {
+  registerUserDevice: async (newDeviceId: string, userDevice: IUserDevice, onSuccess: () => any) => {
     const {setIsLoading, uid, setError} = useAppStore.getState();
     let roleNotAllowed = userDevice.role !== UserRole.Technician;
     if (roleNotAllowed) {
@@ -91,6 +91,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
           return state;
         });
         await registerDevice(uid, newDeviceId, userDevice, onResponse);
+        onSuccess();
       }
     } catch (error) {
       setError(error)
