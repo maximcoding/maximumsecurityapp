@@ -1,36 +1,36 @@
 import React, {useEffect, useState} from "react"
-import {NAVIGATIONS, PicCodeMode, PinCodeScreenParams, SCREENS} from "../index";
-import {navigate} from "../../navigators";
+import {NAVIGATIONS, PicCodeMode, PinCodeScreenParams, SCREENS} from "../../index";
+import {navigate} from "../../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {RouteProp} from "@react-navigation/native";
 import {Alert, SafeAreaView, Share, Text, TouchableOpacity, View, ViewStyle} from "react-native";
 import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
-import {palette} from "../../theme/themes";
-import {ListItemValue} from "../../components/ListItemValue";
-import {ListItemTitle} from "../../components/ListItemTitle";
+import {palette} from "../../../theme/themes";
+import {ListItemValue} from "../../../components/ListItemValue";
+import {ListItemTitle} from "../../../components/ListItemTitle";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
-import {useAppStore} from "../../store";
-import {IconSize} from "../../theme/sizing";
-import {IUserDevice} from "../../store/devices.store";
-import {minimumDate} from "../../utils/minimumDate";
+import {useAppStore} from "../../../store";
+import {IconSize} from "../../../theme/sizing";
+import {IUserDevice} from "../../../store/devices.store";
+import {minimumDate} from "../../../utils/minimumDate";
 import DatePicker from "react-native-date-picker";
-import {createExpirationTime} from "../../utils/expirationTime";
-import {spacing} from "../../theme";
+import {createExpirationTime} from "../../../utils/expirationTime";
+import {spacing} from "../../../theme";
 import {
   $listItem,
   $listItemTitleDisabled,
   $listItemValueDisabled,
-} from "../../shared/styles";
-import {ListItemSubtitle} from "../../components/ListItemSubTitle";
-import {useErrorMessage} from "../../hooks/useErrorMessage";
+} from "../../../shared/styles";
+import {ListItemSubtitle} from "../../../components/ListItemSubTitle";
+import {useErrorMessage} from "../../../hooks/useErrorMessage";
 import {
   ControlMenuTabOptions,
   ControlMenuTabsParamList,
   ControlMenuTabsProps
-} from "../../navigators/Home/ControlMenu/ControlMenuTabs";
-import HeaderBackButton from "../../components/HeaderBackButton";
-import {onNavigationLeave} from "../../hooks/onNavigationLeave";
+} from "../../../navigators/Home/ControlMenu/ControlMenuTabs";
+import HeaderBackButton from "../../../components/HeaderBackButton";
+import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 
 
 export interface ControlMenuScreenParams {
@@ -215,15 +215,6 @@ export const ControlMenuScreen = ({navigation, route}: ControlMenuScreenProps) =
         onConfirm={(value) => handleConfirmDate(value)}
         onCancel={handleCancelDate}
       />
-
-      {/*<ListItem bottomDivider containerStyle={$listItem}>*/}
-      {/*  <SimpleLineIcon name={'calendar'} color={palette.icon} size={16}/>*/}
-      {/*  <ListItem.Content onPress={handlePinPress}>*/}
-      {/*    <ListItem.Title><ListItemTitle title={'calendar'}/></ListItem.Title>*/}
-      {/*    /!*<ListItem.Subtitle><ListItemValue value={t('accessSettings')}/></ListItem.Subtitle>*!/*/}
-      {/*  </ListItem.Content>*/}
-      {/*  <ListItem.Chevron/>*/}
-      {/*</ListItem>*/}
 
       {/*<ListItem bottomDivider containerStyle={$listItem}>*/}
       {/*  <SimpleLineIcon name={'user'} color={palette.icon} size={16}/>*/}

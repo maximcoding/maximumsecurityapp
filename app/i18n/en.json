@@ -132,6 +132,8 @@
   "validation.alreadyExist": "Already exist",
   "validation.cannotBeEmpty": "Cannot be empty",
   "client/deviceLocked": "Device is locked",
+  "autoArm": "Auto Arm",
+  "setSystemDateAndTime": "Set System Date/Time",
   "validations": {
     "password": {
       "notMatch": "not match"
@@ -149,9 +151,19 @@
   "controlMenuScreen": "Control Menu",
   "networkSettingsScreen": "Network Settings",
   "zonesScreen": "Zones",
-  "reportsScreen": "Reports",
+  "fullReport": "Full Report",
+  "failuresReports": "Failures Reports",
+  "armDisarmReports": "Arm/Disarm Reports",
+  "zoneEventsReports": "Zone Events Report",
+  "zoneStatusReport": "Zone Status Report",
+  "batteryReport": "Battery Report",
+  "rssiReport": "RSSI Report",
   "settingsScreen": "Settings",
-  "clockSettingsScreen": "Clock Settings",
+  "clockSettings": "Clock Settings",
+  "codeAndPhoneNumbers": "Code and Phone Numbers",
+  "Phone Numbers": "Phone Numbers",
+  "remoteTechnician": "Remote Technician",
+  "temporaryDisabledZones": "Temporary Disabled Zones",
   "selectRoleScreen": "Select Role",
   "addZoneScreen": "Add Zone",
   "zoneDetailsScreen": "Zone Details"

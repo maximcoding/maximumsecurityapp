@@ -15,7 +15,6 @@ import {onNavigationLeave} from "../../hooks/onNavigationLeave";
 import {createExpirationTime} from "../../utils/expirationTime";
 import {IUserDevice} from "../../store/devices.store";
 import {UserRole} from "../../types";
-import {useApiService} from "../../services/api.service";
 
 
 export interface AddDeviceRouteParams {

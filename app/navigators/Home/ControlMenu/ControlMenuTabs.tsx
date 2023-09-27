@@ -28,18 +28,26 @@ const Tab = createBottomTabNavigator<ControlMenuTabsParamList>();
 
 const TabIcon = (route: any, focused: boolean, color: string, size: number) => {
   let iconName = "home";
+  let style = {};
   const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.DevicesStack;
   switch (route.name) {
-    case NAVIGATIONS.DevicesStack:
-      iconName = focused ? "layers" : "layers";
+    case SCREENS.ControlMenu:
+      iconName = focused ? "sliders" : "sliders";
+      style = {
+        transform: [{rotate: '180deg'}]};
       break;
-    case NAVIGATIONS.SettingsStack:
-      iconName = focused ? "settings" : "settings";
+    case NAVIGATIONS.ReportsStack:
+      iconName = focused ? "activity" : "activity";
+      break;
+    case NAVIGATIONS.ZonesStack:
+      iconName = focused ? "maximize" : "maximize";
+      style = {transform: [{rotate: '180deg'}]};
       break;
   }
   return (
     <Icon
-      type={IconType.SimpleLineIcons}
+      style={style}
+      type={IconType.Feather}
       name={iconName}
       size={size}
       color={color}

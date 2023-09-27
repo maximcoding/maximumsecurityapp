@@ -4,6 +4,13 @@ import {ReportsScreen, SCREENS} from "../../../screens";
 
 export type ReportsNavigatorParamList = {
   [SCREENS.Reports]: undefined,
+  [SCREENS.FullReport]: undefined,
+  [SCREENS.FailuresReports]: undefined,
+  [SCREENS.ArmDisarmReports]: undefined,
+  [SCREENS.ZoneEventsReports]: undefined,
+  [SCREENS.ZoneStatusReport]: undefined,
+  [SCREENS.BatteryReport]: undefined,
+  [SCREENS.RssiReport]: undefined,
 }
 
 const Stack = createNativeStackNavigator<ReportsNavigatorParamList>();

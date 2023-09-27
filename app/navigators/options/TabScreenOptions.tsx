@@ -40,8 +40,12 @@ export const TabTitle = (route: any, t: any) => {
 export const TabBarStyle = (route: any) => {
   return {
     height: 70,
-    paddingBottom: spacing.sm,
-    backgroundColor: palette.background
+    paddingBottom: spacing.xs,
+    backgroundColor: palette.background,
+    // color: palette.white,
+    // borderRadius: 10,
+    // borderWidth: 2,
+    // borderColor: palette.disabled
   };
 }
 export const TabScreenOptions: any = ({descriptors, route}: any) => {
@@ -64,6 +68,11 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     tabBarLabel: TabTitle(route, t),
     // tabBarLabelPosition: 'below-icon', // 'beside-icon'
     tabBarLabelStyle: {
+      // borderRadius: 1,
+      // height: 30,
+      padding: spacing.xxs,
+      // borderWidth: 1,
+      // borderColor: palette.disabled,
       fontWeight: 'bold',
     },
     tabBarOnPress: () => {
