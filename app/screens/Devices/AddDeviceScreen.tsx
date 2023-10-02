@@ -13,7 +13,7 @@ import {RouteProp} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {onNavigationLeave} from "../../hooks/onNavigationLeave";
 import {createExpirationTime} from "../../utils/expirationTime";
-import {IUserDevice} from "../../store/devices.store";
+import {UserDevice} from "../../store/devices.store";
 import {UserRole} from "../../types";
 
 
@@ -55,7 +55,7 @@ export const AddDeviceScreen: FC<AddDeviceScreenProps> = ({navigation, route}: A
 
   const onSavePress = async () => {
     if (isDeviceIdValid()) {
-      const userDevice: IUserDevice = {
+      const userDevice: UserDevice = {
         code: parseInt(code),
         expirationTime: createExpirationTime(),
         role: UserRole.Technician,

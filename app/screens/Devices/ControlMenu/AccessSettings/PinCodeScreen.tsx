@@ -15,7 +15,7 @@ import {NAVIGATIONS, SCREENS} from "../../../index";
 import {ErrorType, useAppStore} from "../../../../store";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {RouteProp, useFocusEffect} from "@react-navigation/native";
-import {IUserDevice} from "../../../../store/devices.store";
+import {UserDevice} from "../../../../store/devices.store";
 import {ListItemTitle} from "../../../../components/ListItemTitle";
 import {spacing} from "../../../../theme";
 import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
@@ -60,7 +60,7 @@ export const PinCodeScreen = (props?: PinCodeScreenProps) => {
     error,
     setError
   } = useAppStore(state => state);
-  const [userDevice, setUserDevice] = useState<IUserDevice | null>(null);
+  const [userDevice, setUserDevice] = useState<UserDevice | null>(null);
   const [isValid, setIsValid] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [pinCode, setPinCode] = useState<any>();
@@ -120,7 +120,7 @@ export const PinCodeScreen = (props?: PinCodeScreenProps) => {
             const valid = validatePinCode(value);
             setIsValid(valid);
             if (valid) {
-              const updatedUserDevice: IUserDevice = {...userDevice, code};
+              const updatedUserDevice: UserDevice = {...userDevice, code};
               await updateUserDevice(deviceId, updatedUserDevice);
               // TODO toast
             }
@@ -150,7 +150,7 @@ export const PinCodeScreen = (props?: PinCodeScreenProps) => {
     setIsSubmitted(false);
     if (deviceId) {
       getUserDevice(deviceId)
-        .then((device: IUserDevice) => {
+        .then((device: UserDevice) => {
           setUserDevice(device)
           if (device.isLocked) {
             setError({code: ErrorType.DeviceLocked});

@@ -11,7 +11,6 @@ import React from "react";
 import {ReportsStack} from "./ReportsStack";
 import {ZonesStack} from "./ZonesStack";
 import {TabScreenOptions} from "../../options/TabScreenOptions";
-import {useTranslation} from "react-i18next";
 import {getFocusedRouteNameFromRoute} from "@react-navigation/native";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 

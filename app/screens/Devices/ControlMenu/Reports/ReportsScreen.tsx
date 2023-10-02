@@ -3,7 +3,7 @@ import {TouchableOpacity, ViewStyle} from "react-native"
 import {ScreenX} from "../../../../components";
 import {useTranslation} from "react-i18next";
 import {useAppStore} from "../../../../store";
-import {IUserDevice} from "../../../../store/devices.store";
+import {UserDevice} from "../../../../store/devices.store";
 import {useErrorMessage} from "../../../../hooks/useErrorMessage";
 import {PicCodeMode, PinCodeScreenParams} from "../AccessSettings/PinCodeScreen";
 import {navigate} from "../../../../navigators";
@@ -36,7 +36,7 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
 
   const {t} = useTranslation();
   const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useAppStore(state => state);
-  const [userDevice, setUserDevice] = useState<IUserDevice>();
+  const [userDevice, setUserDevice] = useState<UserDevice>();
   const [expanded, setExpanded] = useState(false);
 
   const errorMessage = useErrorMessage();

@@ -5,7 +5,7 @@ import {AddDeviceRouteParams} from "../screens/Devices/AddDeviceScreen";
 
 
 export enum DeviceEventName {
-  UpdateDevicePinCode = 'Change Device Pin Code',
+  UpdateDevicePinCode = 'Update Device Pin Code',
   RegisterNewDeviceWithPinCode = 'Register New Device With Pin Code',
   AccessDeviceWithPinCode = 'Access Device With Pin Code'
 }

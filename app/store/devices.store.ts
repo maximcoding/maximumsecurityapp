@@ -1,11 +1,9 @@
 import {StateCreator} from "zustand";
 import {ErrorType, useAppStore} from "./index";
-import {useApiService} from "../services/api.service";
+import {listenDevices, useApiService} from "../services/api.service";
 import {UserRole} from "../types";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {de} from "date-fns/locale";
 
-export interface IUserDevice {
+export type UserDevice = {
   code: number;
   expirationTime: number;
   role?: UserRole | null;
@@ -14,7 +12,7 @@ export interface IUserDevice {
 }
 
 
-export type DevicesRecord = Record<string, IUserDevice>;
+export type DevicesRecord = Record<string, UserDevice>;
 
 type State = {
   error: any;
@@ -23,14 +21,14 @@ type State = {
 
 type Actions = {
   getDevices: () => any;
-  registerUserDevice: (deviceId: string, userDevice: IUserDevice, onSuccess: () => any) => any;
+  registerUserDevice: (deviceId: string, userDevice: UserDevice, onSuccess: () => any) => any;
   checkUserDeviceExist: (deviceId: string) => any;
   removeUserDevice: (deviceId: string) => any
   getUserDevice: (deviceId: string) => any;
-  updateUserDevice: (deviceId: string, device: IUserDevice) => any;
-  lockUserDevice: (deviceId: string, device: IUserDevice) => any;
-  setAttempts: (deviceId: string, device: IUserDevice) => any;
-  deleteAttempts: (deviceId: string, device: IUserDevice) => any;
+  updateUserDevice: (deviceId: string, device: UserDevice) => any;
+  lockUserDevice: (deviceId: string, device: UserDevice) => any;
+  setAttempts: (deviceId: string, device: UserDevice) => any;
+  deleteAttempts: (deviceId: string, device: UserDevice) => any;
 }
 
 // AsyncStorage.clear();
@@ -67,7 +65,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false);
     }
   },
-  registerUserDevice: async (newDeviceId: string, userDevice: IUserDevice, onSuccess: () => any) => {
+  registerUserDevice: async (newDeviceId: string, userDevice: UserDevice, onSuccess: () => any) => {
     const {setIsLoading, uid, setError} = useAppStore.getState();
     let roleNotAllowed = userDevice.role !== UserRole.Technician;
     if (roleNotAllowed) {
@@ -77,7 +75,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
     try {
       setIsLoading(true);
       if (uid) {
-        const onResponse = (data: IUserDevice, error?: any) => set(state => {
+        const onResponse = (data: UserDevice, error?: any) => set(state => {
           if (error) {
             setError(error);
             return state;
@@ -88,6 +86,9 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
           }
           devices[newDeviceId] = data;
           state.devices = devices;
+          listenDevices(Object.keys(devices), (data, deviceId) => {
+            console.log(`device ${deviceId} alert: `, data);
+          });
           return state;
         });
         await registerDevice(uid, newDeviceId, userDevice, onResponse);
@@ -112,25 +113,25 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false)
     }
   },
-  setAttempts: (deviceId: string, userDevice: IUserDevice) => {
+  setAttempts: (deviceId: string, userDevice: UserDevice) => {
     set(state => {
       state.devices[deviceId] = userDevice;
       return state;
     })
   },
-  deleteAttempts: (deviceId: string, userDevice: IUserDevice) => {
+  deleteAttempts: (deviceId: string, userDevice: UserDevice) => {
     delete userDevice?.attempts;
     set(state => {
       state.devices[deviceId] = userDevice;
       return state;
     })
   },
-  updateUserDevice: async (deviceId: string, userDevice: IUserDevice) => {
+  updateUserDevice: async (deviceId: string, userDevice: UserDevice) => {
     const {setIsLoading, uid, setError} = useAppStore.getState();
     try {
       setIsLoading(true);
       if (deviceId && uid) {
-        const onResponse = (data: IUserDevice, error: any) => set(state => {
+        const onResponse = (data: UserDevice, error: any) => set(state => {
           if (error) {
             setError(error);
             return state;
@@ -147,7 +148,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false);
     }
   },
-  lockUserDevice: async (deviceId: string, userDevice: IUserDevice) => {
+  lockUserDevice: async (deviceId: string, userDevice: UserDevice) => {
     await get().updateUserDevice(deviceId, userDevice);
   },
   getUserDevice: async (deviceId: string) => {
@@ -155,7 +156,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
     try {
       setIsLoading(true);
       if (deviceId && uid) {
-        const userDevice: IUserDevice = await getUserDevice(uid, deviceId);
+        const userDevice: UserDevice = await getUserDevice(uid, deviceId);
         set(state => {
           state.devices[deviceId] = userDevice;
           return state;
