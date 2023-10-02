@@ -1,24 +1,24 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
-import {palette} from "../../theme/themes";
-import {PhoneDial} from "../../components/PhoneDial/PhoneDial";
+import {palette} from "../../../../theme/themes";
+import {PhoneDial} from "../../../../components/PhoneDial/PhoneDial";
 import {useTranslation} from "react-i18next";
-import {Screen} from "../../components/Screen";
+import {Screen} from "../../../../components/Screen";
 import {
   $headerTitleStyle,
   $screenCenter,
   $textError,
   $titleStyle
-} from "../../shared/styles";
-import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../navigators";
-import {NAVIGATIONS, SCREENS} from "../index";
-import {ErrorType, useAppStore} from "../../store";
+} from "../../../../shared/styles";
+import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../../../navigators";
+import {NAVIGATIONS, SCREENS} from "../../../index";
+import {ErrorType, useAppStore} from "../../../../store";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {RouteProp, useFocusEffect} from "@react-navigation/native";
-import {IUserDevice} from "../../store/devices.store";
-import {ListItemTitle} from "../../components/ListItemTitle";
-import {spacing} from "../../theme";
-import {onNavigationLeave} from "../../hooks/onNavigationLeave";
+import {IUserDevice} from "../../../../store/devices.store";
+import {ListItemTitle} from "../../../../components/ListItemTitle";
+import {spacing} from "../../../../theme";
+import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
 
 
 export enum PicCodeMode {

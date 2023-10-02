@@ -2,7 +2,7 @@ import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {
   ControlMenuOptions,
-  ControlMenuScreen,
+  ControlMenu,
   ControlMenuScreenProps,
   NAVIGATIONS,
   SCREENS
@@ -25,31 +25,29 @@ export type ControlMenuTabsProps<T extends keyof ControlMenuTabsParamList> = Nat
 
 const Tab = createBottomTabNavigator<ControlMenuTabsParamList>();
 
-const TabTitle = (route: any, params: any) => {
-  const {t} = useTranslation();
-  const focusedRoute = getFocusedRouteNameFromRoute(route) ?? ""
-  switch (route.name) {
-    case NAVIGATIONS.ControlMenuTabs:
-      return params.deviceId;
-    default:
-      return t(route.name);
-  }
-}
 
 const TabIcon = (route: any, focused: boolean, color: string, size: number) => {
   let iconName = "home";
+  let style = {};
   const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.DevicesStack;
   switch (route.name) {
-    case NAVIGATIONS.DevicesStack:
-      iconName = focused ? "layers" : "layers";
+    case SCREENS.ControlMenu:
+      iconName = focused ? "sliders" : "sliders";
+      style = {
+        transform: [{rotate: '180deg'}]};
       break;
-    case NAVIGATIONS.SettingsStack:
-      iconName = focused ? "settings" : "settings";
+    case NAVIGATIONS.ReportsStack:
+      iconName = focused ? "activity" : "activity";
+      break;
+    case NAVIGATIONS.ZonesStack:
+      iconName = focused ? "maximize" : "maximize";
+      style = {transform: [{rotate: '180deg'}]};
       break;
   }
   return (
     <Icon
-      type={IconType.SimpleLineIcons}
+      style={style}
+      type={IconType.Feather}
       name={iconName}
       size={size}
       color={color}
@@ -76,7 +74,7 @@ export const ControlMenuTabs = ({route, navigation}: any) => {
       <Tab.Screen name={SCREENS.ControlMenu}
                   options={ControlMenuOptions}
                   initialParams={{...params}}
-                  component={ControlMenuScreen}/>
+                  component={ControlMenu}/>
       <Tab.Screen name={NAVIGATIONS.ReportsStack}
                   initialParams={{...params}}
                   options={ControlMenuTabOptions}

@@ -43,6 +43,24 @@ enum DBEventType {
   childRemoved = "child_removed"
 }
 
+// CRUD partitions
+// /devices/Test_123/desired/configs/sysParams/partitions
+
+// CRUD ZONES
+// /devices/Test_123/desired/configs/zones
+
+const dbRef = databaseRef(`devices/Test_123/reported/alerts/`)
+
+console.log('Listen to pushes ');
+
+const onChildAdd = dbRef.on(DBEventType.childChanged, snapshot => {
+  console.log('Test_123 Alerts pushed', snapshot.val());
+  // onResponse(snapshot.val());
+  // stop listen
+  // return () => dbRef.off(DBEventType.value, onChildAdd);
+});
+
+
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
 
   const dbRef = databaseRef(path);
@@ -73,6 +91,20 @@ export const updateFirebase = async (path: string, objValue: any, onResponse?: (
   // update
   await dbRef.update(objValue);
 }
+
+export const removeFirebase = async (path: string, onResponse?: (data: any) => any) => {
+  const dbRef = databaseRef(path);
+  if (onResponse) {
+    const onChildAdd = dbRef.on(DBEventType.childRemoved, snapshot => {
+      onResponse(snapshot.val());
+      // stop listen
+      return () => dbRef.off(DBEventType.childRemoved, onChildAdd);
+    });
+  }
+  // remove
+  await dbRef.remove();
+}
+
 
 
 interface IApiService {
@@ -142,6 +174,8 @@ class ApiService implements IApiService {
       await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
       return res;
     } catch (err) {
+      const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
+      console.log('registerDevice err', err);
       throw err;
     } finally {
     }

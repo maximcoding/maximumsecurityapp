@@ -1,10 +1,10 @@
 export * from "./Auth/LoginScreen"
 export * from "./Auth/SignupScreen"
-export * from "./Devices/PinCodeScreen"
-export * from "./Devices/ControlMenuScreen"
+export * from "./Devices/ControlMenu/AccessSettings/PinCodeScreen"
+export * from "./Devices/ControlMenu/ControlMenu"
 export * from "./Settings/SettingsScreen"
-export * from "./Devices/Reports/ReportsScreen"
-export * from "./Devices/Zones/ZonesScreen"
+export * from "./Devices/ControlMenu/Reports/ReportsScreen"
+export * from "./Devices/ControlMenu/Zones/ZonesScreen"
 
 
 export enum NAVIGATIONS {
@@ -18,19 +18,36 @@ export enum NAVIGATIONS {
 }
 
 export enum SCREENS {
+  // auth
   Login = "loginScreen",
   Signup = "signupScreen",
-  PinCode = "pinCodeScreen",
-  Devices = "devicesScreen",
-  AddDevice = 'addDeviceScreen',
-  ControlMenu = "controlMenuScreen",
-  NetworkSettings = 'networkSettingsScreen',
-  Zones = "zonesScreen",
-  Reports = "reportsScreen",
+  // home
   Settings = "settingsScreen",
-  ClockSettings = "clockSettingsScreen",
+  Devices = "devicesScreen",
+  // register device
+  AddDevice = 'addDeviceScreen',
+  PinCode = "pinCodeScreen",
   SelectRole = 'selectRoleScreen',
+
+  // control menu
+  ControlMenu = "controlMenuScreen",
+  Reports = "reportsScreen",
+  Zones = "zonesScreen",
+
+  // reports
+  FullReport = "Full Report",
+  FailuresReports = "Failures Reports",
+  ArmDisarmReports = "Arm / Disarm Reports",
+  ZoneEventsReports = "Zone Events Report",
+  ZoneStatusReport = "Zone Status Report",
+  BatteryReport = "Battery Report",
+  RssiReport = "RSSI Report",
+
+  ClockSettings = "clockSettingsScreen",
   AddZone = 'addZoneScreen',
   ZoneDetails = "zoneDetailsScreen",
+  NetworkSettings = 'networkSettingsScreen',
 }
+
+
 

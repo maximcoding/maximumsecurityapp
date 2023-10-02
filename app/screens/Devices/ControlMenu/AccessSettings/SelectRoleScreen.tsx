@@ -1,18 +1,18 @@
 import {StyleSheet, Text, TextStyle, View} from 'react-native';
 import React, {FC, useEffect} from "react";
-import {Screen} from "../../components/Screen";
-import {useAppStore} from "../../store";
-import {UserRole} from "../../types";
+import {Screen} from "../../../../components/Screen";
+import {useAppStore} from "../../../../store";
+import {UserRole} from "../../../../types";
 import {useTranslation} from "react-i18next";
-import {Button} from "../../components";
-import {palette} from "../../theme/themes";
-import {$listItemTitle, $titleStyle} from "../../shared/styles";
-import {MessagePopup} from "../../components/messagePopup";
-import {spacing} from "../../theme";
-import {IUserDevice} from "../../store/devices.store";
+import {Button} from "../../../../components";
+import {palette} from "../../../../theme/themes";
+import {$listItemTitle, $titleStyle} from "../../../../shared/styles";
+import {MessagePopup} from "../../../../components/messagePopup";
+import {spacing} from "../../../../theme";
+import {IUserDevice} from "../../../../store/devices.store";
 import {RouteProp} from "@react-navigation/native";
-import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../navigators";
-import {SCREENS} from "../index";
+import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../../../navigators";
+import {SCREENS} from "../../../index";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 
 

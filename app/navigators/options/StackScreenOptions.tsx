@@ -5,7 +5,6 @@ import HeaderBackButton from "../../components/HeaderBackButton";
 
 const StackScreenOptions: any = ({route}: any) => {
   return {
-    // headerTitle: () => (<Text style={$headerTitleStyle}>{t(route.name)}</Text>),
     headerShown: false,
     headerTitleStyle: {
       ...$headerTitleStyle,
@@ -18,18 +17,20 @@ const StackScreenOptions: any = ({route}: any) => {
 
 const StackScreenWithBackOptions: any = (props: any) => {
   return {
-    ...StackScreenOptions,
+    ...StackScreenOptions(props),
     headerShown: true,
     headerBackTitleStyle: {
       display: 'none',
+      //   ...$headerBackTitleStyle,
     },
     headerBackImage: () => HeaderBackButton(props),
   }
 }
 
-const ModalScreenOptions: any = ({route}: any) => {
+const ModalScreenOptions: any = (props: any) => {
+
   return {
-    ...StackScreenWithBackOptions,
+    ...StackScreenWithBackOptions(props),
     presentation: 'modal',
     headerShown: true,
     unmountOnBlur: true,

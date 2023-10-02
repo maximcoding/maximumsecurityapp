@@ -15,7 +15,7 @@ export interface HeaderBackButtonProps {
   onPress?: () => any;
 }
 
-const HeaderBackButton = ({onPress, title}: HeaderBackButtonProps) => {
+const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButtonProps) => {
 
   const previousScreenName = usePreviousScreenName();
   const {t} = useTranslation()
@@ -35,6 +35,7 @@ const HeaderBackButton = ({onPress, title}: HeaderBackButtonProps) => {
   const renderTitle = () => (<Text style={$headerBackTitleStyle}>{t(title || previousScreenName)}</Text>);
 
   return (<TouchableOpacity
+    {...props}
     style={$backButtonStyle}
     onPress={handleOnPress}>
     {renderIcon()}

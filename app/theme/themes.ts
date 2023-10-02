@@ -1,6 +1,7 @@
 export const palette = {
   primary: "#89ff00",
   secondary: "#fc6a32",
+  warning: "#fce132",
   background: "rgb(26, 27, 55)",
   button: 'rgb(26, 27, 55)',
   input: 'rgb(26, 27, 55)',

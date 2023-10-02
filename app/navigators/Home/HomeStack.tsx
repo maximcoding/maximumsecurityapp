@@ -4,10 +4,10 @@ import {NAVIGATIONS} from "../../screens";
 import React from "react";
 import {DevicesStack} from "./DevicesStack";
 import {SettingsStack} from "./SettingsStack";
-import {TabScreenOptions} from "../options/TabScreenOptions";
 import {StackScreenOptions} from "../options/StackScreenOptions";
 import {ControlMenuTabs} from "./ControlMenu/ControlMenuTabs";
 import {createStackNavigator} from "@react-navigation/stack";
+import {TabScreenOptions} from "../options/TabScreenOptions";
 
 export type HomeTabsParamList = {
   [NAVIGATIONS.DevicesStack]: undefined

@@ -21,12 +21,11 @@ interface HeaderRightProps {
   onPress: any;
 }
 
-
 export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({navigation}: DevicesScreenProps) {
 
   const {t} = useTranslation();
   const {emitEventScreenParams} = useDeviceEmitter();
-  const {devices, getDevices} = useAppStore(state => state);
+  const {devices, getDevices, setError} = useAppStore(state => state);
   const [isEmptyState, setIsEmptyState] = useState(false);
   const [role, setRole] = useState();
   const [alerts, setAlerts] = useState<any>([]);
@@ -35,6 +34,7 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({nav
   }
 
   const handleAddDeviceUnit = () => {
+    setError('');
     const mode = PicCodeMode.set;
     const pinCodeParams: PinCodeScreenParams = {
       mode,
@@ -72,7 +72,8 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({nav
   };
 
   const renderEmptyState = () => {
-    return isEmptyState && <EmptyState title={'noDeviceUnits'} subTitle={'registerUnit'} onPress={handleAddDeviceUnit}/>;
+    return isEmptyState &&
+      <EmptyState title={'noRegisterDevices'} subTitle={'pressToRegister'} onPress={handleAddDeviceUnit}/>;
   }
 
   return (
