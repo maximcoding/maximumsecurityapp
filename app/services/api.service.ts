@@ -43,6 +43,24 @@ enum DBEventType {
   childRemoved = "child_removed"
 }
 
+// CRUD partitions
+// /devices/Test_123/desired/configs/sysParams/partitions
+
+// CRUD ZONES
+// /devices/Test_123/desired/configs/zones
+
+const dbRef = databaseRef(`devices/Test_123/reported/alerts/`)
+
+console.log('Listen to pushes ');
+
+const onChildAdd = dbRef.on(DBEventType.childChanged, snapshot => {
+  console.log('Test_123 Alerts pushed', snapshot.val());
+  // onResponse(snapshot.val());
+  // stop listen
+  // return () => dbRef.off(DBEventType.value, onChildAdd);
+});
+
+
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
 
   const dbRef = databaseRef(path);

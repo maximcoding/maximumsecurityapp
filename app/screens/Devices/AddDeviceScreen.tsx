@@ -67,7 +67,7 @@ export const AddDeviceScreen: FC<AddDeviceScreenProps> = ({navigation, route}: A
       }
       const onSuccess = () => {
         navigation.popToTop();
-        navigation.goBack(null);
+        // navigation.goBack(null);
         navigate(NAVIGATIONS.ControlMenuTabs, {deviceId});
       };
       await registerUserDevice(deviceId, userDevice, onSuccess);

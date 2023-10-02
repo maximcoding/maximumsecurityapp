@@ -134,6 +134,7 @@
   "client/deviceLocked": "Device is locked",
   "autoArm": "Auto Arm",
   "setSystemDateAndTime": "Set System Date/Time",
+  "armSettings": "Arm Settings",
   "validations": {
     "password": {
       "notMatch": "not match"

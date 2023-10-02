@@ -2,7 +2,7 @@ import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {
   ControlMenuOptions,
-  ControlMenuScreen,
+  ControlMenu,
   ControlMenuScreenProps,
   NAVIGATIONS,
   SCREENS
@@ -74,7 +74,7 @@ export const ControlMenuTabs = ({route, navigation}: any) => {
       <Tab.Screen name={SCREENS.ControlMenu}
                   options={ControlMenuOptions}
                   initialParams={{...params}}
-                  component={ControlMenuScreen}/>
+                  component={ControlMenu}/>
       <Tab.Screen name={NAVIGATIONS.ReportsStack}
                   initialParams={{...params}}
                   options={ControlMenuTabOptions}

@@ -1,7 +1,7 @@
 export * from "./Auth/LoginScreen"
 export * from "./Auth/SignupScreen"
-export * from "./Devices/ControlMenu/CodeAndPhoneNumbers/PinCodeScreen"
-export * from "./Devices/ControlMenu/ControlMenuScreen"
+export * from "./Devices/ControlMenu/AccessSettings/PinCodeScreen"
+export * from "./Devices/ControlMenu/ControlMenu"
 export * from "./Settings/SettingsScreen"
 export * from "./Devices/ControlMenu/Reports/ReportsScreen"
 export * from "./Devices/ControlMenu/Zones/ZonesScreen"
@@ -37,7 +37,7 @@ export enum SCREENS {
   // reports
   FullReport = "Full Report",
   FailuresReports = "Failures Reports",
-  ArmDisarmReports = "Arm/Disarm Reports",
+  ArmDisarmReports = "Arm / Disarm Reports",
   ZoneEventsReports = "Zone Events Report",
   ZoneStatusReport = "Zone Status Report",
   BatteryReport = "Battery Report",

@@ -118,3 +118,30 @@ export const $textError: TextStyle = {
   textAlign: 'center',
   color: palette.danger
 }
+
+
+const $errorMessage: ViewStyle = {
+  position: "absolute",
+  backgroundColor: palette.white,
+  borderWidth: 1,
+  borderRadius: 5,
+  top: 100,
+  left: 20
+}
+
+export const $listValueIcon: ViewStyle = {
+  paddingLeft: spacing.sm,
+}
+
+export const $listValueButton: ViewStyle = {
+  flexDirection: "row",
+}
+
+export const $accordionListItemIcon: ViewStyle = {
+  paddingRight: spacing.md
+}
+
+
+export const $pinLock: ViewStyle = {
+  flexDirection: 'row'
+}
