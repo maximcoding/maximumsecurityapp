@@ -1,9 +1,19 @@
 import database from '@react-native-firebase/database';
 import auth from "@react-native-firebase/auth";
 //
-import {IUserProfile} from "../types/UserProfile";
-import {DevicesRecord, IUserDevice} from "../store/devices.store";
+import {UserProfile} from "../types/userProfile";
+import {DevicesRecord, UserDevice} from "../store/devices.store";
 import {ErrorType} from "../store";
+import {DeviceZone} from "../types/deviceZone";
+
+export enum DBEventType {
+  value = "value",
+  childAdded = "child_added",
+  childChanged = "child_changed",
+  childMoved = "child_moved",
+  childRemoved = "child_removed"
+}
+
 
 // Persistence is disabled by default when using Realtime Database
 // database().setPersistenceEnabled(true);
@@ -17,12 +27,12 @@ import {ErrorType} from "../store";
 // going online
 // await database().goOnline();
 
-const databaseRef = (path: string) => database().ref(path);
-const devices_id = (deviceId: string) => `devices/${deviceId}`;
-const devices_id_acl = (deviceId: string) => `devices/${deviceId}/acl`;
-const users_uid = (uid: any) => `users/${uid}`;
-const users_uid_acl = (uid: any) => `users/${uid}/acl`;
-const users_uid_acl_devices_id = (uid: any, deviceId: string) => users_uid_acl(uid) + '/' + devices_id(deviceId)
+export const databaseRef = (path: string) => database().ref(path);
+export const devices_id = (deviceId: string) => `devices/${deviceId}`;
+export const devices_id_acl = (deviceId: string) => `devices/${deviceId}/acl`;
+export const users_uid = (uid: any) => `users/${uid}`;
+export const users_uid_acl = (uid: any) => `users/${uid}/acl`;
+export const users_uid_acl_devices_id = (uid: any, deviceId: string) => users_uid_acl(uid) + '/' + devices_id(deviceId)
 
 // One-time read
 // https://rnfirebase.io/database/usage
@@ -35,30 +45,11 @@ export const readFirebase = async (path: string) => {
     });
 };
 
-enum DBEventType {
-  value = "value",
-  childAdded = "child_added",
-  childChanged = "child_changed",
-  childMoved = "child_moved",
-  childRemoved = "child_removed"
-}
-
 // CRUD partitions
 // /devices/Test_123/desired/configs/sysParams/partitions
 
 // CRUD ZONES
 // /devices/Test_123/desired/configs/zones
-
-const dbRef = databaseRef(`devices/Test_123/reported/alerts/`)
-
-console.log('Listen to pushes ');
-
-const onChildAdd = dbRef.on(DBEventType.childChanged, snapshot => {
-  console.log('Test_123 Alerts pushed', snapshot.val());
-  // onResponse(snapshot.val());
-  // stop listen
-  // return () => dbRef.off(DBEventType.value, onChildAdd);
-});
 
 
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
@@ -76,7 +67,6 @@ export const writeFirebase = async (path: string, objValue: any, onResponse?: (d
   // update
   await dbRef.set(objValue);
 }
-
 export const updateFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
 
   const dbRef = databaseRef(path);
@@ -91,7 +81,6 @@ export const updateFirebase = async (path: string, objValue: any, onResponse?: (
   // update
   await dbRef.update(objValue);
 }
-
 export const removeFirebase = async (path: string, onResponse?: (data: any) => any) => {
   const dbRef = databaseRef(path);
   if (onResponse) {
@@ -105,17 +94,34 @@ export const removeFirebase = async (path: string, onResponse?: (data: any) => a
   await dbRef.remove();
 }
 
+const listeners = {} as any;
+export const listenDevices = (deviceIds: string[], onResponse: (data: any, deviceId: string) => any) => {
+
+  deviceIds.forEach(deviceId => {
+    const dbRef = databaseRef(`devices/${deviceId}/reported/alerts/`)
+    // unlisten
+    if (listeners[deviceId]) {
+      dbRef.off(DBEventType.value, listeners[deviceId]);
+    }
+
+    //listen
+    listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => {
+      onResponse(snapshot.val(), deviceId);
+    });
+
+  });
+}
 
 
 interface IApiService {
   signInWithEmailAndPassword: (email: string, password: string) => Promise<any>;
   createUserWithEmailAndPassword: (email: string, password: string) => Promise<any>;
   getSounds: () => any;
-  addUserDetails: (uid: string, userProfile: IUserProfile) => Promise<any>;
+  addUserDetails: (uid: string, userProfile: UserProfile) => Promise<any>;
   getDevices: (item: any) => Promise<any>;
   getUserDevice: (id: string, deviceId: string) => Promise<any>;
-  registerDevice: (uid: string, deviceId: string, userDevice: IUserDevice) => Promise<any>;
-  updateUserDevice: (uid: string, deviceId: string, userDevice: IUserDevice) => Promise<any>;
+  registerDevice: (uid: string, deviceId: string, userDevice: UserDevice) => Promise<any>;
+  updateUserDevice: (uid: string, deviceId: string, userDevice: UserDevice) => Promise<any>;
   removeDevice: (uid: string, deviceId: string) => Promise<any>;
   checkUserDeviceExist: (uid: string, deviceId: string) => Promise<any>;
   checkUserExist: (uid: string) => Promise<any>;
@@ -143,7 +149,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  addUserDetails = async (uid: string, userProfile: IUserProfile) => {
+  addUserDetails = async (uid: string, userProfile: UserProfile) => {
     try {
       return await writeFirebase(users_uid(uid), userProfile)
     } catch (err) {
@@ -159,7 +165,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  getUserDevice = async (uid: string, deviceId: string): Promise<IUserDevice> => {
+  getUserDevice = async (uid: string, deviceId: string): Promise<UserDevice> => {
     try {
       return await readFirebase(`users/${uid}/acl/${deviceId}`);
     } catch (err) {
@@ -167,7 +173,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  registerDevice = async (uid: string, deviceId: string, userDevice: IUserDevice, onResponse?: any) => {
+  registerDevice = async (uid: string, deviceId: string, userDevice: UserDevice, onResponse?: any) => {
     const {role, code, expirationTime} = userDevice;
     try {
       const res = await writeFirebase(`users/${uid}/acl/${deviceId}`, userDevice, onResponse);
@@ -180,7 +186,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  updateUserDevice = async (uid: string, deviceId: string, userDevice: IUserDevice, onResponse?: any) => {
+  updateUserDevice = async (uid: string, deviceId: string, userDevice: UserDevice, onResponse?: any) => {
     const {code, expirationTime} = userDevice;
     try {
       await updateFirebase(`devices/${deviceId}/acl/${userDevice.role}`, {code, expirationTime}, onResponse);
@@ -226,6 +232,11 @@ class ApiService implements IApiService {
     } finally {
     }
   }
+
+  addDeviceZone = async (deviceId: string, zone: DeviceZone) => {
+    // /devices/Test_123/desired/configs/zones
+  }
+
   getSounds = async () => await readFirebase(`/sounds`);
   flatMap = (value: DevicesRecord) => Object.entries(value).flatMap((r) => ({id: r[0], ...r[1]}))
 }

@@ -17,7 +17,7 @@ import {minimumDate} from "../../../../utils/minimumDate";
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useAppStore} from "../../../../store";
-import {IUserDevice} from "../../../../store/devices.store";
+import {UserDevice} from "../../../../store/devices.store";
 import {useErrorMessage} from "../../../../hooks/useErrorMessage";
 import {PicCodeMode, PinCodeScreenParams} from "./PinCodeScreen";
 import {navigate} from "../../../../navigators";
@@ -34,7 +34,7 @@ export const AccessSettings = ({deviceId, code}: AccessSettingsProps) => {
 
   const {t} = useTranslation();
   const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useAppStore(state => state);
-  const [userDevice, setUserDevice] = useState<IUserDevice>();
+  const [userDevice, setUserDevice] = useState<UserDevice>();
   const [expanded, setExpanded] = useState(false);
   const [openDatePicker, setOpenDatePicker] = useState(false);
   const [expirationTime, setExpirationTime] = useState<number | null>(null);
@@ -59,7 +59,7 @@ export const AccessSettings = ({deviceId, code}: AccessSettingsProps) => {
     setOpenDatePicker(false);
     setExpirationTime(expirationTime);
     if (userDevice) {
-      const updatedUserDevice: IUserDevice = {...userDevice, expirationTime};
+      const updatedUserDevice: UserDevice = {...userDevice, expirationTime};
       await updateUserDevice(deviceId, updatedUserDevice);
       // TODO toast
     }
@@ -75,7 +75,7 @@ export const AccessSettings = ({deviceId, code}: AccessSettingsProps) => {
   const init = () => {
     setOpenDatePicker(false);
     if (deviceId && !userDevice) {
-      getUserDevice(deviceId).then((device: IUserDevice) => {
+      getUserDevice(deviceId).then((device: UserDevice) => {
         setUserDevice(device);
         setExpirationTime(device?.expirationTime);
         setDisplayTime(new Date(device?.expirationTime).toLocaleString());

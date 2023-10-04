@@ -12,7 +12,7 @@ import {ListItemTitle} from "../../../components/ListItemTitle";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {useAppStore} from "../../../store";
 import {IconSize} from "../../../theme/sizing";
-import {IUserDevice} from "../../../store/devices.store";
+import {UserDevice} from "../../../store/devices.store";
 import {minimumDate} from "../../../utils/minimumDate";
 import DatePicker from "react-native-date-picker";
 import {createExpirationTime} from "../../../utils/expirationTime";
@@ -97,7 +97,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
 
   const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useAppStore(state => state);
 
-  const [userDevice, setUserDevice] = useState<IUserDevice>();
+  const [userDevice, setUserDevice] = useState<UserDevice>();
 
   const [expanded, setExpanded] = useState(false);
   const [openDatePicker, setOpenDatePicker] = useState(false);
@@ -137,7 +137,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
     setOpenDatePicker(false);
     setExpirationTime(expirationTime);
     if (userDevice) {
-      const updatedUserDevice: IUserDevice = {...userDevice, expirationTime};
+      const updatedUserDevice: UserDevice = {...userDevice, expirationTime};
       await updateUserDevice(deviceId, updatedUserDevice);
       // TODO toast
     }
@@ -158,7 +158,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
   const init = () => {
     setOpenDatePicker(false);
     if (deviceId && !userDevice) {
-      getUserDevice(deviceId).then((device: IUserDevice) => {
+      getUserDevice(deviceId).then((device: UserDevice) => {
         setUserDevice(device);
         setExpirationTime(device?.expirationTime);
         setDisplayTime(new Date(device?.expirationTime).toLocaleString());

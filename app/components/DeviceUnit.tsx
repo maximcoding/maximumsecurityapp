@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity} from 'react-native';
-import {DeviceStatus} from "../types/deviceStatus";
+import {DeviceStatus} from "../types/DeviceStatus";
 import {$subtitleStyle} from "../shared/styles";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import {palette} from "../theme/themes";

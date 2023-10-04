@@ -9,7 +9,7 @@ import {palette} from "../../../../theme/themes";
 import {$listItemTitle, $titleStyle} from "../../../../shared/styles";
 import {MessagePopup} from "../../../../components/messagePopup";
 import {spacing} from "../../../../theme";
-import {IUserDevice} from "../../../../store/devices.store";
+import {UserDevice} from "../../../../store/devices.store";
 import {RouteProp} from "@react-navigation/native";
 import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../../../navigators";
 import {SCREENS} from "../../../index";
@@ -18,7 +18,7 @@ import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 
 export interface SelectRoleScreenParams {
   deviceId: string;
-  userDevice: IUserDevice;
+  userDevice: UserDevice;
 }
 
 interface SelectRoleScreenRoute extends RouteProp<DevicesNavigatorParamList, SCREENS.SelectRole> {
@@ -42,7 +42,7 @@ export const SelectRoleScreen: FC<SelectRoleScreenProps> = ({navigation, route}:
     const onCancel = () => {
     };
     const onOk = async () => {
-      const updatedUserDevice: IUserDevice = {...userDevice, role};
+      const updatedUserDevice: UserDevice = {...userDevice, role};
       await updateUserDevice(deviceId, updatedUserDevice);
       navigation.goBack();
     }

@@ -7,11 +7,8 @@ import {DevicesScreen} from "../../screens/Devices/DevicesScreen";
 import {SelectRoleScreen} from "../../screens/Devices/ControlMenu/AccessSettings/SelectRoleScreen";
 import {ModalScreenOptions, StackScreenOptions, StackScreenWithBackOptions} from "../options/StackScreenOptions";
 import {useTranslation} from "react-i18next";
-import {HeaderRightButton} from "../../components/HeaderRightButton";
-import {useNavigation} from "@react-navigation/native";
 import {navigate} from "../navigationUtilities";
 import HeaderBackButton from "../../components/HeaderBackButton";
-import {Text} from "react-native";
 
 export type DevicesNavigatorParamList = {
   [SCREENS.Devices]: undefined
