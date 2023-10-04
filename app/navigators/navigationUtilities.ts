@@ -4,7 +4,7 @@ import { NavigationState, createNavigationContainerRef } from "@react-navigation
 import Config from "../config";
 import type { PersistNavigationConfig } from "../config/config.base";
 import { useIsMounted } from "../utils/useIsMounted";
-import type { AppStackParamList, NavigationProps } from "./AppStack";
+import type { AppStackParamList } from "./AppStack";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -102,13 +102,13 @@ function navigationRestoredDefaultState(persistNavigation: PersistNavigationConf
  * Custom hook for persisting navigation state.
  */
 export function useNavigationPersistence(persistenceKey: string) {
-  const [initialState, setInitialState] = useState<NavigationProps["initialState"]>();
+  const [initialState, setInitialState] = useState<any["initialState"]>();
   const isMounted = useIsMounted();
   const initNavState = navigationRestoredDefaultState(Config.persistNavigation);
   const [isRestored, setIsRestored] = useState(initNavState);
   const routeNameRef = useRef<keyof AppStackParamList | undefined>();
 
-  const onStateChange: NavigationProps["onStateChange"] = (state) => {
+  const onStateChange: any["onStateChange"] = (state: any) => {
     const previousRouteName = routeNameRef.current;
     // @ts-ignore
     const currentRouteName = getActiveRouteName(state);
@@ -129,7 +129,7 @@ export function useNavigationPersistence(persistenceKey: string) {
     try {
       // Only restore state if there's no deep link and we're not on web
       const savedStateString = await AsyncStorage.getItem(persistenceKey);
-      const state = savedStateString ? JSON.parse(savedStateString) as NavigationProps["initialState"] : null;
+      const state = savedStateString ? JSON.parse(savedStateString) as any["initialState"] : null;
       if (state) setInitialState(state);
     } finally {
       if (isMounted()) setIsRestored(true);

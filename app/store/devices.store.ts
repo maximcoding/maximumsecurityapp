@@ -86,9 +86,6 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
           }
           devices[newDeviceId] = data;
           state.devices = devices;
-          listenDevices(Object.keys(devices), (data, deviceId) => {
-            console.log(`device ${deviceId} alert: `, data);
-          });
           return state;
         });
         await registerDevice(uid, newDeviceId, userDevice, onResponse);

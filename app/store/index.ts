@@ -6,6 +6,7 @@ import {createThemeState, ThemeState} from "./theme.store";
 import {create} from "zustand";
 import {createSettingsState, SettingsState} from "./settings.store";
 import {immer} from "zustand/middleware/immer";
+import {listenDevices} from "../services/api.service";
 
 interface State {
   isLoading: boolean;
@@ -59,6 +60,11 @@ export const useAppStore = create<IStore>()(
         name: 'app-storage',
         storage: createJSONStorage(() => AsyncStorage),
         onRehydrateStorage: () => (state) => {
+          if (state?.devices) {
+            listenDevices(Object.keys(state?.devices), (data, deviceId) => {
+              console.log(`device ${deviceId} alert: `, data);
+            });
+          }
           // console.log('app-storage:', state);
         }
       }

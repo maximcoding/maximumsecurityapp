@@ -4,7 +4,7 @@ import {getFocusedRouteNameFromRoute} from "@react-navigation/native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
 import {useTranslation} from "react-i18next";
-import {$headerBackTitleStyle, $headerTitleStyle} from "../../shared/styles";
+import {$headerBackTitleStyle, $headerTitleStyle, $tabBarLabelStyle} from "../../shared/styles";
 
 const TabIcon = (route: any, focused: boolean, color: string, size: number) => {
   let iconName = "home";
@@ -40,12 +40,11 @@ export const TabTitle = (route: any, t: any) => {
 export const TabBarStyle = (route: any) => {
   return {
     height: 70,
-    paddingBottom: spacing.xs,
+    // paddingBottom: spacing.md,
     backgroundColor: palette.background,
-    // color: palette.white,
     // borderRadius: 10,
-    // borderWidth: 2,
-    // borderColor: palette.disabled
+    borderWidth: 0,
+    borderColor: palette.disabled
   };
 }
 export const TabScreenOptions: any = ({descriptors, route}: any) => {
@@ -67,14 +66,7 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     tabBarShowLabel: true,
     tabBarLabel: TabTitle(route, t),
     // tabBarLabelPosition: 'below-icon', // 'beside-icon'
-    tabBarLabelStyle: {
-      // borderRadius: 1,
-      // height: 30,
-      padding: spacing.xxs,
-      // borderWidth: 1,
-      // borderColor: palette.disabled,
-      fontWeight: 'bold',
-    },
+    tabBarLabelStyle: $tabBarLabelStyle,
     tabBarOnPress: () => {
       console.log('tabBarOnPress')
     },

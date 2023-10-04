@@ -1,4 +1,4 @@
-import {TextStyle, ViewStyle} from "react-native";
+import {Dimensions, TextStyle, ViewStyle} from "react-native";
 import {spacing, typography} from "../theme";
 import {palette} from "../theme/themes";
 
@@ -7,18 +7,19 @@ export const $grayedOut: ViewStyle = {
 }
 
 export const $headerTitleStyle: TextStyle = {
-  fontSize: typography.fontSize.small,
+  fontSize: typography.fontSize.large,
   textAlign: 'center',
   alignSelf: 'center',
+  // paddingLeft: Dimensions.get('window').width / 10,
   fontWeight: '500',
   color: palette.text
 }
 
 export const $headerBackTitleStyle: TextStyle = {
-  fontSize: typography.fontSize.tiny,
+  fontSize: typography.fontSize.small,
   textAlign: 'center',
   fontWeight: '500',
-  color: palette.text
+  color: palette.white
 }
 
 export const $titleStyle: TextStyle = {
@@ -71,13 +72,12 @@ export const $accordionTitle: TextStyle = {
 }
 
 export const $listItemTitle: TextStyle = {
-  fontSize: typography.fontSize.tiny,
+  fontSize: typography.fontSize.small,
   fontWeight: '500',
   color: palette.white
 }
 export const $listItemTitleDisabled: TextStyle = {
-  fontSize: typography.fontSize.tiny,
-  fontWeight: '500',
+  ...$listItemTitle,
   color: palette.disabled
 }
 export const $listItemSubtitle: TextStyle = {
@@ -86,19 +86,27 @@ export const $listItemSubtitle: TextStyle = {
   color: palette.subtitle
 }
 export const $listItemSubtitleDisabled: TextStyle = {
-  fontSize: typography.fontSize.tiny,
-  fontWeight: '500',
+  ...$listItemSubtitle,
   color: palette.disabled
 }
 export const $listItemValue: TextStyle = {
-  fontSize: typography.fontSize.tiny,
+  fontSize: typography.fontSize.small,
   fontWeight: '600',
   color: palette.text
 }
 export const $listItemValueDisabled: TextStyle = {
-  fontSize: typography.fontSize.tiny,
-  fontWeight: '600',
+  ...$listItemValue,
   color: palette.disabled
+}
+
+export const $tabBarLabelStyle: TextStyle = {
+  // borderRadius: 1,
+  // height: 30,
+  padding: spacing.xxs,
+  // borderWidth: 1,
+  fontSize: typography.fontSize.small,
+  // borderColor: palette.disabled,
+  fontWeight: 'bold',
 }
 
 export const $inputLabel: ViewStyle = {

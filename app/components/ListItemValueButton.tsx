@@ -3,7 +3,7 @@ import {palette} from "../theme/themes";
 import {Text, TextStyle, TouchableOpacity, ViewStyle} from "react-native";
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {$textIconItem, $buttonStyle, $textStyle} from "../shared/styles";
+import {$textIconItem, $buttonStyle, $textStyle, $headerBackTitleStyle, $headerTitleStyle} from "../shared/styles";
 import {IconSize} from "../theme/sizing";
 import {ListItemSubtitle} from "./ListItemSubTitle";
 import {spacing} from "../theme";
@@ -40,9 +40,7 @@ const $button: ViewStyle = {
 const $text: TextStyle = {
   paddingHorizontal: spacing.xs,
   textAlign: 'center',
-  paddingTop: spacing.xxxs,
-  color: palette.text,
-  fontWeight: '500'
+  ...$headerBackTitleStyle,
 }
 
 const $textDisabled: TextStyle = {

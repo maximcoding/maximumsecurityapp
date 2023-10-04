@@ -1,10 +1,10 @@
 import React, {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity} from 'react-native';
-import {DeviceStatus} from "../types/DeviceStatus";
 import {$subtitleStyle} from "../shared/styles";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import {palette} from "../theme/themes";
 import {spacing} from "../theme";
+import {DeviceStatus} from "../types/device";
 
 export interface DeviceUnitProps {
   deviceId: string;

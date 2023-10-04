@@ -43,6 +43,7 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = MaximumSecurityApp/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		889E68C4A9E2C9C182C9A6DF /* Pods_MaximumSecurityApp_MaximumSecurityAppTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MaximumSecurityApp_MaximumSecurityAppTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-MaximumSecurityApp-MaximumSecurityAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaximumSecurityApp-MaximumSecurityAppTests.release.xcconfig"; path = "Target Support Files/Pods-MaximumSecurityApp-MaximumSecurityAppTests/Pods-MaximumSecurityApp-MaximumSecurityAppTests.release.xcconfig"; sourceTree = "<group>"; };
+		E2ACA7F32ACDF54A004BADB0 /* MaximumSecurityApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = MaximumSecurityApp.entitlements; path = MaximumSecurityApp/MaximumSecurityApp.entitlements; sourceTree = "<group>"; };
 		E2EB9AC02AB4EE51003DEAC9 /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = MaterialCommunityIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"; sourceTree = "<group>"; };
 		E2EB9AC12AB4EE51003DEAC9 /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Zocial.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Zocial.ttf"; sourceTree = "<group>"; };
 		E2EB9AC22AB4EE51003DEAC9 /* Foundation.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Foundation.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Foundation.ttf"; sourceTree = "<group>"; };
@@ -107,6 +108,7 @@
 		13B07FAE1A68108700A75B9A /* MaximumSecurityApp */ = {
 			isa = PBXGroup;
 			children = (
+				E2ACA7F32ACDF54A004BADB0 /* MaximumSecurityApp.entitlements */,
 				E2EB9ABF2AB4EE1D003DEAC9 /* Fonts */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
@@ -549,7 +551,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = MaximumSecurityApp/MaximumSecurityApp.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = MaximumSecurityApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -564,6 +569,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = MaximumSecurityApp;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -576,7 +582,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = MaximumSecurityApp/MaximumSecurityApp.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = MaximumSecurityApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -590,6 +599,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = MaximumSecurityApp;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

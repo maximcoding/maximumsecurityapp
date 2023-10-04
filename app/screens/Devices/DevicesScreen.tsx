@@ -1,4 +1,4 @@
-import React, {FC, useCallback, useEffect, useState} from "react";
+import React, {FC, useEffect, useState} from "react";
 import {EmptyState} from "../../components/EmptyState";
 import {PicCodeMode, PinCodeScreenParams, SCREENS} from "../index";
 import {HomeTabsParamList} from "../../navigators/Home/HomeStack";
@@ -10,6 +10,9 @@ import {navigate} from "../../navigators";
 import {useDeviceEmitter} from "../../hooks/useDeviceEmitter";
 import {useTranslation} from "react-i18next";
 import {HeaderRightButton} from "../../components/HeaderRightButton";
+import {useApiService} from "../../services/api.service";
+import {UserProfile} from "../../types/userProfile";
+
 
 interface DevicesScreenProps extends HomeTabsParamList {
   navigation: any;
@@ -24,8 +27,9 @@ interface HeaderRightProps {
 export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({navigation}: DevicesScreenProps) {
 
   const {t} = useTranslation();
+  const {getMessagingToken, getUserProfile, updateUserProfile} = useApiService();
   const {emitEventScreenParams} = useDeviceEmitter();
-  const {devices, getDevices, setError} = useAppStore(state => state);
+  const {devices, getDevices, setError, updateFcmTokens} = useAppStore(state => state);
   const [isEmptyState, setIsEmptyState] = useState(false);
   const [role, setRole] = useState();
   const [alerts, setAlerts] = useState<any>([]);
@@ -57,6 +61,9 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({nav
     });
   }, [navigation, isEmptyState]);
 
+  useEffect(() => {
+    updateFcmTokens();
+  }, [])
 
   useEffect(() => {
     getDevices().then((res: any) => {

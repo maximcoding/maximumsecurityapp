@@ -6,6 +6,7 @@ import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing";
 import {useAppStore} from "../../store";
 import {useTranslation} from "react-i18next";
+import {responsiveSize} from "../../utils/responsive";
 
 
 export interface PinCodeProps {
@@ -159,12 +160,12 @@ const $rowZero: ViewStyle = {
 }
 
 const $button: ViewStyle = {
-  width: 50,
-  height: 50,
+  width: responsiveSize(45),
+  height: responsiveSize(30),
   justifyContent: 'center',
   alignItems: 'center',
   margin: spacing.xs,
-  borderRadius: 100,
+  borderRadius: 10,
   backgroundColor: palette.button,
   borderWidth: 2,
   borderColor: palette.borderColor,

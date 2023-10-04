@@ -2,7 +2,7 @@
 
 export type BooleanType = 0 | 1;
 
-export type IDevice = {
+export type Device = {
   id: string;
   name: string;
   status: DeviceStatus;

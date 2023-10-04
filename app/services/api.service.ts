@@ -3,8 +3,8 @@ import auth from "@react-native-firebase/auth";
 //
 import {UserProfile} from "../types/userProfile";
 import {DevicesRecord, UserDevice} from "../store/devices.store";
-import {ErrorType} from "../store";
 import {DeviceZone} from "../types/deviceZone";
+import messaging from "@react-native-firebase/messaging";
 
 export enum DBEventType {
   value = "value",
@@ -94,17 +94,17 @@ export const removeFirebase = async (path: string, onResponse?: (data: any) => a
   await dbRef.remove();
 }
 
+// should be background task
 const listeners = {} as any;
 export const listenDevices = (deviceIds: string[], onResponse: (data: any, deviceId: string) => any) => {
-
   deviceIds.forEach(deviceId => {
     const dbRef = databaseRef(`devices/${deviceId}/reported/alerts/`)
-    // unlisten
-    if (listeners[deviceId]) {
+    let listener = listeners[deviceId];
+    // stop listen
+    if (listener) {
       dbRef.off(DBEventType.value, listeners[deviceId]);
     }
-
-    //listen
+    // listen
     listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => {
       onResponse(snapshot.val(), deviceId);
     });
@@ -117,7 +117,10 @@ interface IApiService {
   signInWithEmailAndPassword: (email: string, password: string) => Promise<any>;
   createUserWithEmailAndPassword: (email: string, password: string) => Promise<any>;
   getSounds: () => any;
-  addUserDetails: (uid: string, userProfile: UserProfile) => Promise<any>;
+  createUserProfile: (uid: string, userProfile: UserProfile) => Promise<any>;
+  updateUserProfile: (uid: string, userProfile: UserProfile) => Promise<any>;
+  getUserProfile: (uid: string) => Promise<any>;
+  getMessagingToken: () => Promise<any>;
   getDevices: (item: any) => Promise<any>;
   getUserDevice: (id: string, deviceId: string) => Promise<any>;
   registerDevice: (uid: string, deviceId: string, userDevice: UserDevice) => Promise<any>;
@@ -149,9 +152,28 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  addUserDetails = async (uid: string, userProfile: UserProfile) => {
+  getMessagingToken = async () => {
+    await messaging().getToken();
+  };
+  createUserProfile = async (uid: string, userProfile: UserProfile) => {
     try {
       return await writeFirebase(users_uid(uid), userProfile)
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  updateUserProfile = async (uid: string, userProfile: UserProfile) => {
+    try {
+      return await updateFirebase(users_uid(uid), userProfile)
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  getUserProfile = async (uid: string) => {
+    try {
+      return await readFirebase(users_uid(uid))
     } catch (err) {
       throw err;
     } finally {

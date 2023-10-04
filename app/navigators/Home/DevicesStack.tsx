@@ -26,7 +26,7 @@ export const DevicesStack = ({navigation}: any) => {
 
   const handleBackButtonPress = () => {
     navigation.popToTop();
-    // navigation.goBack(null);
+    navigation.goBack(null);
     navigate(NAVIGATIONS.DevicesStack);
   };
 

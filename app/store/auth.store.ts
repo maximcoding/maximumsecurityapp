@@ -1,7 +1,9 @@
 import auth from "@react-native-firebase/auth";
-import {StateCreator, useStore} from 'zustand';
+import {StateCreator} from 'zustand';
 import {useApiService} from "../services/api.service";
 import {useAppStore} from "./index";
+import {UserProfile} from "../types/userProfile";
+
 
 export interface Credentials {
   email: string,
@@ -53,7 +55,7 @@ const InitialState: State = {
 };
 
 
-const {signInWithEmailAndPassword, createUserWithEmailAndPassword} = useApiService();
+const {signInWithEmailAndPassword, createUserWithEmailAndPassword, createUserProfile} = useApiService();
 
 
 export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
@@ -70,11 +72,14 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
       setIsLoading(false);
     }
   },
-  register: async (email: string, phone: string, password: string) => {
-    const {setIsLoading, setUser} = useAppStore.getState();
+  register: async (email: string, tel: string, password: string) => {
+    const {setIsLoading, setUserProfile} = useAppStore.getState();
     try {
       setIsLoading(true);
       const response = await createUserWithEmailAndPassword(email, password);
+      const userProfile: UserProfile = {tel: tel, name: '', image: '', location: ''}
+      await createUserProfile(response.user.uid, userProfile);
+      setUserProfile(userProfile);
       get().setAuthUser(response.user);
     } catch (authError: any) {
       get().setAuthError(authError);
