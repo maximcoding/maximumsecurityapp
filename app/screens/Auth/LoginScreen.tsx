@@ -3,13 +3,13 @@ import {navigate} from "../../navigators";
 import {useForm} from "react-hook-form";
 import {SCREENS} from "../index";
 import {useTranslation} from "react-i18next";
-import {Button} from "../../components";
+import {Button, ScreenX} from "../../components";
 import {Screen} from "../../components/Screen";
 import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
-import {$screenCenter} from "../../shared/styles";
 import {useAppStore} from "../../store";
+import {$screenCenter} from "../../shared/styles";
 
 interface LoginScreenProps {
 }
@@ -17,6 +17,8 @@ interface LoginScreenProps {
 export const LoginScreen: FC<LoginScreenProps> = () => {
 
   const {t} = useTranslation();
+
+  const [index, setIndex] = React.useState(0);
   const {login, emailError, passwordError, setIsLoading} = useAppStore(state => state);
   const {handleSubmit} = useForm<Credentials>();
   const [password, setPassword] = useState("");
@@ -43,10 +45,10 @@ export const LoginScreen: FC<LoginScreenProps> = () => {
 
   return (
     <Screen style={$screenCenter}>
+
       <EmailInput error={emailError}
                   value={email}
                   setValue={setEmail}/>
-
       <PasswordInput title={'password'}
                      placeholder={'password'}
                      value={password}
@@ -55,9 +57,6 @@ export const LoginScreen: FC<LoginScreenProps> = () => {
       <Button
         title={'login'}
         onPress={handleSubmit(onLogin)}/>
-      <Button
-        onPress={() => navigate(SCREENS.Signup)}
-        title={'signUp'}/>
     </Screen>
   );
 };

@@ -46,7 +46,7 @@ export const deviceTypes = [
 ];
 
 
-export interface DeviceZone {
+export type Zone = {
   name: string; // Leaving Room
   '24H': number; //
   bell: number; // 0 or 1

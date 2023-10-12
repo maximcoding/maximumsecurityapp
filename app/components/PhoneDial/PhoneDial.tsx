@@ -100,7 +100,7 @@ export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholder
       </View>
       <View style={$rowZero}>
         <TouchableOpacity disabled={!enablePinVisibility}
-                          style={$eyeButton} onPress={onEyePress}>
+                          style={[$button, $eyeButton]} onPress={onEyePress}>
           <SimpleLineIcon name="eye"
                           color={enablePinVisibility ? palette.icon : palette.disabled}
                           size={IconSize.RoundButton}/>
@@ -108,8 +108,8 @@ export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholder
         <TouchableOpacity style={$button} onPress={() => onDigitPress(0)}>
           <Text style={$text}>0</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={$deleteButton} onPress={onClearPress}>
-          <Text style={$deleteButtonText}>{t('clear')}</Text>
+        <TouchableOpacity style={[$button, $clearButton]} onPress={onClearPress}>
+          <Text style={$clearButtonText}>{t('clear')}</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -144,7 +144,7 @@ const $codeDigitHiddenValue: TextStyle = {
   fontSize: 35,
   fontWeight: '500',
   padding: spacing.md,
-  color: palette.text,
+  color: palette.textInput,
   borderColor: palette.background
 }
 
@@ -173,19 +173,20 @@ const $button: ViewStyle = {
 }
 
 const $eyeButton: ViewStyle = {
-  width: 50,
-  height: 50,
+  backgroundColor: palette.background,
   justifyContent: 'center',
   alignItems: 'center',
   margin: spacing.xs,
 }
 
 
-const $deleteButton: ViewStyle = {}
+const $clearButton: ViewStyle = {
+  backgroundColor: palette.background,
+}
 
-const $deleteButtonText: TextStyle = {
-  padding: spacing.sm,
-  color: palette.text,
+const $clearButtonText: TextStyle = {
+  backgroundColor: palette.background,
+  color: palette.textInput,
   fontWeight: '600',
   fontSize: 16,
   borderColor: palette.background,

@@ -1,6 +1,13 @@
 // useful functions!
+import {Platform} from "react-native";
+import {DevicesRecord} from "../store/devices.store";
+
 export const flattenArrayOfObjects = (arr: any[]) =>
   arr.flatMap(Object.entries).map(([k, v]) => ({[k]: v}));
+
+
+export const flatMap = (value: DevicesRecord) => Object.entries(value).flatMap((r) => ({id: r[0], ...r[1]}))
+
 
 export const flattenArray = (arr: any[]) => {
   return arr.flatMap(([role, data]) => {
@@ -30,3 +37,6 @@ export function convertTimeStrToDate(timeStr: string) {
   date.setHours(+hours, +minutes);
   return date;
 }
+
+export const isIOS = Platform.OS === "ios";
+

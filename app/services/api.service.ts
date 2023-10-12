@@ -3,8 +3,12 @@ import auth from "@react-native-firebase/auth";
 //
 import {UserProfile} from "../types/userProfile";
 import {DevicesRecord, UserDevice} from "../store/devices.store";
-import {DeviceZone} from "../types/deviceZone";
+import {Zone} from "../types/zone";
 import messaging from "@react-native-firebase/messaging";
+import {SystemParamPartition} from "../types/systemParams";
+import * as assert from "assert";
+import {UserRole} from "../types";
+import {createExpirationTime, createRandom4DigitPinCode} from "../utils/expirationTime";
 
 export enum DBEventType {
   value = "value",
@@ -46,11 +50,10 @@ export const readFirebase = async (path: string) => {
 };
 
 // CRUD partitions
-// /devices/Test_123/desired/configs/sysParams/partitions
+// devices/Test_123/desired/configs/sysParams/partitions
 
 // CRUD ZONES
-// /devices/Test_123/desired/configs/zones
-
+// devices/Test_123/desired/configs/zones
 
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
 
@@ -121,15 +124,34 @@ interface IApiService {
   updateUserProfile: (uid: string, userProfile: UserProfile) => Promise<any>;
   getUserProfile: (uid: string) => Promise<any>;
   getMessagingToken: () => Promise<any>;
+  checkUserDeviceExist: (uid: string, deviceId: string) => Promise<any>;
+  checkUserExist: (uid: string) => Promise<any>;
+  getArmedData: (deviceId: string) => Promise<any>;
+
+  // register owner by technician
+  registerOwner: (deviceId: string, ownerUid: string) => Promise<any>;
+
+  // CRUD user devices
+  // users/${uid}/acl/${deviceId}
   getDevices: (item: any) => Promise<any>;
   getUserDevice: (id: string, deviceId: string) => Promise<any>;
   registerDevice: (uid: string, deviceId: string, userDevice: UserDevice) => Promise<any>;
   updateUserDevice: (uid: string, deviceId: string, userDevice: UserDevice) => Promise<any>;
   removeDevice: (uid: string, deviceId: string) => Promise<any>;
-  checkUserDeviceExist: (uid: string, deviceId: string) => Promise<any>;
-  checkUserExist: (uid: string) => Promise<any>;
-  getArmedData: (deviceId: string) => Promise<any>;
-  flatMap: (value: DevicesRecord) => any;
+
+  // CRUD zones
+  // devices/${deviceId}/desired/configs/zones/
+  getZones: (devicesId: string) => any;
+  addZone: (deviceId: string, zone: Zone) => any;
+  updateZone: (deviceId: string, zone: Zone) => any;
+  deleteZone: (deviceId: string, zoneId: string) => any;
+
+  // CRUD partitions
+  // devices/${deviceId}/desired/configs/sysParams/partitions
+  getPartitions: (devicesId: string) => any;
+  addPartition: (deviceId: string, partition: SystemParamPartition) => any;
+  updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
+  deletePartition: (deviceId: string, partitionId: string) => any;
 }
 
 class ApiService implements IApiService {
@@ -152,9 +174,18 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  getMessagingToken = async () => {
-    await messaging().getToken();
-  };
+  getSounds = async () => await readFirebase(`/sounds`);
+  getMessagingToken = async () => messaging().getToken();
+
+  // USER PROFILE
+  getUserProfile = async (uid: string) => {
+    try {
+      return await readFirebase(users_uid(uid))
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
   createUserProfile = async (uid: string, userProfile: UserProfile) => {
     try {
       return await writeFirebase(users_uid(uid), userProfile)
@@ -171,14 +202,8 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  getUserProfile = async (uid: string) => {
-    try {
-      return await readFirebase(users_uid(uid))
-    } catch (err) {
-      throw err;
-    } finally {
-    }
-  }
+
+  // USER DEVICES
   getDevices = async (uid: string) => {
     try {
       return await readFirebase(`/users/${uid}/acl/`);
@@ -255,12 +280,87 @@ class ApiService implements IApiService {
     }
   }
 
-  addDeviceZone = async (deviceId: string, zone: DeviceZone) => {
-    // /devices/Test_123/desired/configs/zones
+  /// DEVICE ZONES
+  getZones = async (deviceId: string) => {
+    try {
+      return await readFirebase(`devices/${deviceId}/desired/configs/zones`);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  }
+  addZone = async (deviceId: string, zone: Zone) => {
+    try {
+      return await writeFirebase(`devices/${deviceId}/desired/configs/zones/`, zone);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  }
+  updateZone = async (deviceId: string, zone: Zone) => {
+    try {
+      return await updateFirebase(`devices/${deviceId}/desired/configs/zones/`, zone);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  }
+  deleteZone = async (deviceId: string, zoneId: string) => {
+    try {
+      return await removeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`);
+    } catch (err) {
+      throw err
+    } finally {
+    }
   }
 
-  getSounds = async () => await readFirebase(`/sounds`);
-  flatMap = (value: DevicesRecord) => Object.entries(value).flatMap((r) => ({id: r[0], ...r[1]}))
+  // DEVICE PARTITIONS
+  getPartitions = async (deviceId: string) => {
+    try {
+      return await readFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  };
+  addPartition = async (deviceId: string, partition: SystemParamPartition) => {
+    try {
+      return await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/`, partition);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  };
+  updatePartition = async (deviceId: string, partition: SystemParamPartition) => {
+    try {
+      return await updateFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/`, partition);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  };
+  deletePartition = async (deviceId: string, partitionId: string) => {
+    try {
+      return await removeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partitionId}`);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  }
+
+  registerOwner = async (deviceId: string, ownerUid: string) => {
+    try {
+      return await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, {
+        role: UserRole.Owner,
+        expirationTime: createExpirationTime(),
+        code: createRandom4DigitPinCode()
+      });
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  };
+
 }
 
 const apiService = new ApiService();

@@ -63,7 +63,7 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     tabBarIcon: ({focused, color, size}: any) => TabIcon(route, focused, color, size),
     tabBarActiveTintColor: palette.primary,
     tabBarInactiveTintColor: palette.disabled,
-    tabBarShowLabel: true,
+    tabBarShowLabel: false,
     tabBarLabel: TabTitle(route, t),
     // tabBarLabelPosition: 'below-icon', // 'beside-icon'
     tabBarLabelStyle: $tabBarLabelStyle,

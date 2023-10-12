@@ -4,8 +4,8 @@ import React from "react";
 import {palette} from "../../theme/themes";
 import {InputError} from "../InputError";
 import {InputLabel} from "./InputLabel";
-import {$inputLabel, $textStyle} from "../../shared/styles";
-import {spacing} from "../../theme";
+import {$inputLabel, $textError, $textStyle} from "../../shared/styles";
+import {$textInput} from "./styles";
 
 export interface PhoneProps {
   error: string;
@@ -15,32 +15,21 @@ export interface PhoneProps {
 
 export const PhoneInput = ({error, value, setValue}: PhoneProps) => {
   return (<>
-    <View style={$inputLabel}>
-      <InputLabel text={'phone'} color={error ? palette.danger : ''}/>
-      <InputError text={error}/>
-    </View>
+    {/*<View style={$inputLabel}>*/}
+    {/*  <InputLabel text={'phone'} color={error ? palette.danger : ''}/>*/}
+    {/*  <InputError text={error}/>*/}
+    {/*</View>*/}
     <TextInput
       maxLength={12}
       inputMode={'tel'}
       autoCorrect={false}
-      style={error ? $textError : $text}
+      style={error ? $textError : $textInput}
       placeholder={'+9725554422'}
       value={value}
       keyboardType="phone-pad"
       onChangeText={setValue}
     />
   </>)
-}
-
-
-const $textError: TextStyle = {
-  borderColor: palette.danger,
-  color: palette.text,
-}
-
-const $text: TextStyle = {
-  letterSpacing: 2,
-  ...$textStyle,
 }
 
 

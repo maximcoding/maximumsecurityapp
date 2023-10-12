@@ -36,7 +36,7 @@ export const $subtitleStyle: TextStyle = {
   color: palette.text
 }
 
-export const $buttonStyle: TextStyle = {
+export const $buttonTextStyle: TextStyle = {
   fontSize: typography.fontSize.medium,
   fontWeight: '500',
   color: palette.text
@@ -62,7 +62,7 @@ export const $textIconItem: TextStyle = {
 
 
 export const $listItem: ViewStyle = {
-  backgroundColor: palette.button,
+  backgroundColor: palette.background,
 };
 
 export const $accordionTitle: TextStyle = {
@@ -74,7 +74,7 @@ export const $accordionTitle: TextStyle = {
 export const $listItemTitle: TextStyle = {
   fontSize: typography.fontSize.small,
   fontWeight: '500',
-  color: palette.white
+  color: palette.textInput
 }
 export const $listItemTitleDisabled: TextStyle = {
   ...$listItemTitle,
@@ -115,8 +115,13 @@ export const $inputLabel: ViewStyle = {
   padding: spacing.xs,
 };
 
-export const $screenCenter: ViewStyle = {
+export const $screen: ViewStyle = {
   flex: 1,
+  paddingHorizontal: spacing.md
+}
+
+export const $screenCenter: ViewStyle = {
+  ...$screen,
   flexDirection: "column",
   justifyContent: 'center',
 }

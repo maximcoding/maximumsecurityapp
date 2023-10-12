@@ -9,6 +9,7 @@ import {InputLabel} from "./InputLabel";
 import {$inputLabel, $textStyle} from "../../shared/styles";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing";
+import {$textInput, $textInputError} from "./styles";
 
 export interface PasswordErrorProps {
   title: string;
@@ -33,13 +34,13 @@ export const PasswordInput = ({title, placeholder, value, setValue, error}: Pass
   );
 
   return (<>
-    <View style={$inputLabel}>
-      <InputLabel text={title} color={error ? palette.danger : ''}/>
-      <InputError text={error}/>
-    </View>
+    {/*<View style={$inputLabel}>*/}
+    {/*  <InputLabel text={title} color={error ? palette.danger : ''}/>*/}
+    {/*  <InputError text={error}/>*/}
+    {/*</View>*/}
     <View style={{justifyContent: 'center'}}>
       <TextInput
-        style={error ? $textError : $text}
+        style={error ? $textInputError : $textInput}
         secureTextEntry={!showPassword}
         autoCorrect={false}
         autoCapitalize='none'
@@ -60,13 +61,3 @@ const $eyeIcon: ViewStyle = {
   right: Platform.OS === "ios" ? 50 : 30
 }
 
-
-const $textError: TextStyle = {
-  borderColor: palette.danger,
-  color: palette.text,
-}
-
-const $text: TextStyle = {
-  color: palette.text,
-  ...$textStyle,
-}

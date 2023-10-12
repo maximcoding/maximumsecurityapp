@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from "react"
+import React, {FC, useState} from "react"
 import {NAVIGATIONS, SCREENS} from "../index";
 import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../navigators";
 import {Screen} from "../../components/Screen";
@@ -67,6 +67,7 @@ export const AddDeviceScreen: FC<AddDeviceScreenProps> = ({navigation, route}: A
       }
       const onSuccess = () => {
         navigation.popToTop();
+        // @ts-ignore
         navigation.goBack(null);
         navigate(NAVIGATIONS.ControlMenuTabs, {deviceId});
       };

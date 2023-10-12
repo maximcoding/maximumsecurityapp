@@ -9,7 +9,7 @@ import {
   Text
 } from "react-native";
 import { colors, spacing } from "../theme";
-import { ExtendedEdge, useSafeAreaInsetsStyle } from "../utils/useSafeAreaInsetsStyle";
+import { ExtendedEdge, useSafeAreaInsetsStyle } from "../hooks/useSafeAreaInsetsStyle";
 import { Icon, IconTypes } from "./Icon";
 import { useTranslation } from "react-i18next";
 

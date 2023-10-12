@@ -1,18 +1,31 @@
 import React, {ReactNode} from 'react';
 import {TouchableOpacity, Text, ViewStyle, TextStyle} from 'react-native';
-import {spacing} from "../../theme";
+import {spacing, typography} from "../../theme";
 import {palette} from "../../theme/themes";
 import {useTranslation} from "react-i18next";
 
+export enum ButtonType {
+  regular,
+  input
+}
+
 interface ButtonProps {
-  style?: ViewStyle,
+  type?: ButtonType;
+  style?: any,
   textStyle?: ViewStyle,
   title?: string;
   onPress: () => void;
   children?: ReactNode;
 }
 
-export const Button: React.FC<ButtonProps> = ({style, textStyle, title, onPress, children}) => {
+export const Button: React.FC<ButtonProps> = ({
+                                                type = ButtonType.regular,
+                                                style,
+                                                textStyle,
+                                                title,
+                                                onPress,
+                                                children
+                                              }) => {
   const {t} = useTranslation();
   return (
     <TouchableOpacity
@@ -31,19 +44,18 @@ export const Button: React.FC<ButtonProps> = ({style, textStyle, title, onPress,
 }
 
 
-const $buttonStyle: ViewStyle = {
-  margin: spacing.xs,
+export const $buttonStyle: ViewStyle = {
+  marginTop: spacing.lg,
   borderWidth: 1,
-  borderRadius: 4,
+  borderRadius: 10,
   backgroundColor: palette.button,
   borderColor: palette.borderColor,
   paddingVertical: spacing.md,
-  marginHorizontal: spacing.md,
   alignItems: 'center',
 };
 
 const $textStyle: TextStyle = {
   color: palette.text,
+  fontSize: typography.fontSize.medium,
   fontWeight: '600'
-
 }

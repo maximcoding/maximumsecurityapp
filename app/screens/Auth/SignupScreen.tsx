@@ -1,15 +1,15 @@
 import React, {FC, useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {useTranslation} from "react-i18next";
-import {NAVIGATIONS, SCREENS} from "../index";
+import {SCREENS} from "../index";
 import {Screen} from "../../components/Screen";
 import {Button} from "../../components";
-import {AppStackParamList, AppStackScreenProps, navigate} from "../../navigators";
+import {navigate} from "../../navigators";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
-import {ViewStyle} from "react-native";
 import {useAppStore} from "../../store";
+import {$screenCenter} from "../../shared/styles";
 
 interface SignupScreenProps {
 }
@@ -90,7 +90,7 @@ export const SignupScreen: FC<SignupScreenProps> = () => {
   }
 
   return (
-    <Screen style={$screen}>
+    <Screen style={$screenCenter}>
 
       <EmailInput error={emailError} value={email} setValue={setEmail}/>
 
@@ -111,16 +111,10 @@ export const SignupScreen: FC<SignupScreenProps> = () => {
       <Button
         title={'signUp'}
         onPress={handleSubmit(onSignup)}/>
-      <Button
-        title={'login'}
-        onPress={() => navigate(SCREENS.Login)}/>
+
     </Screen>
   );
 };
 
-const $screen: ViewStyle = {
-  flex: 1,
-  justifyContent: 'center'
-}
 
 

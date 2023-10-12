@@ -3,6 +3,7 @@ import {useTranslation} from "react-i18next";
 import {ViewStyle, TextInput as ReactTextInput, TextStyle} from "react-native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
+import {$textStyle} from "../../shared/styles";
 
 
 export interface InputProps {
@@ -37,15 +38,12 @@ export const TextInput: React.FC<InputProps> = ({
 }
 
 const $style: TextStyle = {
-  height: 60,
-  paddingVertical: spacing.md,
   paddingHorizontal: spacing.sm,
-  marginHorizontal: spacing.md,
   margin: spacing.xs,
   opacity: 0.8,
-  color: palette.placeholder,
-  backgroundColor: palette.input,
+  color: palette.textInput,
+  backgroundColor: palette.background,
   borderColor: palette.borderColor,
-  borderWidth: 1,
+  borderBottomWidth: 1,
   borderRadius: 5,
 }

@@ -87,7 +87,7 @@
   "failed": "Failed",
   "success": "Success",
   "security": "Security",
-  "language": "Languages",
+  "language": "Language",
   "about": "About",
   "privacy": "Privacy",
   "phone": "Phone Number",
@@ -140,11 +140,21 @@
       "notMatch": "not match"
     }
   },
+  "findYourLanguage": "Find your language",
+  "continue": "Continue",
+  "realTime": "Real time",
+  "convenient": "Convenient",
+  "clearAndConvenient": "Clear and convenient tracking",
+  "wifiConnection": "Wifi Connection",
+  "systemWideMonitoring": "System-wide monitoring in real time",
+  "quick": "Quick",
+  "makeInstant": "Make instant add operations",
+  "pleaseCheckYourConnection": "Please check your wifi connection",
   "devicesStackNavigation": "Devices",
   "settingsStackNavigation": "Settings",
   "reportsStackNavigation": "Reports",
   "zonesStackNavigation": "Zones",
-  "loginScreen": "Login",
+  "loginScreen": "Log In",
   "signupScreen": "Sign Up",
   "devicesScreen": "Devices",
   "pinCodeScreen": "PIN Code",
@@ -167,5 +177,7 @@
   "temporaryDisabledZones": "Temporary Disabled Zones",
   "selectRoleScreen": "Select Role",
   "addZoneScreen": "Add Zone",
-  "zoneDetailsScreen": "Zone Details"
+  "zoneDetailsScreen": "Zone Details",
+  "english": "English",
+  "hebrew": "Hebrew"
 }
