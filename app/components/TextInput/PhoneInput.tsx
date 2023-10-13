@@ -1,10 +1,6 @@
-import {TextStyle, View, ViewStyle} from "react-native";
 import {TextInput} from "./TextInput";
 import React from "react";
-import {palette} from "../../theme/themes";
-import {InputError} from "../InputError";
-import {InputLabel} from "./InputLabel";
-import {$inputLabel, $textError, $textStyle} from "../../shared/styles";
+import {$textError} from "../../shared/styles";
 import {$textInput} from "./styles";
 
 export interface PhoneProps {

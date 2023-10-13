@@ -1,3 +1,3 @@
-export const ContinueButton =() => {
+export const ContinueButton = () => {
 
 }

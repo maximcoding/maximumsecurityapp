@@ -1,28 +1,31 @@
-export const Images = {
-  app: require('../assets/images/app.svg'),
-  battery: require('./images/battery.svg'),
-  bell: require('./images/bell.svg'),
-  brand: require('./images/brand.png'),
-  facebook: require('./images/facebook.png'),
-  google: require('./images/google.png'),
-  hub: require('./images/hub.png'),
-  hubPlaceholder: require('./images/hub-placeholder.svg'),
-  photoPlaceholder: require('./images/photo-placeholder.svg'),
-  play: require('./images/play.svg'),
-  wifi: require('./images/wifi.svg'),
-  home: require('./images/home.svg'),
-  eye: require('./images/eye.svg'),
-  enterence: require('./images/enterence.png'),
-  livingRoom: require('./images/livingRoom.png'),
-  rooms: require('./images/rooms.svg'),
-  usa: require('./flags/usa.svg'),
-  israel: require('./flags/israel.svg'),
-  spain: require('./flags/spain.svg'),
-}
-
 import Usa from "./flags/usa.svg";
 import Israel from "./flags/israel.svg";
 import Spain from "./flags/spain.svg";
+import Selected from "./images/selected.svg";
+import Rooms from "./images/rooms.svg";
+import Wifi from "./images/wifi.svg";
+import App from "./images/app.svg";
+import HubPlaceholder from './images/hub-placeholder.svg';
+import PhotoPlaceholder from './images/photo-placeholder.svg';
+import Bell from './images/bell.svg';
+import Battery from './images/battery.svg';
+import Play from './images/play.svg';
+import Eye from './images/eye.svg';
+import Brand from './images/brand.svg';
+
+export const AppIcon = {
+  Selected,
+  Rooms,
+  Wifi,
+  App,
+  Brand,
+  HubPlaceholder,
+  PhotoPlaceholder,
+  Bell,
+  Battery,
+  Play,
+  Eye
+}
 
 export const Flags = {
   Usa,

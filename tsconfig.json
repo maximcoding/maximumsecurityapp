@@ -1,4 +1,7 @@
 {
+  "compilerOptions": {
+    "noImplicitAny": false
+  },
   "extends": "@tsconfig/react-native/tsconfig.json",
   "types": [
     "node",

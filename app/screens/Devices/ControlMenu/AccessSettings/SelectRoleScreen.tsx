@@ -6,7 +6,7 @@ import {UserRole} from "../../../../types";
 import {useTranslation} from "react-i18next";
 import {Button} from "../../../../components";
 import {palette} from "../../../../theme/themes";
-import {$listItemTitle, $titleStyle} from "../../../../shared/styles";
+import {$borderRadius, $listItemTitle, $titleStyle} from "../../../../shared/styles";
 import {MessagePopup} from "../../../../components/messagePopup";
 import {spacing} from "../../../../theme";
 import {UserDevice} from "../../../../store/devices.store";
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
   modalView: {
     backgroundColor: 'white',
-    borderRadius: 20,
+    borderRadius: $borderRadius,
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: {
@@ -97,8 +97,8 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   button: {
-    borderRadius: 20,
-    padding: 10,
+    borderRadius: $borderRadius,
+    padding: spacing.md,
     elevation: 2,
   },
   buttonOpen: {

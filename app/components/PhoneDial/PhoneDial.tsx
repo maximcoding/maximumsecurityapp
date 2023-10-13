@@ -7,6 +7,7 @@ import {IconSize} from "../../theme/sizing";
 import {useAppStore} from "../../store";
 import {useTranslation} from "react-i18next";
 import {responsiveSize} from "../../utils/responsive";
+import {$borderRadius} from "../../shared/styles";
 
 
 export interface PinCodeProps {
@@ -144,7 +145,7 @@ const $codeDigitHiddenValue: TextStyle = {
   fontSize: 35,
   fontWeight: '500',
   padding: spacing.md,
-  color: palette.textInput,
+  color: palette.textDark,
   borderColor: palette.background
 }
 
@@ -165,7 +166,7 @@ const $button: ViewStyle = {
   justifyContent: 'center',
   alignItems: 'center',
   margin: spacing.xs,
-  borderRadius: 10,
+  borderRadius: $borderRadius,
   backgroundColor: palette.button,
   borderWidth: 2,
   borderColor: palette.borderColor,
@@ -186,7 +187,7 @@ const $clearButton: ViewStyle = {
 
 const $clearButtonText: TextStyle = {
   backgroundColor: palette.background,
-  color: palette.textInput,
+  color: palette.textDark,
   fontWeight: '600',
   fontSize: 16,
   borderColor: palette.background,

@@ -1,33 +1,48 @@
 import i18n from "i18next";
 import {initReactI18next} from "react-i18next";
+// @ts-ignore
+import * as RNLocalize from "react-native-localize";
 
-import english from "./en.json";
-import {NativeModules, Platform} from "react-native";
+import translationEN from "./en.json";
+import translationHE from "./he.json";
 
-const resources = {
+import {NativeModules} from "react-native";
+import {isIOS} from "../utils";
+
+export const languages = ['en', 'he'];
+
+export const resources = {
   en: {
-    translation: english
+    translation: translationEN
+  },
+  he: {
+    translation: translationHE
   }
 };
 
+
+const iosDeviceSettings = NativeModules?.SettingsManager?.settings;
+const currentLocale = isIOS ? iosDeviceSettings?.AppleLocale : NativeModules?.I18nManager?.localeIdentifier;
+if(currentLocale) {
+  console.log(RNLocalize.getLocales());
+// const current = getLocales()?.find(item => item.languageCode === currentLocale);
+// console.log('currentLocale', current.languageCode);
+}
 
 i18n
   .use(initReactI18next) // passes i18n down to react-i18next
   .init({
     compatibilityJSON: "v3",
     resources,
-    lng: "en", // if you're using a language detector, do not define the lng option
-    fallbackLng: "en",
+    fallbackLng: 'en',
     keySeparator: false, // we do not use keys in form messages.welcome
     interpolation: {
       escapeValue: false // react already safes from xss => https://www.i18next.com/translation-function/interpolation#unescape
     }
   });
 
-const currentLocale =
-  Platform.OS === "ios"
-    ? NativeModules.SettingsManager.settings.AppleLocale
-    : NativeModules.I18nManager.localeIdentifier;
-
 const isRTL = i18n.dir() !== "ltr";
-export {currentLocale, isRTL};
+console.log('isRTL', isRTL);
+export {currentLocale, isRTL, i18n};
+
+

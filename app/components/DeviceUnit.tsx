@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity} from 'react-native';
-import {$subtitleStyle} from "../shared/styles";
+import {$borderRadius, $subtitleStyle} from "../shared/styles";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import {palette} from "../theme/themes";
 import {spacing} from "../theme";
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 300,
     height: 200,
-    borderRadius: 10,
+    borderRadius: $borderRadius,
     overflow: 'hidden',
     margin: spacing.sm
   },

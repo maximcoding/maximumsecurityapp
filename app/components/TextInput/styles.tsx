@@ -9,5 +9,5 @@ export const $textInputError: TextStyle = {
 
 export const $textInput: TextStyle = {
   ...$textStyle,
-  color: palette.textInput,
+  color: palette.textDark,
 }

@@ -1,9 +1,9 @@
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {palette} from "../theme/themes";
-import {Text, TextStyle, TouchableOpacity, ViewStyle} from "react-native";
+import {TextStyle, TouchableOpacity, ViewStyle} from "react-native";
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {$textIconItem, $buttonTextStyle, $textStyle, $headerBackTitleStyle, $headerTitleStyle} from "../shared/styles";
+import {$headerBackTitleStyle} from "../shared/styles";
 import {IconSize} from "../theme/sizing";
 import {ListItemSubtitle} from "./ListItemSubTitle";
 import {spacing} from "../theme";

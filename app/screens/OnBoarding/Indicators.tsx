@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import {palette} from "../../theme/themes";
+import {$borderRadius} from "../../shared/styles";
 
 export type IndicatorsProps = {
   indicatorCount?: number;
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
   indicator: {
     width: 10,
     height: 10,
-    borderRadius: 5,
+    borderRadius: $borderRadius,
     marginHorizontal: 5,
   },
   selected: {

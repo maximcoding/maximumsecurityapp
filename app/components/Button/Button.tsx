@@ -1,8 +1,10 @@
 import React, {ReactNode} from 'react';
-import {TouchableOpacity, Text, ViewStyle, TextStyle} from 'react-native';
+import {TouchableOpacity, Text, ViewStyle, Dimensions, TextStyle} from 'react-native';
+import {useTranslation} from "react-i18next";
 import {spacing, typography} from "../../theme";
 import {palette} from "../../theme/themes";
-import {useTranslation} from "react-i18next";
+import {normalize} from "@rneui/themed";
+import {$borderRadius} from "../../shared/styles";
 
 export enum ButtonType {
   regular,
@@ -18,14 +20,8 @@ interface ButtonProps {
   children?: ReactNode;
 }
 
-export const Button: React.FC<ButtonProps> = ({
-                                                type = ButtonType.regular,
-                                                style,
-                                                textStyle,
-                                                title,
-                                                onPress,
-                                                children
-                                              }) => {
+export const Button: React.FC<ButtonProps> = (props: ButtonProps) => {
+  const {type = ButtonType.regular, style, textStyle, title, onPress, children} = props;
   const {t} = useTranslation();
   return (
     <TouchableOpacity
@@ -36,26 +32,38 @@ export const Button: React.FC<ButtonProps> = ({
       {title && <Text
         adjustsFontSizeToFit={true}
         numberOfLines={1}
-        style={{...$textStyle, ...textStyle}}
+        style={{...$buttonTextStyle, ...textStyle}}
         testID="button-text">{t(title ? title : 'Missing button name')}
       </Text>}
     </TouchableOpacity>)
-
 }
 
+
+export const $buttonTextStyle: TextStyle = {
+  fontSize: typography.fontSize.medium,
+  fontWeight: '500',
+  color: palette.black
+}
 
 export const $buttonStyle: ViewStyle = {
   marginTop: spacing.lg,
   borderWidth: 1,
-  borderRadius: 10,
+  borderRadius: $borderRadius,
   backgroundColor: palette.button,
   borderColor: palette.borderColor,
-  paddingVertical: spacing.md,
+  paddingVertical: spacing.xs,
   alignItems: 'center',
 };
 
-const $textStyle: TextStyle = {
-  color: palette.text,
-  fontSize: typography.fontSize.medium,
-  fontWeight: '600'
+export const $bottomButtonStyle: ViewStyle = {
+  ...$buttonStyle,
+  position: 'absolute',
+  alignSelf: 'center',
+  width: normalize(Dimensions.get('window').width - 36),
 }
+
+
+
+
+
+

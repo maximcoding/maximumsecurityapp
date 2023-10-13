@@ -3,10 +3,11 @@ import {useTranslation} from "react-i18next";
 import {ViewStyle, TextInput as ReactTextInput, TextStyle} from "react-native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
-import {$textStyle} from "../../shared/styles";
+import {$borderRadius, $textStyle} from "../../shared/styles";
+import {isRTL} from "../../i18n";
 
 
-export interface InputProps {
+export type TextInputProps = {
   style?: ViewStyle;
   placeholder?: string;
   placeholderTextColor?: string;
@@ -16,19 +17,15 @@ export interface InputProps {
   [x: string]: any;
 }
 
-export const TextInput: React.FC<InputProps> = ({
-                                                  style,
-                                                  placeholder,
-                                                  placeholderTextColor,
-                                                  value,
-                                                  onChange,
-                                                  ...other
-                                                }) => {
+export const TextInput = (props: TextInputProps) => {
+  const {style, placeholder, placeholderTextColor, value, onChange, ...other} = props;
   const {t} = useTranslation();
   return (
     <ReactTextInput
       style={{...$style, ...style}}
       value={value}
+      textAlign={isRTL ? "right" : "left"}
+      underlineColorAndroid="transparent"
       clearButtonMode={"while-editing"}
       placeholderTextColor={placeholderTextColor || palette.placeholder}
       placeholder={t(placeholder)}
@@ -38,12 +35,10 @@ export const TextInput: React.FC<InputProps> = ({
 }
 
 const $style: TextStyle = {
-  paddingHorizontal: spacing.sm,
-  margin: spacing.xs,
   opacity: 0.8,
-  color: palette.textInput,
+  color: palette.textDark,
   backgroundColor: palette.background,
   borderColor: palette.borderColor,
   borderBottomWidth: 1,
-  borderRadius: 5,
+  borderRadius: $borderRadius,
 }

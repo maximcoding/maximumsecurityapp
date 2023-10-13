@@ -1,15 +1,11 @@
-import {Platform, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {Platform, TouchableOpacity, View, ViewStyle} from "react-native";
 import {TextInput} from "./TextInput";
 import React, {useState} from "react";
 import {palette} from "../../theme/themes";
-import {spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
-import {InputError} from "../InputError";
-import {InputLabel} from "./InputLabel";
-import {$inputLabel, $textStyle} from "../../shared/styles";
-import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing";
 import {$textInput, $textInputError} from "./styles";
+import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 
 export interface PasswordErrorProps {
   title: string;

@@ -4,7 +4,7 @@ import {StatusBar, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View
 import {TabView, SceneMap, TabBar} from 'react-native-tab-view';
 import {palette} from "../../theme/themes";
 import {useTranslation} from "react-i18next";
-import {$buttonTextStyle, $textStyle} from "../../shared/styles";
+import {$borderRadius, $buttonTextStyle, $textStyle} from "../../shared/styles";
 import {spacing} from "../../theme";
 
 export type AuthStackParamList = {
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.md,
     justifyContent: 'space-around',
     marginTop: 100,
-    borderRadius: 8,
+    borderRadius: $borderRadius,
     padding: spacing.xs
   },
 });

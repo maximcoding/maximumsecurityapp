@@ -1,13 +1,15 @@
-import {Dimensions, TextStyle, ViewStyle} from "react-native";
+import {TextStyle, ViewStyle} from "react-native";
 import {spacing, typography} from "../theme";
 import {palette} from "../theme/themes";
+
+export const $borderRadius = 8;
 
 export const $grayedOut: ViewStyle = {
   opacity: 0.4,
 }
 
 export const $headerTitleStyle: TextStyle = {
-  fontSize: typography.fontSize.large,
+  fontSize: typography.fontSize.xlarge,
   textAlign: 'center',
   alignSelf: 'center',
   // paddingLeft: Dimensions.get('window').width / 10,
@@ -36,12 +38,6 @@ export const $subtitleStyle: TextStyle = {
   color: palette.text
 }
 
-export const $buttonTextStyle: TextStyle = {
-  fontSize: typography.fontSize.medium,
-  fontWeight: '500',
-  color: palette.text
-}
-
 export const $sectionStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   fontWeight: '500',
@@ -63,6 +59,8 @@ export const $textIconItem: TextStyle = {
 
 export const $listItem: ViewStyle = {
   backgroundColor: palette.background,
+  borderBottomWidth: 1,
+  borderColor: palette.borderColor
 };
 
 export const $accordionTitle: TextStyle = {
@@ -74,7 +72,7 @@ export const $accordionTitle: TextStyle = {
 export const $listItemTitle: TextStyle = {
   fontSize: typography.fontSize.small,
   fontWeight: '500',
-  color: palette.textInput
+  color: palette.text
 }
 export const $listItemTitleDisabled: TextStyle = {
   ...$listItemTitle,
@@ -137,7 +135,7 @@ const $errorMessage: ViewStyle = {
   position: "absolute",
   backgroundColor: palette.white,
   borderWidth: 1,
-  borderRadius: 5,
+  borderRadius: $borderRadius,
   top: 100,
   left: 20
 }

@@ -13,12 +13,12 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {isIOS} from "./app/utils";
 import {OnBoarding} from "./app/screens/OnBoarding/OnBoarding";
 
-AsyncStorage.clear();
+// AsyncStorage.clear();
 
 function App() {
   const [loading, setLoading] = useState(true);
   const [isFirstTimeLoad, setIsFirstTimeLoad] = useState(false);
-  const {fcmTokens, setFcmTokens} = useAppStore();
+  const {fcmTokens, setFcmTokens, language, setLanguage} = useAppStore();
 
   const getMessagingPermissions = async () => {
     if (isIOS) {
@@ -42,10 +42,16 @@ function App() {
   };
 
   useEffect(() => {
+    if (!language) {
+      // setLanguage();
+    }
+  }, []);
+
+  useEffect(() => {
     if (!fcmTokens) {
       getMessagingPermissions();
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
     checkForFirstTimeLoaded();
