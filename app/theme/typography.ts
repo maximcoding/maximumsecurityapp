@@ -3,7 +3,7 @@ import {normalize} from "@rneui/themed";
 export const customFontsToLoad = {};
 const fonts = {};
 
-const fontSize = {
+export const fontSize = {
   tiny: normalize(10),
   mini: normalize(12),
   small: normalize(14),

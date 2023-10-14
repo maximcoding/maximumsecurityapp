@@ -52,8 +52,7 @@ export default class Auth extends React.Component<any, any> {
         //     inputIndex === i ? 1 : 0.5
         //   ),
         // });
-        return (
-          <TouchableOpacity
+        return (<TouchableOpacity
             key={i}
             style={this.isSelected(i) ? $activeButtonTab : $buttonTab}
             onPress={() => this.setState({index: i})}>

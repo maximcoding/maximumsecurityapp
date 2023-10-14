@@ -6,13 +6,14 @@ import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useAppStore} from "../../store";
-import {$screen, $screenCenter, $shadow, $textStyle} from "../../shared/styles";
-import {Col, Row, Grid} from "react-native-easy-grid";
+import {$screen, $shadow, $textStyle} from "../../shared/styles";
+import { Row, Grid} from "react-native-easy-grid";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
-import {spacing} from "../../theme";
+import {fontSize, spacing} from "../../theme";
 import {AppIcon} from "../../assets";
 import {palette} from "../../theme/themes";
 import {$textInput} from "../../components/TextInput/styles";
+import {normalize} from "@rneui/themed";
 
 interface LoginScreenProps {
 }
@@ -94,7 +95,8 @@ export const Login: FC<LoginScreenProps> = () => {
 
 const $orText: TextStyle = {
   ...$textStyle,
-  paddingBottom: spacing.lg,
+  fontSize: normalize(16),
+  paddingBottom: spacing.md,
   textAlign: 'center',
   width: 50,
   borderBottomWidth: 1,
