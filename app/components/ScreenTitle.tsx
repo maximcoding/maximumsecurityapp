@@ -1,13 +1,15 @@
 import {Text} from "react-native";
-import {$headerTitleStyle} from "../shared/styles";
+import {$screenTitle} from "../shared/styles";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
 
 export type ScreenTitleProps = {
-  title: string;
+  title: any;
 }
 
-export const ScreenTitle = ({title}: ScreenTitleProps) => {
+export const ScreenTitle = (props: ScreenTitleProps) => {
+  const {title} = props;
   const {t} = useTranslation();
-  return (<Text style={$headerTitleStyle}>{t(title)}</Text>)
+
+  return (<Text style={$screenTitle}>{t(title)}</Text>)
 }

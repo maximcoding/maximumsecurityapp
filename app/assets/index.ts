@@ -11,7 +11,10 @@ import Bell from './images/bell.svg';
 import Battery from './images/battery.svg';
 import Play from './images/play.svg';
 import Eye from './images/eye.svg';
+import EyeClose from './images/eye-close.svg';
 import Brand from './images/brand.svg';
+import Google from './images/google.svg';
+import Facebook from './images/facebook.svg';
 
 export const AppIcon = {
   Selected,
@@ -24,7 +27,10 @@ export const AppIcon = {
   Bell,
   Battery,
   Play,
-  Eye
+  Eye,
+  EyeClose,
+  Google,
+  Facebook
 }
 
 export const Flags = {

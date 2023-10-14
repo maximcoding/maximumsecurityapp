@@ -3,7 +3,7 @@ import {Animated, StyleSheet, View, useWindowDimensions} from 'react-native';
 import {PageIndicator} from 'react-native-page-indicator';
 import {palette} from "../theme/themes";
 import {spacing} from "../theme";
-import {$bottomButtonStyle, Button} from "./Button/Button";
+import {$buttonStyle, Button} from "./Button/Button";
 
 export interface PagesViewProps {
   screens: any
@@ -33,7 +33,7 @@ const PagesView = ({screens = []}: PagesViewProps) => {
       </Animated.ScrollView>
 
       <Button
-        style={styles.continueButton}
+        style={$buttonStyle}
         onPress={handleContinue}
         title={'continue'}/>
 
@@ -56,10 +56,6 @@ const styles = StyleSheet.create({
   },
   page: {
     paddingTop: spacing.xxl
-  },
-  continueButton: {
-    bottom: 100,
-    ...$bottomButtonStyle,
   },
   pageIndicator: {
     left: 20,

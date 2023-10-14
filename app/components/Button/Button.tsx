@@ -46,21 +46,16 @@ export const $buttonTextStyle: TextStyle = {
 }
 
 export const $buttonStyle: ViewStyle = {
-  marginTop: spacing.lg,
   borderWidth: 1,
   borderRadius: $borderRadius,
   backgroundColor: palette.button,
   borderColor: palette.borderColor,
   paddingVertical: spacing.xs,
   alignItems: 'center',
-};
-
-export const $bottomButtonStyle: ViewStyle = {
-  ...$buttonStyle,
-  position: 'absolute',
   alignSelf: 'center',
-  width: normalize(Dimensions.get('window').width - 36),
-}
+  width: '100%'
+  // width: normalize(Dimensions.get('window').width - 36),
+};
 
 
 

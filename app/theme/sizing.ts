@@ -5,6 +5,6 @@ export const IconSize = {
   Button: normalize(20),
   ListItem: normalize(16),
   Input: normalize(18),
-  BackButton: normalize(14)
+  BackButton: normalize(30)
 }
 

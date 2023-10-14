@@ -28,7 +28,7 @@ export const TextInput = (props: TextInputProps) => {
       underlineColorAndroid="transparent"
       clearButtonMode={"while-editing"}
       placeholderTextColor={placeholderTextColor || palette.placeholder}
-      placeholder={t(placeholder)}
+      placeholder={t(placeholder || '')}
       onChangeText={onChange}
       {...other}
     />)

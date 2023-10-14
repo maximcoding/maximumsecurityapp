@@ -1,55 +1,50 @@
 import * as React from "react";
 import {FC, useEffect, useState} from "react";
-import {useAppStore} from "../../store";
-import {ViewStyle} from "react-native";
-import {$screen} from "../../shared/styles";
-import {palette} from "../../theme/themes";
-import {Screen} from "../../components/Screen";
-import {Flags, AppIcon} from "../../assets";
-import {SearchItemList} from "../../components/SearchItemList";
-import {i18n, currentLocale} from "../../i18n";
-import {ScreenTitle} from "../../components/ScreenTitle";
+import {useAppStore} from "../store";
+import {I18nManager, ViewStyle} from "react-native";
+import {$screen} from "../shared/styles";
+import {palette} from "../theme/themes";
+import {Screen} from "../components/Screen";
+import {Flags, AppIcon} from "../assets";
+import {SearchItemList} from "../components/SearchItemList";
+import {i18n, currentLocale} from "../i18n";
+import {ScreenTitle} from "../components/ScreenTitle";
 import {useTranslation} from "react-i18next";
 
 
-interface SettingsScreenProps {
+interface Languages {
 }
 
-export const LanguageScreen: FC<SettingsScreenProps> = () => {
+export const Languages: FC<Languages> = () => {
 
   const {uid, logout, setLanguage} = useAppStore();
   const {t} = useTranslation();
   const [selectedIndex, setSelectedIndex] = useState<number>();
 
-
   let languages = [{
     title: 'english',
     key: 'en',
-    image: <Flags.Usa width={30} height={30}/>,
+    icon: <Flags.Usa width={30} height={30}/>,
   }, {
     title: 'hebrew',
     key: 'he',
-    image: <Flags.Israel width={30} height={30}/>
+    icon: <Flags.Israel width={30} height={30}/>
   }];
 
   const findSelected = async (value: string) => {
     const index = languages.findIndex(item => value.includes(item.key));
-    if (index > -1) {
-      setSelectedIndex(index);
-      i18n.changeLanguage(value);
-    }
+    setSelectedIndex(index);
+    setLanguage(value);
+    i18n.changeLanguage(value).then(() => {
+      if (value === 'he') {
+        I18nManager.forceRTL(true);
+      } else {
+        I18nManager.forceRTL(false);
+      }
+    });
   }
 
   const handleOnSelectChange = async (item: any) => findSelected(item.key);
-
-  useEffect(() => {
-    const subscription: any = i18n.on('languageChanged', (language) => {
-      setLanguage(language);
-    });
-    return () => {
-      subscription?.unsubscribe();
-    };
-  }, []);
 
   useEffect(() => {
     findSelected(currentLocale);

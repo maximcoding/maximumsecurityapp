@@ -9,7 +9,7 @@ import {useAppStore} from "../../store";
 import {navigate} from "../../navigators";
 import {useDeviceEmitter} from "../../hooks/useDeviceEmitter";
 import {useTranslation} from "react-i18next";
-import {HeaderRightButton} from "../../components/HeaderRightButton";
+import {ScreenRightButton} from "../../components/ScreenRightButton";
 import {useApiService} from "../../services/api.service";
 import {UserProfile} from "../../types/userProfile";
 
@@ -57,7 +57,7 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen({nav
     navigation.setOptions({
       headerShown: !!devices,
       title: '',
-      headerRight: () => <HeaderRightButton onPress={handleAddDeviceUnit} title={t('register')} iconName={'plus'}/>
+      headerRight: () => <ScreenRightButton onPress={handleAddDeviceUnit} title={t('register')} iconName={'plus'}/>
     });
   }, [navigation, isEmptyState]);
 

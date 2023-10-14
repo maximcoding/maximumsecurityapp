@@ -8,16 +8,15 @@ export const $grayedOut: ViewStyle = {
   opacity: 0.4,
 }
 
-export const $headerTitleStyle: TextStyle = {
+export const $screenTitle: TextStyle = {
   fontSize: typography.fontSize.xlarge,
   textAlign: 'center',
-  alignSelf: 'center',
   // paddingLeft: Dimensions.get('window').width / 10,
   fontWeight: '500',
-  color: palette.text
+  color: palette.white
 }
 
-export const $headerBackTitleStyle: TextStyle = {
+export const $screenBackButtonStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   textAlign: 'center',
   fontWeight: '500',
@@ -46,7 +45,6 @@ export const $sectionStyle: TextStyle = {
 
 export const $textStyle: TextStyle = {
   fontSize: typography.fontSize.small,
-  fontWeight: '500',
   color: palette.text
 }
 
@@ -155,4 +153,16 @@ export const $accordionListItemIcon: ViewStyle = {
 
 export const $pinLock: ViewStyle = {
   flexDirection: 'row'
+}
+
+export const $background: ViewStyle = {backgroundColor: palette.background}
+export const $shadow: ViewStyle = {
+  shadowColor: '#000',
+  shadowOffset: {
+    width: 0,
+    height: -1,
+  },
+  shadowOpacity: 0.20,
+  shadowRadius: 1.41,
+  elevation: 5,
 }

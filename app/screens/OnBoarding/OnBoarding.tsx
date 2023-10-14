@@ -1,12 +1,15 @@
-import {LanguageScreen} from "../Settings/Language";
 import PagesView from "../../components/PagesView";
 import * as React from "react";
+import {useEffect} from "react";
 
 export const OnBoarding = ({onDone}: any) => {
 
-  const handleOnBoardingDone = () => onDone();
 
-  const screens = [<LanguageScreen/>];
+  const screens = [];
+
+  useEffect(() => {
+    onDone();
+  })
 
   return (<>
     <PagesView screens={screens}/>

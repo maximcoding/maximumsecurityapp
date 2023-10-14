@@ -1,5 +1,5 @@
-export * from "./Auth/LoginScreen"
-export * from "./Auth/SignupScreen"
+export * from "./Auth/Login"
+export * from "./Auth/Signup"
 export * from "./Devices/ControlMenu/AccessSettings/PinCodeScreen"
 export * from "./Devices/ControlMenu/ControlMenu"
 export * from "./Settings/SettingsScreen"

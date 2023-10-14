@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {AppStack} from './app/navigators';
-import './app/i18n';
 import {withTranslation} from 'react-i18next';
 import {SafeAreaView, ViewStyle} from "react-native";
 import "react-native-devsettings/withAsyncStorage";
@@ -12,13 +11,14 @@ import {useAppStore} from "./app/store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {isIOS} from "./app/utils";
 import {OnBoarding} from "./app/screens/OnBoarding/OnBoarding";
+import './app/i18n';
 
 // AsyncStorage.clear();
 
 function App() {
   const [loading, setLoading] = useState(true);
   const [isFirstTimeLoad, setIsFirstTimeLoad] = useState(false);
-  const {fcmTokens, setFcmTokens, language, setLanguage} = useAppStore();
+  const {fcmTokens, setFcmTokens} = useAppStore();
 
   const getMessagingPermissions = async () => {
     if (isIOS) {
@@ -40,12 +40,6 @@ function App() {
     setIsFirstTimeLoad(false);
     AsyncStorage.setItem('isFirstTimeOpen', 'no');
   };
-
-  useEffect(() => {
-    if (!language) {
-      // setLanguage();
-    }
-  }, []);
 
   useEffect(() => {
     if (!fcmTokens) {

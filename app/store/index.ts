@@ -61,6 +61,9 @@ export const useAppStore = create<IStore>()(
         name: 'app-storage',
         storage: createJSONStorage(() => AsyncStorage),
         onRehydrateStorage: () => (state) => {
+          if (state?.language) {
+            i18n.changeLanguage(state?.language);
+          }
           if (state?.devices) {
             listenDevices(Object.keys(state?.devices), (data, deviceId) => {
               console.log(`device ${deviceId} alert: `, data);

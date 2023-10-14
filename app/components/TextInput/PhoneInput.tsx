@@ -1,7 +1,10 @@
 import {TextInput} from "./TextInput";
 import React from "react";
-import {$textError} from "../../shared/styles";
+import {$inputLabel, $textError} from "../../shared/styles";
 import {$textInput} from "./styles";
+import {View} from "react-native";
+import {InputError} from "../InputError";
+import {palette} from "../../theme/themes";
 
 export interface PhoneProps {
   error: string;
@@ -10,22 +13,23 @@ export interface PhoneProps {
 }
 
 export const PhoneInput = ({error, value, setValue}: PhoneProps) => {
-  return (<>
-    {/*<View style={$inputLabel}>*/}
-    {/*  <InputLabel text={'phone'} color={error ? palette.danger : ''}/>*/}
-    {/*  <InputError text={error}/>*/}
-    {/*</View>*/}
+  return (<View>
+    <View style={$inputLabel}>
+      {/*<InputLabel text={'phone'} color={error ? palette.danger : ''}/>*/}
+      <InputError text={error}/>
+    </View>
     <TextInput
       maxLength={12}
       inputMode={'tel'}
       autoCorrect={false}
       style={error ? $textError : $textInput}
-      placeholder={'+9725554422'}
+      placeholder={'phoneNumber'}
+      placeholderTextColor={palette.text}
       value={value}
       keyboardType="phone-pad"
       onChangeText={setValue}
     />
-  </>)
+  </View>)
 }
 
 

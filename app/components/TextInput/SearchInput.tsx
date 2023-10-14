@@ -16,38 +16,38 @@ export const SearchInput = (props: SearchInputProps) => {
 
   const {placeholder, onChange} = props;
 
-  return (<View style={$button}>
+  return (<View style={$searchContainer}>
     <Icon name="search"
           color={palette.black}
           type={IconType.Feather}
-          style={$icon}
+          style={$searchIcon}
           size={IconSize.RoundButton}/>
     <TextInput
       onChange={(item: any) => onChange(item)}
-      style={$input}
+      style={$searchInput}
       placeholderTextColor={palette.placeholder}
       placeholder={placeholder}/>
   </View>)
 }
 
-const $button: ViewStyle = {
+const $searchContainer: ViewStyle = {
   ...$buttonStyle,
   flexDirection: 'row',
   alignItems: 'center',
-  backgroundColor: palette.input,
+  backgroundColor: palette.searchInput,
 }
 
-const $icon: TextStyle = {
+const $searchIcon: TextStyle = {
   paddingHorizontal: spacing.xs,
   fontSize: IconSize.RoundButton
 }
 
-const $input: TextStyle = {
+const $searchInput: TextStyle = {
   ...$buttonTextStyle,
   padding: 0,
   margin: 0,
   height: 40,
   flex: 1,
-  backgroundColor: palette.input,
+  backgroundColor: palette.searchInput,
   borderBottomWidth: 0
 }

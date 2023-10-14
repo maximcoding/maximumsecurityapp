@@ -31,7 +31,7 @@ export const ItemList = (props: ItemListProps) => {
           key={index}
           onPress={() => handleOnPress(index)}>
           <ListItem key={index} bottomDivider containerStyle={$listItem}>
-            {item.image}
+            {item.icon}
             <ListItem.Content>
               <ListItem.Title><ListItemTitle title={t(item.title)}/></ListItem.Title>
             </ListItem.Content>

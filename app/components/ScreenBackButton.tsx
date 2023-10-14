@@ -1,21 +1,21 @@
 import {Text, TextStyle, TouchableOpacity} from "react-native";
-import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {spacing, typography} from "../theme";
 import {palette} from "../theme/themes";
 import {IconSize} from "../theme/sizing";
 import React from "react";
 import {useNavigation} from "@react-navigation/native";
-import {$headerBackTitleStyle} from "../shared/styles";
+import {$screenBackButtonStyle} from "../shared/styles";
 import {useTranslation} from "react-i18next";
 import usePreviousScreenName from "../hooks/usePreviousScreenName";
+import Icon, {IconType} from "react-native-dynamic-vector-icons";
 
 
-export interface HeaderBackButtonProps {
+export interface ScreenBackButtonProps {
   title?: string;
   onPress?: () => any;
 }
 
-const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButtonProps) => {
+const ScreenBackButton = ({onPress, title, ...props}: ScreenBackButtonProps) => {
 
   const previousScreenName = usePreviousScreenName();
   const {t} = useTranslation()
@@ -28,11 +28,15 @@ const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButtonProps) => 
       navigation.goBack();
     }
   }
-  const renderIcon = () => (<SimpleLineIcon style={{
-    padding: spacing.xs,
-  }} name={'arrow-left'} color={palette.icon} size={IconSize.BackButton}/>)
+  const renderIcon = () => (
+    <Icon name="chevron-left"
+          color={palette.white}
+          type={IconType.Feather}
+          style={{padding: spacing.xs}}
+          size={IconSize.BackButton}/>
+  )
 
-  const renderTitle = () => (<Text style={$headerBackTitleStyle}>{t(title || previousScreenName)}</Text>);
+  const renderTitle = () => (<Text style={$screenBackButtonStyle}>{t(title || previousScreenName)}</Text>);
 
   return (<TouchableOpacity
     {...props}
@@ -43,7 +47,7 @@ const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButtonProps) => 
   </TouchableOpacity>);
 }
 
-export default HeaderBackButton
+export default ScreenBackButton
 
 
 export const $backButtonStyle: TextStyle = {

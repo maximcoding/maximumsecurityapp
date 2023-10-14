@@ -1,4 +1,4 @@
-import {View, ViewStyle} from "react-native";
+import {TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
 import {Loader} from "./Loader";
 import {useAppStore} from "../store";
@@ -6,9 +6,10 @@ import {useAppStore} from "../store";
 export interface ScreenContainerProps {
   style?: ViewStyle;
   children: any;
+  title?: string;
 }
 
-export const Screen: React.FC<ScreenContainerProps> = ({style, children}) => {
+export const Screen: React.FC<ScreenContainerProps> = ({style, children, title}) => {
 
   const {isLoading} = useAppStore();
 
@@ -17,4 +18,6 @@ export const Screen: React.FC<ScreenContainerProps> = ({style, children}) => {
 
 const style$: ViewStyle = {
   flex: 1,
+  width: '100%',
+  flexDirection: 'column',
 };
