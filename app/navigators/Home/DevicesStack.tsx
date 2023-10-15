@@ -8,7 +8,7 @@ import {SelectRoleScreen} from "../../screens/Devices/ControlMenu/AccessSettings
 import {ModalScreenOptions, StackScreenOptions, StackScreenWithBackOptions} from "../options/StackScreenOptions";
 import {useTranslation} from "react-i18next";
 import {navigate} from "../navigationUtilities";
-import ScreenBackButton from "../../components/ScreenBackButton";
+import HeaderBackButton from "../../components/HeaderBackButton";
 
 export type DevicesNavigatorParamList = {
   [SCREENS.Devices]: undefined
@@ -32,7 +32,7 @@ export const DevicesStack = ({navigation}: any) => {
   };
 
   const headerBackImage = (props: any) => (
-    <ScreenBackButton {...props} onPress={handleBackButtonPress} title={NAVIGATIONS.DevicesStack}/>);
+    <HeaderBackButton {...props} onPress={handleBackButtonPress} title={NAVIGATIONS.DevicesStack}/>);
 
 
   return (

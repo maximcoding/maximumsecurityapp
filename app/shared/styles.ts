@@ -11,12 +11,11 @@ export const $grayedOut: ViewStyle = {
 export const $screenTitle: TextStyle = {
   fontSize: typography.fontSize.xlarge,
   textAlign: 'center',
-  // paddingLeft: Dimensions.get('window').width / 10,
   fontWeight: '500',
   color: palette.white
 }
 
-export const $screenBackButtonStyle: TextStyle = {
+export const $headerBackButtonStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   textAlign: 'center',
   fontWeight: '500',
@@ -111,17 +110,6 @@ export const $inputLabel: ViewStyle = {
   padding: spacing.xs,
 };
 
-export const $screen: ViewStyle = {
-  flex: 1,
-  paddingHorizontal: spacing.md
-}
-
-export const $screenCenter: ViewStyle = {
-  ...$screen,
-  flexDirection: "column",
-  justifyContent: 'center',
-}
-
 export const $textError: TextStyle = {
   ...$listItemTitle,
   textAlign: 'center',
@@ -160,9 +148,21 @@ export const $shadow: ViewStyle = {
   shadowColor: '#000',
   shadowOffset: {
     width: 0,
-    height: -1,
+    height: -15,
   },
-  shadowOpacity: 0.20,
-  shadowRadius: 1.41,
-  elevation: 5,
+  shadowOpacity: 0.2,
+  shadowRadius: 1.43,
+  elevation: 1,
+}
+
+export const $screen: ViewStyle = {
+  flex: 1,
+  paddingHorizontal: spacing.md,
+  ...$background
+}
+
+export const $screenCenter: ViewStyle = {
+  ...$screen,
+  flexDirection: "column",
+  justifyContent: 'center',
 }

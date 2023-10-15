@@ -5,7 +5,7 @@ import {
   View,
   Animated,
   ViewStyle,
-  TextStyle, Keyboard, TouchableWithoutFeedback
+  TextStyle
 } from 'react-native';
 import {TabView, SceneMap} from 'react-native-tab-view';
 import {palette} from "../../theme/themes";
@@ -14,6 +14,8 @@ import {$background, $borderRadius, $screen, $screenCenter, $textStyle} from "..
 import {spacing} from "../../theme";
 import {Grid, Row} from "react-native-easy-grid";
 import {Header} from "../../components/Header";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {KeyboardView} from "../../components/KeyboardView";
 
 export type AuthStackParamList = {
   [SCREENS.Login]: undefined,
@@ -22,6 +24,7 @@ export type AuthStackParamList = {
 
 const FirstRoute = () => <Login/>;
 const SecondRoute = () => <Signup/>;
+const isFirstTimeOpen = AsyncStorage.getItem('isFirstTimeOpen');
 
 export default class Auth extends React.Component<any, any> {
 
@@ -33,32 +36,18 @@ export default class Auth extends React.Component<any, any> {
     ],
   };
 
-  _handleIndexChange = (index: number) => {
-    this.setState({index});
-  };
-
-  isSelected = (i) => {
-    return i === this.state.index;
-  }
+  _isSelected = (i) => i === this.state.index;
+  _handleIndexChange = (index: number) => this.setState({index});
 
   _renderTabBar = (props: any) => {
     const {t} = useTranslation();
-    // const inputRange = props.navigationState.routes.map((x, i) => i);
     return (<View style={$tabBar}>
       {props.navigationState.routes.map((route, i) => {
-        // const opacity = props.position.interpolate({
-        //   inputRange,
-        //   outputRange: inputRange.map((inputIndex: number) =>
-        //     inputIndex === i ? 1 : 0.5
-        //   ),
-        // });
         return (<TouchableOpacity
             key={i}
-            style={this.isSelected(i) ? $activeButtonTab : $buttonTab}
+            style={this._isSelected(i) ? $activeButtonTab : $buttonTab}
             onPress={() => this.setState({index: i})}>
-            <Animated.Text
-              style={this.isSelected(i) ? $activeText : $text}>
-              {t(route.title)}</Animated.Text>
+            <Animated.Text style={this._isSelected(i) ? $activeText : $text}>{t(route.title)}</Animated.Text>
           </TouchableOpacity>
         );
       })}
@@ -70,27 +59,26 @@ export default class Auth extends React.Component<any, any> {
     second: SecondRoute,
   });
 
+
   render() {
     return (
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-        <Grid>
-          <Row size={15}>
-            <Header/>
-          </Row>
-          <Row size={85}>
-            <TabView
-              style={$background}
-              pagerStyle={$background}
-              sceneContainerStyle={$background}
-              tabBarPosition={'top'}
-              navigationState={this.state}
-              renderScene={this._renderScene}
-              onIndexChange={this._handleIndexChange}
-              renderTabBar={this._renderTabBar}
-            />
-          </Row>
-        </Grid>
-      </TouchableWithoutFeedback>)
+      <Grid>
+        <Row size={15} style={$background}>
+          <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
+        </Row>
+        <Row size={85}>
+          <TabView
+            style={$background}
+            pagerStyle={$background}
+            sceneContainerStyle={$background}
+            tabBarPosition={'top'}
+            navigationState={this.state}
+            renderScene={this._renderScene}
+            onIndexChange={this._handleIndexChange}
+            renderTabBar={this._renderTabBar}
+          />
+        </Row>
+      </Grid>)
   }
 }
 

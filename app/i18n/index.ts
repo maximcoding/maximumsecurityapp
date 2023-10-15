@@ -7,10 +7,15 @@ import {isIOS} from "../utils";
 
 import translationEN from "./en.json";
 import translationHE from "./he.json";
+import translationSP from "./sp.json";
+
 
 export const resources = {
   en: {
     translation: translationEN
+  },
+  sp: {
+    translation: translationSP
   },
   he: {
     translation: translationHE
@@ -21,7 +26,6 @@ const iosDeviceSettings = NativeModules?.SettingsManager?.settings;
 const currentLocale = isIOS ? iosDeviceSettings?.AppleLocale : NativeModules?.I18nManager?.localeIdentifier;
 if (currentLocale) {
   I18nManager.allowRTL(true);
-  console.log('currentLocale', currentLocale);
 }
 
 const fallbackLng = 'en';

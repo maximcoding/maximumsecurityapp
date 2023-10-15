@@ -4,12 +4,17 @@ import {PageIndicator} from 'react-native-page-indicator';
 import {palette} from "../theme/themes";
 import {spacing} from "../theme";
 import {$buttonStyle, Button} from "./Button/Button";
+import {Grid, Row} from "react-native-easy-grid";
+import {$screen, $screenCenter} from "../shared/styles";
+import {Screen} from "./Screen";
+import HeaderBackButton from "./HeaderBackButton";
+import {SliderBack} from "../screens/OnBoarding/SliderBack";
 
 export interface PagesViewProps {
-  screens: any
+  pages: any
 }
 
-const PagesView = ({screens = []}: PagesViewProps) => {
+const PagesView = ({pages = []}: PagesViewProps) => {
 
   const {width, height} = useWindowDimensions();
   const scrollX = useRef(new Animated.Value(0)).current;
@@ -18,34 +23,37 @@ const PagesView = ({screens = []}: PagesViewProps) => {
   const handleContinue = () => {
   }
 
-  if (!screens || !screens.length) return null;
+  if (!pages || !pages.length) return null;
 
   return (
-    <View style={styles.root}>
-      <Animated.ScrollView
-        horizontal={true}
-        pagingEnabled={true}
-        showsHorizontalScrollIndicator={false}
-        onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollX}}}], {useNativeDriver: true})}>
-        {screens.map((screen: ReactNode, index: number) => (
-          <View key={index} style={[styles.page, {width, height}]}>{screen}</View>
-        ))}
-      </Animated.ScrollView>
-
-      <Button
-        style={$buttonStyle}
-        onPress={handleContinue}
-        title={'continue'}/>
-
-      <PageIndicator
-        variant={'beads'}
-        color={palette.white}
-        activeColor={palette.active}
-        style={styles.pageIndicator}
-        count={screens.length}
-        current={animatedCurrent}
-      />
-    </View>
+    <Screen>
+      <Grid style={styles.root}>
+        <SliderBack/>
+        <Row size={8}>
+          <Animated.ScrollView
+            horizontal={true}
+            pagingEnabled={true}
+            showsHorizontalScrollIndicator={false}
+            onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollX}}}], {useNativeDriver: true})}>
+            {pages.map((page: ReactNode, index: number) => (
+              <View key={index}>{page}</View>
+            ))}
+          </Animated.ScrollView>
+        </Row>
+        <Row size={1} style={$screen}><Button onPress={() => {
+          }} title={'continue'}/>
+        </Row>
+        <Row size={1} style={{flexDirection: 'column', maxHeight: 50}}>
+          <PageIndicator
+            variant={'beads'}
+            color={palette.white}
+            activeColor={palette.active}
+            count={pages.length}
+            current={animatedCurrent}
+          />
+        </Row>
+      </Grid>
+    </Screen>
   );
 };
 
@@ -53,15 +61,6 @@ const PagesView = ({screens = []}: PagesViewProps) => {
 const styles = StyleSheet.create({
   root: {
     backgroundColor: palette.background,
-  },
-  page: {
-    paddingTop: spacing.xxl
-  },
-  pageIndicator: {
-    left: 20,
-    right: 20,
-    bottom: 50,
-    position: 'absolute',
   },
 });
 

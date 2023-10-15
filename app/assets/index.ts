@@ -15,6 +15,13 @@ import EyeClose from './images/eye-close.svg';
 import Brand from './images/brand.svg';
 import Google from './images/google.svg';
 import Facebook from './images/facebook.svg';
+import Quick from './images/quick.svg';
+import QuickRight from './images/quick-right.svg';
+import Convenient from './images/convenient.svg';
+import ConvenientLeft from './images/convenient-left.svg';
+import RealTime from './images/real-time.svg';
+import RealTimeTop from './images/real-time-top.svg';
+
 
 export const AppIcon = {
   Selected,
@@ -30,7 +37,13 @@ export const AppIcon = {
   Eye,
   EyeClose,
   Google,
-  Facebook
+  Facebook,
+  Quick,
+  QuickRight,
+  Convenient,
+  ConvenientLeft,
+  RealTime,
+  RealTimeTop
 }
 
 export const Flags = {

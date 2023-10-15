@@ -167,7 +167,7 @@ const $button: ViewStyle = {
   alignItems: 'center',
   margin: spacing.xs,
   borderRadius: $borderRadius,
-  backgroundColor: palette.button,
+  backgroundColor: palette.white,
   borderWidth: 2,
   borderColor: palette.borderColor,
   alignSelf: "flex-start"

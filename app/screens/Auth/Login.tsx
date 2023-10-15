@@ -7,9 +7,9 @@ import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useAppStore} from "../../store";
 import {$screen, $shadow, $textStyle} from "../../shared/styles";
-import { Row, Grid} from "react-native-easy-grid";
+import {Row, Grid} from "react-native-easy-grid";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
-import {fontSize, spacing} from "../../theme";
+import {spacing} from "../../theme";
 import {AppIcon} from "../../assets";
 import {palette} from "../../theme/themes";
 import {$textInput} from "../../components/TextInput/styles";
@@ -61,7 +61,8 @@ export const Login: FC<LoginScreenProps> = () => {
       <EmailInput error={emailError} value={email} setValue={setEmail}/>
       <PasswordInput title={'password'} placeholder={'password'} value={password} setValue={setPassword}
                      error={passwordError}/>
-      <View style={{flexDirection: 'row', justifyContent: "flex-end", paddingTop: spacing.md, paddingRight: spacing.xxs}}>
+      <View
+        style={{flexDirection: 'row', justifyContent: "flex-end", paddingTop: spacing.md, paddingRight: spacing.xxs}}>
         <TouchableOpacity onPress={handleForgotPassword}>
           <Text style={$textInput}>{t('forgotPassword')}</Text>
         </TouchableOpacity>
@@ -88,7 +89,7 @@ export const Login: FC<LoginScreenProps> = () => {
       </TouchableOpacity>
     </Row>
     <Row size={1} style={{justifyContent: "center"}}>
-      <Button style={$buttonStyle} title={'signUp'} onPress={handleSubmit(onLogin)}/>
+      <Button style={[$buttonStyle]} title={'signUp'} onPress={handleSubmit(onLogin)}/>
     </Row>
   </Grid>);
 };

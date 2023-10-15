@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
-    "noImplicitAny": false
+    "noImplicitAny": false,
+    "strict": false,
+    "strictNullChecks": false,
   },
   "extends": "@tsconfig/react-native/tsconfig.json",
   "types": [

@@ -31,6 +31,7 @@ export type AppState = State & Actions;
 
 
 export interface IStore extends AppState, AuthState, DeviceState, ThemeState, SettingsState {
+
 }
 
 export const useAppStore = create<IStore>()(
@@ -61,15 +62,12 @@ export const useAppStore = create<IStore>()(
         name: 'app-storage',
         storage: createJSONStorage(() => AsyncStorage),
         onRehydrateStorage: () => (state) => {
-          if (state?.language) {
-            i18n.changeLanguage(state?.language);
-          }
+          console.log('state', state.language)
           if (state?.devices) {
             listenDevices(Object.keys(state?.devices), (data, deviceId) => {
               console.log(`device ${deviceId} alert: `, data);
             });
           }
-          // console.log('app-storage:', state);
         }
       }
     ))

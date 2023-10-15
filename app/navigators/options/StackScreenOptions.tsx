@@ -1,7 +1,7 @@
-import {$screenBackButtonStyle, $screenTitle} from "../../shared/styles";
+import {$headerBackButtonStyle, $screenTitle} from "../../shared/styles";
 import {palette} from "../../theme/themes";
 import React from "react";
-import ScreenBackButton from "../../components/ScreenBackButton";
+import HeaderBackButton from "../../components/HeaderBackButton";
 
 const StackScreenOptions: any = ({route}: any) => {
   return {
@@ -23,7 +23,7 @@ const StackScreenWithBackOptions: any = (props: any) => {
       display: 'none',
       //   ...$headerBackTitleStyle,
     },
-    headerBackImage: () => ScreenBackButton(props),
+    headerBackImage: () => HeaderBackButton(props),
   }
 }
 

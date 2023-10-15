@@ -7,12 +7,12 @@ export type SearchButton = {
   data: any[];
   placeholder: string;
   onSelect: (item: any) => any;
-  selectedIndex?: number;
+  selected?: any;
 }
 
 export const SearchItemList = (props: SearchButton) => {
 
-  const {data, placeholder, onSelect, selectedIndex} = props;
+  const {data, placeholder, onSelect, selected} = props;
 
   const [filteredItems, setFilteredItems] = useState(data);
 
@@ -34,9 +34,7 @@ export const SearchItemList = (props: SearchButton) => {
     <ListItem.Accordion
       style={{display: 'none'}}
       isExpanded={expanded}>
-      <ItemList selectedIndex={selectedIndex}
-                onSelect={onSelect}
-                items={filteredItems}/>
+      <ItemList selected={selected} onSelect={onSelect} items={filteredItems}/>
     </ListItem.Accordion>
   </>)
 }

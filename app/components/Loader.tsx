@@ -2,6 +2,7 @@ import {ActivityIndicator, Text, TextStyle, View, ViewStyle} from "react-native"
 import {palette} from "../theme/themes";
 import {useTranslation} from "react-i18next";
 import {spacing} from "../theme";
+import {normalize} from "@rneui/themed";
 
 interface LoaderProps {
   text?: string;
@@ -12,7 +13,10 @@ interface LoaderProps {
 export const Loader = ({text, textStyle, style, ...other}: LoaderProps) => {
   const {t} = useTranslation()
   return (<View style={$center}>
-    <ActivityIndicator/>
+    <ActivityIndicator
+      size={40}
+      color={palette.active
+      }/>
     <Text style={$text}>{t(text || 'loading')}</Text>
   </View>)
 }
@@ -26,7 +30,7 @@ const $center: ViewStyle = {
 
 const $text: TextStyle = {
   padding: spacing.md,
-  color: palette.text,
-  fontSize: 16,
+  color: palette.white,
+  fontSize: normalize(16),
   textAlign: 'center'
 }

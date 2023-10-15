@@ -14,15 +14,17 @@ export type ListItem = {
 export type ItemListProps = {
   items: ListItem[];
   onSelect: (item: any) => any;
-  selectedIndex?: number;
+  selected?: any;
 }
 
 export const ItemList = (props: ItemListProps) => {
 
   const {t} = useTranslation();
-  const {items, onSelect, selectedIndex} = props;
+  const {items, onSelect, selected} = props;
 
-  const handleOnPress = (index: number) => onSelect(items[index]);
+  const handleOnPress = (index: number) => {
+    onSelect(items[index]);
+  }
 
   return (<ScrollView contentContainerStyle={{ flexGrow: 1 }}>
     {items.map((item: ListItem, index: number) => {
@@ -31,11 +33,11 @@ export const ItemList = (props: ItemListProps) => {
           key={index}
           onPress={() => handleOnPress(index)}>
           <ListItem key={index} bottomDivider containerStyle={$listItem}>
-            {item.icon}
+            {item.image}
             <ListItem.Content>
               <ListItem.Title><ListItemTitle title={t(item.title)}/></ListItem.Title>
             </ListItem.Content>
-            {index === selectedIndex && <AppIcon.Selected width={18} height={18}/>}
+            {item?.title === selected?.title && <AppIcon.Selected width={18} height={18}/>}
           </ListItem>
         </TouchableOpacity>)
     })}

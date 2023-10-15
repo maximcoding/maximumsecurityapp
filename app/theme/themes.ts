@@ -3,7 +3,6 @@ export const palette = {
   secondary: "#fc6a32",
   warning: "#fce132",
   background: "#2D2D2D",
-  button: '#ffffff',
   white: "#fff",
   input: '#D1D1D6',
   searchInput: '#D1D1D9',

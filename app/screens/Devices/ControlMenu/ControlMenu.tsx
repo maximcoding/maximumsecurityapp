@@ -29,7 +29,7 @@ import {
   ControlMenuTabsParamList,
   ControlMenuTabsProps
 } from "../../../navigators/Home/ControlMenu/ControlMenuTabs";
-import ScreenBackButton from "../../../components/ScreenBackButton";
+import HeaderBackButton from "../../../components/HeaderBackButton";
 import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {AccessSettings} from "./AccessSettings/AccessSettings";
 import {ArmSettings} from "./ArmSettings/ArmSettings";
@@ -83,7 +83,7 @@ export const ControlMenuOptions = (props: any) => {
     navigation.goBack(null);
     navigate(NAVIGATIONS.DevicesStack);
   };
-  const BackButton = () => <ScreenBackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
+  const BackButton = () => <HeaderBackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
   const params = route.params;
   return {
     ...ControlMenuTabOptions,

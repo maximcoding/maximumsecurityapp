@@ -1,25 +1,29 @@
 import * as React from "react";
-import {FC, useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import {useAppStore} from "../store";
 import {I18nManager, ViewStyle} from "react-native";
 import {$screen} from "../shared/styles";
 import {palette} from "../theme/themes";
-import {Screen} from "../components/Screen";
 import {Flags, AppIcon} from "../assets";
 import {SearchItemList} from "../components/SearchItemList";
 import {i18n, currentLocale} from "../i18n";
-import {ScreenTitle} from "../components/ScreenTitle";
+import {HeaderTitle} from "../components/HeaderTitle";
 import {useTranslation} from "react-i18next";
-
+import {Grid, Row} from "react-native-easy-grid";
+import {spacing} from "../theme";
+import {KeyboardView} from "../components/KeyboardView";
+import RNRestart from 'react-native-restart';
+import {Screen} from "../components/Screen";
 
 interface Languages {
 }
 
-export const Languages: FC<Languages> = () => {
 
-  const {uid, logout, setLanguage} = useAppStore();
+export const Languages = ({}: Languages) => {
+
+  const {uid, logout, setLanguage, language, setIsLoading} = useAppStore();
   const {t} = useTranslation();
-  const [selectedIndex, setSelectedIndex] = useState<number>();
+  const [selected, setSelected] = useState<any>();
 
   let languages = [{
     title: 'english',
@@ -29,38 +33,56 @@ export const Languages: FC<Languages> = () => {
     title: 'hebrew',
     key: 'he',
     icon: <Flags.Israel width={30} height={30}/>
+  }, {
+    title: 'spanish',
+    key: 'sp',
+    icon: <Flags.Spain width={30} height={30}/>
   }];
 
-  const findSelected = async (value: string) => {
-    const index = languages.findIndex(item => value.includes(item.key));
-    setSelectedIndex(index);
-    setLanguage(value);
-    i18n.changeLanguage(value).then(() => {
-      if (value === 'he') {
-        I18nManager.forceRTL(true);
-      } else {
-        I18nManager.forceRTL(false);
-      }
-    });
+  const findSelected = (value: string) => languages.find(item => value.includes(item.key));
+
+  const handleOnSelectChange = async (selected: any) => {
+    const {key} = selected;
+    setLanguage(key);
+    const isRtl = key === 'he';
+    const isPrevRtl = I18nManager.isRTL;
+    if (isRtl) {
+      I18nManager.forceRTL(isRtl);
+      setIsLoading(true);
+      RNRestart.restart();
+    } else if (isPrevRtl) {
+      I18nManager.forceRTL(isRtl);
+      setIsLoading(true);
+      RNRestart.restart();
+    }
+    setIsLoading(false);
+    setSelected(selected);
+    await i18n.changeLanguage(key);
   }
 
-  const handleOnSelectChange = async (item: any) => findSelected(item.key);
-
   useEffect(() => {
-    findSelected(currentLocale);
+    setSelected(findSelected(language || currentLocale));
   }, []);
 
-  return (<Screen style={$screen}>
-
-    <AppIcon.Brand style={$imageStyle}/>
-
-    <ScreenTitle title={'language'}/>
-
-    <SearchItemList onSelect={handleOnSelectChange}
-                    selectedIndex={selectedIndex}
-                    data={languages}
-                    placeholder={'findYourLanguage'}/>
-  </Screen>)
+  return (
+    <Screen style={$screen}>
+      <Grid>
+        <Row size={1} style={{flexDirection: 'column', paddingTop: spacing.lg}}>
+          <AppIcon.Brand style={$imageStyle}/>
+        </Row>
+        <Row size={1} style={{flexDirection: 'column'}}>
+          <HeaderTitle title={'language'}/>
+        </Row>
+        <Row size={10} style={{flexDirection: 'column'}}>
+          <KeyboardView>
+            <SearchItemList onSelect={handleOnSelectChange}
+                            selected={selected}
+                            data={languages}
+                            placeholder={'findYourLanguage'}/>
+          </KeyboardView>
+        </Row>
+      </Grid>
+    </Screen>)
 }
 
 

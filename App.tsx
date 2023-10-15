@@ -10,10 +10,10 @@ import {
 import {useAppStore} from "./app/store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {isIOS} from "./app/utils";
-import {OnBoarding} from "./app/screens/OnBoarding/OnBoarding";
 import './app/i18n';
+import {OnBoarding} from "./app/screens/OnBoarding/OnBoarding";
 
-// AsyncStorage.clear();
+
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -57,7 +57,6 @@ function App() {
   if (isFirstTimeLoad) {
     return (<OnBoarding onDone={handleOnBoardingDone}/>);
   }
-
   if (!isFirstTimeLoad) {
     return (
       <SafeAreaView style={root$}>

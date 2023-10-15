@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 5,
   },
-  button: {
+  white: {
     borderRadius: $borderRadius,
     padding: spacing.md,
     elevation: 2,

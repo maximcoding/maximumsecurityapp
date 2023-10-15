@@ -4,18 +4,18 @@ import {palette} from "../theme/themes";
 import {IconSize} from "../theme/sizing";
 import React from "react";
 import {useNavigation} from "@react-navigation/native";
-import {$screenBackButtonStyle} from "../shared/styles";
+import {$headerBackButtonStyle} from "../shared/styles";
 import {useTranslation} from "react-i18next";
 import usePreviousScreenName from "../hooks/usePreviousScreenName";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 
 
-export interface ScreenBackButtonProps {
+export interface HeaderBackButton {
   title?: string;
   onPress?: () => any;
 }
 
-const ScreenBackButton = ({onPress, title, ...props}: ScreenBackButtonProps) => {
+const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButton) => {
 
   const previousScreenName = usePreviousScreenName();
   const {t} = useTranslation()
@@ -36,7 +36,7 @@ const ScreenBackButton = ({onPress, title, ...props}: ScreenBackButtonProps) => 
           size={IconSize.BackButton}/>
   )
 
-  const renderTitle = () => (<Text style={$screenBackButtonStyle}>{t(title || previousScreenName)}</Text>);
+  const renderTitle = () => (<Text style={$headerBackButtonStyle}>{t(title || previousScreenName)}</Text>);
 
   return (<TouchableOpacity
     {...props}
@@ -47,7 +47,7 @@ const ScreenBackButton = ({onPress, title, ...props}: ScreenBackButtonProps) => 
   </TouchableOpacity>);
 }
 
-export default ScreenBackButton
+export default HeaderBackButton
 
 
 export const $backButtonStyle: TextStyle = {

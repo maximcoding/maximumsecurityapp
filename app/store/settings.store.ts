@@ -2,7 +2,6 @@ import {StateCreator} from "zustand/esm";
 import {UserProfile} from "../types/userProfile";
 import {useApiService} from "../services/api.service";
 import {useAppStore} from "./index";
-import {currentLocale, i18n} from "../i18n";
 
 export type UserSettings = {
   enableMasterPinCode: boolean;
@@ -18,7 +17,7 @@ type Actions = {
   setSettings: (settings: UserSettings) => void;
   setFcmTokens: (token: string) => void;
   updateFcmTokens: () => void;
-  setLanguage: (value) => void;
+  setLanguage: (value: string) => void;
 }
 
 export type SettingsState = State & Actions;
@@ -79,9 +78,9 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
       return state;
     })
   },
-  setLanguage: async (language) => {
+  setLanguage: (language: string) => {
     set(state => {
-      state = {...state, language};
+      state.language = language;
       return state;
     });
   }

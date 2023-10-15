@@ -23,6 +23,7 @@ export enum SCREENS {
   Signup = "signupScreen",
   // home
   Settings = "settingsScreen",
+  Languages = 'languagesScreen',
   Devices = "devicesScreen",
   // register device
   AddDevice = 'addDeviceScreen',
