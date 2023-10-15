@@ -62,23 +62,26 @@ export default class Auth extends React.Component<any, any> {
 
   render() {
     return (
-      <Grid>
-        <Row size={15} style={$background}>
-          <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
-        </Row>
-        <Row size={85}>
-          <TabView
-            style={$background}
-            pagerStyle={$background}
-            sceneContainerStyle={$background}
-            tabBarPosition={'top'}
-            navigationState={this.state}
-            renderScene={this._renderScene}
-            onIndexChange={this._handleIndexChange}
-            renderTabBar={this._renderTabBar}
-          />
-        </Row>
-      </Grid>)
+      <KeyboardView>
+        <Grid>
+          <Row size={15} style={$background}>
+            <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
+          </Row>
+          <Row size={85}>
+            <TabView
+              style={$background}
+              pagerStyle={$background}
+              sceneContainerStyle={$background}
+              tabBarPosition={'top'}
+              navigationState={this.state}
+              renderScene={this._renderScene}
+              onIndexChange={this._handleIndexChange}
+              renderTabBar={this._renderTabBar}
+            />
+          </Row>
+        </Grid>
+      </KeyboardView>
+    )
   }
 }
 

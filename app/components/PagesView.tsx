@@ -28,7 +28,9 @@ const PagesView = ({pages = []}: PagesViewProps) => {
   return (
     <Screen>
       <Grid style={styles.root}>
-        <SliderBack/>
+        <Row size={1}>
+          <SliderBack/>
+        </Row>
         <Row size={8}>
           <Animated.ScrollView
             horizontal={true}

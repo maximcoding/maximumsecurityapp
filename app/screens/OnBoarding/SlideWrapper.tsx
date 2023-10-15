@@ -29,7 +29,8 @@ const styles = StyleSheet.create({
     width,
     height,
   },
-  header: {},
+  header: {
+  },
   content: {
     width,
     paddingTop: spacing.lg
@@ -38,6 +39,7 @@ const styles = StyleSheet.create({
 
 export const $slideDesc: TextStyle = {
   alignSelf: 'center',
+  textAlign: 'center',
   fontSize: normalize(16),
   color: palette.white,
 }

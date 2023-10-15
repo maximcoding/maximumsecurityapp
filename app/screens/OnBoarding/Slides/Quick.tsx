@@ -12,17 +12,12 @@ export const Quick = ({desc}: any) => {
       <View>
         <AppIcon.Quick style={$girl}/>
         <AppIcon.QuickRight style={$girlPic}/>
-        <Text style={$quickDesc}>{desc}</Text>
-        <Quick desc={t('makeInstant')}/>
+        <Text style={$desc}>{t('makeInstant')}</Text>
       </View>
     </SlideWrapper>
   )
 }
 
-const $quickDesc: TextStyle = {
-  ...$slideDesc,
-  top: -30
-}
 
 const $girl: ViewStyle = {
   zIndex: 1,
@@ -31,4 +26,9 @@ const $girl: ViewStyle = {
 const $girlPic: ViewStyle = {
   position: 'absolute',
   right: 0,
+}
+
+const $desc: TextStyle = {
+  ...$slideDesc,
+  top: -30
 }

@@ -6,7 +6,7 @@ export const KeyboardView = ({children}) => {
   const handleTap = () => console.log('handleTap');
 
   return (
-    <KeyboardAvoidingView{...(isIOS && {behavior: 'padding'})}>
+    <KeyboardAvoidingView behavior={isIOS ? 'padding' : 'height'} style={{flex: 1}}>
       <TouchableWithoutFeedback onPress={handleTap}>
         {children}
       </TouchableWithoutFeedback>

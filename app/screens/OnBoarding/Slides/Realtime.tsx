@@ -12,7 +12,7 @@ export const Realtime = () => {
     <View>
       <AppIcon.RealTimeTop style={$realTimeMsg}/>
       <AppIcon.RealTime style={$realTimeMan}/>
-      <Text style={$realTimeDesc}>{t('systemWideMonitoring')}</Text>
+      <Text style={$desc}>{t('systemWideMonitoring')}</Text>
     </View>
   </SlideWrapper>)
 }
@@ -28,7 +28,7 @@ const $realTimeMsg: ViewStyle = {
   alignSelf: 'center'
 }
 
-const $realTimeDesc: TextStyle = {
+const $desc: TextStyle = {
   ...$slideDesc,
   top: 5,
 }

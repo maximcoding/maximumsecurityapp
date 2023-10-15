@@ -12,7 +12,7 @@ export const Convenient = () => {
     <View>
       <AppIcon.ConvenientLeft style={$nearBoy}/>
       <AppIcon.Convenient style={$boy}/>
-      <Text style={$convenientDesc}>{t('clearAndConvenient')}</Text>
+      <Text style={$desc}>{t('clearAndConvenient')}</Text>
     </View>
   </SlideWrapper>)
 }
@@ -27,7 +27,7 @@ const $nearBoy: ViewStyle = {
   left: 0
 }
 
-const $convenientDesc: TextStyle = {
+const $desc: TextStyle = {
   ...$slideDesc,
   top: 55
 }
