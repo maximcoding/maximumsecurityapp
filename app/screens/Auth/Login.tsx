@@ -14,6 +14,7 @@ import {AppIcon} from "../../assets";
 import {palette} from "../../theme/themes";
 import {$textInput} from "../../components/TextInput/styles";
 import {normalize} from "@rneui/themed";
+import {isRTL} from "../../i18n";
 
 interface LoginScreenProps {
 }
@@ -62,7 +63,12 @@ export const Login: FC<LoginScreenProps> = () => {
       <PasswordInput title={'password'} placeholder={'password'} value={password} setValue={setPassword}
                      error={passwordError}/>
       <View
-        style={{flexDirection: 'row', justifyContent: "flex-end", paddingTop: spacing.md, paddingRight: spacing.xxs}}>
+        style={{
+          flexDirection: 'row',
+          justifyContent: `flex-${isRTL ? 'start' : 'end'}`,
+          paddingTop: spacing.md,
+          paddingRight: spacing.xxs
+        }}>
         <TouchableOpacity onPress={handleForgotPassword}>
           <Text style={$textInput}>{t('forgotPassword')}</Text>
         </TouchableOpacity>

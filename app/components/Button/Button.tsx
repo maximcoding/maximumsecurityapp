@@ -14,6 +14,7 @@ export enum ButtonType {
 interface ButtonProps {
   type?: ButtonType;
   style?: any,
+  disabled?: boolean;
   textStyle?: ViewStyle,
   title?: string;
   onPress: () => void;
@@ -25,8 +26,9 @@ export const Button: React.FC<ButtonProps> = (props: ButtonProps) => {
   const {t} = useTranslation();
   return (
     <TouchableOpacity
+      {...props}
       testID="button"
-      style={{...$buttonStyle, ...style}}
+      style={[props.disabled ? $disabledButtonStyle : $buttonStyle, style]}
       onPress={onPress}>
       {children}
       {title && <Text
@@ -55,6 +57,11 @@ export const $buttonStyle: ViewStyle = {
   alignSelf: 'center',
   width: '100%'
   // width: normalize(Dimensions.get('window').width - 36),
+};
+
+export const $disabledButtonStyle: ViewStyle = {
+  ...$buttonStyle,
+  opacity: 0.5
 };
 
 

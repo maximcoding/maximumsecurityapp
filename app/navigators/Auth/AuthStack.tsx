@@ -24,7 +24,7 @@ export type AuthStackParamList = {
 
 const FirstRoute = () => <Login/>;
 const SecondRoute = () => <Signup/>;
-const isFirstTimeOpen = AsyncStorage.getItem('isFirstTimeOpen');
+const isFirstTimeOpen = AsyncStorage.getItem('app-storage');
 
 export default class Auth extends React.Component<any, any> {
 
@@ -65,7 +65,8 @@ export default class Auth extends React.Component<any, any> {
       <KeyboardView>
         <Grid>
           <Row size={15} style={$background}>
-            <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
+            <Header
+              title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
           </Row>
           <Row size={85}>
             <TabView

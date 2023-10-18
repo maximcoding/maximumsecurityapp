@@ -10,11 +10,11 @@ import {IconSize} from "../theme/sizing";
 import {normalize} from "@rneui/themed";
 import {$backButtonStyle} from "./HeaderBackButton";
 
-export const Header = ({title}: any) => {
+export const Header = ({showBack = true, title}: any) => {
   return (
     <View style={$header}>
       <View style={$backButtonStyle}>
-        <BackButton/>
+        {showBack && <BackButton/>}
       </View>
       <HeaderTitle title={title}/>
     </View>)

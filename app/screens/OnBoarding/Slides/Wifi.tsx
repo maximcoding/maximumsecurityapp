@@ -3,8 +3,10 @@ import {Text, TextStyle, View, ViewStyle} from "react-native";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
 import SlideWrapper, {$slideDesc} from "../SlideWrapper";
+import {useEffect} from "react";
 
-export const Wifi = ({desc}: any) => {
+export const Wifi = ({}: any) => {
+
 
   const {t} = useTranslation();
   return (

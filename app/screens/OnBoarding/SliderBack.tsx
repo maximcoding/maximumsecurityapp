@@ -8,11 +8,14 @@ import {IconSize} from "../../theme/sizing";
 import React from "react";
 import {$header, $headerTitle} from "../../components/Header";
 import {$backButtonStyle} from "../../components/HeaderBackButton";
+import {isRTL} from "../../i18n";
 
-export const SliderBack = ({}: any) => {
+export const SliderBack = ({disabled, onPress}: any) => {
   return (
     <View style={$container}>
-      <BackButton/>
+      <BackButton
+        disabled={disabled}
+        onPress={onPress}/>
     </View>
   )
 }
@@ -25,14 +28,18 @@ const $container: ViewStyle = {
 
 export interface ScreenBackButtonProps {
   title?: string;
+  disabled?: boolean;
   onPress?: () => any;
 }
 
-const BackButton = ({onPress, title, ...props}: ScreenBackButtonProps) => {
+const BackButton = ({onPress, disabled, title, ...props}: ScreenBackButtonProps) => {
 
-  const {t} = useTranslation()
+  const {t} = useTranslation();
 
   const handleOnPress = () => {
+    if (disabled) {
+      return;
+    }
     if (onPress) {
       onPress();
     } else {
@@ -40,8 +47,8 @@ const BackButton = ({onPress, title, ...props}: ScreenBackButtonProps) => {
   }
 
   const renderIcon = () => (
-    <Icon name="chevron-left"
-          color={palette.white}
+    <Icon name={`chevron-${isRTL ? 'right' : 'left'}`}
+          color={disabled ? palette.disabled : palette.white}
           type={IconType.Feather}
           style={{padding: spacing.xs}}
           size={IconSize.BackButton}/>

@@ -8,6 +8,7 @@ import {$headerBackButtonStyle} from "../shared/styles";
 import {useTranslation} from "react-i18next";
 import usePreviousScreenName from "../hooks/usePreviousScreenName";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
+import {isRTL} from "../i18n";
 
 
 export interface HeaderBackButton {
@@ -29,7 +30,7 @@ const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButton) => {
     }
   }
   const renderIcon = () => (
-    <Icon name="chevron-left"
+    <Icon name={`chevron-${isRTL ? 'left' : 'right'}`}
           color={palette.white}
           type={IconType.Feather}
           style={{padding: spacing.xs}}

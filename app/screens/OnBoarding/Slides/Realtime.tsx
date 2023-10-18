@@ -3,6 +3,7 @@ import {AppIcon} from "../../../assets";
 import SlideWrapper, {$slideDesc} from "../SlideWrapper";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
+import {spacing} from "../../../theme";
 
 export const Realtime = () => {
 
@@ -30,5 +31,5 @@ const $realTimeMsg: ViewStyle = {
 
 const $desc: TextStyle = {
   ...$slideDesc,
-  top: 5,
+  top: spacing.md,
 }

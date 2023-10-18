@@ -13,7 +13,7 @@ import {isIOS} from "./app/utils";
 import './app/i18n';
 import {OnBoarding} from "./app/screens/OnBoarding/OnBoarding";
 
-
+// AsyncStorage.clear();
 
 function App() {
   const [loading, setLoading] = useState(true);

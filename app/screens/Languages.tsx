@@ -67,13 +67,13 @@ export const Languages = ({}: Languages) => {
   return (
     <Screen style={$screen}>
       <Grid>
-        <Row size={1} style={{flexDirection: 'column', paddingTop: spacing.lg}}>
+        <Row size={1} style={{flexDirection: 'column'}}>
           <AppIcon.Brand style={$imageStyle}/>
         </Row>
-        <Row size={1} style={{flexDirection: 'column'}}>
+        <Row size={1} style={{flexDirection: 'column', paddingTop: spacing.md}}>
           <HeaderTitle title={'language'}/>
         </Row>
-        <Row size={10} style={{flexDirection: 'column'}}>
+        <Row size={10} style={{flexDirection: 'column',paddingTop: spacing.md}}>
           <KeyboardView>
             <SearchItemList onSelect={handleOnSelectChange}
                             selected={selected}
@@ -89,7 +89,7 @@ export const Languages = ({}: Languages) => {
 const $imageStyle: ViewStyle = {
   width: 200,
   height: 200,
-  paddingTop: 10,
+  paddingTop: spacing.xs,
   alignItems: 'center',
   justifyContent: 'center',
   alignSelf: 'center'
