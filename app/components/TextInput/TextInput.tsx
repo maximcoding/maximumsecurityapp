@@ -3,9 +3,11 @@ import {useTranslation} from "react-i18next";
 import {ViewStyle, TextInput as ReactTextInput, TextStyle} from "react-native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
+import {$borderRadius, $textStyle} from "../../shared/styles";
+import {isRTL} from "../../i18n";
 
 
-export interface InputProps {
+export type TextInputProps = {
   style?: ViewStyle;
   placeholder?: string;
   placeholderTextColor?: string;
@@ -15,37 +17,28 @@ export interface InputProps {
   [x: string]: any;
 }
 
-export const TextInput: React.FC<InputProps> = ({
-                                                  style,
-                                                  placeholder,
-                                                  placeholderTextColor,
-                                                  value,
-                                                  onChange,
-                                                  ...other
-                                                }) => {
+export const TextInput = (props: TextInputProps) => {
+  const {style, placeholder, placeholderTextColor, value, onChange, ...other} = props;
   const {t} = useTranslation();
   return (
     <ReactTextInput
       style={{...$style, ...style}}
       value={value}
+      textAlign={isRTL ? "right" : "left"}
+      underlineColorAndroid="transparent"
       clearButtonMode={"while-editing"}
       placeholderTextColor={placeholderTextColor || palette.placeholder}
-      placeholder={t(placeholder)}
+      placeholder={t(placeholder || '')}
       onChangeText={onChange}
       {...other}
     />)
 }
 
 const $style: TextStyle = {
-  height: 60,
-  paddingVertical: spacing.md,
-  paddingHorizontal: spacing.sm,
-  marginHorizontal: spacing.md,
-  margin: spacing.xs,
   opacity: 0.8,
-  color: palette.placeholder,
-  backgroundColor: palette.input,
+  color: palette.textDark,
+  backgroundColor: palette.background,
   borderColor: palette.borderColor,
-  borderWidth: 1,
-  borderRadius: 5,
+  borderBottomWidth: 1,
+  borderRadius: $borderRadius,
 }

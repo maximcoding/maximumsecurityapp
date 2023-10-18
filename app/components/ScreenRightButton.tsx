@@ -1,8 +1,8 @@
-import {ViewStyle} from "react-native";
+import {TextStyle, ViewStyle} from "react-native";
 import React from "react";
 import {spacing} from "../theme";
 import {ListItemValueButton} from "./ListItemValueButton";
-import {$headerBackTitleStyle} from "../shared/styles";
+import {$headerBackButtonStyle} from "../shared/styles";
 
 interface HeaderRightButtonProps {
   iconName: string;
@@ -12,7 +12,7 @@ interface HeaderRightButtonProps {
   route?: any;
 }
 
-export const HeaderRightButton = (props: HeaderRightButtonProps) => {
+export const ScreenRightButton = (props: HeaderRightButtonProps) => {
 
   return (<ListItemValueButton style={$button} {...props} />)
   // <TouchableOpacity style={$button} onPress={props.onPress}>
@@ -21,11 +21,11 @@ export const HeaderRightButton = (props: HeaderRightButtonProps) => {
   // </TouchableOpacity>
 };
 
-const $button: ViewStyle = {
+const $button: TextStyle = {
   paddingRight: spacing.md,
   flexDirection: 'row',
   justifyContent: 'center',
   alignItems: 'center',
-  ...$headerBackTitleStyle,
+  ...$headerBackButtonStyle,
 }
 

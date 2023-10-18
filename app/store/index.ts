@@ -7,6 +7,7 @@ import {create} from "zustand";
 import {createSettingsState, SettingsState} from "./settings.store";
 import {immer} from "zustand/middleware/immer";
 import {listenDevices} from "../services/api.service";
+import {i18n} from "../i18n";
 
 interface State {
   isLoading: boolean;
@@ -30,6 +31,7 @@ export type AppState = State & Actions;
 
 
 export interface IStore extends AppState, AuthState, DeviceState, ThemeState, SettingsState {
+
 }
 
 export const useAppStore = create<IStore>()(
@@ -65,7 +67,6 @@ export const useAppStore = create<IStore>()(
               console.log(`device ${deviceId} alert: `, data);
             });
           }
-          // console.log('app-storage:', state);
         }
       }
     ))

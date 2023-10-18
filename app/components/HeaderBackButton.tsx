@@ -1,21 +1,22 @@
 import {Text, TextStyle, TouchableOpacity} from "react-native";
-import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {spacing, typography} from "../theme";
 import {palette} from "../theme/themes";
 import {IconSize} from "../theme/sizing";
 import React from "react";
 import {useNavigation} from "@react-navigation/native";
-import {$headerBackTitleStyle} from "../shared/styles";
+import {$headerBackButtonStyle} from "../shared/styles";
 import {useTranslation} from "react-i18next";
 import usePreviousScreenName from "../hooks/usePreviousScreenName";
+import Icon, {IconType} from "react-native-dynamic-vector-icons";
+import {isRTL} from "../i18n";
 
 
-export interface HeaderBackButtonProps {
+export interface HeaderBackButton {
   title?: string;
   onPress?: () => any;
 }
 
-const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButtonProps) => {
+const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButton) => {
 
   const previousScreenName = usePreviousScreenName();
   const {t} = useTranslation()
@@ -28,11 +29,15 @@ const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButtonProps) => 
       navigation.goBack();
     }
   }
-  const renderIcon = () => (<SimpleLineIcon style={{
-    padding: spacing.xs,
-  }} name={'arrow-left'} color={palette.icon} size={IconSize.BackButton}/>)
+  const renderIcon = () => (
+    <Icon name={`chevron-${isRTL ? 'left' : 'right'}`}
+          color={palette.white}
+          type={IconType.Feather}
+          style={{padding: spacing.xs}}
+          size={IconSize.BackButton}/>
+  )
 
-  const renderTitle = () => (<Text style={$headerBackTitleStyle}>{t(title || previousScreenName)}</Text>);
+  const renderTitle = () => (<Text style={$headerBackButtonStyle}>{t(title || previousScreenName)}</Text>);
 
   return (<TouchableOpacity
     {...props}

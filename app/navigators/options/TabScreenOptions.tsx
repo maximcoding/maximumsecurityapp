@@ -4,7 +4,7 @@ import {getFocusedRouteNameFromRoute} from "@react-navigation/native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
 import {useTranslation} from "react-i18next";
-import {$headerBackTitleStyle, $headerTitleStyle, $tabBarLabelStyle} from "../../shared/styles";
+import {$headerBackButtonStyle, $screenTitle, $tabBarLabelStyle} from "../../shared/styles";
 
 const TabIcon = (route: any, focused: boolean, color: string, size: number) => {
   let iconName = "home";
@@ -63,7 +63,7 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     tabBarIcon: ({focused, color, size}: any) => TabIcon(route, focused, color, size),
     tabBarActiveTintColor: palette.primary,
     tabBarInactiveTintColor: palette.disabled,
-    tabBarShowLabel: true,
+    tabBarShowLabel: false,
     tabBarLabel: TabTitle(route, t),
     // tabBarLabelPosition: 'below-icon', // 'beside-icon'
     tabBarLabelStyle: $tabBarLabelStyle,
@@ -76,9 +76,9 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     },
     headerTransparent: false,
     headerTintColor: palette.background,
-    headerBackTitleStyle: $headerBackTitleStyle,
+    headerBackTitleStyle: $headerBackButtonStyle,
     unmountOnBlur: true, // return to initial tab screen
-    headerTitleStyle: $headerTitleStyle,
+    headerTitleStyle: $screenTitle,
     // tabBarOptions: {
     //   activeTintColor: '#000',
     //   inactiveTintColor: '#ccc',

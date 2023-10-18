@@ -20,7 +20,7 @@ import {spacing} from "../../../theme";
 import {
   $listItem,
   $listItemTitleDisabled,
-  $listItemValueDisabled,
+  $listItemValueDisabled, $screen, $screenCenter,
 } from "../../../shared/styles";
 import {ListItemSubtitle} from "../../../components/ListItemSubTitle";
 import {useErrorMessage} from "../../../hooks/useErrorMessage";
@@ -34,6 +34,8 @@ import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {AccessSettings} from "./AccessSettings/AccessSettings";
 import {ArmSettings} from "./ArmSettings/ArmSettings";
 import {Users} from "./Users/Users";
+import {useApiService} from "../../../services/api.service";
+import {Button, TextInput} from "../../../components";
 
 
 //1. When user press learn zone ->
@@ -77,6 +79,7 @@ export const ControlMenuOptions = (props: any) => {
   const {navigation, route} = props;
   const handleBackButtonPress = () => {
     navigation.popToTop();
+    // @ts-ignore
     navigation.goBack(null);
     navigate(NAVIGATIONS.DevicesStack);
   };
@@ -96,7 +99,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
   const {deviceId, code} = route.params;
 
   const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useAppStore(state => state);
-
+  const {registerOwner} = useApiService();
   const [userDevice, setUserDevice] = useState<UserDevice>();
 
   const [expanded, setExpanded] = useState(false);
@@ -174,6 +177,12 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
     init();
   });
 
+  const [ownerUid, setOwnerUid] = useState('');
+
+  const handleAddOwner = async () => {
+    await registerOwner(deviceId, ownerUid)
+  }
+
   return (
     <SafeAreaView>
 
@@ -183,14 +192,19 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
         <SimpleLineIcon name={'people'} color={palette.icon} size={IconSize.ListItem}/>
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'users'}/></ListItem.Title>
-          {/*<ListItem.Subtitle><ListItemValue value={t('')}/></ListItem.Subtitle>*/}
-          {/*<ListItem.Subtitle><ListItemTitle title={'users'}/></ListItem.Subtitle>*/}
+          <ListItem.Subtitle><ListItemValue value={t('')}/></ListItem.Subtitle>
         </ListItem.Content>
         <TouchableOpacity onPress={handleOnPressUsers}>
           {/*<ListItem.Title><ListItemValue value={'123'}/></ListItem.Title>*/}
           <ListItem.Chevron/>
         </TouchableOpacity>
       </ListItem>
+
+
+      {/*// P3lVQtPMQxSjKyVklznOW78Atj62 */}
+      <TextInput value={ownerUid} placeholderTextColor={'owner id'} onChange={(value) => setOwnerUid(value)}/>
+      <Button onPress={handleAddOwner} title={'add owner'}>
+      </Button>
 
       {/*<ArmSettings/>*/}
 

@@ -1,7 +1,7 @@
 import React, {FC} from "react"
 import {Text, ViewStyle} from "react-native"
-import {ScreenX} from "../../../../components"
 import {AppStackScreenProps} from "../../../../navigators";
+import {Screen} from "../../../../components/Screen";
 
 interface ZonesScreenProps extends AppStackScreenProps<any> {
 }
@@ -13,9 +13,9 @@ export const ZonesScreen: FC<ZonesScreenProps> = function ZonesScreen() {
   // Pull in navigation via hook
   // const navigation = useNavigation()
   return (
-    <ScreenX style={$root} preset="scroll">
+    <Screen style={$root}>
       <Text>Zones Screen</Text>
-    </ScreenX>
+    </Screen>
   )
 }
 

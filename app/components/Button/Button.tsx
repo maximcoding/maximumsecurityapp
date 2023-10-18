@@ -1,49 +1,71 @@
 import React, {ReactNode} from 'react';
-import {TouchableOpacity, Text, ViewStyle, TextStyle} from 'react-native';
-import {spacing} from "../../theme";
-import {palette} from "../../theme/themes";
+import {TouchableOpacity, Text, ViewStyle, Dimensions, TextStyle} from 'react-native';
 import {useTranslation} from "react-i18next";
+import {spacing, typography} from "../../theme";
+import {palette} from "../../theme/themes";
+import {normalize} from "@rneui/themed";
+import {$borderRadius} from "../../shared/styles";
+
+export enum ButtonType {
+  regular,
+  input
+}
 
 interface ButtonProps {
-  style?: ViewStyle,
+  type?: ButtonType;
+  style?: any,
+  disabled?: boolean;
   textStyle?: ViewStyle,
   title?: string;
   onPress: () => void;
   children?: ReactNode;
 }
 
-export const Button: React.FC<ButtonProps> = ({style, textStyle, title, onPress, children}) => {
+export const Button: React.FC<ButtonProps> = (props: ButtonProps) => {
+  const {type = ButtonType.regular, style, textStyle, title, onPress, children} = props;
   const {t} = useTranslation();
   return (
     <TouchableOpacity
+      {...props}
       testID="button"
-      style={{...$buttonStyle, ...style}}
+      style={[props.disabled ? $disabledButtonStyle : $buttonStyle, style]}
       onPress={onPress}>
       {children}
       {title && <Text
         adjustsFontSizeToFit={true}
         numberOfLines={1}
-        style={{...$textStyle, ...textStyle}}
+        style={{...$buttonTextStyle, ...textStyle}}
         testID="button-text">{t(title ? title : 'Missing button name')}
       </Text>}
     </TouchableOpacity>)
-
 }
 
 
-const $buttonStyle: ViewStyle = {
-  margin: spacing.xs,
+export const $buttonTextStyle: TextStyle = {
+  fontSize: normalize(17),
+  fontWeight: '500',
+  color: palette.black
+}
+
+export const $buttonStyle: ViewStyle = {
   borderWidth: 1,
-  borderRadius: 4,
-  backgroundColor: palette.button,
+  borderRadius: $borderRadius,
+  backgroundColor: palette.white,
   borderColor: palette.borderColor,
-  paddingVertical: spacing.md,
-  marginHorizontal: spacing.md,
+  paddingVertical: spacing.xs,
   alignItems: 'center',
+  alignSelf: 'center',
+  width: '100%'
+  // width: normalize(Dimensions.get('window').width - 36),
 };
 
-const $textStyle: TextStyle = {
-  color: palette.text,
-  fontWeight: '600'
+export const $disabledButtonStyle: ViewStyle = {
+  ...$buttonStyle,
+  opacity: 0.5
+};
 
-}
+
+
+
+
+

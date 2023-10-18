@@ -17,6 +17,7 @@ type Actions = {
   setSettings: (settings: UserSettings) => void;
   setFcmTokens: (token: string) => void;
   updateFcmTokens: () => void;
+  setLanguage: (value: string) => void;
 }
 
 export type SettingsState = State & Actions;
@@ -76,6 +77,12 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
       state = {...state, ...user};
       return state;
     })
+  },
+  setLanguage: (language: string) => {
+    set(state => {
+      state.language = language;
+      return state;
+    });
   }
 });
 

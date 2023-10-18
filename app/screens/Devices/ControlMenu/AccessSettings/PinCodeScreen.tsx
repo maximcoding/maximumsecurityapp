@@ -5,7 +5,7 @@ import {PhoneDial} from "../../../../components/PhoneDial/PhoneDial";
 import {useTranslation} from "react-i18next";
 import {Screen} from "../../../../components/Screen";
 import {
-  $headerTitleStyle,
+  $screenTitle,
   $screenCenter,
   $textError,
   $titleStyle
@@ -226,7 +226,7 @@ const $pinHelperLink: TextStyle = {
   paddingVertical: spacing.md,
   alignItems: 'center',
   textAlign: 'center',
-  ...$headerTitleStyle,
+  ...$screenTitle,
   color: palette.disabled
 }
 const styles = StyleSheet.create({

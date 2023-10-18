@@ -109,11 +109,11 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
         setError(error);
         break;
       case 'auth/invalid-email':
-        set({emailError: 'address is invalid.'});
+        set({emailError: 'email is invalid.'});
         setError(error);
         break;
       case 'auth/email-already-in-use':
-        set({emailError: 'address is already in use.'});
+        set({emailError: 'email is already in use.'});
         setError(error);
         break;
       case 'auth/wrong-password':

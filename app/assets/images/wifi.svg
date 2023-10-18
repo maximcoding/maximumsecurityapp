@@ -1,0 +1,26 @@
+<svg width="169" height="169" viewBox="0 0 169 169" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g filter="url(#filter0_d_1_1552)">
+        <path
+            d="M7.04175 63.3751L21.1251 77.4584C56.1222 42.4613 112.878 42.4613 147.875 77.4584L161.958 63.3751C119.215 20.6321 49.8551 20.6321 7.04175 63.3751ZM63.3751 119.708L84.5001 140.833L105.625 119.708C94.0063 108.019 75.0642 108.019 63.3751 119.708ZM35.2084 91.5417L49.2917 105.625C68.7267 86.1901 100.273 86.1901 119.708 105.625L133.792 91.5417C106.611 64.3609 62.4597 64.3609 35.2084 91.5417Z"
+            fill="url(#paint0_linear_1_1552)"/>
+    </g>
+    <defs>
+        <filter id="filter0_d_1_1552" x="4.04175" y="30.3179" width="160.917" height="115.516"
+                filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                           result="hardAlpha"/>
+            <feOffset dy="2"/>
+            <feGaussianBlur stdDeviation="1.5"/>
+            <feComposite in2="hardAlpha" operator="out"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1552"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1552" result="shape"/>
+        </filter>
+        <linearGradient id="paint0_linear_1_1552" x1="84.5001" y1="31.3179" x2="84.5001" y2="140.833"
+                        gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00EC9C"/>
+            <stop offset="1" stop-color="#0044CF"/>
+        </linearGradient>
+    </defs>
+</svg>

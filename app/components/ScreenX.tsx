@@ -15,7 +15,8 @@ import { colors } from "../theme";
 import {
   ExtendedEdge,
   useSafeAreaInsetsStyle
-} from "../utils/useSafeAreaInsetsStyle";
+} from "../hooks/useSafeAreaInsetsStyle";
+import {isIOS} from "../utils";
 
 /*
 * Example of use
@@ -91,7 +92,6 @@ interface AutoScreenProps extends Omit<ScrollScreenProps, "preset"> {
 
 export type ScreenProps = ScrollScreenProps | FixedScreenProps | AutoScreenProps
 
-const isIos = Platform.OS === "ios";
 
 function isNonScrolling(preset?: ScreenProps["preset"]) {
   return !preset || preset === "fixed";
@@ -215,7 +215,7 @@ export function ScreenX(props: ScreenProps) {
       <StatusBar barStyle={statusBarStyle} {...StatusBarProps} />
 
       <KeyboardAvoidingView
-        behavior={isIos ? "padding" : undefined}
+        behavior={isIOS ? "padding" : undefined}
         keyboardVerticalOffset={keyboardOffset}
         {...KeyboardAvoidingViewProps}
         style={[$keyboardAvoidingViewStyle, KeyboardAvoidingViewProps?.style]}

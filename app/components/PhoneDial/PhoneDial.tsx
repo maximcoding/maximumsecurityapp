@@ -7,6 +7,7 @@ import {IconSize} from "../../theme/sizing";
 import {useAppStore} from "../../store";
 import {useTranslation} from "react-i18next";
 import {responsiveSize} from "../../utils/responsive";
+import {$borderRadius} from "../../shared/styles";
 
 
 export interface PinCodeProps {
@@ -100,7 +101,7 @@ export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholder
       </View>
       <View style={$rowZero}>
         <TouchableOpacity disabled={!enablePinVisibility}
-                          style={$eyeButton} onPress={onEyePress}>
+                          style={[$button, $eyeButton]} onPress={onEyePress}>
           <SimpleLineIcon name="eye"
                           color={enablePinVisibility ? palette.icon : palette.disabled}
                           size={IconSize.RoundButton}/>
@@ -108,8 +109,8 @@ export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholder
         <TouchableOpacity style={$button} onPress={() => onDigitPress(0)}>
           <Text style={$text}>0</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={$deleteButton} onPress={onClearPress}>
-          <Text style={$deleteButtonText}>{t('clear')}</Text>
+        <TouchableOpacity style={[$button, $clearButton]} onPress={onClearPress}>
+          <Text style={$clearButtonText}>{t('clear')}</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -144,7 +145,7 @@ const $codeDigitHiddenValue: TextStyle = {
   fontSize: 35,
   fontWeight: '500',
   padding: spacing.md,
-  color: palette.text,
+  color: palette.textDark,
   borderColor: palette.background
 }
 
@@ -165,27 +166,28 @@ const $button: ViewStyle = {
   justifyContent: 'center',
   alignItems: 'center',
   margin: spacing.xs,
-  borderRadius: 10,
-  backgroundColor: palette.button,
+  borderRadius: $borderRadius,
+  backgroundColor: palette.white,
   borderWidth: 2,
   borderColor: palette.borderColor,
   alignSelf: "flex-start"
 }
 
 const $eyeButton: ViewStyle = {
-  width: 50,
-  height: 50,
+  backgroundColor: palette.background,
   justifyContent: 'center',
   alignItems: 'center',
   margin: spacing.xs,
 }
 
 
-const $deleteButton: ViewStyle = {}
+const $clearButton: ViewStyle = {
+  backgroundColor: palette.background,
+}
 
-const $deleteButtonText: TextStyle = {
-  padding: spacing.sm,
-  color: palette.text,
+const $clearButtonText: TextStyle = {
+  backgroundColor: palette.background,
+  color: palette.textDark,
   fontWeight: '600',
   fontSize: 16,
   borderColor: palette.background,

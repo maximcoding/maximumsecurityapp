@@ -39,9 +39,7 @@ export const SettingsScreen: FC<SettingsScreenProps> = () => {
     }
   }
 
-  const handleLogout = async () => {
-    await logout();
-  }
+  const handleLogout = async () => logout();
   return (
     <Screen>
       <ListItem bottomDivider containerStyle={$listItem}>

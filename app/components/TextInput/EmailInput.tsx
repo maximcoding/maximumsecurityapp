@@ -1,11 +1,11 @@
-import {TextStyle, View, ViewStyle} from "react-native";
 import {TextInput} from "./TextInput";
 import React from "react";
-import {palette} from "../../theme/themes";
-import {InputError} from "../InputError";
-import {InputLabel} from "./InputLabel";
-import {$buttonStyle, $inputLabel, $textStyle} from "../../shared/styles";
+import {$textInput, $textInputError} from "./styles";
+import {View} from "react-native";
 import {spacing} from "../../theme";
+import {$inputLabel} from "../../shared/styles";
+import {InputError} from "../InputError";
+import {palette} from "../../theme/themes";
 
 export interface EmailProps {
   error: string;
@@ -14,33 +14,24 @@ export interface EmailProps {
 }
 
 export const EmailInput = ({error, value, setValue}: EmailProps) => {
-  return (<>
+  return (<View style={{paddingTop: spacing.md}}>
     <View style={$inputLabel}>
-      <InputLabel text={'email'} color={error ? palette.danger : ''}/>
+      {/*<InputLabel text={'email'} color={error ? palette.danger : ''}/>*/}
       <InputError text={error}/>
     </View>
     <TextInput
       autoCapitalize='none'
       autoCorrect={false}
       textContentType={'emailAddress'}
-      style={error ? $textError : $text}
-      placeholder={'email'}
+      style={error ? $textInputError : $textInput}
+      placeholder={'enterEmail'}
+      placeholderTextColor={palette.text}
       value={value}
       onChangeText={setValue}
     />
-  </>)
+  </View>)
 }
 
-
-const $textError: TextStyle = {
-  borderColor: palette.danger,
-  color: palette.text,
-}
-
-const $text: TextStyle = {
-  color: palette.text,
-  ...$textStyle,
-}
 
 
 

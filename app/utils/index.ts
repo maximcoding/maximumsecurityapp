@@ -1,6 +1,28 @@
 // useful functions!
+import {Dimensions, PixelRatio, Platform} from "react-native";
+import {DevicesRecord} from "../store/devices.store";
+
+
+const {
+  width: SCREEN_WIDTH,
+  height: SCREEN_HEIGHT,
+} = Dimensions.get('window');
+
 export const flattenArrayOfObjects = (arr: any[]) =>
   arr.flatMap(Object.entries).map(([k, v]) => ({[k]: v}));
+
+
+export const flatMap = (value: DevicesRecord) => Object.entries(value).flatMap((r) => ({id: r[0], ...r[1]}))
+
+const normalize = (size: number) => {
+  const scale = SCREEN_WIDTH / 320;
+  const newSize = size * scale;
+  if (Platform.OS === 'ios') {
+    return Math.round(PixelRatio.roundToNearestPixel(newSize))
+  } else {
+    return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2
+  }
+}
 
 export const flattenArray = (arr: any[]) => {
   return arr.flatMap(([role, data]) => {
@@ -30,3 +52,6 @@ export function convertTimeStrToDate(timeStr: string) {
   date.setHours(+hours, +minutes);
   return date;
 }
+
+export const isIOS = Platform.OS === "ios";
+

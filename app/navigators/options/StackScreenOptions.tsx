@@ -1,4 +1,4 @@
-import {$headerBackTitleStyle, $headerTitleStyle} from "../../shared/styles";
+import {$headerBackButtonStyle, $screenTitle} from "../../shared/styles";
 import {palette} from "../../theme/themes";
 import React from "react";
 import HeaderBackButton from "../../components/HeaderBackButton";
@@ -7,7 +7,7 @@ const StackScreenOptions: any = ({route}: any) => {
   return {
     headerShown: false,
     headerTitleStyle: {
-      ...$headerTitleStyle,
+      ...$screenTitle,
     },
     headerStyle: {
       backgroundColor: palette.background,

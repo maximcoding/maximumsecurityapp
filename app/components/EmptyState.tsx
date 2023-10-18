@@ -5,7 +5,7 @@ import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {palette} from "../theme/themes";
 import {useTranslation} from "react-i18next";
 import {spacing} from "../theme";
-import {$subtitleStyle} from "../shared/styles";
+import {$borderRadius, $subtitleStyle} from "../shared/styles";
 
 
 export interface ScreenEmptyProps {
@@ -27,7 +27,7 @@ export const EmptyState: React.FC<ScreenEmptyProps> = ({style, title, subTitle, 
         type={IconType.SimpleLineIcons}
         name={'plus'}
         size={30}
-        color={palette.text2}
+        color={palette.textDark}
       />
     </Button>
     {subTitle && <Text style={$subTitle}>{t(subTitle)}</Text>}
@@ -53,16 +53,16 @@ const $subTitle: TextStyle = {
 }
 
 const $icon: TextStyle = {
-  color: palette.text,
+  color: palette.borderColor,
 }
 
 const $buttonStyle: ViewStyle = {
-  borderRadius: 50,
+  borderRadius: $borderRadius,
   alignSelf: 'center',
   alignItems: 'center',
   borderWidth: 3,
   borderColor: palette.borderColor,
-  backgroundColor: palette.button,
+  backgroundColor: palette.background,
   paddingHorizontal: spacing.md,
   paddingVertical: spacing.md,
 }

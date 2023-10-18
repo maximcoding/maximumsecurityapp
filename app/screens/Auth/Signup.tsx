@@ -1,20 +1,19 @@
 import React, {FC, useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {useTranslation} from "react-i18next";
-import {NAVIGATIONS, SCREENS} from "../index";
-import {Screen} from "../../components/Screen";
-import {Button} from "../../components";
-import {AppStackParamList, AppStackScreenProps, navigate} from "../../navigators";
+import {$buttonStyle, Button} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
-import {ViewStyle} from "react-native";
 import {useAppStore} from "../../store";
+import {$screen} from "../../shared/styles";
+import {Grid, Row} from "react-native-easy-grid";
+import {spacing} from "../../theme";
 
 interface SignupScreenProps {
 }
 
-export const SignupScreen: FC<SignupScreenProps> = () => {
+export const Signup: FC<SignupScreenProps> = () => {
   const {t} = useTranslation();
   const {
     register, emailError,
@@ -71,8 +70,8 @@ export const SignupScreen: FC<SignupScreenProps> = () => {
 
   useEffect(() => {
     // pre-fill from keychain or storage
-    setEmail("maximcoding@gmail.com");
-    setPassword("Maxim123");
+    setEmail("");
+    setPassword("");
 
     // cleanup on unmount
     return () => {
@@ -90,37 +89,29 @@ export const SignupScreen: FC<SignupScreenProps> = () => {
   }
 
   return (
-    <Screen style={$screen}>
+    <Grid style={$screen}>
+      <Row size={4} style={{flexDirection: 'column', paddingTop: spacing.xs}}>
+        <EmailInput error={emailError} value={email} setValue={setEmail}/>
+        <PasswordInput
+          placeholder={'password'}
+          value={password}
+          setValue={setPassword}
+          error={passwordError}/>
 
-      <EmailInput error={emailError} value={email} setValue={setEmail}/>
+        <PasswordInput
+          placeholder={'confirmPassword'}
+          value={confirmPassword}
+          setValue={setConfirmPassword}
+          error={confirmPasswordError}/>
 
-      <PasswordInput
-        title={'password'}
-        value={password}
-        setValue={setPassword}
-        error={passwordError}/>
-
-      <PasswordInput
-        title={'confirmPassword'}
-        value={confirmPassword}
-        setValue={setConfirmPassword}
-        error={confirmPasswordError}/>
-
-      <PhoneInput error={phoneError} value={phone} setValue={setPhone}/>
-
-      <Button
-        title={'signUp'}
-        onPress={handleSubmit(onSignup)}/>
-      <Button
-        title={'login'}
-        onPress={() => navigate(SCREENS.Login)}/>
-    </Screen>
-  );
-};
-
-const $screen: ViewStyle = {
-  flex: 1,
-  justifyContent: 'center'
+        <PhoneInput error={phoneError} value={phone} setValue={setPhone}/>
+      </Row>
+      <Row size={1} style={{justifyContent: 'center'}}>
+        <Button
+          style={$buttonStyle}
+          title={'signUp'}
+          onPress={handleSubmit(onSignup)}/>
+      </Row>
+    </Grid>)
 }
-
 

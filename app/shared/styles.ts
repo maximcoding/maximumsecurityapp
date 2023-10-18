@@ -1,21 +1,21 @@
-import {Dimensions, TextStyle, ViewStyle} from "react-native";
+import {TextStyle, ViewStyle} from "react-native";
 import {spacing, typography} from "../theme";
 import {palette} from "../theme/themes";
+
+export const $borderRadius = 8;
 
 export const $grayedOut: ViewStyle = {
   opacity: 0.4,
 }
 
-export const $headerTitleStyle: TextStyle = {
-  fontSize: typography.fontSize.large,
+export const $screenTitle: TextStyle = {
+  fontSize: typography.fontSize.xlarge,
   textAlign: 'center',
-  alignSelf: 'center',
-  // paddingLeft: Dimensions.get('window').width / 10,
   fontWeight: '500',
-  color: palette.text
+  color: palette.white
 }
 
-export const $headerBackTitleStyle: TextStyle = {
+export const $headerBackButtonStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   textAlign: 'center',
   fontWeight: '500',
@@ -36,12 +36,6 @@ export const $subtitleStyle: TextStyle = {
   color: palette.text
 }
 
-export const $buttonStyle: TextStyle = {
-  fontSize: typography.fontSize.medium,
-  fontWeight: '500',
-  color: palette.text
-}
-
 export const $sectionStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   fontWeight: '500',
@@ -50,7 +44,6 @@ export const $sectionStyle: TextStyle = {
 
 export const $textStyle: TextStyle = {
   fontSize: typography.fontSize.small,
-  fontWeight: '500',
   color: palette.text
 }
 
@@ -62,7 +55,9 @@ export const $textIconItem: TextStyle = {
 
 
 export const $listItem: ViewStyle = {
-  backgroundColor: palette.button,
+  backgroundColor: palette.background,
+  borderBottomWidth: 1,
+  borderColor: palette.borderColor
 };
 
 export const $accordionTitle: TextStyle = {
@@ -74,7 +69,7 @@ export const $accordionTitle: TextStyle = {
 export const $listItemTitle: TextStyle = {
   fontSize: typography.fontSize.small,
   fontWeight: '500',
-  color: palette.white
+  color: palette.text
 }
 export const $listItemTitleDisabled: TextStyle = {
   ...$listItemTitle,
@@ -115,12 +110,6 @@ export const $inputLabel: ViewStyle = {
   padding: spacing.xs,
 };
 
-export const $screenCenter: ViewStyle = {
-  flex: 1,
-  flexDirection: "column",
-  justifyContent: 'center',
-}
-
 export const $textError: TextStyle = {
   ...$listItemTitle,
   textAlign: 'center',
@@ -132,7 +121,7 @@ const $errorMessage: ViewStyle = {
   position: "absolute",
   backgroundColor: palette.white,
   borderWidth: 1,
-  borderRadius: 5,
+  borderRadius: $borderRadius,
   top: 100,
   left: 20
 }
@@ -152,4 +141,28 @@ export const $accordionListItemIcon: ViewStyle = {
 
 export const $pinLock: ViewStyle = {
   flexDirection: 'row'
+}
+
+export const $background: ViewStyle = {backgroundColor: palette.background}
+export const $shadow: ViewStyle = {
+  shadowColor: '#000',
+  shadowOffset: {
+    width: 0,
+    height: -15,
+  },
+  shadowOpacity: 0.2,
+  shadowRadius: 1.43,
+  elevation: 1,
+}
+
+export const $screen: ViewStyle = {
+  flex: 1,
+  paddingHorizontal: spacing.md,
+  ...$background
+}
+
+export const $screenCenter: ViewStyle = {
+  ...$screen,
+  flexDirection: "column",
+  justifyContent: 'center',
 }

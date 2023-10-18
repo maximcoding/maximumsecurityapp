@@ -4,7 +4,7 @@ import React from "react";
 import {ActivityIndicator} from "react-native";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
-import {AuthStack} from "./Auth/AuthStack";
+import Auth from "./Auth/AuthStack";
 import {NAVIGATIONS, SCREENS} from "../screens";
 import {HomeStack} from "./Home/HomeStack";
 import {useAppStore} from "../store";
@@ -66,7 +66,7 @@ export const AppStack = (props: AppStackProps) => {
       theme={theme}
       {...props}
     >
-      {isAuthenticated ? <HomeStack/> : <AuthStack/>}
+      {isAuthenticated ? <HomeStack/> : <Auth/>}
     </NavigationContainer>
   );
 };

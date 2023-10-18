@@ -1,11 +1,10 @@
-import {TextStyle, View, ViewStyle} from "react-native";
 import {TextInput} from "./TextInput";
 import React from "react";
-import {palette} from "../../theme/themes";
+import {$inputLabel, $textError} from "../../shared/styles";
+import {$textInput} from "./styles";
+import {View} from "react-native";
 import {InputError} from "../InputError";
-import {InputLabel} from "./InputLabel";
-import {$inputLabel, $textStyle} from "../../shared/styles";
-import {spacing} from "../../theme";
+import {palette} from "../../theme/themes";
 
 export interface PhoneProps {
   error: string;
@@ -14,33 +13,23 @@ export interface PhoneProps {
 }
 
 export const PhoneInput = ({error, value, setValue}: PhoneProps) => {
-  return (<>
+  return (<View>
     <View style={$inputLabel}>
-      <InputLabel text={'phone'} color={error ? palette.danger : ''}/>
+      {/*<InputLabel text={'phone'} color={error ? palette.danger : ''}/>*/}
       <InputError text={error}/>
     </View>
     <TextInput
       maxLength={12}
       inputMode={'tel'}
       autoCorrect={false}
-      style={error ? $textError : $text}
-      placeholder={'+9725554422'}
+      style={error ? $textError : $textInput}
+      placeholder={'phoneNumber'}
+      placeholderTextColor={palette.text}
       value={value}
       keyboardType="phone-pad"
       onChangeText={setValue}
     />
-  </>)
-}
-
-
-const $textError: TextStyle = {
-  borderColor: palette.danger,
-  color: palette.text,
-}
-
-const $text: TextStyle = {
-  letterSpacing: 2,
-  ...$textStyle,
+  </View>)
 }
 
 
