@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, StyleSheet, Dimensions, TextStyle} from 'react-native';
-import {HeaderTitle} from "../../components/HeaderTitle";
+import {PageTitle} from "../../components/PageTitle";
 import {spacing} from "../../theme";
 import {normalize} from "@rneui/themed";
 import {palette} from "../../theme/themes";
@@ -10,12 +10,12 @@ export type SlideProps = {
   children: any;
 }
 
-const SlideWrapper = (props: SlideProps) => {
+const PageWrapper = (props: SlideProps) => {
   const {title, children} = props;
   return (
     <View style={styles.slide}>
       <View style={styles.header}>
-        <HeaderTitle title={title}/>
+        <PageTitle title={title}/>
       </View>
       <View style={styles.content}>
         {children}
@@ -23,14 +23,15 @@ const SlideWrapper = (props: SlideProps) => {
     </View>
   );
 };
+
 const {width, height} = Dimensions.get('screen');
+
 const styles = StyleSheet.create({
   slide: {
     width,
     height,
   },
-  header: {
-  },
+  header: {},
   content: {
     width,
     paddingTop: spacing.lg
@@ -44,4 +45,4 @@ export const $slideDesc: TextStyle = {
   color: palette.white,
 }
 
-export default SlideWrapper;
+export default PageWrapper;

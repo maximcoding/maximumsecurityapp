@@ -1,5 +1,5 @@
-import { useScrollToTop } from "@react-navigation/native";
-import React, { useRef, useState } from "react";
+import {useScrollToTop} from "@react-navigation/native";
+import React, {useRef, useState} from "react";
 import {
   KeyboardAvoidingView,
   KeyboardAvoidingViewProps,
@@ -11,7 +11,7 @@ import {
   View,
   ViewStyle
 } from "react-native";
-import { colors } from "../theme";
+import {colors} from "../theme";
 import {
   ExtendedEdge,
   useSafeAreaInsetsStyle
@@ -98,8 +98,8 @@ function isNonScrolling(preset?: ScreenProps["preset"]) {
 }
 
 function useAutoPreset(props: AutoScreenProps) {
-  const { preset, scrollEnabledToggleThreshold } = props;
-  const { percent = 0.92, point = 0 } = scrollEnabledToggleThreshold || {};
+  const {preset, scrollEnabledToggleThreshold} = props;
+  const {percent = 0.92, point = 0} = scrollEnabledToggleThreshold || {};
 
   const scrollViewHeight = useRef(null);
   const scrollViewContentHeight = useRef(null);
@@ -109,7 +109,7 @@ function useAutoPreset(props: AutoScreenProps) {
     if (scrollViewHeight.current === null || scrollViewContentHeight.current === null) return;
 
     // check whether content fits the screen then toggle scroll state according to it
-    const contentFitsScreen = (function() {
+    const contentFitsScreen = (function () {
       if (point) {
         return scrollViewContentHeight.current < scrollViewHeight.current - point;
       } else {
@@ -132,7 +132,7 @@ function useAutoPreset(props: AutoScreenProps) {
   }
 
   function onLayout(e: LayoutChangeEvent) {
-    const { height } = e.nativeEvent.layout;
+    const {height} = e.nativeEvent.layout;
     // update scroll-view  height
     // @ts-ignore
     scrollViewHeight.current = height;
@@ -150,7 +150,7 @@ function useAutoPreset(props: AutoScreenProps) {
 }
 
 function ScreenWithoutScrolling(props: ScreenProps) {
-  const { style, contentContainerStyle, children } = props;
+  const {style, contentContainerStyle, children} = props;
   return (
     <View style={[$outerStyle, style]}>
       <View style={[$innerStyle, contentContainerStyle]}>{children}</View>
@@ -169,7 +169,7 @@ function ScreenWithScrolling(props: ScreenProps) {
 
   const ref = useRef<any>(null);
 
-  const { scrollEnabled, onContentSizeChange, onLayout } = useAutoPreset(props as AutoScreenProps);
+  const {scrollEnabled, onContentSizeChange, onLayout} = useAutoPreset(props as AutoScreenProps);
 
   // Add native behavior of pressing the active tab to scroll to the top of the content
   // More info at: https://reactnavigation.org/docs/use-scroll-to-top/
@@ -177,7 +177,7 @@ function ScreenWithScrolling(props: ScreenProps) {
 
   return (
     <ScrollView
-      {...{ keyboardShouldPersistTaps, scrollEnabled, ref }}
+      {...{keyboardShouldPersistTaps, scrollEnabled, ref}}
       {...ScrollViewProps}
       onLayout={(e) => {
         onLayout(e);
@@ -201,7 +201,7 @@ function ScreenWithScrolling(props: ScreenProps) {
 
 export function ScreenX(props: ScreenProps) {
   const {
-    backgroundColor = colors.background,
+    backgroundColor = 'transparent',
     KeyboardAvoidingViewProps,
     keyboardOffset = 0,
     safeAreaEdges,
@@ -211,7 +211,7 @@ export function ScreenX(props: ScreenProps) {
 
   const $containerInsets = useSafeAreaInsetsStyle(safeAreaEdges);
   return (
-    <View style={[$containerStyle, { backgroundColor }, $containerInsets]}>
+    <View style={[$containerStyle, {backgroundColor}, $containerInsets]}>
       <StatusBar barStyle={statusBarStyle} {...StatusBarProps} />
 
       <KeyboardAvoidingView

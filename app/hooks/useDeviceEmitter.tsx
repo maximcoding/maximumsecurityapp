@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {DeviceEventEmitter} from "react-native";
 import {PinCodeScreenParams} from "../screens";
-import {AddDeviceRouteParams} from "../screens/Devices/AddDeviceScreen";
+import {ScanDeviceRouteParams} from "../screens/Devices/AddDevice/ScanDevice";
 
 
 export enum DeviceEventName {
@@ -10,7 +10,7 @@ export enum DeviceEventName {
   AccessDeviceWithPinCode = 'Access Device With Pin Code'
 }
 
-export type ScreenNavigationParams = PinCodeScreenParams | AddDeviceRouteParams;
+export type ScreenNavigationParams = PinCodeScreenParams | ScanDeviceRouteParams;
 
 export const useDeviceEmitter = () => {
 

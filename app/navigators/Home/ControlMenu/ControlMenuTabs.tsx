@@ -12,7 +12,8 @@ import {ReportsStack} from "./ReportsStack";
 import {ZonesStack} from "./ZonesStack";
 import {TabScreenOptions} from "../../options/TabScreenOptions";
 import {getFocusedRouteNameFromRoute} from "@react-navigation/native";
-import Icon, {IconType} from "react-native-dynamic-vector-icons";
+import {IconSvg} from "../../../components";
+import {FlagName} from "../../../assets";
 
 export type ControlMenuTabsParamList = {
   [SCREENS.ControlMenu]: undefined
@@ -25,28 +26,25 @@ export type ControlMenuTabsProps<T extends keyof ControlMenuTabsParamList> = Nat
 const Tab = createBottomTabNavigator<ControlMenuTabsParamList>();
 
 
-const TabIcon = (route: any, focused: boolean, color: string, size: number) => {
-  let iconName = "home";
+const ControlMenuBottomTabIcon = (route: any, focused: boolean, color: string, size: number) => {
   let style = {};
   const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.DevicesStack;
+  let iconName = FlagName.Israel;
   switch (route.name) {
     case SCREENS.ControlMenu:
-      iconName = focused ? "sliders" : "sliders";
       style = {
-        transform: [{rotate: '180deg'}]};
+        transform: [{rotate: '180deg'}]
+      };
       break;
     case NAVIGATIONS.ReportsStack:
-      iconName = focused ? "activity" : "activity";
       break;
     case NAVIGATIONS.ZonesStack:
-      iconName = focused ? "maximize" : "maximize";
       style = {transform: [{rotate: '180deg'}]};
       break;
   }
   return (
-    <Icon
+    <IconSvg
       style={style}
-      type={IconType.Feather}
       name={iconName}
       size={size}
       color={color}
@@ -58,7 +56,7 @@ export const ControlMenuTabOptions: any = (props: ControlMenuScreenProps) => {
   const initialProps = TabScreenOptions(props);
   return {
     ...initialProps,
-    tabBarIcon: ({focused, color, size}: any) => TabIcon(props.route, focused, color, size),
+    tabBarIcon: ({focused, color, size}: any) => ControlMenuBottomTabIcon(props.route, focused, color, size),
   }
 }
 

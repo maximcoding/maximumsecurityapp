@@ -88,8 +88,8 @@
   "autoAndManual": "Auto & Manual",
   "led": "LED",
   "antiMask": "AntiMask",
-  "failed": "Failed",
-  "success": "Success",
+  "failed": "Failed!",
+  "success": "Success!",
   "security": "Security",
   "language": "Language",
   "about": "About",
@@ -144,6 +144,12 @@
       "notMatch": "not match"
     }
   },
+  "pleaseAddYourHub": "Please add your hub",
+  "enterHubName": "Enter hub name",
+  "enterPasscode": "Enter passcode",
+  "quickScan": "Quick scan",
+  "addOtherDevices": "Add other devices",
+  "hasBeenAdded": "has been added",
   "findYourLanguage": "Find your language",
   "continue": "Continue",
   "realTime": "Real time",

@@ -1,10 +1,11 @@
-import React, {useEffect, useState} from "react";
-import {ScrollView, TouchableOpacity, View} from "react-native";
+import React from "react";
+import {ScrollView, TouchableOpacity} from "react-native";
 import {ListItem} from "@rneui/base";
 import {$listItem} from "../shared/styles";
 import {ListItemTitle} from "./ListItemTitle";
-import {AppIcon} from "../assets";
 import {useTranslation} from "react-i18next";
+import {IconSvg} from "./IconSvg";
+import {IconName} from "../assets";
 
 
 export type ListItem = {
@@ -26,7 +27,7 @@ export const ItemList = (props: ItemListProps) => {
     onSelect(items[index]);
   }
 
-  return (<ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+  return (<ScrollView contentContainerStyle={{flexGrow: 1}}>
     {items.map((item: ListItem, index: number) => {
       return (
         <TouchableOpacity
@@ -37,7 +38,7 @@ export const ItemList = (props: ItemListProps) => {
             <ListItem.Content>
               <ListItem.Title><ListItemTitle title={t(item.title)}/></ListItem.Title>
             </ListItem.Content>
-            {item?.title === selected?.title && <AppIcon.Selected width={18} height={18}/>}
+            {item?.title === selected?.title && <IconSvg name={IconName.Selected} width={18} height={18}/>}
           </ListItem>
         </TouchableOpacity>)
     })}

@@ -1,4 +1,4 @@
-import {HeaderTitle} from "./HeaderTitle";
+import {PageTitle} from "./PageTitle";
 import React from "react";
 import {$background} from "../shared/styles";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
@@ -16,7 +16,7 @@ export const Header = ({showBack = true, title}: any) => {
       <View style={$backButtonStyle}>
         {showBack && <BackButton/>}
       </View>
-      <HeaderTitle title={title}/>
+      <PageTitle title={title}/>
     </View>)
 }
 

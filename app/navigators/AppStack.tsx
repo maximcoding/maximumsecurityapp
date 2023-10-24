@@ -60,7 +60,7 @@ export const AppStack = (props: AppStackProps) => {
   }
   return (
     <NavigationContainer
-      initialState={initialState}
+      // initialState={initialState}
       onStateChange={onStateChange}
       ref={navigationRef}
       theme={theme}

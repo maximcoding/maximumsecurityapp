@@ -13,8 +13,6 @@ import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {useAppStore} from "../../../store";
 import {IconSize} from "../../../theme/sizing";
 import {UserDevice} from "../../../store/devices.store";
-import {minimumDate} from "../../../utils/minimumDate";
-import DatePicker from "react-native-date-picker";
 import {createExpirationTime} from "../../../utils/expirationTime";
 import {spacing} from "../../../theme";
 import {
@@ -29,13 +27,11 @@ import {
   ControlMenuTabsParamList,
   ControlMenuTabsProps
 } from "../../../navigators/Home/ControlMenu/ControlMenuTabs";
-import HeaderBackButton from "../../../components/HeaderBackButton";
 import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {AccessSettings} from "./AccessSettings/AccessSettings";
-import {ArmSettings} from "./ArmSettings/ArmSettings";
-import {Users} from "./Users/Users";
 import {useApiService} from "../../../services/api.service";
 import {Button, TextInput} from "../../../components";
+import {HeaderBackButton} from "../../../components/HeaderBackButton";
 
 
 //1. When user press learn zone ->
@@ -184,7 +180,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
   }
 
   return (
-    <SafeAreaView>
+    <>
 
       <AccessSettings deviceId={deviceId} code={code}/>
 
@@ -275,7 +271,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
       {/*  </Dialog.Actions>*/}
       {/*</Dialog>*/}
 
-    </SafeAreaView>
+    </>
   )
 }
 

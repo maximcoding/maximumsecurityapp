@@ -5,7 +5,7 @@ import {PhoneDial} from "../../../../components/PhoneDial/PhoneDial";
 import {useTranslation} from "react-i18next";
 import {Screen} from "../../../../components/Screen";
 import {
-  $screenTitle,
+  $pageTitle,
   $screenCenter,
   $textError,
   $titleStyle
@@ -34,19 +34,19 @@ export interface PinCodeScreenParams {
   mode: PicCodeMode;
 }
 
-interface PinCodeParamsRoute extends RouteProp<DevicesNavigatorParamList, SCREENS.PinCode> {
-  params: PinCodeScreenParams | any
-}
-
-interface PinCodeScreenProps extends DevicesNavigatorProps<SCREENS.PinCode> {
-  navigation: NativeStackNavigationProp<DevicesNavigatorParamList, SCREENS.PinCode>,
-  route: PinCodeParamsRoute;
-}
+// interface PinCodeParamsRoute extends RouteProp<DevicesNavigatorParamList, SCREENS.PinCode> {
+//   params: PinCodeScreenParams | any
+// }
+//
+// interface PinCodeScreenProps extends DevicesNavigatorProps<SCREENS.PinCode> {
+//   navigation: NativeStackNavigationProp<DevicesNavigatorParamList, SCREENS.PinCode>,
+//   route: PinCodeParamsRoute;
+// }
 
 
 const MAX_ATTEMPTS = 3;
 
-export const PinCodeScreen = (props?: PinCodeScreenProps) => {
+export const PinCodeScreen = (props?: any) => {
 
   const {deviceId, mode, code}: PinCodeScreenParams = props?.route?.params;
   const {t} = useTranslation();
@@ -226,7 +226,7 @@ const $pinHelperLink: TextStyle = {
   paddingVertical: spacing.md,
   alignItems: 'center',
   textAlign: 'center',
-  ...$screenTitle,
+  ...$pageTitle,
   color: palette.disabled
 }
 const styles = StyleSheet.create({

@@ -57,7 +57,6 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
           state.devices = devices;
           return state;
         });
-        return devices;
       }
     } catch (error) {
       setError(error)

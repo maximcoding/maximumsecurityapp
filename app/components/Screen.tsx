@@ -1,4 +1,4 @@
-import {TextStyle, View, ViewStyle} from "react-native";
+import {ScrollView, TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
 import {Loader} from "./Loader";
 import {useAppStore} from "../store";

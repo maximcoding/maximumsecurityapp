@@ -1,20 +1,20 @@
 import {Dimensions, Text, TextStyle, View, ViewStyle} from "react-native";
-import {AppIcon} from "../../../assets";
-import SlideWrapper, {$slideDesc} from "../SlideWrapper";
+import PageWrapper, {$slideDesc} from "../PageWrapper";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
+import {ImageSvg} from "../../../assets";
 
 export const Convenient = () => {
 
   const {t} = useTranslation();
 
-  return (<SlideWrapper title={'convenient'}>
+  return (<PageWrapper title={'convenient'}>
     <View>
-      <AppIcon.ConvenientLeft style={$nearBoy}/>
-      <AppIcon.Convenient style={$boy}/>
+      <ImageSvg.ConvenientLeft style={$nearBoy}/>
+      <ImageSvg.Convenient style={$boy}/>
       <Text style={$desc}>{t('clearAndConvenient')}</Text>
     </View>
-  </SlideWrapper>)
+  </PageWrapper>)
 }
 
 const $boy: ViewStyle = {

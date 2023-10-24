@@ -9,14 +9,16 @@ import {useTranslation} from "react-i18next";
 import usePreviousScreenName from "../hooks/usePreviousScreenName";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {isRTL} from "../i18n";
+import {PageBack} from "./PagesView/PageBack";
 
 
 export interface HeaderBackButton {
   title?: string;
+  showTitle?: boolean;
   onPress?: () => any;
 }
 
-const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButton) => {
+export const HeaderBackButton = ({onPress, title, showTitle = true, ...props}: HeaderBackButton) => {
 
   const previousScreenName = usePreviousScreenName();
   const {t} = useTranslation()
@@ -30,7 +32,7 @@ const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButton) => {
     }
   }
   const renderIcon = () => (
-    <Icon name={`chevron-${isRTL ? 'left' : 'right'}`}
+    <Icon name={`chevron-${isRTL ? 'right' : 'left'}`}
           color={palette.white}
           type={IconType.Feather}
           style={{padding: spacing.xs}}
@@ -44,12 +46,9 @@ const HeaderBackButton = ({onPress, title, ...props}: HeaderBackButton) => {
     style={$backButtonStyle}
     onPress={handleOnPress}>
     {renderIcon()}
-    {renderTitle()}
+    {showTitle && renderTitle()}
   </TouchableOpacity>);
 }
-
-export default HeaderBackButton
-
 
 export const $backButtonStyle: TextStyle = {
   flexDirection: 'row',

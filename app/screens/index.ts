@@ -9,12 +9,15 @@ export * from "./Devices/ControlMenu/Zones/ZonesScreen"
 
 export enum NAVIGATIONS {
   HomeTabs = "homeTabsNavigation",
+  RoomsStack = "roomsStackNavigation",
   DevicesStack = "devicesStackNavigation",
+  NotificationStack = "notificationStackNavigation",
   ControlMenuTabs = "controlMenuTabsNavigation",
   AuthStack = "authStackNavigation",
   ZonesStack = "zonesStackNavigation",
   ReportsStack = "reportsStackNavigation",
-  SettingsStack = "settingsStackNavigation"
+  SettingsStack = "settingsStackNavigation",
+  AddDeviceStack = 'addDeviceNavigation'
 }
 
 export enum SCREENS {
@@ -22,9 +25,12 @@ export enum SCREENS {
   Login = "loginScreen",
   Signup = "signupScreen",
   // home
+  Rooms = "roomsScreen",
+  Notifications = "notificationsScreen",
   Settings = "settingsScreen",
-  Languages = 'languagesScreen',
   Devices = "devicesScreen",
+  DeviceSuccess = 'deviceSuccess',
+  ScanDevice = 'scanDevice',
   // register device
   AddDevice = 'addDeviceScreen',
   PinCode = "pinCodeScreen",

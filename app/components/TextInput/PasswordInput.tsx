@@ -5,11 +5,11 @@ import {palette} from "../../theme/themes";
 import {useTranslation} from "react-i18next";
 import {IconSize} from "../../theme/sizing";
 import {$textInput, $textInputError} from "./styles";
-import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {spacing} from "../../theme";
 import {$inputLabel} from "../../shared/styles";
 import {InputError} from "../InputError";
-import {AppIcon} from "../../assets";
+import {IconSvg} from "../IconSvg";
+import {IconName} from "../../assets";
 
 export interface PasswordErrorProps {
   title: string;
@@ -28,8 +28,8 @@ export const PasswordInput = ({title, placeholder, value, setValue, error}: Pass
   };
 
   const passwordIcon = showPassword ?
-    (<AppIcon.Eye color={palette.white} size={IconSize.Button}/>) :
-    (<AppIcon.EyeClose color={palette.white} size={IconSize.Button}/>);
+    (<IconSvg name={IconName.Eye} color={palette.white} size={IconSize.Button}/>) :
+    (<IconSvg name={IconName.EyeClose} color={palette.white} size={IconSize.Button}/>);
 
   return (<View>
     <View style={$inputLabel}>

@@ -1,21 +1,21 @@
 import {Text, TextStyle, View, ViewStyle} from "react-native";
-import {AppIcon} from "../../../assets";
-import SlideWrapper, {$slideDesc} from "../SlideWrapper";
+import PageWrapper, {$slideDesc} from "../PageWrapper";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
 import {spacing} from "../../../theme";
+import {ImageSvg} from "../../../assets";
 
 export const Realtime = () => {
 
   const {t} = useTranslation();
 
-  return (<SlideWrapper title={'realTime'}>
+  return (<PageWrapper title={'realTime'}>
     <View>
-      <AppIcon.RealTimeTop style={$realTimeMsg}/>
-      <AppIcon.RealTime style={$realTimeMan}/>
+      <ImageSvg.RealTimeTop style={$realTimeMsg}/>
+      <ImageSvg.RealTime style={$realTimeMan}/>
       <Text style={$desc}>{t('systemWideMonitoring')}</Text>
     </View>
-  </SlideWrapper>)
+  </PageWrapper>)
 }
 
 
@@ -32,4 +32,5 @@ const $realTimeMsg: ViewStyle = {
 const $desc: TextStyle = {
   ...$slideDesc,
   top: spacing.md,
+  maxWidth: 200,
 }

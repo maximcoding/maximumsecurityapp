@@ -1,0 +1,190 @@
+import React, {FC, useState} from "react"
+import {SCREENS} from "../../index";
+import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../../navigators";
+import {Button, ScreenX, TextInput} from "../../../components";
+import {$scrollScreen} from "../../../shared/styles";
+import {useTranslation} from "react-i18next";
+import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {palette} from "../../../theme/themes";
+import {spacing} from "../../../theme";
+import {ErrorType, useAppStore} from "../../../store";
+import {RouteProp} from "@react-navigation/native";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
+import {createExpirationTime} from "../../../utils/expirationTime";
+import {UserDevice} from "../../../store/devices.store";
+import {UserRole} from "../../../types";
+import {ImageSvg} from "../../../assets";
+import {ScreenTitle} from "../../../components/ScreenTitle";
+import {normalize} from "@rneui/themed";
+import {PageIndicator} from "react-native-page-indicator";
+
+export interface ScanDeviceRouteParams {
+  code?: string;
+}
+
+interface ScanDeviceRoute extends RouteProp<DevicesNavigatorParamList, SCREENS.ScanDevice> {
+  params?: ScanDeviceRouteParams | any
+}
+
+interface ScanDeviceScreenProps extends DevicesNavigatorProps<SCREENS.ScanDevice> {
+  navigation: NativeStackNavigationProp<DevicesNavigatorParamList, SCREENS.ScanDevice>,
+  route: ScanDeviceRoute;
+  onSuccess: (deviceName: string) => void;
+}
+
+export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenProps) => {
+
+  const {route, onSuccess} = props;
+  const [deviceId, setDeviceId] = useState<string>('');
+  const [code, setCode] = useState<string>('');
+  const [isEditable] = useState(true);
+  const {registerUserDevice, checkUserDeviceExist, error, setError} = useAppStore();
+  const {t} = useTranslation();
+
+  const isDeviceIdValid = () => {
+    if (deviceId === '') {
+      setError({code: ErrorType.IsEmptyValidation})
+      return false;
+    }
+    return true;
+  }
+
+  const handleDeviceIdChange = (value: string) => {
+    if (value && error) {
+      setError('')
+    }
+    setDeviceId(value?.trim());
+  }
+
+  const handlePasscodeChange = (value: string) => {
+    if (value && error) {
+      setError('')
+    }
+    setCode(value?.trim())
+  }
+
+  const onSavePress = async () => {
+    if (isDeviceIdValid()) {
+      // const userDevice: UserDevice = {
+      //   code: parseInt(code),
+      //   expirationTime: createExpirationTime(),
+      //   role: UserRole.Technician,
+      // }
+      // const exist = await checkUserDeviceExist(deviceId);
+      // if (exist) {
+      //   setError({code: ErrorType.AlreadyExistValidation});
+      //   return;
+      // }
+      const handleSuccess = () => onSuccess(code);
+      handleSuccess();
+      // await registerUserDevice(deviceId, userDevice, handleSuccess);
+    }
+  };
+
+  const onCancelPress = () => {
+    setDeviceId('');
+    setError('')
+  }
+
+  onNavigationLeave(() => {
+    onCancelPress();
+  });
+
+  return (
+    <ScreenX preset={'scroll'} style={$scrollScreen}>
+      <View style={$photoScreen}>
+        <View style={$container}>
+          <ImageSvg.Photo style={$photo}/>
+          <View style={$title}>
+            <ScreenTitle title={t('pleaseAddYourHub')}/>
+          </View>
+          <TouchableOpacity style={$scanButton}>
+            <ImageSvg.HubScan/>
+          </TouchableOpacity>
+
+          <View style={$inputs}>
+
+            <Text style={$orText}>{t('or')}</Text>
+
+            <TextInput
+              clearButtonMode={"always"}
+              letterSpacing={1}
+              autoCorrect={false}
+              editable={isEditable}
+              selectTextOnFocus={false}
+              value={deviceId}
+              placeholderTextColor={'#5C5D5F'}
+              placeholder={'enterHubName'}
+              onChange={handleDeviceIdChange}/>
+            <TextInput
+              clearButtonMode={"always"}
+              letterSpacing={1}
+              autoCorrect={false}
+              editable={isEditable}
+              selectTextOnFocus={false}
+              placeholderTextColor={'#5C5D5F'}
+              value={code}
+              placeholder={'enterPasscode'}
+              onChange={handlePasscodeChange}/>
+          </View>
+
+          <Button style={$saveButton} onPress={onSavePress} title={'quickScan'}/>
+          <Text style={$error}>{t(error)}</Text>
+        </View>
+      </View>
+    </ScreenX>
+  )
+}
+
+const $photoScreen: ViewStyle = {
+  zIndex: 1,
+  paddingTop: normalize(60),
+  justifyContent: 'flex-start',
+  flex: 1,
+}
+
+const $container: ViewStyle = {
+  paddingHorizontal: spacing.xxl,
+  backgroundColor: '#AFAFAF',
+  borderRadius: 8,
+}
+
+const $photo: ViewStyle = {
+  alignSelf: 'center',
+  marginTop: normalize(-70)
+}
+
+const $scanButton: ViewStyle = {
+  alignSelf: 'center',
+};
+const $saveButton: ViewStyle = {
+  marginTop: normalize(50),
+  marginBottom: normalize(20),
+};
+
+const $title: ViewStyle = {
+  paddingBottom: spacing.lg
+};
+
+
+const $inputs: ViewStyle = {
+  // paddingBottom: 100
+}
+
+export const $orText: TextStyle = {
+  paddingTop: spacing.md,
+  alignSelf: 'center',
+  fontSize: normalize(14),
+  color: palette.background,
+}
+
+
+const $error: TextStyle = {
+  flexDirection: 'row',
+  textAlign: 'center',
+  justifyContent: 'center',
+  height: 20,
+  color: palette.danger,
+}
+

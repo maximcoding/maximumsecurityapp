@@ -1,4 +1,4 @@
-import {HeaderTitle} from "../../components/HeaderTitle";
+import {PageTitle} from "../PageTitle";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
@@ -6,11 +6,11 @@ import {useTranslation} from "react-i18next";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {IconSize} from "../../theme/sizing";
 import React from "react";
-import {$header, $headerTitle} from "../../components/Header";
-import {$backButtonStyle} from "../../components/HeaderBackButton";
+import {$header, $headerTitle} from "../Header";
+import {$backButtonStyle} from "../HeaderBackButton";
 import {isRTL} from "../../i18n";
 
-export const SliderBack = ({disabled, onPress}: any) => {
+export const PageBack = ({disabled, onPress}: any) => {
   return (
     <View style={$container}>
       <BackButton

@@ -1,20 +1,20 @@
-import {AppIcon} from "../../../assets";
 import {Text, TextStyle, View, ViewStyle} from "react-native";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
-import SlideWrapper, {$slideDesc} from "../SlideWrapper";
+import PageWrapper, {$slideDesc} from "../PageWrapper";
+import {ImageSvg} from "../../../assets";
 
 export const Quick = ({desc}: any) => {
 
   const {t} = useTranslation();
   return (
-    <SlideWrapper title={'quick'}>
+    <PageWrapper title={'quick'}>
       <View>
-        <AppIcon.Quick style={$girl}/>
-        <AppIcon.QuickRight style={$girlPic}/>
+        <ImageSvg.QuickRight style={$girlPic}/>
+        <ImageSvg.Quick style={$girl}/>
         <Text style={$desc}>{t('makeInstant')}</Text>
       </View>
-    </SlideWrapper>
+    </PageWrapper>
   )
 }
 

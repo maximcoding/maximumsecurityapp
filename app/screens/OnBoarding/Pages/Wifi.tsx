@@ -1,21 +1,20 @@
-import {AppIcon} from "../../../assets";
 import {Text, TextStyle, View, ViewStyle} from "react-native";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
-import SlideWrapper, {$slideDesc} from "../SlideWrapper";
-import {useEffect} from "react";
+import PageWrapper, {$slideDesc} from "../PageWrapper";
+import {ImageSvg} from "../../../assets";
 
 export const Wifi = ({}: any) => {
 
 
   const {t} = useTranslation();
   return (
-    <SlideWrapper title={'wifiConnection'}>
+    <PageWrapper title={'wifiConnection'}>
       <View>
-        <AppIcon.Wifi style={$wifiImage}/>
+        <ImageSvg.Wifi style={$wifiImage}/>
         <Text style={$desc}>{t('pleaseCheckYourConnection')}</Text>
       </View>
-    </SlideWrapper>
+    </PageWrapper>
   )
 }
 const $wifiImage: ViewStyle = {
