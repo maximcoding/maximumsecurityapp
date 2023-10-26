@@ -17,8 +17,9 @@ export interface DeviceSuccessParams {
   deviceName?: string;
 }
 
-export const DeviceSuccess = (deviceName: DeviceSuccessParams) => {
+export const DeviceSuccess = ({deviceName}: any) => {
 
+  console.log('deviceName', deviceName);
   const {t} = useTranslation();
   const {navigate} = useNavigation();
 
@@ -28,7 +29,7 @@ export const DeviceSuccess = (deviceName: DeviceSuccessParams) => {
         <Text style={$success}>{t('success')}</Text>
         {deviceName && <Text style={$successSubtitle}>{deviceName + ' ' + t('hasBeenAdded')}</Text>}
         <Image source={ImagePng.Hub} style={{
-          height: responsiveSize(150), width: responsiveSize(150),
+          height: responsiveSize(130), width: responsiveSize(130),
           alignSelf: 'center'
         }}/>
       </View>

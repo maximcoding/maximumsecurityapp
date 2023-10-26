@@ -56,12 +56,11 @@ export const readFirebase = async (path: string) => {
 // devices/Test_123/desired/configs/zones
 
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
-
   const dbRef = databaseRef(path);
-
+  console.log('writing to path: ', path);
   if (onResponse) {
     const onChildAdd = dbRef.on(DBEventType.value, snapshot => {
-      console.log('snapshot.val()', snapshot.val());
+      console.log(path + ' => response :', snapshot.val());
       onResponse(snapshot.val());
       // stop listen
       return () => dbRef.off(DBEventType.value, onChildAdd);
@@ -223,9 +222,8 @@ class ApiService implements IApiService {
   registerDevice = async (uid: string, deviceId: string, userDevice: UserDevice, onResponse?: any) => {
     const {role, code, expirationTime} = userDevice;
     try {
-      const res = await writeFirebase(`users/${uid}/acl/${deviceId}`, userDevice, onResponse);
+      await writeFirebase(`users/${uid}/acl/${deviceId}`, userDevice, onResponse);
       await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
-      return res;
     } catch (err) {
       const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
       console.log('registerDevice err', err);

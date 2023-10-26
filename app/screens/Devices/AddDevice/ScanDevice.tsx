@@ -64,21 +64,24 @@ export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenPr
     setCode(value?.trim())
   }
 
+
   const onSavePress = async () => {
     if (isDeviceIdValid()) {
-      // const userDevice: UserDevice = {
-      //   code: parseInt(code),
-      //   expirationTime: createExpirationTime(),
-      //   role: UserRole.Technician,
-      // }
-      // const exist = await checkUserDeviceExist(deviceId);
-      // if (exist) {
-      //   setError({code: ErrorType.AlreadyExistValidation});
-      //   return;
-      // }
-      const handleSuccess = () => onSuccess(code);
-      handleSuccess();
-      // await registerUserDevice(deviceId, userDevice, handleSuccess);
+      const userDevice: UserDevice = {
+        code: parseInt(code),
+        expirationTime: createExpirationTime(),
+        role: UserRole.Technician,
+      }
+      const exist = await checkUserDeviceExist(deviceId);
+      if (exist) {
+        setError({code: ErrorType.AlreadyExistValidation});
+        return;
+      }
+      try {
+        await registerUserDevice(deviceId, userDevice);
+        onSuccess(deviceId);
+      } catch (e) {
+      }
     }
   };
 

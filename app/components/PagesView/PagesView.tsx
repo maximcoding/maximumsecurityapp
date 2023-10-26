@@ -39,7 +39,7 @@ const PagesView = (props: PagesViewProps) => {
   const animatedScrollViewRef = useRef(null);
   const [currentPageIndex, setCurrentPageIndex] = useState(0);
   const scrollToPage = (index) => {
-    animatedScrollViewRef.current.scrollTo({
+    animatedScrollViewRef?.current?.scrollTo({
       x: index * Dimensions.get('window').width,
       y: 0,
       animated: true,
