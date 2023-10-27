@@ -34,27 +34,6 @@ import {Button, TextInput} from "../../../components";
 import {HeaderBackButton} from "../../../components/HeaderBackButton";
 
 
-//1. When user press learn zone ->
-//2. send command to 'zone learn start | stop' /devices/864224060001287/desired/cmd
-//3. open listener on // /devices/864224060001287/reported/detectors
-//4. open confirm dialog -> to accept detector id to it zone config
-
-
-// Example of command to arm device
-// full arm {pinCode} : UID
-
-// do Arm on whole partition of zones
-// part arm {partitionId} {pinCode // roberyCode}
-
-// AFTER DETECTOR ADDED
-//AFTER -> zone learn start | stop
-// LISTEN DETECTOR RESULT -> /devices/Test_123/reported/detectors/AE57C1
-
-
-// SEND COMMANDS
-// cmd == Command is constructed of 2 parts:
-// command : UID
-
 export interface ControlMenuScreenParams {
   deviceId: string;
   code: number;

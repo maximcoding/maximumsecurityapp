@@ -1,6 +1,6 @@
 import {StateCreator} from "zustand";
 import {ErrorType, useAppStore} from "./index";
-import {listenDevices, useApiService} from "../services/api.service";
+import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 
 export type UserDevice = {
@@ -57,6 +57,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
           state.devices = devices;
           return state;
         });
+        return devices;
       }
     } catch (error) {
       setError(error)

@@ -6,6 +6,7 @@ import {TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
 import {$buttonStyle, $buttonTextStyle} from "../Button/Button";
 import {spacing} from "../../theme";
+import {normalize} from "@rneui/themed";
 
 export type SearchInputProps = {
   placeholder: string;
@@ -34,20 +35,23 @@ const $searchContainer: ViewStyle = {
   ...$buttonStyle,
   flexDirection: 'row',
   alignItems: 'center',
+  justifyContent: 'center',
+  alignContent: 'center',
   backgroundColor: palette.searchInput,
+  paddingLeft: spacing.xs,
+  paddingTop: 0,
 }
 
 const $searchIcon: TextStyle = {
-  paddingHorizontal: spacing.xs,
-  fontSize: IconSize.RoundButton
+  paddingTop: 16,
+  padding: spacing.xxs,
+  fontSize: normalize(24)
 }
 
 const $searchInput: TextStyle = {
   ...$buttonTextStyle,
-  padding: 0,
-  margin: 0,
-  height: 40,
+  alignItems: 'center',
   flex: 1,
-  backgroundColor: palette.searchInput,
-  borderBottomWidth: 0
+  height: 44,
+  borderBottomWidth: 0,
 }

@@ -1,13 +1,17 @@
 import {NavigationContainer} from "@react-navigation/native";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {ActivityIndicator} from "react-native";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
-import Auth from "./Auth/AuthStack";
-import {NAVIGATIONS, SCREENS} from "../screens";
+import {NAVIGATIONS} from "../screens";
 import {HomeStack} from "./Home/HomeStack";
 import {useAppStore} from "../store";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {getMessagingPermissionsToken} from "../utils/permissions";
+import {OnBoarding} from "../screens/OnBoarding/OnBoarding";
+import {SafeAreaProvider} from "react-native-safe-area-context";
+import {AuthStack} from "./Auth/AuthStack";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -34,39 +38,63 @@ const exitRoutes = Config.exitRoutes;
 
 // Documentation: https://reactnavigation.org/docs/stack-navigator/
 // const Stack = createNativeStackNavigator<AppStackParamList>();
-
 export interface AppStackProps extends Partial<React.ComponentProps<typeof NavigationContainer>> {
 }
 
 export type AppStackScreenProps<T extends keyof AppStackParamList> = NativeStackScreenProps<AppStackParamList, T>
 
-
 const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 export const AppStack = (props: AppStackProps) => {
 
-  const {isAuthenticated, theme} = useAppStore(state => state);
-
+  const [loading, setLoading] = useState(true);
+  const [isFirstTimeLoad, setIsFirstTimeLoad] = useState(false);
+  const {isAuthenticated, theme, fcmTokens, setFcmTokens} = useAppStore(state => state);
+  const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
-  const {
-    initialState,
-    onStateChange,
-    isRestored
-  } = useNavigationPersistence(PERSISTENCE_KEY);
+  const checkForFirstTimeLoaded = async () => {
+    const result = await AsyncStorage.getItem('isFirstTimeOpen');
+    if (result === null) {
+      setIsFirstTimeLoad(true);
+    }
+    setLoading(false);
+  };
 
-  if (!isRestored) {
+  const handleOnBoardingDone = () => {
+    setIsFirstTimeLoad(false);
+    AsyncStorage.setItem('isFirstTimeOpen', 'no');
+  };
+
+  useEffect(() => {
+    if (!fcmTokens) {
+      getMessagingPermissionsToken().then(token => setFcmTokens(token));
+    }
+  }, []);
+
+  useEffect(() => {
+    checkForFirstTimeLoaded();
+  }, []);
+
+  if (!isRestored || loading) {
     return <ActivityIndicator/>;
   }
+
+  if (isFirstTimeLoad) {
+    return <OnBoarding onDone={handleOnBoardingDone}/>
+  }
+
   return (
-    <NavigationContainer
-      // initialState={initialState}
-      onStateChange={onStateChange}
-      ref={navigationRef}
-      theme={theme}
-      {...props}
-    >
-      {isAuthenticated ? <HomeStack/> : <Auth/>}
-    </NavigationContainer>
+    <SafeAreaProvider>
+      <NavigationContainer
+        initialState={initialState}
+        onStateChange={onStateChange}
+        ref={navigationRef}
+        theme={theme}
+        {...props}
+      >
+        {isAuthenticated ? <HomeStack/> : <AuthStack/>}
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 };

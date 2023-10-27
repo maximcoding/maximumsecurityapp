@@ -19,8 +19,9 @@ interface HeaderRightProps {
 }
 
 export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(props: DevicesScreenProps) {
+  const [devices, setDevices] = useState<any>([]);
 
-  const {devices, setError, updateFcmTokens, getDevices} = useAppStore(state => state);
+  const {setError, updateFcmTokens, getDevices} = useAppStore(state => state);
 
   const handleUnregisterUnit = (deviceId: string) => {
   }
@@ -46,8 +47,9 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(prop
   }, [])
 
   useEffect(() => {
-    getDevices().then(res => {
-      if (!res) {
+    getDevices().then(devices => {
+      setDevices(Object?.keys(devices));
+      if (!devices) {
         navigate(NAVIGATIONS.AddDeviceStack);
       }
     });
@@ -61,7 +63,7 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(prop
   return (
     <Screen style={styles.center}>
       <FlatList
-        data={!!devices ? Object?.keys(devices) : []}
+        data={devices}
         renderItem={renderItem}
         keyExtractor={(item) => item}
       />

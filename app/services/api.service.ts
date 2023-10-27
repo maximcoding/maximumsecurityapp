@@ -96,25 +96,6 @@ export const removeFirebase = async (path: string, onResponse?: (data: any) => a
   await dbRef.remove();
 }
 
-// should be background task
-const listeners = {} as any;
-export const listenDevices = (deviceIds: string[], onResponse: (data: any, deviceId: string) => any) => {
-  deviceIds.forEach(deviceId => {
-    const dbRef = databaseRef(`devices/${deviceId}/reported/alerts/`)
-    let listener = listeners[deviceId];
-    // stop listen
-    if (listener) {
-      dbRef.off(DBEventType.value, listeners[deviceId]);
-    }
-    // listen
-    listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => {
-      onResponse(snapshot.val(), deviceId);
-    });
-
-  });
-}
-
-
 interface IApiService {
   signInWithEmailAndPassword: (email: string, password: string) => Promise<any>;
   createUserWithEmailAndPassword: (email: string, password: string) => Promise<any>;
@@ -152,7 +133,6 @@ interface IApiService {
   updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
   deletePartition: (deviceId: string, partitionId: string) => any;
 }
-
 class ApiService implements IApiService {
   constructor() {
   }
@@ -360,7 +340,6 @@ class ApiService implements IApiService {
   };
 
 }
-
 const apiService = new ApiService();
 
 export const useApiService = () => apiService;

@@ -1,10 +1,7 @@
 import React from "react"
-import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack"
-import {SCREENS, SettingsScreen} from "../../screens"
-import {createStackNavigator} from "@react-navigation/stack";
-import {DevicesNavigatorParamList} from "./DevicesStack";
+import {createNativeStackNavigator} from "@react-navigation/native-stack"
+import {SCREENS} from "../../screens"
 import {StackScreenOptions} from "../options/StackScreenOptions";
-import {Languages} from "../../screens/Languages";
 import {NotificationsScreen} from "../../screens/Notifications/NotifactionsScreen";
 
 export type NotificationsStackParamList = {

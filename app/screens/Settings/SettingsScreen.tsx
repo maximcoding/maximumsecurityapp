@@ -8,6 +8,8 @@ import {ListItemTitle} from "../../components/ListItemTitle";
 import {Screen} from "../../components/Screen";
 import {useAppStore} from "../../store";
 import {ListItemSubtitle} from "../../components/ListItemSubTitle";
+import {navigate} from "../../navigators";
+import {SCREENS} from "../index";
 
 
 interface SettingsScreenProps {
@@ -40,6 +42,7 @@ export const SettingsScreen: FC<SettingsScreenProps> = () => {
   }
 
   const handleLogout = async () => logout();
+
   return (
     <Screen>
       <ListItem bottomDivider containerStyle={$listItem}>
@@ -47,7 +50,8 @@ export const SettingsScreen: FC<SettingsScreenProps> = () => {
           <ListItem.Title><ListItemTitle title={'uid'}/></ListItem.Title>
           <ListItem.Subtitle><ListItemSubtitle title={uid ? uid : ''}/></ListItem.Subtitle>
         </ListItem.Content>
-        <ListItemValueButton color={palette.secondary} title={'share'} iconName={'share-alt'} onPress={handleShareButton}/>
+        <ListItemValueButton color={palette.secondary} title={'share'} iconName={'share-alt'}
+                             onPress={handleShareButton}/>
       </ListItem>
 
       <ListItem bottomDivider containerStyle={$listItem}>

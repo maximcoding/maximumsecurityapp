@@ -43,7 +43,7 @@ export const TabTitle = (route: any, t: any) => {
 
 export const TabBarStyle = (route: any) => {
   return {
-    height: 70,
+    height: 60,
     // paddingBottom: spacing.md,
     backgroundColor: palette.background,
     // borderRadius: 10,
