@@ -1,8 +1,8 @@
 import React from "react"
-import {SCREENS} from "../../index";
-import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../../navigators";
+import {NAVIGATIONS, SCREENS} from "../../index";
+import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../../navigators";
 import {Screen} from "../../../components/Screen";
-import {$screenCenter, $screenTitle, $subtitleStyle} from "../../../shared/styles";
+import {$screenCenter, $screenTitle, $scrollScreen, $subtitleStyle} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Image, Text, TextStyle, View, ViewStyle} from "react-native";
 import {RouteProp, useNavigation} from "@react-navigation/native";
@@ -11,6 +11,8 @@ import {ImagePng, ImageSvg} from "../../../assets";
 import {normalize} from "@rneui/themed";
 import {responsiveSize} from "../../../utils/responsive";
 import {palette} from "../../../theme/themes";
+import {Button, ScreenX} from "../../../components";
+import {spacing} from "../../../theme";
 
 
 export interface DeviceSuccessParams {
@@ -21,9 +23,11 @@ export const DeviceSuccess = ({deviceName}: any) => {
 
   console.log('deviceName', deviceName);
   const {t} = useTranslation();
-  const {navigate} = useNavigation();
 
-  return (<Screen style={$screenCenter}>
+  const handleContinue = () => navigate(SCREENS.Devices);
+  const handleAddOtherDevice = () => navigate(NAVIGATIONS.AddDeviceStack);
+
+  return (<ScreenX style={$scrollScreen}>
       <View style={$container}>
         <ImageSvg.Photo style={$photo}/>
         <Text style={$success}>{t('success')}</Text>
@@ -32,12 +36,19 @@ export const DeviceSuccess = ({deviceName}: any) => {
           height: responsiveSize(130), width: responsiveSize(130),
           alignSelf: 'center'
         }}/>
+        <Button style={$continue} onPress={handleContinue} title={'continue'}/>
+        <Button style={$continue} onPress={handleAddOtherDevice} title={'addOtherDevices'}/>
       </View>
-    </Screen>
+    </ScreenX>
   )
 }
 
+const $continue: ViewStyle = {
+  marginBottom: normalize(20),
+}
+
 const $container: ViewStyle = {
+  paddingHorizontal: spacing.xl,
   backgroundColor: '#AFAFAF',
   borderRadius: 8
 }

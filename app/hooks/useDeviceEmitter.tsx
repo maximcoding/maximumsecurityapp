@@ -5,9 +5,7 @@ import {ScanDeviceRouteParams} from "../screens/Devices/AddDevice/ScanDevice";
 
 
 export enum DeviceEventName {
-  UpdateDevicePinCode = 'Update Device Pin Code',
-  RegisterNewDeviceWithPinCode = 'Register New Device With Pin Code',
-  AccessDeviceWithPinCode = 'Access Device With Pin Code'
+  EventName1 = 'Event Name1',
 }
 
 export type ScreenNavigationParams = PinCodeScreenParams | ScanDeviceRouteParams;
@@ -20,7 +18,6 @@ export const useDeviceEmitter = () => {
 
   const listenToEvent = (eventName: DeviceEventName, callback: (params: ScreenNavigationParams) => any) => {
     const count = DeviceEventEmitter.listenerCount(eventName);
-    console.log('listenToEvent', eventName);
     if (count) {
       console.log(`useDeviceEmitter ${eventName} listeners: `, count);
     }
