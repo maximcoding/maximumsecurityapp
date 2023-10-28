@@ -18,6 +18,7 @@ import {ScreenX} from "../ScreenX";
 export type PagesViewProps = {
   pages: any;
   goBack?: number;
+  goForward?: number;
   showBackButton?: boolean;
   showContinue?: boolean;
   showPrevious?: boolean;
@@ -30,6 +31,7 @@ const PagesView = (props: PagesViewProps) => {
   const {
     pages = [],
     goBack = 0,
+    goForward = 0,
     showContinue = true,
     showPrevious = true,
     scrollEnabled = true,
@@ -50,8 +52,16 @@ const PagesView = (props: PagesViewProps) => {
   };
 
   useEffect(() => {
-    handlePrevious();
-  }, [goBack])
+    if (goBack) {
+      handlePrevious();
+    }
+  }, [goBack]);
+
+  useEffect(() => {
+    if (goForward) {
+      handleContinue();
+    }
+  }, [goForward])
 
   const handleContinue = () => {
     if (currentPageIndex === pages.length - 1) {

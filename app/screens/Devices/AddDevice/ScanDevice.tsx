@@ -1,6 +1,6 @@
 import React, {FC, useState} from "react"
 import {SCREENS} from "../../index";
-import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../../navigators";
+import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../../navigators";
 import {Button, ScreenX, TextInput} from "../../../components";
 import {$screenTitle} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
@@ -130,10 +130,10 @@ export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenPr
               placeholder={'enterPasscode'}
               onChange={handlePasscodeChange}/>
           </View>
+          <Text style={$error}>{t(error)}</Text>
           <View style={$buttons}>
             <Button onPress={onSavePress} title={'quickScan'}/>
           </View>
-          <Text style={$error}>{t(error)}</Text>
         </View>
       </View>
     </ScreenX>
@@ -151,7 +151,7 @@ const $photoContainer: ViewStyle = {
 const $buttons: ViewStyle = {
   flex: 1,
   justifyContent: 'flex-end',
-  paddingBottom: spacing.xs,
+  paddingBottom: spacing.lg,
 }
 
 const $container: ViewStyle = {
@@ -185,9 +185,8 @@ const $inputs: ViewStyle = {
 }
 
 export const $orText: TextStyle = {
-  flex: 1,
   textAlign: 'center',
-  padding: spacing.md,
+  paddingTop: spacing.md,
   fontSize: normalize(14),
 }
 

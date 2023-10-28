@@ -11,6 +11,7 @@ import {responsiveSize} from "../../../utils/responsive";
 import {palette} from "../../../theme/themes";
 import {Button} from "../../../components";
 import {spacing} from "../../../theme";
+import {StackActions, useNavigation} from "@react-navigation/native";
 
 
 export type DeviceSuccessProps = {
@@ -20,11 +21,14 @@ export type DeviceSuccessProps = {
 export const DeviceSuccess = ({deviceName}: DeviceSuccessProps) => {
 
   const {t} = useTranslation();
-
+  const navigation = useNavigation();
   const handleContinue = () => {
     navigate(SCREENS.Devices);
   };
-  const handleAddOtherDevice = () => navigate(SCREENS.ScanDevice);
+  const handleAddOtherDevice = () => {
+    const pushAction = StackActions.push(NAVIGATIONS.AddDeviceStack);
+    navigation.dispatch(pushAction);
+  }
 
   return (<Screen style={$screen}>
       <View style={$photoContainer}>

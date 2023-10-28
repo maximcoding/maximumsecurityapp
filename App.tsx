@@ -7,7 +7,7 @@ import './app/services/listeners'
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
-AsyncStorage.clear();
+// AsyncStorage.clear();
 
 function App(props) {
   return (

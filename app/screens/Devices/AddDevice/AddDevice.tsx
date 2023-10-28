@@ -7,15 +7,20 @@ import {useState} from "react";
 export const AddDevice = (props: any) => {
 
   const [deviceName, setDeviceName] = useState<string>('');
+  const [count, setCount] = useState(0);
 
-  const onSuccess = (deviceName: string) => setDeviceName(deviceName);
+  const onSuccess = (deviceName: string) => {
+    setDeviceName(deviceName);
+    setCount(Math.random());
+  }
 
   const pages = [
     <ScanDevice {...props} onSuccess={onSuccess}/>,
-    <DeviceSuccess deviceName={deviceName}/>
+    <DeviceSuccess {...props} deviceName={deviceName}/>
   ];
 
   return (<PagesView
+    goForward={count}
     showBackButton={false}
     showContinue={false}
     showPrevious={false}
