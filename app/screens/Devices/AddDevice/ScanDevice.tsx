@@ -2,7 +2,7 @@ import React, {FC, useState} from "react"
 import {SCREENS} from "../../index";
 import {DevicesNavigatorParamList, DevicesNavigatorProps} from "../../../navigators";
 import {Button, ScreenX, TextInput} from "../../../components";
-import {$scrollScreen} from "../../../shared/styles";
+import {$screenTitle} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {palette} from "../../../theme/themes";
@@ -17,7 +17,6 @@ import {UserRole} from "../../../types";
 import {ImageSvg} from "../../../assets";
 import {ScreenTitle} from "../../../components/ScreenTitle";
 import {normalize} from "@rneui/themed";
-import {PageIndicator} from "react-native-page-indicator";
 
 export interface ScanDeviceRouteParams {
   code?: string;
@@ -95,14 +94,14 @@ export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenPr
   });
 
   return (
-    <ScreenX preset={'scroll'} style={$scrollScreen}>
-      <View style={$photoScreen}>
+    <ScreenX preset={'scroll'}>
+      <View style={$photoContainer}>
         <View style={$container}>
           <ImageSvg.Photo style={$photo}/>
           <View style={$title}>
             <ScreenTitle title={t('pleaseAddYourHub')}/>
           </View>
-          <TouchableOpacity style={$scanButton}>
+          <TouchableOpacity style={$scanner}>
             <ImageSvg.HubScan/>
           </TouchableOpacity>
 
@@ -131,8 +130,9 @@ export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenPr
               placeholder={'enterPasscode'}
               onChange={handlePasscodeChange}/>
           </View>
-
-          <Button style={$saveButton} onPress={onSavePress} title={'quickScan'}/>
+          <View style={$buttons}>
+            <Button onPress={onSavePress} title={'quickScan'}/>
+          </View>
           <Text style={$error}>{t(error)}</Text>
         </View>
       </View>
@@ -140,17 +140,25 @@ export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenPr
   )
 }
 
-const $photoScreen: ViewStyle = {
+const $photoContainer: ViewStyle = {
   zIndex: 1,
-  paddingTop: normalize(60),
-  justifyContent: 'flex-start',
+  flexDirection: 'column',
   flex: 1,
+  justifyContent: 'flex-start',
+  paddingTop: normalize(60),
+}
+
+const $buttons: ViewStyle = {
+  flex: 1,
+  justifyContent: 'flex-end',
+  paddingBottom: spacing.xs,
 }
 
 const $container: ViewStyle = {
-  paddingHorizontal: spacing.xxl,
+  flex: 1,
+  paddingHorizontal: spacing.md,
   backgroundColor: '#AFAFAF',
-  borderRadius: 8,
+  borderRadius: 8
 }
 
 const $photo: ViewStyle = {
@@ -158,28 +166,29 @@ const $photo: ViewStyle = {
   marginTop: normalize(-70)
 }
 
-const $scanButton: ViewStyle = {
+const $scanner: ViewStyle = {
   alignSelf: 'center',
 };
-const $saveButton: ViewStyle = {
-  marginTop: normalize(50),
-  marginBottom: normalize(20),
-};
 
-const $title: ViewStyle = {
-  paddingBottom: spacing.lg
-};
-
+const $title: TextStyle = {
+  ...$screenTitle,
+  color: palette.white,
+  paddingTop: spacing.xs,
+  paddingBottom: spacing.lg,
+  fontSize: normalize(40)
+}
 
 const $inputs: ViewStyle = {
-  // paddingBottom: 100
+  flex: 1,
+  justifyContent: "center",
+  paddingBottom: spacing.lg
 }
 
 export const $orText: TextStyle = {
-  paddingTop: spacing.md,
-  alignSelf: 'center',
+  flex: 1,
+  textAlign: 'center',
+  padding: spacing.md,
   fontSize: normalize(14),
-  color: palette.background,
 }
 
 

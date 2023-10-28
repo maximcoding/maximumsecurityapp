@@ -1,17 +1,17 @@
 import {NavigationContainer} from "@react-navigation/native";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import React, {useEffect, useState} from "react";
-import {ActivityIndicator} from "react-native";
+import {ActivityIndicator, DeviceEventEmitter} from "react-native";
 import Config from "../config";
-import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
-import {NAVIGATIONS} from "../screens";
+import {navigate, navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
+import {NAVIGATIONS, SCREENS} from "../screens";
 import {HomeStack} from "./Home/HomeStack";
 import {useAppStore} from "../store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {getMessagingPermissionsToken} from "../utils/permissions";
-import {OnBoarding} from "../screens/OnBoarding/OnBoarding";
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {AuthStack} from "./Auth/AuthStack";
+import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -47,11 +47,13 @@ const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 export const AppStack = (props: AppStackProps) => {
 
+
   const [loading, setLoading] = useState(true);
   const [isFirstTimeLoad, setIsFirstTimeLoad] = useState(false);
   const {isAuthenticated, theme, fcmTokens, setFcmTokens} = useAppStore(state => state);
   const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
+
 
   const checkForFirstTimeLoaded = async () => {
     const result = await AsyncStorage.getItem('isFirstTimeOpen');
@@ -76,12 +78,9 @@ export const AppStack = (props: AppStackProps) => {
     checkForFirstTimeLoaded();
   }, []);
 
+
   if (!isRestored || loading) {
     return <ActivityIndicator/>;
-  }
-
-  if (isFirstTimeLoad) {
-    return <OnBoarding onDone={handleOnBoardingDone}/>
   }
 
   return (
@@ -93,7 +92,9 @@ export const AppStack = (props: AppStackProps) => {
         theme={theme}
         {...props}
       >
-        {isAuthenticated ? <HomeStack/> : <AuthStack/>}
+        {isFirstTimeLoad ? <OnBoardingStack {...props} onDone={handleOnBoardingDone}/> :
+          (isAuthenticated ? <HomeStack/> : <AuthStack/>)
+        }
       </NavigationContainer>
     </SafeAreaProvider>
   );

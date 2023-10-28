@@ -1,13 +1,14 @@
 import {useScrollToTop} from "@react-navigation/native";
-import React, {useRef, useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import {
+  Keyboard,
   KeyboardAvoidingView,
   KeyboardAvoidingViewProps,
   LayoutChangeEvent,
   Platform,
   ScrollView,
   ScrollViewProps, StatusBar, StatusBarProps, StatusBarStyle,
-  StyleProp,
+  StyleProp, TouchableWithoutFeedback,
   View,
   ViewStyle
 } from "react-native";
@@ -208,6 +209,23 @@ export function ScreenX(props: ScreenProps) {
     statusBarStyle
   } = props;
 
+  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
+      setIsKeyboardOpen(true);
+    });
+
+    const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setIsKeyboardOpen(false);
+    });
+
+    return () => {
+      keyboardDidShowListener.remove();
+      keyboardDidHideListener.remove();
+    };
+  }, []);
+
   const $containerInsets = useSafeAreaInsetsStyle(safeAreaEdges);
   return (
     <View style={[$containerStyle, {backgroundColor}, $containerInsets]}>
@@ -220,9 +238,9 @@ export function ScreenX(props: ScreenProps) {
         style={[$keyboardAvoidingViewStyle, KeyboardAvoidingViewProps?.style]}
       >
         {isNonScrolling(props.preset) ? (
-          <ScreenWithoutScrolling {...props} />
+          <ScreenWithoutScrolling contentContainerStyle={{flex: Number(!isKeyboardOpen)}} {...props} />
         ) : (
-          <ScreenWithScrolling {...props} />
+          <ScreenWithScrolling contentContainerStyle={{flex: Number(!isKeyboardOpen)}} {...props} />
         )}
       </KeyboardAvoidingView>
     </View>

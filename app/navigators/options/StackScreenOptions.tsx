@@ -1,9 +1,12 @@
 import React from "react";
-import {HeaderBackButton} from "../../components/HeaderBackButton";
+import {HeaderBackButton} from "../../components/Header/HeaderBackButton";
 import {palette} from "../../theme/themes";
+import {normalize} from "@rneui/themed";
+import {$headerHeight} from "../../shared/styles";
 
-const StackScreenOptions: any = ({route}: any) => {
+const StackScreenOptions: any = (props: any) => {
   return {
+    ...props,
     headerShown: false,
     headerTitleStyle: {},
     headerStyle: {
@@ -19,6 +22,7 @@ const StackScreenWithBackOptions: any = (props: any) => {
     headerShadowVisible: false, // removed bottom border
     // headerBackTitleVisible: false,
     headerStyle: {
+      height: $headerHeight,
       backgroundColor: palette.background,
       borderBottomWidth: 0,
     },
@@ -26,7 +30,7 @@ const StackScreenWithBackOptions: any = (props: any) => {
     headerBackTitleStyle: {
       // display: 'none',
     },
-    headerBackImage: () => HeaderBackButton({...props, showTitle: false}),
+    headerBackImage: () => (<HeaderBackButton showTitle={false} {...props}/>),
   }
 }
 

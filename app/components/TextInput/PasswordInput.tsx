@@ -12,14 +12,13 @@ import {IconSvg} from "../IconSvg";
 import {IconName} from "../../assets";
 
 export interface PasswordErrorProps {
-  title: string;
   placeholder?: string;
   value: string;
   setValue: (value: string) => void;
   error: string;
 }
 
-export const PasswordInput = ({title, placeholder, value, setValue, error}: PasswordErrorProps) => {
+export const PasswordInput = ({placeholder, value, setValue, error}: PasswordErrorProps) => {
   const {t} = useTranslation()
   const [showPassword, setShowPassword] = useState(false);
 

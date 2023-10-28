@@ -27,20 +27,21 @@ export const ItemList = (props: ItemListProps) => {
     onSelect(items[index]);
   }
 
-  return (<ScrollView contentContainerStyle={{flexGrow: 1}}>
-    {items.map((item: ListItem, index: number) => {
-      return (
-        <TouchableOpacity
-          key={index}
-          onPress={() => handleOnPress(index)}>
-          <ListItem key={index} bottomDivider containerStyle={$listItem}>
-            {item.image}
-            <ListItem.Content>
-              <ListItem.Title><ListItemTitle title={t(item.title)}/></ListItem.Title>
-            </ListItem.Content>
-            {item?.title === selected?.title && <IconSvg name={IconName.Selected} width={18} height={18}/>}
-          </ListItem>
-        </TouchableOpacity>)
-    })}
-  </ScrollView>)
+  return (
+    <ScrollView contentContainerStyle={{flexGrow: 1}}>
+      {items.map((item: ListItem, index: number) => {
+        return (
+          <TouchableOpacity
+            key={index}
+            onPress={() => handleOnPress(index)}>
+            <ListItem key={index} bottomDivider containerStyle={$listItem}>
+              {item.image}
+              <ListItem.Content>
+                <ListItem.Title><ListItemTitle title={t(item.title)}/></ListItem.Title>
+              </ListItem.Content>
+              {item?.title === selected?.title && <IconSvg name={IconName.Selected} width={18} height={18}/>}
+            </ListItem>
+          </TouchableOpacity>)
+      })}
+    </ScrollView>)
 }

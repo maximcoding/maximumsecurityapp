@@ -43,14 +43,13 @@ const $searchContainer: ViewStyle = {
 }
 
 const $searchIcon: TextStyle = {
-  paddingTop: 16,
+  paddingTop: 18,
   padding: spacing.xxs,
   fontSize: normalize(24)
 }
 
 const $searchInput: TextStyle = {
   ...$buttonTextStyle,
-  alignItems: 'center',
   flex: 1,
   height: 44,
   borderBottomWidth: 0,

@@ -5,7 +5,10 @@ import {ScanDeviceRouteParams} from "../screens/Devices/AddDevice/ScanDevice";
 
 
 export enum DeviceEventName {
-  EventName1 = 'Event Name1',
+  GoPageBack = 'GoPageBack',
+  GoPageForward = 'GoPageForward',
+  BoardingDone = 'BoardingDone',
+  DevicesAdded = 'DevicesAdded'
 }
 
 export type ScreenNavigationParams = PinCodeScreenParams | ScanDeviceRouteParams;

@@ -48,10 +48,10 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(prop
 
   useEffect(() => {
     getDevices().then(devices => {
-      setDevices(Object?.keys(devices));
       if (!devices) {
-        navigate(NAVIGATIONS.AddDeviceStack);
+        return navigate(NAVIGATIONS.AddDeviceStack);
       }
+      setDevices(Object?.keys(devices));
     });
   }, [])
 

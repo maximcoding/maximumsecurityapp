@@ -1,12 +1,12 @@
 import React, {FC, useEffect, useLayoutEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {useTranslation} from "react-i18next";
-import {$buttonStyle, Button, IconSvg} from "../../components";
+import {$buttonStyle, Button} from "../../components";
 import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useAppStore} from "../../store";
-import {$screen, $shadow, $textStyle} from "../../shared/styles";
+import {$shadow, $textStyle} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {spacing} from "../../theme";
@@ -56,11 +56,10 @@ export const Login: FC<LoginScreenProps> = () => {
 
   }
 
-  return (<Grid style={$screen}>
+  return (<Grid>
     <Row size={2} style={{flexDirection: 'column', paddingTop: spacing.xs}}>
       <EmailInput error={emailError} value={email} setValue={setEmail}/>
-      <PasswordInput title={'password'} placeholder={'password'} value={password} setValue={setPassword}
-                     error={passwordError}/>
+      <PasswordInput placeholder={'password'} value={password} setValue={setPassword} error={passwordError}/>
       <View
         style={{
           flexDirection: 'row',

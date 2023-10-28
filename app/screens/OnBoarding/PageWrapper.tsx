@@ -28,10 +28,11 @@ const {width, height} = Dimensions.get('screen');
 
 const styles = StyleSheet.create({
   slide: {
-    width,
     height,
   },
-  header: {},
+  header: {
+    paddingTop: spacing.md
+  },
   content: {
     width,
     paddingTop: spacing.lg

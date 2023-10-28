@@ -22,6 +22,12 @@ export enum NAVIGATIONS {
 
 export enum SCREENS {
   // auth
+  OnBoarding = 'onBoarding',
+  Languages = 'languages',
+  Quick = 'quick',
+  Convenient = 'convenient',
+  RealTime = 'realTime',
+  Wifi = 'wifi',
   Login = "loginScreen",
   Signup = "signupScreen",
   // home

@@ -31,7 +31,7 @@ import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {AccessSettings} from "./AccessSettings/AccessSettings";
 import {useApiService} from "../../../services/api.service";
 import {Button, TextInput} from "../../../components";
-import {HeaderBackButton} from "../../../components/HeaderBackButton";
+import {HeaderBackButton} from "../../../components/Header/HeaderBackButton";
 
 
 export interface ControlMenuScreenParams {
@@ -58,13 +58,13 @@ export const ControlMenuOptions = (props: any) => {
     navigation.goBack(null);
     navigate(NAVIGATIONS.DevicesStack);
   };
-  const BackButton = () => <HeaderBackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
+  // const BackButton = () => <HeaderBackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
   const params = route.params;
   return {
     ...ControlMenuTabOptions,
     headerShown: true,
     title: params.deviceId,
-    headerLeft: () => <BackButton/>
+    // headerLeft: () => <BackButton/>
   }
 }
 

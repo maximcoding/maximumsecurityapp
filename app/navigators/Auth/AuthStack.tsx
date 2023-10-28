@@ -10,10 +10,9 @@ import {
 import {TabView, SceneMap} from 'react-native-tab-view';
 import {palette} from "../../theme/themes";
 import {useTranslation} from "react-i18next";
-import {$background, $borderRadius, $screen, $screenCenter, $textStyle} from "../../shared/styles";
+import {$background, $borderRadius, $screen, $screenCenter, $screenWithPadding, $textStyle} from "../../shared/styles";
 import {spacing} from "../../theme";
-import {Grid, Row} from "react-native-easy-grid";
-import {Header} from "../../components/Header";
+import {Header} from "../../components/Header/Header";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {KeyboardView} from "../../components/KeyboardView";
 
@@ -63,13 +62,10 @@ export class AuthStack extends React.Component<any, any> {
   render() {
     return (
       <KeyboardView>
-        <Grid>
-          <Row size={15} style={$background}>
-            <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
-          </Row>
-          <Row size={85}>
+        <View style={$screen}>
+          <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
+          <View style={$screenWithPadding}>
             <TabView
-              style={$background}
               pagerStyle={$background}
               sceneContainerStyle={$background}
               tabBarPosition={'top'}
@@ -78,8 +74,8 @@ export class AuthStack extends React.Component<any, any> {
               onIndexChange={this._handleIndexChange}
               renderTabBar={this._renderTabBar}
             />
-          </Row>
-        </Grid>
+          </View>
+        </View>
       </KeyboardView>
     )
   }
@@ -109,7 +105,7 @@ const $buttonTab: ViewStyle = {
   borderRadius: $borderRadius,
   marginHorizontal: spacing.md,
   padding: spacing.xs,
-  maxWidth: 90
+  maxWidth: 100
 };
 
 const $activeButtonTab: TextStyle = {

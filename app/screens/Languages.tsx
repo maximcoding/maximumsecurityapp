@@ -1,7 +1,7 @@
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {useAppStore} from "../store";
-import {I18nManager, SafeAreaView, ViewStyle} from "react-native";
+import {I18nManager, SafeAreaView, ScrollView, ViewStyle} from "react-native";
 import {$screen, $scrollScreen} from "../shared/styles";
 import {palette} from "../theme/themes";
 import {SearchItemList} from "../components/SearchItemList";
@@ -13,7 +13,7 @@ import {spacing} from "../theme";
 import RNRestart from 'react-native-restart';
 import {IconSvg, ScreenX} from "../components";
 import {FlagName, ImageName} from "../assets";
-import {Screen} from "../components/Screen";
+import {KeyboardView} from "../components/KeyboardView";
 
 interface Languages {
 }
@@ -65,22 +65,22 @@ export const Languages = ({}: Languages) => {
   }, []);
 
   return (
-    <Screen style={$scrollScreen}>
-      <Grid>
-        <Row size={1} style={{flexDirection: 'column', alignSelf: 'center'}}>
-          <IconSvg name={ImageName.Brand} style={$imageStyle}/>
-        </Row>
-        <Row size={1} style={{flexDirection: 'column', paddingTop: spacing.md}}>
-          <PageTitle title={'language'}/>
-        </Row>
-        <Row size={10} style={{flexDirection: 'column', paddingTop: spacing.md}}>
+    <Grid style={{flexDirection: 'column'}}>
+      <Row size={1} style={{flexDirection: 'column', alignSelf: 'center'}}>
+        <IconSvg name={ImageName.Brand} style={$imageStyle}/>
+      </Row>
+      <Row size={1} style={{flexDirection: 'column', paddingTop: spacing.md}}>
+        <PageTitle title={'language'}/>
+      </Row>
+      <Row size={10} style={{flexDirection: 'column', paddingTop: spacing.md}}>
+        <KeyboardView>
           <SearchItemList onSelect={handleOnSelectChange}
                           selected={selected}
                           data={languages}
                           placeholder={'findYourLanguage'}/>
-        </Row>
-      </Grid>
-    </Screen>)
+        </KeyboardView>
+      </Row>
+    </Grid>)
 }
 
 

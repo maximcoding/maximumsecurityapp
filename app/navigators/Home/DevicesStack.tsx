@@ -5,7 +5,7 @@ import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {ModalScreenOptions, StackScreenOptions} from "../options/StackScreenOptions";
 import {useTranslation} from "react-i18next";
 import {navigate} from "../navigationUtilities";
-import {HeaderBackButton} from "../../components/HeaderBackButton";
+import {HeaderBackButton} from "../../components/Header/HeaderBackButton";
 import {DevicesScreen} from "../../screens/Devices/DevicesScreen";
 
 export type DevicesNavigatorParamList = {

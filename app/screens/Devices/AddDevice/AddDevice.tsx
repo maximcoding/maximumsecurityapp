@@ -7,9 +7,6 @@ import {useState} from "react";
 export const AddDevice = (props: any) => {
 
   const [deviceName, setDeviceName] = useState<string>('');
-  const onDone = () => {
-  }
-
 
   const onSuccess = (deviceName: string) => setDeviceName(deviceName);
 
@@ -19,10 +16,9 @@ export const AddDevice = (props: any) => {
   ];
 
   return (<PagesView
-    goNext={!!deviceName}
     showBackButton={false}
     showContinue={false}
+    showPrevious={false}
     showScrollIndicator={false}
-    scrollEnabled={false}
-    onLastPage={onDone} pages={pages}/>)
+    scrollEnabled={false} pages={pages}/>)
 }
