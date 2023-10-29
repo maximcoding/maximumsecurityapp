@@ -1,16 +1,16 @@
-import {$headerBackButtonStyle, $screenTitle} from "../../shared/styles";
-import {palette} from "../../theme/themes";
 import React from "react";
-import HeaderBackButton from "../../components/HeaderBackButton";
+import {HeaderBackButton} from "../../components/Header/HeaderBackButton";
+import {palette} from "../../theme/themes";
+import {normalize} from "@rneui/themed";
+import {$headerHeight} from "../../shared/styles";
 
-const StackScreenOptions: any = ({route}: any) => {
+const StackScreenOptions: any = (props: any) => {
   return {
+    ...props,
     headerShown: false,
-    headerTitleStyle: {
-      ...$screenTitle,
-    },
+    headerTitleStyle: {},
     headerStyle: {
-      backgroundColor: palette.background,
+      backgroundColor: 'yellow',
     },
   }
 };
@@ -19,11 +19,18 @@ const StackScreenWithBackOptions: any = (props: any) => {
   return {
     ...StackScreenOptions(props),
     headerShown: true,
-    headerBackTitleStyle: {
-      display: 'none',
-      //   ...$headerBackTitleStyle,
+    headerShadowVisible: false, // removed bottom border
+    // headerBackTitleVisible: false,
+    headerStyle: {
+      height: $headerHeight,
+      backgroundColor: palette.background,
+      borderBottomWidth: 0,
     },
-    headerBackImage: () => HeaderBackButton(props),
+    headerTitle: () => null,
+    headerBackTitleStyle: {
+      // display: 'none',
+    },
+    headerBackImage: () => (<HeaderBackButton showTitle={false} {...props}/>),
   }
 }
 

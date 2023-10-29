@@ -89,7 +89,7 @@ export const Signup: FC<SignupScreenProps> = () => {
   }
 
   return (
-    <Grid style={$screen}>
+    <Grid>
       <Row size={4} style={{flexDirection: 'column', paddingTop: spacing.xs}}>
         <EmailInput error={emailError} value={email} setValue={setEmail}/>
         <PasswordInput

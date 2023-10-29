@@ -8,8 +8,17 @@ export const $grayedOut: ViewStyle = {
   opacity: 0.4,
 }
 
-export const $screenTitle: TextStyle = {
+export const $headerHeight = 60;
+
+export const $pageTitle: TextStyle = {
   fontSize: typography.fontSize.xlarge,
+  textAlign: 'center',
+  fontWeight: '500',
+  color: palette.white
+}
+
+export const $screenTitle: TextStyle = {
+  fontSize: typography.fontSize.large,
   textAlign: 'center',
   fontWeight: '500',
   color: palette.white
@@ -31,7 +40,7 @@ export const $titleStyle: TextStyle = {
 }
 
 export const $subtitleStyle: TextStyle = {
-  fontSize: typography.fontSize.mini,
+  fontSize: typography.fontSize.small,
   fontWeight: '400',
   color: palette.text
 }
@@ -155,10 +164,23 @@ export const $shadow: ViewStyle = {
   elevation: 1,
 }
 
+export const $scrollScreen: ViewStyle = {
+  zIndex: 1
+};
+
+
+export const $screenPadding: ViewStyle = {
+  paddingHorizontal: spacing.md,
+}
+
 export const $screen: ViewStyle = {
   flex: 1,
-  paddingHorizontal: spacing.md,
-  ...$background
+  ...$background,
+}
+
+export const $screenWithPadding: ViewStyle = {
+  ...$screen,
+  ...$screenPadding
 }
 
 export const $screenCenter: ViewStyle = {

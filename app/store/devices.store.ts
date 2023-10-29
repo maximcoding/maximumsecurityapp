@@ -1,6 +1,6 @@
 import {StateCreator} from "zustand";
 import {ErrorType, useAppStore} from "./index";
-import {listenDevices, useApiService} from "../services/api.service";
+import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 
 export type UserDevice = {
@@ -21,7 +21,7 @@ type State = {
 
 type Actions = {
   getDevices: () => any;
-  registerUserDevice: (deviceId: string, userDevice: UserDevice, onSuccess: () => any) => any;
+  registerUserDevice: (deviceId: string, userDevice: UserDevice) => any;
   checkUserDeviceExist: (deviceId: string) => any;
   removeUserDevice: (deviceId: string) => any
   getUserDevice: (deviceId: string) => any;
@@ -65,7 +65,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false);
     }
   },
-  registerUserDevice: async (newDeviceId: string, userDevice: UserDevice, onSuccess: () => any) => {
+  registerUserDevice: async (newDeviceId: string, userDevice: UserDevice) => {
     const {setIsLoading, uid, setError} = useAppStore.getState();
     let roleNotAllowed = userDevice.role !== UserRole.Technician;
     if (roleNotAllowed) {
@@ -89,7 +89,6 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
           return state;
         });
         await registerDevice(uid, newDeviceId, userDevice, onResponse);
-        onSuccess();
       }
     } catch (error) {
       setError(error)

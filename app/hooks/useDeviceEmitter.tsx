@@ -1,16 +1,17 @@
 import {useEffect, useState} from "react";
 import {DeviceEventEmitter} from "react-native";
 import {PinCodeScreenParams} from "../screens";
-import {AddDeviceRouteParams} from "../screens/Devices/AddDeviceScreen";
+import {ScanDeviceRouteParams} from "../screens/Devices/AddDevice/ScanDevice";
 
 
 export enum DeviceEventName {
-  UpdateDevicePinCode = 'Update Device Pin Code',
-  RegisterNewDeviceWithPinCode = 'Register New Device With Pin Code',
-  AccessDeviceWithPinCode = 'Access Device With Pin Code'
+  GoPageBack = 'GoPageBack',
+  GoPageForward = 'GoPageForward',
+  BoardingDone = 'BoardingDone',
+  DevicesAdded = 'DevicesAdded'
 }
 
-export type ScreenNavigationParams = PinCodeScreenParams | AddDeviceRouteParams;
+export type ScreenNavigationParams = PinCodeScreenParams | ScanDeviceRouteParams;
 
 export const useDeviceEmitter = () => {
 
@@ -20,7 +21,6 @@ export const useDeviceEmitter = () => {
 
   const listenToEvent = (eventName: DeviceEventName, callback: (params: ScreenNavigationParams) => any) => {
     const count = DeviceEventEmitter.listenerCount(eventName);
-    console.log('listenToEvent', eventName);
     if (count) {
       console.log(`useDeviceEmitter ${eventName} listeners: `, count);
     }

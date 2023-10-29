@@ -13,8 +13,6 @@ import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {useAppStore} from "../../../store";
 import {IconSize} from "../../../theme/sizing";
 import {UserDevice} from "../../../store/devices.store";
-import {minimumDate} from "../../../utils/minimumDate";
-import DatePicker from "react-native-date-picker";
 import {createExpirationTime} from "../../../utils/expirationTime";
 import {spacing} from "../../../theme";
 import {
@@ -29,35 +27,12 @@ import {
   ControlMenuTabsParamList,
   ControlMenuTabsProps
 } from "../../../navigators/Home/ControlMenu/ControlMenuTabs";
-import HeaderBackButton from "../../../components/HeaderBackButton";
 import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {AccessSettings} from "./AccessSettings/AccessSettings";
-import {ArmSettings} from "./ArmSettings/ArmSettings";
-import {Users} from "./Users/Users";
 import {useApiService} from "../../../services/api.service";
 import {Button, TextInput} from "../../../components";
+import {HeaderBackButton} from "../../../components/Header/HeaderBackButton";
 
-
-//1. When user press learn zone ->
-//2. send command to 'zone learn start | stop' /devices/864224060001287/desired/cmd
-//3. open listener on // /devices/864224060001287/reported/detectors
-//4. open confirm dialog -> to accept detector id to it zone config
-
-
-// Example of command to arm device
-// full arm {pinCode} : UID
-
-// do Arm on whole partition of zones
-// part arm {partitionId} {pinCode // roberyCode}
-
-// AFTER DETECTOR ADDED
-//AFTER -> zone learn start | stop
-// LISTEN DETECTOR RESULT -> /devices/Test_123/reported/detectors/AE57C1
-
-
-// SEND COMMANDS
-// cmd == Command is constructed of 2 parts:
-// command : UID
 
 export interface ControlMenuScreenParams {
   deviceId: string;
@@ -83,13 +58,13 @@ export const ControlMenuOptions = (props: any) => {
     navigation.goBack(null);
     navigate(NAVIGATIONS.DevicesStack);
   };
-  const BackButton = () => <HeaderBackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
+  // const BackButton = () => <HeaderBackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
   const params = route.params;
   return {
     ...ControlMenuTabOptions,
     headerShown: true,
     title: params.deviceId,
-    headerLeft: () => <BackButton/>
+    // headerLeft: () => <BackButton/>
   }
 }
 
@@ -184,7 +159,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
   }
 
   return (
-    <SafeAreaView>
+    <>
 
       <AccessSettings deviceId={deviceId} code={code}/>
 
@@ -275,7 +250,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
       {/*  </Dialog.Actions>*/}
       {/*</Dialog>*/}
 
-    </SafeAreaView>
+    </>
   )
 }
 

@@ -1,18 +1,22 @@
+// svg icons
+import Selected from "./icons/selected.svg";
+import Rooms from "./icons/rooms.svg";
+import Bell from './icons/bell.svg';
+import Battery from './icons/battery.svg';
+import Youtube from './icons/youtube.svg';
+import Eye from './icons/eye.svg';
+import EyeClose from './icons/eye-close.svg';
+import Plus from './icons/plus.svg';
+
 import Usa from "./flags/usa.svg";
 import Israel from "./flags/israel.svg";
 import Spain from "./flags/spain.svg";
-import Selected from "./images/selected.svg";
-import Rooms from "./images/rooms.svg";
-import Wifi from "./images/wifi.svg";
-import App from "./images/app.svg";
-import HubPlaceholder from './images/hub-placeholder.svg';
-import PhotoPlaceholder from './images/photo-placeholder.svg';
-import Bell from './images/bell.svg';
-import Battery from './images/battery.svg';
-import Play from './images/play.svg';
-import Eye from './images/eye.svg';
-import EyeClose from './images/eye-close.svg';
+
+import Logo from "./images/logo.svg"
 import Brand from './images/brand.svg';
+import Wifi from "./images/wifi.svg";
+import HubScan from './images/hub-scan.svg';
+import Photo from './images/photo.svg';
 import Google from './images/google.svg';
 import Facebook from './images/facebook.svg';
 import Quick from './images/quick.svg';
@@ -22,22 +26,29 @@ import ConvenientLeft from './images/convenient-left.svg';
 import RealTime from './images/real-time.svg';
 import RealTimeTop from './images/real-time-top.svg';
 
+export const ImagePng = {
+  Hub: require('./images/hub.png')
+}
 
-export const AppIcon = {
-  Selected,
+export const ImageSvg = {
+  Usa,
+  Israel,
+  Spain,
   Rooms,
-  Wifi,
-  App,
-  Brand,
-  HubPlaceholder,
-  PhotoPlaceholder,
   Bell,
+  Selected,
+  Youtube,
   Battery,
-  Play,
   Eye,
   EyeClose,
-  Google,
+  Plus,
+  Logo,
+  Brand,
+  Wifi,
+  HubScan,
+  Photo,
   Facebook,
+  Google,
   Quick,
   QuickRight,
   Convenient,
@@ -46,9 +57,63 @@ export const AppIcon = {
   RealTimeTop
 }
 
-export const Flags = {
-  Usa,
-  Israel,
-  Spain
+
+export enum IconName {
+  Rooms = 'Rooms',
+  Bell = 'Bell',
+  Selected = 'Selected',
+  Youtube = 'Youtube',
+  Battery = 'Battery',
+  Eye = 'Eye',
+  EyeClose = 'EyeClose',
+  Plus = 'Plus',
 }
 
+
+export enum FlagName {
+  Usa = 'Usa',
+  Israel = 'Israel',
+  Spain = 'Spain'
+}
+
+
+export enum ImageName {
+  Logo = 'Logo',
+  Brand = 'Brand',
+  Wifi = 'Wifi',
+  Photo = 'Photo',
+  Facebook = 'Facebook',
+  Google = 'Google',
+  Quick = 'Quick',
+  QuickRight = 'QuickRight',
+  Convenient = 'Convenient',
+  ConvenientLeft = 'ConvenientLeft',
+  RealTime = 'RealTime',
+  RealTimeTop = 'RealTimeTop',
+}
+
+export const AppIcon = {
+  [FlagName.Usa]: Usa,
+  [FlagName.Israel]: Israel,
+  [FlagName.Spain]: Spain,
+  [IconName.Rooms]: Rooms,
+  [IconName.Plus]: Plus,
+  [IconName.Bell]: Bell,
+  [IconName.Selected]: Selected,
+  [IconName.Youtube]: Youtube,
+  [IconName.Battery]: Battery,
+  [IconName.Eye]: Eye,
+  [IconName.EyeClose]: EyeClose,
+  [ImageName.Logo]: Logo,
+  [ImageName.Wifi]: Wifi,
+  [ImageName.Brand]: Brand,
+  [ImageName.Photo]: Photo,
+  [ImageName.Facebook]: Facebook,
+  [ImageName.Google]: Google,
+  [ImageName.Quick]: Quick,
+  [ImageName.QuickRight]: QuickRight,
+  [ImageName.Convenient]: Convenient,
+  [ImageName.ConvenientLeft]: ConvenientLeft,
+  [ImageName.RealTime]: RealTime,
+  [ImageName.RealTimeTop]: RealTimeTop,
+}

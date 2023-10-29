@@ -6,15 +6,15 @@ import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useAppStore} from "../../store";
-import {$screen, $shadow, $textStyle} from "../../shared/styles";
+import {$shadow, $textStyle} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {spacing} from "../../theme";
-import {AppIcon} from "../../assets";
 import {palette} from "../../theme/themes";
 import {$textInput} from "../../components/TextInput/styles";
 import {normalize} from "@rneui/themed";
 import {isRTL} from "../../i18n";
+import {ImageSvg} from "../../assets";
 
 interface LoginScreenProps {
 }
@@ -22,8 +22,7 @@ interface LoginScreenProps {
 export const Login: FC<LoginScreenProps> = () => {
 
   const {t} = useTranslation();
-  const [index, setIndex] = React.useState(0);
-  const {login, emailError, passwordError, setIsLoading} = useAppStore(state => state);
+  const {login, emailError, passwordError} = useAppStore(state => state);
   const {handleSubmit} = useForm<Credentials>();
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
@@ -57,11 +56,10 @@ export const Login: FC<LoginScreenProps> = () => {
 
   }
 
-  return (<Grid style={$screen}>
+  return (<Grid>
     <Row size={2} style={{flexDirection: 'column', paddingTop: spacing.xs}}>
       <EmailInput error={emailError} value={email} setValue={setEmail}/>
-      <PasswordInput title={'password'} placeholder={'password'} value={password} setValue={setPassword}
-                     error={passwordError}/>
+      <PasswordInput placeholder={'password'} value={password} setValue={setPassword} error={passwordError}/>
       <View
         style={{
           flexDirection: 'row',
@@ -80,18 +78,11 @@ export const Login: FC<LoginScreenProps> = () => {
     <Row size={1} style={{justifyContent: "center"}}>
       <TouchableOpacity
         onPress={handleGoogle}>
-        <AppIcon.Google
-          height={70}
-          width={70}
-          style={$socialIcon}></AppIcon.Google>
+        <ImageSvg.Google height={70} width={70} style={$socialIcon}></ImageSvg.Google>
       </TouchableOpacity>
       <TouchableOpacity
         onPress={handleFacebook}>
-        <AppIcon.Facebook
-          height={70}
-          width={70}
-          style={$socialIcon}>
-        </AppIcon.Facebook>
+        <ImageSvg.Facebook height={70} width={70} style={$socialIcon}></ImageSvg.Facebook>
       </TouchableOpacity>
     </Row>
     <Row size={1} style={{justifyContent: "center"}}>
@@ -112,7 +103,7 @@ const $orText: TextStyle = {
 
 const $socialIcon: ViewStyle = {
   ...$shadow,
-  backgroundColor: 'transparent',
+  backgroundColor: '',
   borderRadius: 70,
   marginHorizontal: spacing.md,
 }

@@ -26,13 +26,13 @@ export const navigationRef = createNavigationContainerRef<AppStackParamList>();
 export function getActiveRouteName(
   state: ReturnType<typeof navigationRef.getRootState>
 ): keyof AppStackParamList {
-  const route = state.routes[state.index];
+  const route = state?.routes[state?.index];
 
   // Found the active route -- return the name
-  if (!route.state) return route.name as keyof AppStackParamList;
+  if (!route?.state) return route?.name as keyof AppStackParamList;
 
   // Recursive call to deal with nested routers
-  return getActiveRouteName(route.state as NavigationState<AppStackParamList>);
+  return getActiveRouteName(route?.state as NavigationState<AppStackParamList>);
 }
 
 /**

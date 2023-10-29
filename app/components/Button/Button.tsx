@@ -51,7 +51,7 @@ export const $buttonStyle: ViewStyle = {
   borderWidth: 1,
   borderRadius: $borderRadius,
   backgroundColor: palette.white,
-  borderColor: palette.borderColor,
+  borderColor: 'transparent',
   paddingVertical: spacing.xs,
   alignItems: 'center',
   alignSelf: 'center',

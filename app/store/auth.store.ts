@@ -3,6 +3,9 @@ import {StateCreator} from 'zustand';
 import {useApiService} from "../services/api.service";
 import {useAppStore} from "./index";
 import {UserProfile} from "../types/userProfile";
+import {navigate} from "../navigators";
+import {NAVIGATIONS} from "../screens";
+import {fi} from "date-fns/locale";
 
 
 export interface Credentials {
@@ -88,11 +91,15 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     }
   },
   logout: async () => {
+    const {setIsLoading} = useAppStore.getState();
     try {
+      setIsLoading(true);
       await auth().signOut();
       set({isAuthenticated: false});
     } catch (authError) {
       get().setAuthError(authError);
+    } finally {
+      setIsLoading(false);
     }
   },
   setAuthUser: (user: any) => {

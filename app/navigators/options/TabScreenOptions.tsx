@@ -1,30 +1,34 @@
-import {NAVIGATIONS, SCREENS} from "../../screens";
-import Icon, {IconType} from "react-native-dynamic-vector-icons";
+import {NAVIGATIONS} from "../../screens";
 import {getFocusedRouteNameFromRoute} from "@react-navigation/native";
-import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
 import {useTranslation} from "react-i18next";
-import {$headerBackButtonStyle, $screenTitle, $tabBarLabelStyle} from "../../shared/styles";
+import {$headerBackButtonStyle, $pageTitle, $tabBarLabelStyle} from "../../shared/styles";
+import {IconSvg} from "../../components";
+import {IconName} from "../../assets";
 
-const TabIcon = (route: any, focused: boolean, color: string, size: number) => {
-  let iconName = "home";
+const BottomTabIcon = (route: any, focused: boolean, defaultColor: string, size: number) => {
+  let iconName = null;
+  let color = focused ? palette.white : palette.disabled;
   const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.DevicesStack;
   switch (route.name) {
+    case NAVIGATIONS.RoomsStack:
+      iconName = IconName.Rooms;
+      break;
     case NAVIGATIONS.DevicesStack:
-      iconName = focused ? "layers" : "layers";
+      iconName = IconName.Plus;
+      break;
+    case NAVIGATIONS.NotificationStack:
+      iconName = IconName.Bell;
       break;
     case NAVIGATIONS.SettingsStack:
-      iconName = focused ? "settings" : "settings";
+      iconName = IconName.Youtube;
       break;
   }
-  return (
-    <Icon
-      type={IconType.SimpleLineIcons}
-      name={iconName}
-      size={size}
-      color={color}
-    />
-  );
+  return (<IconSvg
+    name={iconName}
+    size={size}
+    color={color}
+  />)
 };
 
 export const TabTitle = (route: any, t: any) => {
@@ -39,7 +43,7 @@ export const TabTitle = (route: any, t: any) => {
 
 export const TabBarStyle = (route: any) => {
   return {
-    height: 70,
+    height: 60,
     // paddingBottom: spacing.md,
     backgroundColor: palette.background,
     // borderRadius: 10,
@@ -60,7 +64,7 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
   return {
     headerShown: false,
     title: TabTitle(route, t),
-    tabBarIcon: ({focused, color, size}: any) => TabIcon(route, focused, color, size),
+    tabBarIcon: ({focused, color, size}: any) => BottomTabIcon(route, focused, color, size),
     tabBarActiveTintColor: palette.primary,
     tabBarInactiveTintColor: palette.disabled,
     tabBarShowLabel: false,
@@ -78,7 +82,7 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     headerTintColor: palette.background,
     headerBackTitleStyle: $headerBackButtonStyle,
     unmountOnBlur: true, // return to initial tab screen
-    headerTitleStyle: $screenTitle,
+    headerTitleStyle: $pageTitle,
     // tabBarOptions: {
     //   activeTintColor: '#000',
     //   inactiveTintColor: '#ccc',
