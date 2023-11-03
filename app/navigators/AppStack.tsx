@@ -12,6 +12,7 @@ import {getMessagingPermissionsToken} from "../utils/permissions";
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {AuthStack} from "./Auth/AuthStack";
 import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
+import BootSplash from "react-native-bootsplash";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -69,9 +70,10 @@ export const AppStack = (props: AppStackProps) => {
   };
 
   useEffect(() => {
-    if (!fcmTokens) {
-      getMessagingPermissionsToken().then(token => setFcmTokens(token));
-    }
+    getMessagingPermissionsToken().then(token => {
+      console.log('getMessagingPermissionsToken', token);
+      setFcmTokens(token);
+    });
   }, []);
 
   useEffect(() => {

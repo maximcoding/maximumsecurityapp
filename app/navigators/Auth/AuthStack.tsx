@@ -39,7 +39,9 @@ export class AuthStack extends React.Component<any, any> {
   _handleIndexChange = (index: number) => this.setState({index});
 
   _renderTabBar = (props: any) => {
+
     const {t} = useTranslation();
+
     return (<View style={$tabBar}>
       {props.navigationState.routes.map((route, i) => {
         return (<TouchableOpacity
@@ -61,22 +63,20 @@ export class AuthStack extends React.Component<any, any> {
 
   render() {
     return (
-      <KeyboardView>
-        <View style={$screen}>
-          <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
-          <View style={$screenWithPadding}>
-            <TabView
-              pagerStyle={$background}
-              sceneContainerStyle={$background}
-              tabBarPosition={'top'}
-              navigationState={this.state}
-              renderScene={this._renderScene}
-              onIndexChange={this._handleIndexChange}
-              renderTabBar={this._renderTabBar}
-            />
-          </View>
+      <View style={$screen}>
+        <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
+        <View style={$screenWithPadding}>
+          <TabView
+            pagerStyle={$background}
+            sceneContainerStyle={$background}
+            tabBarPosition={'top'}
+            navigationState={this.state}
+            renderScene={this._renderScene}
+            onIndexChange={this._handleIndexChange}
+            renderTabBar={this._renderTabBar}
+          />
         </View>
-      </KeyboardView>
+      </View>
     )
   }
 }

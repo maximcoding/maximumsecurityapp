@@ -1,10 +1,12 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text, TouchableOpacity} from 'react-native';
+import Clipboard from '@react-native-clipboard/clipboard';
 import {$borderRadius, $subtitleStyle} from "../shared/styles";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import {palette} from "../theme/themes";
 import {spacing} from "../theme";
 import {DeviceStatus} from "../types/device";
+import {useAppStore} from "../store";
 
 export interface DeviceUnitProps {
   deviceId: string;
@@ -14,9 +16,19 @@ export interface DeviceUnitProps {
 
 export const DeviceUnit = ({deviceId, onPress, status}: DeviceUnitProps) => {
 
+  const {fcmTokens, devices, uid} = useAppStore(state => state);
+
+  const copyToClipboard = () => Clipboard.setString(JSON.stringify(Object?.values(fcmTokens)));
+
+  const handleOnPress = async () => {
+    copyToClipboard();
+    onPress();
+  }
 
   return (
-    <TouchableOpacity style={styles.device} onPress={onPress}>
+    <TouchableOpacity style={styles.device} onPress={handleOnPress}>
+      <Text style={{color: palette.text}} numberOfLines={1}>Device role : {devices[deviceId]?.role}</Text>
+      <Text style={{color: palette.text}} numberOfLines={1}>FCM : {Object.values(fcmTokens)}</Text>
       {/*<Image source={Images.Device} style={styles.backgroundImage}/>*/}
       <Ionicons style={styles.deviceStatus}
                 name="checkmark-circle"
@@ -35,9 +47,6 @@ const styles = StyleSheet.create({
     borderColor: palette.white,
     borderWidth: 5,
     color: palette.borderColor2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: 300,
     height: 200,
     borderRadius: $borderRadius,
     overflow: 'hidden',

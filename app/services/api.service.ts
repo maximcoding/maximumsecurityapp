@@ -1,14 +1,13 @@
-import database from '@react-native-firebase/database';
-import auth from "@react-native-firebase/auth";
+import {auth, database, messaging} from "../../firebase.config";
 //
 import {UserProfile} from "../types/userProfile";
-import {DevicesRecord, UserDevice} from "../store/devices.store";
+import {UserDevice} from "../store/devices.store";
 import {Zone} from "../types/zone";
-import messaging from "@react-native-firebase/messaging";
 import {SystemParamPartition} from "../types/systemParams";
-import * as assert from "assert";
 import {UserRole} from "../types";
 import {createExpirationTime, createRandom4DigitPinCode} from "../utils/expirationTime";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {useCallback} from "react";
 
 export enum DBEventType {
   value = "value",
@@ -17,7 +16,6 @@ export enum DBEventType {
   childMoved = "child_moved",
   childRemoved = "child_removed"
 }
-
 
 // Persistence is disabled by default when using Realtime Database
 // database().setPersistenceEnabled(true);
@@ -48,13 +46,6 @@ export const readFirebase = async (path: string) => {
       throw err;
     });
 };
-
-// CRUD partitions
-// devices/Test_123/desired/configs/sysParams/partitions
-
-// CRUD ZONES
-// devices/Test_123/desired/configs/zones
-
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
   const dbRef = databaseRef(path);
   console.log('writing to path: ', path);
@@ -133,7 +124,11 @@ interface IApiService {
   updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
   deletePartition: (deviceId: string, partitionId: string) => any;
 }
+
 class ApiService implements IApiService {
+
+  listeners: any = {} as any;
+
   constructor() {
   }
 
@@ -183,6 +178,31 @@ class ApiService implements IApiService {
   }
 
   // USER DEVICES
+  listenReportedAlerts = async (onResponse: (data: any, deviceId: string) => any) => {
+    try {
+      const data = await AsyncStorage.getItem('app-storage');
+      const {state} = JSON.parse(data);
+      const devices = state['devices'];
+      if (!devices) {
+        console.warn('no devices to listen');
+        return;
+      }
+      const deviceIds = Object.keys(devices);
+      deviceIds?.forEach(deviceId => {
+        console.log('listen deviceId: ', deviceId);
+        const dbRef = databaseRef(`devices/${deviceId}/reported/alerts/`)
+        let listener = this.listeners[deviceId];
+        // stop listen
+        // if (listener) {
+        //   dbRef.off(DBEventType.value, this.listeners[deviceId]);
+        // }
+        // listen
+        this.listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => onResponse(snapshot.val(), deviceId));
+      });
+    } catch (e) {
+      console.log('listenDevices error : ', e);
+    }
+  }
   getDevices = async (uid: string) => {
     try {
       return await readFirebase(`/users/${uid}/acl/`);
@@ -202,8 +222,12 @@ class ApiService implements IApiService {
   registerDevice = async (uid: string, deviceId: string, userDevice: UserDevice, onResponse?: any) => {
     const {role, code, expirationTime} = userDevice;
     try {
+      // userDevice.role = UserRole.Technician;
       await writeFirebase(`users/${uid}/acl/${deviceId}`, userDevice, onResponse);
-      await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
+      let addUserToDevice = userDevice.role === UserRole.Technician;
+      if (addUserToDevice) {
+        await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
+      }
     } catch (err) {
       const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
       console.log('registerDevice err', err);
@@ -325,14 +349,23 @@ class ApiService implements IApiService {
     } finally {
     }
   }
+  registerOwnerDevice = async (deviceId, ownerUid: string) => {
+    const object = {
+      role: UserRole.Owner,
+      expirationTime: createExpirationTime(),
+      code: createRandom4DigitPinCode()
+    }
+    await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
+  };
 
   registerOwner = async (deviceId: string, ownerUid: string) => {
     try {
-      return await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, {
+      const object = {
         role: UserRole.Owner,
         expirationTime: createExpirationTime(),
         code: createRandom4DigitPinCode()
-      });
+      }
+      await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
     } catch (err) {
       throw err
     } finally {
@@ -340,9 +373,15 @@ class ApiService implements IApiService {
   };
 
 }
-const apiService = new ApiService();
 
+const apiService = new ApiService();
 export const useApiService = () => apiService;
 
+// TODO
+// CRUD partitions
+// devices/Test_123/desired/configs/sysParams/partitions
+
+// CRUD ZONES
+// devices/Test_123/desired/configs/zones
 
 

@@ -1,0 +1,77 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.maximumsecurityapp-mergeDebugResources-44:/values-v23/values-v23.xml",
+            "map": [
+                {
+                    "source": "/Users/maximlivshitz/.gradle/caches/transforms-3/15c1a4fc1b396ffc009b902369ab40a8/transformed/material-1.9.0/res/values-v23/values-v23.xml",
+                    "from": {
+                        "startLines": "2,5,8,13,17,20,23,26,31,34,38",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,271,481,801,1038,1245,1452,1655,1987,2189,2454",
+                        "endLines": "4,7,12,16,19,22,25,30,33,37,41",
+                        "endColumns": "10,10,10,10,10,10,10,10,10,10,10",
+                        "endOffsets": "266,476,796,1033,1240,1447,1650,1982,2184,2449,2722"
+                    },
+                    "to": {
+                        "startLines": "60,63,66,71,75,78,81,84,89,92,96",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "3773,3989,4199,4519,4756,4963,5170,5373,5705,5907,6172",
+                        "endLines": "62,65,70,74,77,80,83,88,91,95,99",
+                        "endColumns": "10,10,10,10,10,10,10,10,10,10,10",
+                        "endOffsets": "3984,4194,4514,4751,4958,5165,5368,5700,5902,6167,6440"
+                    }
+                },
+                {
+                    "source": "/Users/maximlivshitz/.gradle/caches/transforms-3/a95512f80e50324fb97b6ada06561e1e/transformed/appcompat-1.5.0/res/values-v23/values-v23.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,20,34,35,36,39,43,44,45,46",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,190,325,400,487,1225,1975,2094,2221,2443,2667,2782,2889,3002",
+                        "endLines": "2,3,4,5,19,33,34,35,38,42,43,44,45,49",
+                        "endColumns": "134,134,74,86,12,12,118,126,12,12,114,106,112,12",
+                        "endOffsets": "185,320,395,482,1220,1970,2089,2216,2438,2662,2777,2884,2997,3227"
+                    }
+                },
+                {
+                    "source": "/Users/maximlivshitz/Development/MaximumSecurityApp/node_modules/react-native-bootsplash/android/build/intermediates/packaged_res/debug/values-v23/values-v23.xml",
+                    "from": {
+                        "startLines": "2,5",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,195",
+                        "endLines": "4,8",
+                        "endColumns": "12,12",
+                        "endOffsets": "190,441"
+                    },
+                    "to": {
+                        "startLines": "53,56",
+                        "startColumns": "4,4",
+                        "startOffsets": "3382,3522",
+                        "endLines": "55,59",
+                        "endColumns": "12,12",
+                        "endOffsets": "3517,3768"
+                    }
+                },
+                {
+                    "source": "/Users/maximlivshitz/.gradle/caches/transforms-3/aa742f3cf360c02f2db5b53886b10249/transformed/cardview-1.0.0/res/values-v23/values-v23.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "4",
+                        "endColumns": "12",
+                        "endOffsets": "200"
+                    },
+                    "to": {
+                        "startLines": "50",
+                        "startColumns": "4",
+                        "startOffsets": "3232",
+                        "endLines": "52",
+                        "endColumns": "12",
+                        "endOffsets": "3377"
+                    }
+                }
+            ]
+        }
+    ]
+}
