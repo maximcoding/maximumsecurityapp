@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {SafeAreaView, ViewStyle} from "react-native";
 import {withTranslation} from 'react-i18next';
 import {AppStack} from './app/navigators';
