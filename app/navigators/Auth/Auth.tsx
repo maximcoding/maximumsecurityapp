@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {Login, SCREENS, Signup} from "../../screens";
 import {
   TouchableOpacity,
@@ -14,18 +14,36 @@ import {$background, $borderRadius, $screen, $screenCenter, $screenWithPadding, 
 import {spacing} from "../../theme";
 import {Header} from "../../components/Header/Header";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {KeyboardView} from "../../components/KeyboardView";
+import {useStore} from "../../store";
+import {Loader} from "../../components/Loader";
 
-export type AuthStackParamList = {
+export type AuthTabsScreen = {
   [SCREENS.Login]: undefined,
   [SCREENS.Signup]: undefined
 }
 
 const FirstRoute = () => <Login/>;
 const SecondRoute = () => <Signup/>;
-const isFirstTimeOpen = AsyncStorage.getItem('app-storage');
 
-export class AuthStack extends React.Component<any, any> {
+
+export const Auth = (props) => {
+
+  const [isFirstTimeOpen, setIsFirstTimeOpen] = useState(false);
+  const {isLoading} = useStore(state => state);
+
+  useEffect(() => {
+    AsyncStorage.getItem('isFirstTimeOpen')
+      .then(res => setIsFirstTimeOpen('no' !== res));
+  }, []);
+
+  if (isLoading) {
+    return (<View style={$screen}><Loader/></View>)
+  }
+
+  return <AuthTabs {...props} isFirstTimeOpen={isFirstTimeOpen}/>
+}
+
+class AuthTabs extends React.Component<any, any> {
 
   state: any = {
     index: 0,
@@ -64,7 +82,7 @@ export class AuthStack extends React.Component<any, any> {
   render() {
     return (
       <View style={$screen}>
-        <Header title={isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
+        <Header title={this.props.isFirstTimeOpen ? 'registration' : 'welcomeBack'}/>
         <View style={$screenWithPadding}>
           <TabView
             pagerStyle={$background}

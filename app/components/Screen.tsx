@@ -1,7 +1,7 @@
 import {ScrollView, TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
 import {Loader} from "./Loader";
-import {useAppStore} from "../store";
+import {useStore} from "../store";
 
 export interface ScreenContainerProps {
   style?: ViewStyle;
@@ -11,7 +11,7 @@ export interface ScreenContainerProps {
 
 export const Screen: React.FC<ScreenContainerProps> = ({style, children, title}) => {
 
-  const {isLoading} = useAppStore();
+  const {isLoading} = useStore();
 
   return (<View style={[style$, style]}>{isLoading ? <Loader/> : children}</View>)
 }

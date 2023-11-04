@@ -12,7 +12,7 @@ import {
 } from "../../../../shared/styles";
 import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../../../navigators";
 import {NAVIGATIONS, SCREENS} from "../../../index";
-import {ErrorType, useAppStore} from "../../../../store";
+import {ErrorType, useStore} from "../../../../store";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {RouteProp, useFocusEffect} from "@react-navigation/native";
 import {UserDevice} from "../../../../store/devices.store";
@@ -59,7 +59,7 @@ export const PinCodeScreen = (props?: any) => {
     lockUserDevice,
     error,
     setError
-  } = useAppStore(state => state);
+  } = useStore(state => state);
   const [userDevice, setUserDevice] = useState<UserDevice | null>(null);
   const [isValid, setIsValid] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)

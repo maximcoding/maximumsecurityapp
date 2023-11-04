@@ -1,7 +1,7 @@
 import {StateCreator} from "zustand/esm";
 import {UserProfile} from "../types/userProfile";
 import {useApiService} from "../services/api.service";
-import {useAppStore} from "./index";
+import {useStore} from "./index";
 
 export type UserSettings = {
   enableMasterPinCode: boolean;
@@ -54,7 +54,7 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
     set(state => ({...state, fcmTokens}));
   },
   updateFcmTokens: async () => {
-    const {setIsLoading, setError, uid} = useAppStore.getState();
+    const {setIsLoading, setError, uid} = useStore.getState();
     if (uid) {
       try {
         setIsLoading(true);

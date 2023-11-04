@@ -16,7 +16,7 @@ import DatePicker from "react-native-date-picker";
 import {minimumDate} from "../../../../utils/minimumDate";
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {useAppStore} from "../../../../store";
+import {useStore} from "../../../../store";
 import {UserDevice} from "../../../../store/devices.store";
 import {useErrorMessage} from "../../../../hooks/useErrorMessage";
 import {PicCodeMode, PinCodeScreenParams} from "./PinCodeScreen";
@@ -33,7 +33,7 @@ export interface AccessSettingsProps {
 export const AccessSettings = ({deviceId, code}: AccessSettingsProps) => {
 
   const {t} = useTranslation();
-  const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useAppStore(state => state);
+  const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useStore(state => state);
   const [userDevice, setUserDevice] = useState<UserDevice>();
   const [expanded, setExpanded] = useState(false);
   const [openDatePicker, setOpenDatePicker] = useState(false);

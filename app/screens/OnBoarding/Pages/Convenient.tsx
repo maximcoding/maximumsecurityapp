@@ -24,7 +24,7 @@ const $boy: ViewStyle = {
 }
 const $nearBoy: ViewStyle = {
   position: 'absolute',
-  left: 0
+  left: -15
 }
 
 const $desc: TextStyle = {

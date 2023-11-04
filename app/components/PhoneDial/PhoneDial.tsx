@@ -4,7 +4,7 @@ import {spacing} from "../../theme";
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing";
-import {useAppStore} from "../../store";
+import {useStore} from "../../store";
 import {useTranslation} from "react-i18next";
 import {responsiveSize} from "../../utils/responsive";
 import {$borderRadius} from "../../shared/styles";
@@ -21,7 +21,7 @@ export interface PinCodeProps {
 export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholderChar = "*"}: PinCodeProps) => {
 
   const {t} = useTranslation();
-  const enablePinVisibility = useAppStore(state => state.enablePinVisibility);
+  const enablePinVisibility = useStore(state => state.enablePinVisibility);
   // TODO Pin Code User SettingsScreen
   const [visible, setVisible] = useState(false);
   const [code, setCode] = useState('');

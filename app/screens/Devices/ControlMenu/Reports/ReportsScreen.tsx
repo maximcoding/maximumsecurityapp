@@ -1,21 +1,30 @@
-import React, {FC, useState} from "react"
-import {TouchableOpacity} from "react-native"
+import React, {FC, useEffect, useState} from "react"
+import {TouchableOpacity, ViewStyle} from "react-native"
+import {ScreenX} from "../../../../components";
 import {useTranslation} from "react-i18next";
-import {useAppStore} from "../../../../store";
+import {useStore} from "../../../../store";
 import {UserDevice} from "../../../../store/devices.store";
 import {useErrorMessage} from "../../../../hooks/useErrorMessage";
+import {PicCodeMode, PinCodeScreenParams} from "../AccessSettings/PinCodeScreen";
 import {navigate} from "../../../../navigators";
-import {SCREENS} from "../../../index";
+import {NAVIGATIONS, SCREENS} from "../../../index";
+import {createExpirationTime} from "../../../../utils/expirationTime";
+import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
 import {ListItem} from "@rneui/base";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {palette} from "../../../../theme/themes";
 import {
   $accordionListItemIcon,
   $listItem,
+  $listItemTitleDisabled,
+  $listItemValueDisabled
 } from "../../../../shared/styles";
 import {IconSize} from "../../../../theme/sizing";
 import {ListItemTitle} from "../../../../components/ListItemTitle";
+import {ListItemSubtitle} from "../../../../components/ListItemSubTitle";
 import {ListItemValue} from "../../../../components/ListItemValue";
+import DatePicker from "react-native-date-picker";
+import {minimumDate} from "../../../../utils/minimumDate";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 
 
@@ -26,7 +35,7 @@ interface ReportsScreenProps {
 export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({deviceId}: any) {
 
   const {t} = useTranslation();
-  const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useAppStore(state => state);
+  const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useStore(state => state);
   const [userDevice, setUserDevice] = useState<UserDevice>();
   const [expanded, setExpanded] = useState(false);
 

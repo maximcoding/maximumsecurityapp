@@ -7,7 +7,7 @@ import {useTranslation} from "react-i18next";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {palette} from "../../../theme/themes";
 import {spacing} from "../../../theme";
-import {ErrorType, useAppStore} from "../../../store";
+import {ErrorType, useStore} from "../../../store";
 import {RouteProp} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
@@ -38,7 +38,7 @@ export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenPr
   const [deviceId, setDeviceId] = useState<string>('');
   const [code, setCode] = useState<string>('');
   const [isEditable] = useState(true);
-  const {registerUserDevice, checkUserDeviceExist, error, setError} = useAppStore();
+  const {registerUserDevice, checkUserDeviceExist, error, setError} = useStore();
   const {t} = useTranslation();
 
   const isDeviceIdValid = () => {

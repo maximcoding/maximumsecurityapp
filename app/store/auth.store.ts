@@ -1,7 +1,7 @@
 import auth from "@react-native-firebase/auth";
 import {StateCreator} from 'zustand';
 import {useApiService} from "../services/api.service";
-import {useAppStore} from "./index";
+import {useStore} from "./index";
 import {UserProfile} from "../types/userProfile";
 import {navigate} from "../navigators";
 import {NAVIGATIONS} from "../screens";
@@ -64,7 +64,7 @@ const {signInWithEmailAndPassword, createUserWithEmailAndPassword, createUserPro
 export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
   ...InitialState,
   login: async (email: string, password: string) => {
-    const {setIsLoading} = useAppStore.getState();
+    const {setIsLoading} = useStore.getState();
     try {
       setIsLoading(true);
       const response = await signInWithEmailAndPassword(email, password);
@@ -76,7 +76,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     }
   },
   register: async (email: string, tel: string, password: string) => {
-    const {setIsLoading, setUserProfile} = useAppStore.getState();
+    const {setIsLoading, setUserProfile} = useStore.getState();
     try {
       setIsLoading(true);
       const response = await createUserWithEmailAndPassword(email, password);
@@ -91,7 +91,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     }
   },
   logout: async () => {
-    const {setIsLoading} = useAppStore.getState();
+    const {setIsLoading} = useStore.getState();
     try {
       setIsLoading(true);
       await auth().signOut();
@@ -109,7 +109,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     });
   },
   setAuthError: (error: any) => {
-    const {setError} = useAppStore.getState();
+    const {setError} = useStore.getState();
     switch (error?.code) {
       case 'database/permission-denied':
         set({emailError: 'user does not exist.'});

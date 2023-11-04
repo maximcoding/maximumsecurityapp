@@ -11,7 +11,7 @@ import { Reactotron } from "./ReactotronClient";
 import { clear } from "../utils/storage";
 import { ArgType } from "reactotron-core-client";
 import {goBack, navigate, resetRoot} from "../navigators";
-import {useAppStore} from "../store";
+import {useStore} from "../store";
 
 Reactotron.configure({
   name: require("../../package.json").name,
@@ -26,7 +26,7 @@ Reactotron.configure({
 Reactotron.use(
   reactotronZustand({
     stores: [
-      { name: "AppStore", zustand: useAppStore() }
+      { name: "AppStore", zustand: useStore() }
     ]
   })
 );

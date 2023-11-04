@@ -5,7 +5,7 @@ import {$buttonStyle, Button} from "../../components";
 import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
-import {useAppStore} from "../../store";
+import {useStore} from "../../store";
 import {$shadow, $textStyle} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
 import {Keyboard, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
@@ -22,7 +22,7 @@ interface LoginScreenProps {
 export const Login: FC<LoginScreenProps> = () => {
 
   const {t} = useTranslation();
-  const {login, emailError, passwordError} = useAppStore(state => state);
+  const {login, emailError, passwordError} = useStore(state => state);
   const {handleSubmit} = useForm<Credentials>();
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");

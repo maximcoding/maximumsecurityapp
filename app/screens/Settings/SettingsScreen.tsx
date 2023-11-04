@@ -6,7 +6,7 @@ import {palette} from "../../theme/themes";
 import {ListItemValueButton} from "../../components/ListItemValueButton";
 import {ListItemTitle} from "../../components/ListItemTitle";
 import {Screen} from "../../components/Screen";
-import {useAppStore} from "../../store";
+import {useStore} from "../../store";
 import {ListItemSubtitle} from "../../components/ListItemSubTitle";
 
 
@@ -15,7 +15,7 @@ interface SettingsScreenProps {
 
 export const SettingsScreen: FC<SettingsScreenProps> = () => {
 
-  const {uid, logout} = useAppStore();
+  const {uid, logout} = useStore();
 
   const {t} = useTranslation();
 

@@ -6,7 +6,7 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 import {palette} from "../theme/themes";
 import {spacing} from "../theme";
 import {DeviceStatus} from "../types/device";
-import {useAppStore} from "../store";
+import {useStore} from "../store";
 
 export interface DeviceUnitProps {
   deviceId: string;
@@ -16,7 +16,7 @@ export interface DeviceUnitProps {
 
 export const DeviceUnit = ({deviceId, onPress, status}: DeviceUnitProps) => {
 
-  const {fcmTokens, devices, uid} = useAppStore(state => state);
+  const {fcmTokens, devices, uid} = useStore(state => state);
 
   const copyToClipboard = () => Clipboard.setString(JSON.stringify(Object?.values(fcmTokens)));
 
