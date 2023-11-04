@@ -155,7 +155,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
   const [ownerUid, setOwnerUid] = useState('');
 
   const handleAddOwner = async () => {
-    await registerOwner(deviceId, ownerUid)
+    // await registerOwner(deviceId, ownerUid)
   }
 
   return (

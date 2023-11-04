@@ -8,8 +8,6 @@ import {ListItemTitle} from "../../components/ListItemTitle";
 import {Screen} from "../../components/Screen";
 import {useAppStore} from "../../store";
 import {ListItemSubtitle} from "../../components/ListItemSubTitle";
-import {navigate} from "../../navigators";
-import {SCREENS} from "../index";
 
 
 interface SettingsScreenProps {

@@ -9,18 +9,22 @@ import {useAppStore} from "../../store";
 import {$screen} from "../../shared/styles";
 import {Grid, Row} from "react-native-easy-grid";
 import {spacing} from "../../theme";
+import {StyleSheet} from "react-native";
 
 interface SignupScreenProps {
 }
 
 export const Signup: FC<SignupScreenProps> = () => {
+
   const {t} = useTranslation();
+
   const {
-    register, emailError,
+    register,
+    emailError,
     phoneError,
     passwordError,
     setEmailError,
-    setPasswordError,
+    setPasswordError
   } = useAppStore(state => state);
   const {handleSubmit} = useForm<FormData>();
   const [password, setPassword] = useState("");
@@ -28,15 +32,14 @@ export const Signup: FC<SignupScreenProps> = () => {
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+
   const [isAuthPasswordHidden, setIsAuthPasswordHidden] = useState(true);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [attemptsCount, setAttemptsCount] = useState(0);
 
   const validateEmail = () => {
     if (email.length === 0) return "field can't be blank";
-    if (email.length < 6) return "must be at least 6 characters";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      return "must be a valid";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "must be a valid";
     return "";
   };
 
@@ -90,7 +93,7 @@ export const Signup: FC<SignupScreenProps> = () => {
 
   return (
     <Grid>
-      <Row size={4} style={{flexDirection: 'column', paddingTop: spacing.xs}}>
+      <Row size={4} style={styles.container}>
         <EmailInput error={emailError} value={email} setValue={setEmail}/>
         <PasswordInput
           placeholder={'password'}
@@ -106,7 +109,7 @@ export const Signup: FC<SignupScreenProps> = () => {
 
         <PhoneInput error={phoneError} value={phone} setValue={setPhone}/>
       </Row>
-      <Row size={1} style={{justifyContent: 'center'}}>
+      <Row size={1} style={styles.center}>
         <Button
           style={$buttonStyle}
           title={'signUp'}
@@ -115,3 +118,7 @@ export const Signup: FC<SignupScreenProps> = () => {
     </Grid>)
 }
 
+const styles = StyleSheet.create({
+  container: {flexDirection: 'column', paddingTop: spacing.xs},
+  center: {justifyContent: 'center'}
+})

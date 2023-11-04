@@ -8,7 +8,6 @@ export const AddDevice = (props: any) => {
 
   const [deviceName, setDeviceName] = useState<string>('');
   const [count, setCount] = useState(0);
-
   const onSuccess = (deviceName: string) => {
     setDeviceName(deviceName);
     setCount(Math.random());

@@ -39,7 +39,7 @@ export const Languages = ({}: Languages) => {
     icon: <IconSvg name={FlagName.Israel} width={30} height={30}/>,
   }];
 
-  const findSelected = (value: string) => languages.find(item => value.includes(item.key));
+  const findSelected = (value: string) => languages?.find(item => value?.includes(item.key));
 
   const handleOnSelectChange = async (selected: any) => {
     const {key} = selected;

@@ -69,7 +69,7 @@ export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenPr
       const userDevice: UserDevice = {
         code: parseInt(code),
         expirationTime: createExpirationTime(),
-        role: UserRole.Technician,
+        role: UserRole.Owner,
       }
       const exist = await checkUserDeviceExist(deviceId);
       if (exist) {

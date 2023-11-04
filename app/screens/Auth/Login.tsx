@@ -8,7 +8,7 @@ import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useAppStore} from "../../store";
 import {$shadow, $textStyle} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
-import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
 import {$textInput} from "../../components/TextInput/styles";
@@ -29,12 +29,11 @@ export const Login: FC<LoginScreenProps> = () => {
 
   // after component did mount
   useLayoutEffect(() => {
-    // return () => resetStatus()
   }, []);
 
   useEffect(() => {
-    setEmail("maximcoding@gmail.com");
-    setPassword("Maxim123");
+    setEmail("");
+    setPassword("");
     // cleanup on unmount
     return () => {
       setPassword("");
@@ -43,7 +42,9 @@ export const Login: FC<LoginScreenProps> = () => {
   }, []);
 
   const onLogin = async () => {
-    await login(email, password);
+    if (email && password) {
+      await login(email, password);
+    }
   }
 
   const handleGoogle = () => {
@@ -57,53 +58,58 @@ export const Login: FC<LoginScreenProps> = () => {
   }
 
   return (<Grid>
-    <Row size={2} style={{flexDirection: 'column', paddingTop: spacing.xs}}>
+    <Row size={2} style={styles.login}>
       <EmailInput error={emailError} value={email} setValue={setEmail}/>
       <PasswordInput placeholder={'password'} value={password} setValue={setPassword} error={passwordError}/>
       <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: `flex-${isRTL ? 'start' : 'end'}`,
-          paddingTop: spacing.md,
-          paddingRight: spacing.xxs
-        }}>
+        style={styles.forgotPassword}>
         <TouchableOpacity onPress={handleForgotPassword}>
           <Text style={$textInput}>{t('forgotPassword')}</Text>
         </TouchableOpacity>
       </View>
     </Row>
-    <Row size={1} style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'row', width: '100%'}}>
-      <Text style={$orText}>{t('or')}</Text>
+    <Row size={1} style={styles.orContainer}>
+      <Text style={styles.orText}>{t('or')}</Text>
     </Row>
-    <Row size={1} style={{justifyContent: "center"}}>
+    <Row size={1} style={styles.center}>
       <TouchableOpacity
         onPress={handleGoogle}>
-        <ImageSvg.Google height={70} width={70} style={$socialIcon}></ImageSvg.Google>
+        <ImageSvg.Google height={70} width={70} style={styles.socialIcons}></ImageSvg.Google>
       </TouchableOpacity>
       <TouchableOpacity
         onPress={handleFacebook}>
-        <ImageSvg.Facebook height={70} width={70} style={$socialIcon}></ImageSvg.Facebook>
+        <ImageSvg.Facebook height={70} width={70} style={styles.socialIcons}></ImageSvg.Facebook>
       </TouchableOpacity>
     </Row>
-    <Row size={1} style={{justifyContent: "center"}}>
-      <Button style={[$buttonStyle]} title={'signUp'} onPress={handleSubmit(onLogin)}/>
+    <Row size={1} style={styles.center}>
+      <Button disabled={!email || !password} style={[$buttonStyle]} title={'signUp'} onPress={handleSubmit(onLogin)}/>
     </Row>
   </Grid>);
 };
 
-const $orText: TextStyle = {
-  ...$textStyle,
-  fontSize: normalize(16),
-  paddingBottom: spacing.md,
-  textAlign: 'center',
-  width: 50,
-  borderBottomWidth: 1,
-  borderBottomColor: palette.borderColor
-}
-
-const $socialIcon: ViewStyle = {
-  ...$shadow,
-  backgroundColor: '',
-  borderRadius: 70,
-  marginHorizontal: spacing.md,
-}
+const styles = StyleSheet.create({
+  forgotPassword: {
+    flexDirection: 'row',
+    justifyContent: `flex-${isRTL ? 'start' : 'end'}`,
+    paddingTop: spacing.md,
+    paddingRight: spacing.xxs
+  },
+  center: {justifyContent: "center"},
+  login: {flexDirection: 'column', paddingTop: spacing.xs},
+  orContainer: {alignItems: 'center', justifyContent: 'center', flexDirection: 'row', width: '100%'},
+  orText: {
+    ...$textStyle,
+    fontSize: normalize(16),
+    paddingBottom: spacing.md,
+    textAlign: 'center',
+    width: 50,
+    borderBottomWidth: 1,
+    borderBottomColor: palette.borderColor
+  },
+  socialIcons: {
+    ...$shadow,
+    backgroundColor: '',
+    borderRadius: 70,
+    marginHorizontal: spacing.md,
+  }
+})

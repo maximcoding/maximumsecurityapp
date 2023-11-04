@@ -67,11 +67,6 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
   },
   registerUserDevice: async (newDeviceId: string, userDevice: UserDevice) => {
     const {setIsLoading, uid, setError} = useAppStore.getState();
-    let roleNotAllowed = userDevice.role !== UserRole.Technician;
-    if (roleNotAllowed) {
-      setError({code: ErrorType.NotAllowed})
-      return;
-    }
     try {
       setIsLoading(true);
       if (uid) {
