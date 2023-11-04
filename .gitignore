@@ -4,6 +4,8 @@
 
 # Xcode
 #
+ios/Pods
+ios/build
 build/
 *.pbxuser
 !default.pbxuser
