@@ -5,7 +5,7 @@ import {$buttonStyle, Button} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
-import {useAppStore} from "../../store";
+import {useStore} from "../../store";
 import {$screen} from "../../shared/styles";
 import {Grid, Row} from "react-native-easy-grid";
 import {spacing} from "../../theme";
@@ -25,7 +25,7 @@ export const Signup: FC<SignupScreenProps> = () => {
     passwordError,
     setEmailError,
     setPasswordError
-  } = useAppStore(state => state);
+  } = useStore(state => state);
   const {handleSubmit} = useForm<FormData>();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -111,7 +111,6 @@ export const Signup: FC<SignupScreenProps> = () => {
       </Row>
       <Row size={1} style={styles.center}>
         <Button
-          disabled={!email || !password || !confirmPassword}
           style={$buttonStyle}
           title={'signUp'}
           onPress={handleSubmit(onSignup)}/>

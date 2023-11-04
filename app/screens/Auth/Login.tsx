@@ -5,10 +5,10 @@ import {$buttonStyle, Button} from "../../components";
 import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
-import {useAppStore} from "../../store";
+import {useStore} from "../../store";
 import {$shadow, $textStyle} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
-import {Keyboard, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme/themes";
 import {$textInput} from "../../components/TextInput/styles";
@@ -22,21 +22,10 @@ interface LoginScreenProps {
 export const Login: FC<LoginScreenProps> = () => {
 
   const {t} = useTranslation();
-  const {login, emailError, passwordError} = useAppStore(state => state);
+  const {login, emailError, passwordError} = useStore(state => state);
   const {handleSubmit} = useForm<Credentials>();
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
-  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
-
-
-  useEffect(() => {
-    Keyboard.addListener('keyboardDidShow', () => setIsKeyboardOpen(true));
-    Keyboard.addListener('keyboardDidHide', () => setIsKeyboardOpen(false));
-
-    return () => {
-      Keyboard.removeAllListeners('keyboardDidShow');
-    };
-  }, []);
 
   // after component did mount
   useLayoutEffect(() => {
@@ -79,10 +68,10 @@ export const Login: FC<LoginScreenProps> = () => {
         </TouchableOpacity>
       </View>
     </Row>
-    <Row size={1} style={[styles.orContainer, {display: isKeyboardOpen ? 'none' : 'flex'}]}>
+    <Row size={1} style={styles.orContainer}>
       <Text style={styles.orText}>{t('or')}</Text>
     </Row>
-    <Row size={1} style={[styles.center, {display: isKeyboardOpen ? 'none' : 'flex'}]}>
+    <Row size={1} style={styles.center}>
       <TouchableOpacity
         onPress={handleGoogle}>
         <ImageSvg.Google height={70} width={70} style={styles.socialIcons}></ImageSvg.Google>

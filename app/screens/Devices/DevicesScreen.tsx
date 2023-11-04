@@ -4,7 +4,7 @@ import {HomeTabsParamList} from "../../navigators/Home/HomeStack";
 import {FlatList, StyleSheet, Text} from "react-native";
 import {Screen} from "../../components/Screen";
 import DeviceUnit from "../../components/DeviceUnit";
-import {useAppStore} from "../../store";
+import {useStore} from "../../store";
 import {navigate} from "../../navigators";
 import {useApiService} from "../../services/api.service";
 import {UserRole} from "../../types";
@@ -25,7 +25,7 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(prop
 
   const [devices, setDevices] = useState<any>([]);
 
-  const {setError, updateFcmTokens, getDevices, uid} = useAppStore(state => state);
+  const {setError, updateFcmTokens, getDevices, uid} = useStore(state => state);
 
   const handleUnregisterUnit = (deviceId: string) => {
   }

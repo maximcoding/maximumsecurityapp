@@ -1,5 +1,5 @@
 import {StateCreator} from "zustand";
-import {ErrorType, useAppStore} from "./index";
+import {ErrorType, useStore} from "./index";
 import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 
@@ -48,7 +48,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
   devices: null,
   error: '',
   getDevices: async () => {
-    const {setIsLoading, setError, uid} = useAppStore.getState();
+    const {setIsLoading, setError, uid} = useStore.getState();
     try {
       setIsLoading(true);
       if (uid) {
@@ -66,7 +66,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
     }
   },
   registerUserDevice: async (newDeviceId: string, userDevice: UserDevice) => {
-    const {setIsLoading, uid, setError} = useAppStore.getState();
+    const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
       if (uid) {
@@ -92,7 +92,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
     }
   },
   checkUserDeviceExist: async (newDeviceId: string) => {
-    const {setIsLoading, uid, setError} = useAppStore.getState();
+    const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
       if (uid) {
@@ -118,7 +118,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
     })
   },
   updateUserDevice: async (deviceId: string, userDevice: UserDevice) => {
-    const {setIsLoading, uid, setError} = useAppStore.getState();
+    const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
       if (deviceId && uid) {
@@ -143,7 +143,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
     await get().updateUserDevice(deviceId, userDevice);
   },
   getUserDevice: async (deviceId: string) => {
-    const {setIsLoading, uid, setError} = useAppStore.getState();
+    const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
       if (deviceId && uid) {
@@ -161,7 +161,7 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
     }
   },
   removeUserDevice: async (deviceId: string) => {
-    const {setIsLoading, uid, setError} = useAppStore.getState();
+    const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
       if (uid) {

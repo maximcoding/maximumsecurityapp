@@ -32,7 +32,7 @@ export interface IStore extends AppState, AuthState, DeviceState, ThemeState, Se
 
 }
 
-export const useAppStore = create<IStore>()(
+export const useStore = create<IStore>()(
   immer(
     persist((set, get, api) => ({
         isLoading: false,
@@ -64,3 +64,7 @@ export const useAppStore = create<IStore>()(
       }
     ))
 );
+
+export function useZustandStore() {
+  return useStore();
+}

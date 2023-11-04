@@ -3,16 +3,15 @@ import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import React, {useEffect, useState} from "react";
 import {ActivityIndicator, DeviceEventEmitter} from "react-native";
 import Config from "../config";
-import {navigate, navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
-import {NAVIGATIONS, SCREENS} from "../screens";
+import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
+import {NAVIGATIONS} from "../screens";
 import {HomeStack} from "./Home/HomeStack";
-import {useAppStore} from "../store";
+import {useStore} from "../store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {getMessagingPermissionsToken} from "../utils/permissions";
 import {SafeAreaProvider} from "react-native-safe-area-context";
-import {AuthStack} from "./Auth/AuthStack";
+import {Auth} from "./Auth/Auth";
 import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
-import BootSplash from "react-native-bootsplash";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -51,10 +50,10 @@ export const AppStack = (props: AppStackProps) => {
 
   const [loading, setLoading] = useState(true);
   const [isFirstTimeLoad, setIsFirstTimeLoad] = useState(false);
-  const {isAuthenticated, theme, fcmTokens, setFcmTokens} = useAppStore(state => state);
+  const {isAuthenticated, theme, fcmTokens, setFcmTokens} = useStore(state => state);
   const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
-  useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
+  useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
   const checkForFirstTimeLoaded = async () => {
     const result = await AsyncStorage.getItem('isFirstTimeOpen');
@@ -70,10 +69,7 @@ export const AppStack = (props: AppStackProps) => {
   };
 
   useEffect(() => {
-    getMessagingPermissionsToken().then(token => {
-      console.log('getMessagingPermissionsToken', token);
-      setFcmTokens(token);
-    });
+    getMessagingPermissionsToken().then(token => setFcmTokens(token));
   }, []);
 
   useEffect(() => {
@@ -88,9 +84,6 @@ export const AppStack = (props: AppStackProps) => {
   return (
     <SafeAreaProvider>
       <NavigationContainer
-        onReady={() => {
-          BootSplash.hide({fade: true});
-        }}
         initialState={initialState}
         onStateChange={onStateChange}
         ref={navigationRef}
@@ -98,7 +91,7 @@ export const AppStack = (props: AppStackProps) => {
         {...props}
       >
         {isFirstTimeLoad ? <OnBoardingStack {...props} onDone={handleOnBoardingDone}/> :
-          (isAuthenticated ? <HomeStack/> : <AuthStack/>)
+          (isAuthenticated ? <HomeStack/> : <Auth/>)
         }
       </NavigationContainer>
     </SafeAreaProvider>

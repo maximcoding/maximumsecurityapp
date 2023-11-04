@@ -10,7 +10,7 @@ import {palette} from "../../../theme/themes";
 import {ListItemValue} from "../../../components/ListItemValue";
 import {ListItemTitle} from "../../../components/ListItemTitle";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
-import {useAppStore} from "../../../store";
+import {useStore} from "../../../store";
 import {IconSize} from "../../../theme/sizing";
 import {UserDevice} from "../../../store/devices.store";
 import {createExpirationTime} from "../../../utils/expirationTime";
@@ -73,7 +73,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
 
   const {deviceId, code} = route.params;
 
-  const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useAppStore(state => state);
+  const {uid, getUserDevice, getDevices, updateUserDevice, error, setError} = useStore(state => state);
   const {registerOwner} = useApiService();
   const [userDevice, setUserDevice] = useState<UserDevice>();
 

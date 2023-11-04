@@ -1,6 +1,6 @@
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {useAppStore} from "../store";
+import {useStore} from "../store";
 import {I18nManager, SafeAreaView, ScrollView, ViewStyle} from "react-native";
 import {$screen, $scrollScreen} from "../shared/styles";
 import {palette} from "../theme/themes";
@@ -21,7 +21,7 @@ interface Languages {
 
 export const Languages = ({}: Languages) => {
 
-  const {uid, logout, setLanguage, language, setIsLoading} = useAppStore();
+  const {uid, logout, setLanguage, language, setIsLoading} = useStore();
   const {t} = useTranslation();
   const [selected, setSelected] = useState<any>();
 

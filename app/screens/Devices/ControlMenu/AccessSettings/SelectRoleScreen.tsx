@@ -1,7 +1,7 @@
 import {StyleSheet, Text, TextStyle, View} from 'react-native';
 import React, {FC, useEffect} from "react";
 import {Screen} from "../../../../components/Screen";
-import {useAppStore} from "../../../../store";
+import {useStore} from "../../../../store";
 import {UserRole} from "../../../../types";
 import {useTranslation} from "react-i18next";
 import {Button} from "../../../../components";
@@ -36,7 +36,7 @@ export const SelectRoleScreen: FC<SelectRoleScreenProps> = ({navigation, route}:
 
   const {deviceId, userDevice} = route.params;
   const role = userDevice.role;
-  const {updateUserDevice, error} = useAppStore(state => state);
+  const {updateUserDevice, error} = useStore(state => state);
 
   const onRolePress = (role: UserRole) => {
     const onCancel = () => {
