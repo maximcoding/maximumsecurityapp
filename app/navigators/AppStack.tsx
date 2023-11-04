@@ -88,6 +88,9 @@ export const AppStack = (props: AppStackProps) => {
   return (
     <SafeAreaProvider>
       <NavigationContainer
+        onReady={() => {
+          BootSplash.hide({fade: true});
+        }}
         initialState={initialState}
         onStateChange={onStateChange}
         ref={navigationRef}

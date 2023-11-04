@@ -14,7 +14,9 @@
 		3202A330A27D59F3E58428F2 /* Pods_MaximumSecurityApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE6D8E8B446701B8F1942976 /* Pods_MaximumSecurityApp.framework */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A7A8BCF35D7FCF80154022B3 /* Pods_MaximumSecurityApp_MaximumSecurityAppTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 889E68C4A9E2C9C182C9A6DF /* Pods_MaximumSecurityApp_MaximumSecurityAppTests.framework */; };
+		E2D7D3522AF642D30066B2B5 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E2D7D3512AF642D30066B2B5 /* BootSplash.storyboard */; };
 		E2EBE8912AB43A69009B7F2B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = E2EBE8902AB43A69009B7F2B /* GoogleService-Info.plist */; };
+		E2EF63AE2AF6342000F84F8E /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E2EF63AD2AF6342000F84F8E /* BootSplash.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,6 +46,7 @@
 		889E68C4A9E2C9C182C9A6DF /* Pods_MaximumSecurityApp_MaximumSecurityAppTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MaximumSecurityApp_MaximumSecurityAppTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-MaximumSecurityApp-MaximumSecurityAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MaximumSecurityApp-MaximumSecurityAppTests.release.xcconfig"; path = "Target Support Files/Pods-MaximumSecurityApp-MaximumSecurityAppTests/Pods-MaximumSecurityApp-MaximumSecurityAppTests.release.xcconfig"; sourceTree = "<group>"; };
 		E2ACA7F32ACDF54A004BADB0 /* MaximumSecurityApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = MaximumSecurityApp.entitlements; path = MaximumSecurityApp/MaximumSecurityApp.entitlements; sourceTree = "<group>"; };
+		E2D7D3512AF642D30066B2B5 /* BootSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = BootSplash.storyboard; path = MaximumSecurityApp/BootSplash.storyboard; sourceTree = "<group>"; };
 		E2EB9AC02AB4EE51003DEAC9 /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = MaterialCommunityIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"; sourceTree = "<group>"; };
 		E2EB9AC12AB4EE51003DEAC9 /* Zocial.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Zocial.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Zocial.ttf"; sourceTree = "<group>"; };
 		E2EB9AC22AB4EE51003DEAC9 /* Foundation.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Foundation.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Foundation.ttf"; sourceTree = "<group>"; };
@@ -64,6 +67,7 @@
 		E2EB9AD12AB4EE51003DEAC9 /* FontAwesome6_Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = FontAwesome6_Regular.ttf; path = "../node_modules/react-native-vector-icons/Fonts/FontAwesome6_Regular.ttf"; sourceTree = "<group>"; };
 		E2EB9AD22AB4EE51003DEAC9 /* MaterialIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = MaterialIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf"; sourceTree = "<group>"; };
 		E2EBE8902AB43A69009B7F2B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		E2EF63AD2AF6342000F84F8E /* BootSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = BootSplash.storyboard; path = MaximumSecurityApp/BootSplash.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		EE6D8E8B446701B8F1942976 /* Pods_MaximumSecurityApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MaximumSecurityApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -108,6 +112,8 @@
 		13B07FAE1A68108700A75B9A /* MaximumSecurityApp */ = {
 			isa = PBXGroup;
 			children = (
+				E2EF63AD2AF6342000F84F8E /* BootSplash.storyboard */,
+				E2D7D3512AF642D30066B2B5 /* BootSplash.storyboard */,
 				E2ACA7F32ACDF54A004BADB0 /* MaximumSecurityApp.entitlements */,
 				E2EB9ABF2AB4EE1D003DEAC9 /* Fonts */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
@@ -294,9 +300,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E2D7D3522AF642D30066B2B5 /* BootSplash.storyboard in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				E2EBE8912AB43A69009B7F2B /* GoogleService-Info.plist in Resources */,
+				E2EF63AE2AF6342000F84F8E /* BootSplash.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
