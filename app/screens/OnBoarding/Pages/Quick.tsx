@@ -25,7 +25,7 @@ const $girl: ViewStyle = {
 
 const $girlPic: ViewStyle = {
   position: 'absolute',
-  right: 0,
+  right: -15,
 }
 
 const $desc: TextStyle = {

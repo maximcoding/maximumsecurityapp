@@ -1,7 +1,7 @@
 import {NavigationContainer} from "@react-navigation/native";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import React, {useEffect, useState} from "react";
-import {ActivityIndicator, DeviceEventEmitter} from "react-native";
+import {ActivityIndicator} from "react-native";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
 import {NAVIGATIONS} from "../screens";
@@ -10,8 +10,9 @@ import {useStore} from "../store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {getMessagingPermissionsToken} from "../utils/permissions";
 import {SafeAreaProvider} from "react-native-safe-area-context";
-import {Auth} from "./Auth/Auth";
 import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
+import {Auth} from "./Auth/Auth";
+import BootSplash from 'react-native-bootsplash';
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -87,6 +88,9 @@ export const AppStack = (props: AppStackProps) => {
         initialState={initialState}
         onStateChange={onStateChange}
         ref={navigationRef}
+        onReady={() => {
+          BootSplash.hide({fade: true});
+        }}
         theme={theme}
         {...props}
       >

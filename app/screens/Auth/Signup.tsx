@@ -111,6 +111,7 @@ export const Signup: FC<SignupScreenProps> = () => {
       </Row>
       <Row size={1} style={styles.center}>
         <Button
+          disabled={!email || !password || !confirmPassword}
           style={$buttonStyle}
           title={'signUp'}
           onPress={handleSubmit(onSignup)}/>
