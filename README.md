@@ -103,6 +103,7 @@ SHA-256: FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B
 
 #### Splash screen
 `react-native-bootsplash`
+##### generate image splash `react-native generate-bootsplash ./app/assets/images/logo.svg --platforms=android,ios,web --logo-width=200 --background=2D2D2D`
 
 #### Background Actions (Schedule a background job that will run your JavaScript when your app is in the background or foreground)
 `react-native-background-actions`

@@ -7,13 +7,18 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate;
 
 import android.os.Bundle;
 
+// add these required imports: / ⬅️  splash screen
+import android.os.Bundle;
+import com.zoontek.rnbootsplash.RNBootSplash;
+
 public class MainActivity extends ReactActivity {
 
 
  //react-native-screens override
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(null);
+        super.onCreate(savedInstanceState); // or super.onCreate(null) with react-native-screens
+        RNBootSplash.init(this, R.style.BootTheme); // ⬅️ initialize the splash screen
     }
   /**
    * Returns the name of the main component registered from JavaScript. This is used to schedule

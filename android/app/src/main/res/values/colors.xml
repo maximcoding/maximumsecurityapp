@@ -1,3 +1,4 @@
 <resources>
     <color name="yellow">#fac</color>
+    <color name="bootsplash_background">#2D2D2D</color>
 </resources>
