@@ -9,6 +9,8 @@ import {navigate} from "../../navigators";
 import {useApiService} from "../../services/api.service";
 import {UserRole} from "../../types";
 import {palette} from "../../theme/themes";
+import {$shadowWhite} from "../../shared/styles";
+import {useNavigation} from "@react-navigation/native";
 
 
 interface DevicesScreenProps extends HomeTabsParamList {
@@ -24,7 +26,7 @@ interface HeaderRightProps {
 export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(props: DevicesScreenProps) {
 
   const [devices, setDevices] = useState<any>([]);
-
+  const navigation = useNavigation();
   const {setError, updateFcmTokens, getDevices, uid} = useStore(state => state);
 
   const handleUnregisterUnit = (deviceId: string) => {
@@ -57,6 +59,7 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(prop
       }
       setDevices(Object?.keys(devices));
     });
+    navigation.navigate(SCREENS.SelectedDevice);
   }, [])
 
 

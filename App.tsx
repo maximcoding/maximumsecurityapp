@@ -4,6 +4,8 @@ import {withTranslation} from 'react-i18next';
 import {AppStack} from './app/navigators';
 import './app/i18n';
 
+
+
 function App(props) {
   return (
     <SafeAreaView style={root$}>

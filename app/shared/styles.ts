@@ -153,7 +153,7 @@ export const $pinLock: ViewStyle = {
 }
 
 export const $background: ViewStyle = {backgroundColor: palette.background}
-export const $shadow: ViewStyle = {
+export const $shadowBlack: ViewStyle = {
   shadowColor: '#000',
   shadowOffset: {
     width: 0,
@@ -162,6 +162,16 @@ export const $shadow: ViewStyle = {
   shadowOpacity: 0.2,
   shadowRadius: 1.43,
   elevation: 1,
+}
+export const $shadowWhite: ViewStyle = {
+  shadowColor: '#fff',
+  shadowOffset: {
+    width: 0,
+    height: 10,
+  },
+  shadowOpacity: 1,
+  shadowRadius: 1.41,
+  elevation: 1
 }
 
 export const $scrollScreen: ViewStyle = {

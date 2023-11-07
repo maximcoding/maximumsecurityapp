@@ -7,6 +7,8 @@ import Youtube from './icons/youtube.svg';
 import Eye from './icons/eye.svg';
 import EyeClose from './icons/eye-close.svg';
 import Plus from './icons/plus.svg';
+import File from './icons/file.svg';
+
 
 import Usa from "./flags/usa.svg";
 import Israel from "./flags/israel.svg";
@@ -25,6 +27,8 @@ import Convenient from './images/convenient.svg';
 import ConvenientLeft from './images/convenient-left.svg';
 import RealTime from './images/real-time.svg';
 import RealTimeTop from './images/real-time-top.svg';
+
+import ModalButton from './images/modal-button.svg';
 
 export const ImagePng = {
   Hub: require('./images/hub.png')
@@ -54,7 +58,8 @@ export const ImageSvg = {
   Convenient,
   ConvenientLeft,
   RealTime,
-  RealTimeTop
+  RealTimeTop,
+  ModalButton
 }
 
 
@@ -67,6 +72,7 @@ export enum IconName {
   Eye = 'Eye',
   EyeClose = 'EyeClose',
   Plus = 'Plus',
+  File = 'File'
 }
 
 
@@ -116,4 +122,5 @@ export const AppIcon = {
   [ImageName.ConvenientLeft]: ConvenientLeft,
   [ImageName.RealTime]: RealTime,
   [ImageName.RealTimeTop]: RealTimeTop,
+  [IconName.File]: File,
 }

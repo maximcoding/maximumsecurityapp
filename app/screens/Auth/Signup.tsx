@@ -39,7 +39,7 @@ export const Signup: FC<SignupScreenProps> = () => {
 
   const validateEmail = () => {
     if (email.length === 0) return "field can't be blank";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "must be a valid";
+    // if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "must be a valid";
     return "";
   };
 

@@ -3,7 +3,7 @@ import {NAVIGATIONS, SCREENS} from "../../screens";
 import React from "react";
 import {DevicesStack} from "./DevicesStack";
 import {SettingsStack} from "./SettingsStack";
-import {StackScreenOptions, StackScreenWithBackOptions} from "../options/StackScreenOptions";
+import {StackScreenWithBackOptions} from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
 import {RoomsStack} from "./RoomsStack";

@@ -6,7 +6,7 @@ import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useStore} from "../../store";
-import {$shadow, $textStyle} from "../../shared/styles";
+import {$shadowBlack, $textStyle} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
 import {Keyboard, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {spacing} from "../../theme";
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     borderBottomColor: palette.borderColor
   },
   socialIcons: {
-    ...$shadow,
+    ...$shadowBlack,
     backgroundColor: '',
     borderRadius: 70,
     marginHorizontal: spacing.md,

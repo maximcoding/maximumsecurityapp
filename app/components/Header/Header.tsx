@@ -5,14 +5,16 @@ import {StyleSheet, View} from "react-native";
 import {HeaderBackButton} from "./HeaderBackButton";
 import {spacing} from "../../theme";
 import {$backButton} from "../../screens/OnBoarding/OnBoarding";
+import {useTranslation} from "react-i18next";
 
 export const Header = ({title}: any) => {
+  const {t} = useTranslation();
   return (
     <View style={styles.header}>
       <View>
         <HeaderBackButton style={styles.headerButton}/>
       </View>
-      <PageTitle style={styles.title} title={title}/>
+      <PageTitle style={styles.title} title={t(title)}/>
     </View>)
 }
 

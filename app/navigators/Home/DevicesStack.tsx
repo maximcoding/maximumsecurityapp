@@ -1,5 +1,4 @@
-import {useEffect, useState} from "react"
-import {NAVIGATIONS, SCREENS} from "../../screens"
+import {ControlMenu, NAVIGATIONS, SCREENS, ZonesScreen} from "../../screens"
 import {createStackNavigator} from '@react-navigation/stack';
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {ModalScreenOptions, StackScreenOptions} from "../options/StackScreenOptions";
@@ -7,11 +6,13 @@ import {useTranslation} from "react-i18next";
 import {navigate} from "../navigationUtilities";
 import {HeaderBackButton} from "../../components/Header/HeaderBackButton";
 import {DevicesScreen} from "../../screens/Devices/DevicesScreen";
+import {SelectedDevice} from "../../screens/Devices/SelectedDevice/SelectedDevice";
 
 export type DevicesNavigatorParamList = {
   [SCREENS.Devices]: undefined
   [SCREENS.ScanDevice]: undefined
   [SCREENS.DeviceSuccess]: undefined
+  [SCREENS.SelectedDevice]: undefined
 }
 
 const Stack = createStackNavigator();
@@ -38,7 +39,7 @@ export const DevicesStack = ({navigation}: any) => {
       initialRouteName={SCREENS.Devices}>
       <Stack.Screen name={SCREENS.Devices} component={DevicesScreen as any}/>
       <Stack.Group screenOptions={ModalScreenOptions}>
-        {/*<Stack.Screen options={(props) => ({...StackScreenWithBackOptions(props), headerBackImage, headerTitle: t(props.route?.name)})} name={SCREENS.PinCode} component={PinCodeScreen as any}/>*/}
+        <Stack.Screen name={SCREENS.SelectedDevice} component={SelectedDevice as any}/>
         {/*<Stack.Screen options={(props) => ({...StackScreenWithBackOptions(props), headerBackImage, headerTitle: t(props.route?.name)})} name={SCREENS.SelectRole} component={SelectRoleScreen as any}/>*/}
       </Stack.Group>
     </Stack.Navigator>

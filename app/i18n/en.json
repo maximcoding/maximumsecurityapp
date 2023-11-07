@@ -1,6 +1,6 @@
 {
   "appName": "Maximum Security",
-  "welcome": "Welcome to App",
+  "welcomeBack": "Welcome Back",
   "enterEmail": "Enter Email",
   "phoneNumber": "Phone Number",
   "password": "Password",
@@ -144,6 +144,7 @@
       "notMatch": "not match"
     }
   },
+  "search": "Search...",
   "pleaseAddYourHub": "Please add your hub",
   "enterHubName": "Enter hub name",
   "enterPasscode": "Enter passcode",

@@ -1,8 +1,10 @@
 import React from "react";
 import {HeaderBackButton} from "../../components/Header/HeaderBackButton";
 import {palette} from "../../theme/themes";
-import {normalize} from "@rneui/themed";
-import {$headerHeight} from "../../shared/styles";
+import {$headerHeight, $shadowBlack, $shadowWhite} from "../../shared/styles";
+import {Dimensions, Text, View} from "react-native";
+import LinearGradient from 'react-native-linear-gradient';
+import {ImageSvg} from "../../assets";
 
 const StackScreenOptions: any = (props: any) => {
   return {
@@ -28,19 +30,34 @@ const StackScreenWithBackOptions: any = (props: any) => {
     },
     headerTitle: () => null,
     headerBackTitleStyle: {
-      // display: 'none',
+      display: 'none',
     },
     headerBackImage: () => (<HeaderBackButton showTitle={false} {...props}/>),
   }
 }
 
 const ModalScreenOptions: any = (props: any) => {
+  const {width, height} = Dimensions.get('screen');
 
   return {
-    ...StackScreenWithBackOptions(props),
+    headerShown: false,
     presentation: 'modal',
-    headerShown: true,
-    unmountOnBlur: true,
+    gestureEnabled: true,
+    cardShadowEnabled: true,
+    modalBackgroundOpacity: 1,
+    detachPreviousScreen: false, // previous screen to be seen through the active screen
+    contentStyle: { backgroundColor: "#2d2d2d" },
+    // cardOverlayEnabled: true,
+    // cardOverlay: () => (),
+    // presentation: "transparentModal",
+    unmountOnBlur: false,
+    headerTitleStyle: {
+      display: 'none',
+    },
+    cardStyle: {
+      marginTop: 100,
+      backgroundColor: 'transparent'
+    },
   }
 };
 
