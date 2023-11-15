@@ -95,7 +95,7 @@ export const AppStack = (props: AppStackProps) => {
         {...props}
       >
         {isFirstTimeLoad ? <OnBoardingStack {...props} onDone={handleOnBoardingDone}/> :
-          (isAuthenticated ? <HomeStack/> : <Auth/>)
+          (isAuthenticated ? <HomeStack/> : <Auth />)
         }
       </NavigationContainer>
     </SafeAreaProvider>

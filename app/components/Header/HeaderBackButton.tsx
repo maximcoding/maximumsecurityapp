@@ -41,10 +41,9 @@ export const HeaderBackButton = ({onPress, title, style, showTitle = true, ...pr
 }
 
 export const $headerBackButton: TextStyle = {
-  justifyContent: 'center',
-  height: $headerHeight,
-  width: 50,
-  fontSize: typography.fontSize.small,
-  fontWeight: '500',
+  width: 46,
+  height: '100%',
+  alignItems: 'center',
+  paddingTop: 2,
   color: palette.text,
 }

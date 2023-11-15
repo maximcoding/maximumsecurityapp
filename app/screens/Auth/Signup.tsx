@@ -6,18 +6,20 @@ import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
 import {useStore} from "../../store";
-import {$screen} from "../../shared/styles";
+import {$screen, $screenWithPadding, $shadowBlack} from "../../shared/styles";
 import {Grid, Row} from "react-native-easy-grid";
 import {spacing} from "../../theme";
-import {StyleSheet} from "react-native";
+import {Keyboard, StyleSheet, TouchableOpacity, View} from "react-native";
+import {ImageSvg} from "../../assets";
+import LinearGradient from "react-native-linear-gradient";
+import {UploadImage} from "../../components/UploadImage";
 
 interface SignupScreenProps {
 }
 
-export const Signup: FC<SignupScreenProps> = () => {
+export const Signup: FC<SignupScreenProps> = (props) => {
 
   const {t} = useTranslation();
-
   const {
     register,
     emailError,
@@ -36,9 +38,10 @@ export const Signup: FC<SignupScreenProps> = () => {
   const [isAuthPasswordHidden, setIsAuthPasswordHidden] = useState(true);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [attemptsCount, setAttemptsCount] = useState(0);
+  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
 
   const validateEmail = () => {
-    if (email.length === 0) return "field can't be blank";
+    // if (email.length === 0) return "field can't be blank";
     // if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "must be a valid";
     return "";
   };
@@ -71,7 +74,18 @@ export const Signup: FC<SignupScreenProps> = () => {
       .concat(confirmPasswordErrorText.trim()) === ''
   }
 
+  const handleEmailChange = (value: string) => setEmail(value?.trim());
+
+  const handlePasswordChange = (value: string) => setPassword(value?.trim());
+
+  const handleConfirmPasswordChange = (value: string) => setConfirmPassword(value?.trim());
+
+  const handlePhoneChange = (value: string) => setEmail(value?.trim());
+
   useEffect(() => {
+    Keyboard.addListener('keyboardDidShow', () => setIsKeyboardOpen(true));
+    Keyboard.addListener('keyboardDidHide', () => setIsKeyboardOpen(false));
+
     // pre-fill from keychain or storage
     setEmail("");
     setPassword("");
@@ -92,34 +106,39 @@ export const Signup: FC<SignupScreenProps> = () => {
   }
 
   return (
-    <Grid>
-      <Row size={4} style={styles.container}>
-        <EmailInput error={emailError} value={email} setValue={setEmail}/>
-        <PasswordInput
-          placeholder={'password'}
-          value={password}
-          setValue={setPassword}
-          error={passwordError}/>
+    <View style={styles.container}>
+      {!isKeyboardOpen && <UploadImage/>}
+      <Grid style={$screenWithPadding}>
+        <Row size={3} style={styles.fields}>
+          <EmailInput error={emailError} value={email} setValue={handleEmailChange}/>
+          <PasswordInput
+            placeholder={'password'}
+            value={password}
+            setValue={handlePasswordChange}
+            error={passwordError}/>
 
-        <PasswordInput
-          placeholder={'confirmPassword'}
-          value={confirmPassword}
-          setValue={setConfirmPassword}
-          error={confirmPasswordError}/>
+          <PasswordInput
+            placeholder={'confirmPassword'}
+            value={confirmPassword}
+            setValue={handleConfirmPasswordChange}
+            error={confirmPasswordError}/>
 
-        <PhoneInput error={phoneError} value={phone} setValue={setPhone}/>
-      </Row>
-      <Row size={1} style={styles.center}>
-        <Button
-          disabled={!email || !password || !confirmPassword}
-          style={$buttonStyle}
-          title={'signUp'}
-          onPress={handleSubmit(onSignup)}/>
-      </Row>
-    </Grid>)
+          <PhoneInput error={phoneError} value={phone} setValue={handlePhoneChange}/>
+        </Row>
+        <Row size={1} style={styles.center}>
+          <Button
+            disabled={!email || !password || !confirmPassword}
+            style={$buttonStyle}
+            title={'signUp'}
+            onPress={handleSubmit(onSignup)}/>
+        </Row>
+      </Grid>
+    </View>
+  )
 }
 
 const styles = StyleSheet.create({
-  container: {flexDirection: 'column', paddingTop: spacing.xs},
+  container: {flex: 1},
+  fields: {flexDirection: 'column'},
   center: {justifyContent: 'center'}
 })

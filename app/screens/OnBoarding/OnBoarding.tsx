@@ -93,7 +93,6 @@ export const OnBoardingOptions = (props: any) => {
 
 export const $backButton: TextStyle = {
   flexDirection: 'column',
-  height: $headerHeight + 20,
   justifyContent: 'flex-end',
   alignItems: 'center',
 }

@@ -14,7 +14,7 @@ export interface EmailProps {
 }
 
 export const EmailInput = ({error, value, setValue}: EmailProps) => {
-  return (<View style={{paddingTop: spacing.md}}>
+  return (<View>
     <View style={$inputLabel}>
       {/*<InputLabel text={'email'} color={error ? palette.danger : ''}/>*/}
       <InputError text={error}/>

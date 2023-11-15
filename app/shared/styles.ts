@@ -8,7 +8,7 @@ export const $grayedOut: ViewStyle = {
   opacity: 0.4,
 }
 
-export const $headerHeight = 60;
+export const $headerHeight = 80;
 
 export const $pageTitle: TextStyle = {
   fontSize: typography.fontSize.xlarge,
