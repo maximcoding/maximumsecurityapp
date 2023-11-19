@@ -1,26 +1,28 @@
-import {StyleSheet, TouchableOpacity} from "react-native";
-import {ImageSvg} from "../assets";
+import {Image, StyleSheet, TouchableOpacity} from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import React from "react";
+import {ImageSvg} from "../assets";
 
-export const UploadImage = () => {
 
-  const handlePhotoUpload = () => {
-  }
+export type UploadImageProps = {
+  uri: string;
+  onPress: any;
+  width: any;
+  height: any;
+}
 
-  return (<LinearGradient start={{x: 0, y: 2}} end={{x: 0, y: 0}}
-                          colors={['#a1a0a0', 'rgba(255, 255, 255, 0)']}
-                          style={styles.gradient}>
-    <TouchableOpacity style={styles.imageButton}
-                      onPress={handlePhotoUpload}>
-      <ImageSvg.Photo style={styles.image}/>
-    </TouchableOpacity>
-  </LinearGradient>)
+export const UploadImage = ({uri, onPress}) => {
+
+  return (
+    <TouchableOpacity style={styles.imageButton} onPress={onPress}>
+      {uri && <Image style={styles.image} source={{uri}}/>}
+      {!uri && <ImageSvg.Photo style={styles.imagePlaceholder}/>}
+    </TouchableOpacity>)
 }
 
 const styles = StyleSheet.create({
   imageButton: {
-    borderRadius: 50,
+    borderRadius: 100,
     height: 88,
     width: 88,
     alignSelf: 'center',
@@ -32,15 +34,16 @@ const styles = StyleSheet.create({
       height: 10,
     },
     shadowOpacity: 0.1,
-    shadowRadius: 1,
+    shadowRadius: 10,
     elevation: 5,
   },
-  image: {alignSelf: 'center', height: '100%'},
-  gradient: {
-    zIndex: 1,
-    width: '100%',
-    height: 142,
-    alignContent: 'center',
-    justifyContent: 'center'
-  }
+  image: {
+    alignSelf: 'center',
+    height: 75,
+    width: 75,
+    borderRadius: 100,
+  },
+  imagePlaceholder: {
+    alignSelf: 'center', height: '100%'
+  },
 })

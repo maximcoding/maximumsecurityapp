@@ -8,15 +8,15 @@ import {
   DeviceEventEmitter
 } from 'react-native';
 import {PageIndicator} from 'react-native-page-indicator';
-import {palette} from "../../theme/themes";
+import {palette} from "../../theme";
 import {Button} from "../Button/Button";
 import {useTranslation} from "react-i18next";
-import {$screenPadding} from "../../shared/styles";
+import {$background, $screenPadding} from "../../shared/styles";
 import {DeviceEventName} from "../../hooks/useDeviceEmitter";
 import {ScreenX} from "../ScreenX";
 
 export type PagesViewProps = {
-  pages: any;
+  pages: { header: any, component: any }[];
   goBack?: number;
   goForward?: number;
   showBackButton?: boolean;
@@ -84,7 +84,8 @@ const PagesView = (props: PagesViewProps) => {
   if (!pages || !pages.length) return null;
 
   return (
-    <ScreenX preset={'scroll'}>
+    <ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
+      {pages[currentPageIndex].header}
       <Animated.ScrollView
         ref={animatedScrollViewRef}
         horizontal
@@ -92,6 +93,7 @@ const PagesView = (props: PagesViewProps) => {
         scrollEnabled={scrollEnabled}
         showsHorizontalScrollIndicator={showScrollIndicator}
         scrollEventThrottle={16}
+        style={$background}
         onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollX}}}], {useNativeDriver: true})}
         onMomentumScrollEnd={(event) => {
           const scrollPosition = event.nativeEvent.contentOffset.x;
@@ -99,9 +101,9 @@ const PagesView = (props: PagesViewProps) => {
           setCurrentPageIndex(newPageIndex);
         }}
       >
-        {pages.map((page: ReactNode, index) => (
+        {pages.map(({component}, index) => (
           <View key={index} style={{...styles.page, width}}>
-            {page}
+            {component}
           </View>
         ))}
       </Animated.ScrollView>
@@ -113,7 +115,7 @@ const PagesView = (props: PagesViewProps) => {
         style={styles.indicator}
         variant={'beads'}
         color={palette.white}
-        activeColor={palette.active}
+        activeColor={palette.green}
         count={pages.length}
         current={animatedCurrent}
       />
@@ -122,9 +124,13 @@ const PagesView = (props: PagesViewProps) => {
 
 const styles = StyleSheet.create({
   page: $screenPadding,
-  buttons: $screenPadding,
+  buttons: {
+    ...$background,
+    ...$screenPadding,
+  },
   indicator: {
     height: 60,
+    ...$background,
   },
 })
 

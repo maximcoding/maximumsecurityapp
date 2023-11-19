@@ -1,4 +1,4 @@
-import {auth, database, messaging} from "../../firebase.config";
+import {auth, database, messaging, storage} from "../../firebase.config";
 //
 import {UserProfile} from "../types/userProfile";
 import {UserDevice} from "../store/devices.store";
@@ -7,7 +7,7 @@ import {SystemParamPartition} from "../types/systemParams";
 import {UserRole} from "../types";
 import {createExpirationTime, createRandom4DigitPinCode} from "../utils/expirationTime";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {useCallback} from "react";
+import {ImageData} from "../types/imageData";
 
 export enum DBEventType {
   value = "value",
@@ -91,12 +91,11 @@ interface IApiService {
   signInWithEmailAndPassword: (email: string, password: string) => Promise<any>;
   createUserWithEmailAndPassword: (email: string, password: string) => Promise<any>;
   getSounds: () => any;
-  createUserProfile: (uid: string, userProfile: UserProfile) => Promise<any>;
-  updateUserProfile: (uid: string, userProfile: UserProfile) => Promise<any>;
-  getUserProfile: (uid: string) => Promise<any>;
+  createUser: (uid: string, userProfile: UserProfile) => Promise<any>;
+  updateUser: (uid: string, userProfile: UserProfile) => Promise<any>;
+  getUser: (uid: string) => Promise<any>;
   getMessagingToken: () => Promise<any>;
   checkUserDeviceExist: (uid: string, deviceId: string) => Promise<any>;
-  checkUserExist: (uid: string) => Promise<any>;
   getArmedData: (deviceId: string) => Promise<any>;
 
   // register owner by technician
@@ -123,7 +122,14 @@ interface IApiService {
   addPartition: (deviceId: string, partition: SystemParamPartition) => any;
   updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
   deletePartition: (deviceId: string, partitionId: string) => any;
+
+  // upload & download images
+  downloadUserImage: (uid: string, url: string, image: any) => any;
+  uploadUserImage: (uid: string, url: string, image: ImageData) => any;
+  downloadDeviceImage: (uid: string, deviceId: string, image: string) => any;
+  uploadDeviceImage: (url: string, deviceId: string, image: ImageData) => any;
 }
+
 
 class ApiService implements IApiService {
 
@@ -131,6 +137,22 @@ class ApiService implements IApiService {
 
   constructor() {
   }
+
+  downloadUserImage = async (uid: string, imageName: string) => {
+    return storage().ref(`images/users/${uid}/${imageName}`).getDownloadURL();
+  }
+
+  uploadUserImage = async (uid: string, image) => {
+    return storage().ref(`/images/users/${uid}/${image.fileName}`).putFile(image.uri);
+  }
+
+  downloadDeviceImage = async (uid: string, deviceId: string, fileName) => {
+    return await storage().ref(`images/devices/${deviceId}/${fileName}`).getDownloadURL();
+  }
+
+  uploadDeviceImage = async (uid: string, deviceId: string, image) => {
+    return storage().ref(`/images/devices/${deviceId}/${uid}/${image.fileName}`).putFile(image.uri);
+  };
 
   signInWithEmailAndPassword = async (email: string, password: string) => {
     try {
@@ -152,7 +174,7 @@ class ApiService implements IApiService {
   getMessagingToken = async () => messaging().getToken();
 
   // USER PROFILE
-  getUserProfile = async (uid: string) => {
+  getUser = async (uid: string): Promise<UserProfile> => {
     try {
       return await readFirebase(users_uid(uid))
     } catch (err) {
@@ -160,7 +182,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  createUserProfile = async (uid: string, userProfile: UserProfile) => {
+  createUser = async (uid: string, userProfile: UserProfile) => {
     try {
       return await writeFirebase(users_uid(uid), userProfile)
     } catch (err) {
@@ -168,7 +190,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  updateUserProfile = async (uid: string, userProfile: UserProfile) => {
+  updateUser = async (uid: string, userProfile: UserProfile) => {
     try {
       return await updateFirebase(users_uid(uid), userProfile)
     } catch (err) {
@@ -262,14 +284,6 @@ class ApiService implements IApiService {
       return unitExists;
     } catch (err) {
       throw err
-    } finally {
-    }
-  }
-  checkUserExist = async (uid: string) => {
-    try {
-      await readFirebase(users_uid(uid))
-    } catch (err) {
-      throw err;
     } finally {
     }
   }

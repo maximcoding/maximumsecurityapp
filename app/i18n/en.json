@@ -1,5 +1,6 @@
 {
   "appName": "Maximum Security",
+  "welcome": "Welcome",
   "welcomeBack": "Welcome Back",
   "enterEmail": "Enter email",
   "phoneNumber": "Phone Number",
@@ -10,6 +11,7 @@
   "apply": "Apply",
   "mobilePhone": "Mobile Phone",
   "forgotPassword": "Forgot password?",
+  "rememberMe": "Remember me",
   "login": "Log In",
   "logout": "Log Out",
   "signOut": "Sign Out",

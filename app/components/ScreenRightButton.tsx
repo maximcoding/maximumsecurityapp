@@ -2,7 +2,7 @@ import {TextStyle, ViewStyle} from "react-native";
 import React from "react";
 import {spacing} from "../theme";
 import {ListItemValueButton} from "./ListItemValueButton";
-import {$headerBackButtonStyle} from "../shared/styles";
+import {$backButtonStyle} from "../shared/styles";
 
 interface HeaderRightButtonProps {
   iconName: string;
@@ -26,6 +26,6 @@ const $button: TextStyle = {
   flexDirection: 'row',
   justifyContent: 'center',
   alignItems: 'center',
-  ...$headerBackButtonStyle,
+  ...$backButtonStyle,
 }
 

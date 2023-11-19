@@ -1,10 +1,10 @@
-import {ControlMenu, NAVIGATIONS, SCREENS, ZonesScreen} from "../../screens"
+import {NAVIGATIONS, SCREENS} from "../../screens"
 import {createStackNavigator} from '@react-navigation/stack';
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {ModalScreenOptions, StackScreenOptions} from "../options/StackScreenOptions";
 import {useTranslation} from "react-i18next";
 import {navigate} from "../navigationUtilities";
-import {HeaderBackButton} from "../../components/Header/HeaderBackButton";
+import {BackButton} from "../../components/Header/BackButton";
 import {DevicesScreen} from "../../screens/Devices/DevicesScreen";
 import {SelectedDevice} from "../../screens/Devices/SelectedDevice/SelectedDevice";
 
@@ -31,7 +31,7 @@ export const DevicesStack = ({navigation}: any) => {
   };
 
   const headerBackImage = (props: any) => (
-    <HeaderBackButton {...props} onPress={handleBackButtonPress} title={NAVIGATIONS.DevicesStack}/>);
+    <BackButton {...props} onPress={handleBackButtonPress} title={NAVIGATIONS.DevicesStack}/>);
 
   return (
     <Stack.Navigator

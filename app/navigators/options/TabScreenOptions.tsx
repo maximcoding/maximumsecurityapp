@@ -1,14 +1,14 @@
 import {NAVIGATIONS} from "../../screens";
 import {getFocusedRouteNameFromRoute} from "@react-navigation/native";
-import {palette} from "../../theme/themes";
+import {palette} from "../../theme";
 import {useTranslation} from "react-i18next";
-import {$headerBackButtonStyle, $pageTitle, $tabBarLabelStyle} from "../../shared/styles";
+import {$backButtonStyle, $pageTitle, $tabBarLabelStyle} from "../../shared/styles";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 
 const BottomTabIcon = (route: any, focused: boolean, defaultColor: string, size: number) => {
   let iconName = null;
-  let color = focused ? palette.white : palette.disabled;
+  let color = focused ? palette.white : palette.gray2;
   const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.DevicesStack;
   switch (route.name) {
     case NAVIGATIONS.RoomsStack:
@@ -45,10 +45,10 @@ export const TabBarStyle = (route: any) => {
   return {
     height: 60,
     // paddingBottom: spacing.md,
-    backgroundColor: palette.background,
+    backgroundColor: palette.black,
     // borderRadius: 10,
     borderWidth: 0,
-    borderColor: palette.disabled
+    borderColor: palette.gray2
   };
 }
 export const TabScreenOptions: any = ({descriptors, route}: any) => {
@@ -65,8 +65,8 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     headerShown: false,
     title: TabTitle(route, t),
     tabBarIcon: ({focused, color, size}: any) => BottomTabIcon(route, focused, color, size),
-    tabBarActiveTintColor: palette.primary,
-    tabBarInactiveTintColor: palette.disabled,
+    tabBarActiveTintColor: palette.green,
+    tabBarInactiveTintColor: palette.gray2,
     tabBarShowLabel: false,
     tabBarLabel: TabTitle(route, t),
     // tabBarLabelPosition: 'below-icon', // 'beside-icon'
@@ -76,11 +76,11 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     },
     tabBarStyle: TabBarStyle(route),
     headerStyle: {
-      backgroundColor: palette.background,
+      backgroundColor: palette.black,
     },
     headerTransparent: false,
-    headerTintColor: palette.background,
-    headerBackTitleStyle: $headerBackButtonStyle,
+    headerTintColor: palette.black,
+    headerBackTitleStyle: $backButtonStyle,
     unmountOnBlur: true, // return to initial tab screen
     headerTitleStyle: $pageTitle,
     // tabBarOptions: {

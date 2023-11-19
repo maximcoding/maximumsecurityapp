@@ -1,7 +1,7 @@
 import {Platform, TouchableOpacity, View, ViewStyle} from "react-native";
 import {TextInput} from "./TextInput";
 import React, {useState} from "react";
-import {palette} from "../../theme/themes";
+import {palette} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {IconSize} from "../../theme/sizing";
 import {$textInput, $textInputError} from "./styles";
@@ -31,10 +31,10 @@ export const PasswordInput = ({placeholder, value, setValue, error}: PasswordErr
     (<IconSvg name={IconName.EyeClose} color={palette.white} size={IconSize.Button}/>);
 
   return (<View>
-    <View style={$inputLabel}>
+    {/*<View style={$inputLabel}>*/}
       {/*<InputLabel text={title} color={error ? palette.danger : ''}/>*/}
-      <InputError text={error}/>
-    </View>
+      {/*<InputError text={error}/>*/}
+    {/*</View>*/}
     <View style={{justifyContent: 'center'}}>
       <TextInput
         style={error ? $textInputError : $textInput}
@@ -44,13 +44,16 @@ export const PasswordInput = ({placeholder, value, setValue, error}: PasswordErr
         autoCapitalize='none'
         autoComplete={'current-password'}
         placeholder={placeholder}
-        placeholderTextColor={palette.text}
+        placeholderTextColor={palette.gray0}
         value={value}
         onChangeText={setValue}
       />
       <TouchableOpacity style={{...$eyeIcon, opacity: value ? 1 : 0}} onPress={toggleShowPassword}>
         {passwordIcon}
       </TouchableOpacity>
+    </View>
+    <View style={$inputLabel}>
+      <InputError text={error}/>
     </View>
   </View>)
 }

@@ -1,39 +1,34 @@
 import React from 'react';
 import {View, StyleSheet, Dimensions, TextStyle} from 'react-native';
-import {PageTitle} from "../../components/PageTitle";
 import {spacing} from "../../theme";
 import {normalize} from "@rneui/themed";
-import {palette} from "../../theme/themes";
+import {palette} from "../../theme";
 
 export type SlideProps = {
-  title: string;
+  title?: string;
   children: any;
 }
 
 const PageWrapper = (props: SlideProps) => {
   const {title, children} = props;
   return (
-    <View style={styles.slide}>
-      <View style={styles.header}>
-        <PageTitle title={title}/>
-      </View>
-      <View style={styles.content}>
-        {children}
+    <View>
+      <View style={styles.slide}>
+        <View style={styles.content}>
+          {children}
+        </View>
       </View>
     </View>
   );
 };
 
-const {width, height} = Dimensions.get('screen');
+const {height} = Dimensions.get('screen');
 
 const styles = StyleSheet.create({
   slide: {
-    // width,
     height,
   },
-  header: {
-    paddingTop: spacing.md
-  },
+  header: {},
   content: {
     paddingTop: spacing.lg
   }

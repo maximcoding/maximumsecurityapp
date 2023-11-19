@@ -3,10 +3,7 @@ import {StateCreator} from 'zustand';
 import {useApiService} from "../services/api.service";
 import {useStore} from "./index";
 import {UserProfile} from "../types/userProfile";
-import {navigate} from "../navigators";
-import {NAVIGATIONS} from "../screens";
-import {fi} from "date-fns/locale";
-
+import {ImageData} from "../types/imageData";
 
 export interface Credentials {
   email: string,
@@ -30,7 +27,7 @@ interface ILogin {
 }
 
 interface IRegister {
-  (email: string, phone: string, password: string): void
+  (email: string, phone: string, password: string, photo: any): void
 }
 
 type Actions = {
@@ -54,11 +51,14 @@ const InitialState: State = {
   authError: '',
   emailError: '',
   passwordError: '',
-  phoneError: ''
+  phoneError: '',
 };
 
 
-const {signInWithEmailAndPassword, createUserWithEmailAndPassword, createUserProfile} = useApiService();
+const {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword
+} = useApiService();
 
 
 export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
@@ -68,33 +68,31 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     try {
       setIsLoading(true);
       const response = await signInWithEmailAndPassword(email, password);
-      get().setAuthUser(response.user);
+      get().setAuthError(response.user);
     } catch (authError) {
       get().setAuthError(authError);
     } finally {
       setIsLoading(false);
     }
   },
-  register: async (email: string, tel: string, password: string) => {
-    const {setIsLoading, setUserProfile} = useStore.getState();
+  register: async (email: string, phone: string, password: string, imageData: ImageData) => {
+    const {setIsLoading, createUser, uploadUserImage, userProfile} = useStore.getState();
     try {
-      setIsLoading(true);
-      const response = await createUserWithEmailAndPassword(email, password);
-      const userProfile: UserProfile = {tel: tel, name: '', image: '', location: ''}
-      await createUserProfile(response.user.uid, userProfile);
-      setUserProfile(userProfile);
-      get().setAuthUser(response.user);
+      const {user} = await createUserWithEmailAndPassword(email, password);
+      get().setAuthUser(user);
+      let profile: UserProfile = {...userProfile, email, phone};
+      await createUser(user.uid, profile);
+      await uploadUserImage(user.uid, imageData);
     } catch (authError: any) {
       get().setAuthError(authError);
     } finally {
-      setIsLoading(false);
     }
   },
   logout: async () => {
     const {setIsLoading} = useStore.getState();
     try {
       setIsLoading(true);
-      await auth().signOut();
+      auth().signOut();
       set({isAuthenticated: false});
     } catch (authError) {
       get().setAuthError(authError);
@@ -124,15 +122,15 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
         setError(error);
         break;
       case 'auth/wrong-password':
-        set({passwordError: 'is incorrect.'});
+        set({passwordError: 'wrong password.'});
         setError(error);
         break;
       case 'auth/internal-error':
-        set({passwordError: 'empty password.'});
+        set({passwordError: 'auth server error.'});
         setError(error);
         break;
       case 'auth/user-not-found':
-        set({emailError: 'not found.'});
+        set({emailError: 'user not found.'});
         setError(error);
         break;
       default:
@@ -143,6 +141,10 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
   setEmailError: (emailError: string) => set({emailError}),
   setPasswordError: (passwordError: string) => set({passwordError}),
   clearStore: async () => {
+    // set({setPhoneError: null})
+    // set({passwordError: null})
+    // set({setAuthError: null})
+    // set({emailError: null})
     set({...InitialState});
   },
 });

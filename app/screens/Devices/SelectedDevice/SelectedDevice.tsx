@@ -1,10 +1,10 @@
-import {Dimensions, Image, ImageStyle, Text, View, Button, TouchableOpacity} from "react-native";
+import {Dimensions, Image, ImageStyle, Text, View, TouchableOpacity} from "react-native";
 import React from "react";
 import {ScreenModal} from "../../../components/ScreenModal";
 import {IconSvg, ScreenX} from "../../../components";
 import {IconName, ImagePng} from "../../../assets";
 import {responsiveSize} from "../../../utils/responsive";
-import {palette} from "../../../theme/themes";
+import {palette} from "../../../theme";
 import {spacing, typography} from "../../../theme";
 import {normalize} from "@rneui/themed";
 import {SearchInput} from "../../../components/TextInput/SearchInput";
@@ -12,7 +12,6 @@ import {useTranslation} from "react-i18next";
 import {DividerGradient} from "../../../components/DividerGradient";
 import {Divider} from "../../../components/Divider";
 import {IconSize} from "../../../theme/sizing";
-import {Screen} from "../../../components/Screen";
 import {$screenPadding} from "../../../shared/styles";
 
 
@@ -45,8 +44,8 @@ export const SelectedDevice = () => {
               height: 30,
               paddingBottom: 15,
               borderRadius: 4,
-              backgroundColor: palette.grayDark
-            }} placeholderColor={palette.gray} onChange={handleSearch}/>
+              backgroundColor: palette.gray2
+            }} placeholderColor={palette.gray0} onChange={handleSearch}/>
           </View>
         </View>
         <DividerGradient/>

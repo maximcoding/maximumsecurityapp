@@ -27,13 +27,13 @@ export const DeviceUnit = ({deviceId, onPress, status}: DeviceUnitProps) => {
 
   return (
     <TouchableOpacity style={styles.device} onPress={handleOnPress}>
-      <Text style={{color: palette.text}} numberOfLines={1}>Device role : {devices[deviceId]?.role}</Text>
-      <Text style={{color: palette.text}} numberOfLines={1}>FCM : {Object.values(fcmTokens)}</Text>
+      <Text style={{color: palette.gray0}} numberOfLines={1}>Device role : {devices[deviceId]?.role}</Text>
+      <Text style={{color: palette.gray0}} numberOfLines={1}>FCM : {Object.values(fcmTokens)}</Text>
       {/*<Image source={Images.Device} style={styles.backgroundImage}/>*/}
       <Ionicons style={styles.deviceStatus}
                 name="checkmark-circle"
                 size={24}
-                color={DeviceStatus.Armed ? palette.acid : palette.white}/>
+                color={DeviceStatus.Armed ? palette.green : palette.white}/>
       <Text style={styles.deviceId}>{deviceId}</Text>
     </TouchableOpacity>
   );
@@ -43,10 +43,9 @@ export default DeviceUnit;
 
 const styles = StyleSheet.create({
   device: {
-    backgroundColor: palette.background,
+    backgroundColor: palette.black,
     borderColor: palette.white,
     borderWidth: 5,
-    color: palette.borderColor2,
     height: 200,
     borderRadius: $borderRadius,
     overflow: 'hidden',

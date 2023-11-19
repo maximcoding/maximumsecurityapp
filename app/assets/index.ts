@@ -8,6 +8,7 @@ import Eye from './icons/eye.svg';
 import EyeClose from './icons/eye-close.svg';
 import Plus from './icons/plus.svg';
 import File from './icons/file.svg';
+import Sandwich from './icons/sandwich.svg';
 
 
 import Usa from "./flags/usa.svg";
@@ -72,7 +73,8 @@ export enum IconName {
   Eye = 'Eye',
   EyeClose = 'EyeClose',
   Plus = 'Plus',
-  File = 'File'
+  File = 'File',
+  Sandwich = 'Sandwich'
 }
 
 
@@ -123,4 +125,5 @@ export const AppIcon = {
   [ImageName.RealTime]: RealTime,
   [ImageName.RealTimeTop]: RealTimeTop,
   [IconName.File]: File,
+  [IconName.Sandwich]: Sandwich,
 }

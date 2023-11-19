@@ -9,12 +9,13 @@ import {Languages} from "../Languages";
 
 import {NAVIGATIONS, SCREENS} from "../index";
 import {createStackNavigator} from "@react-navigation/stack";
-import {StackScreenWithBackOptions} from "../../navigators/options/StackScreenOptions";
-import {HeaderBackButton} from "../../components/Header/HeaderBackButton";
 import {useEffect, useState} from "react";
 import {DeviceEventEmitter, TextStyle} from "react-native";
 import {DeviceEventName} from "../../hooks/useDeviceEmitter";
-import {$headerHeight} from "../../shared/styles";
+import {StackScreenOptions} from "../../navigators/options/StackScreenOptions";
+import Header from "../../components/Header/Header";
+import {BackButton} from "../../components/Header/BackButton";
+import {PageTitle} from "../../components/PageTitle";
 
 export type OnBoardingStackList = {
   [NAVIGATIONS.RoomsStack]: undefined
@@ -48,13 +49,14 @@ export const OnBoardingStack = (props) => {
   }, []);
 
 
-  return (<Stack.Navigator screenOptions={StackScreenWithBackOptions} initialRouteName={SCREENS.OnBoarding}>
-    <Stack.Screen name={SCREENS.OnBoarding} options={OnBoardingOptions} component={OnBoardingScreen}/>
+  return (<Stack.Navigator screenOptions={OnBoardingOptions} initialRouteName={SCREENS.OnBoarding}>
+    <Stack.Screen name={SCREENS.OnBoarding} component={OnBoarding}/>
   </Stack.Navigator>)
 }
 
+export const handlePageBack = () => DeviceEventEmitter.emit(DeviceEventName.GoPageBack);
 
-const OnBoardingScreen = () => {
+const OnBoarding = () => {
 
   const [count, setCount] = useState<number>(0);
 
@@ -67,11 +69,33 @@ const OnBoardingScreen = () => {
     };
   }, []);
 
-  const pages = [<Languages/>,
-    <Quick/>,
-    <Convenient/>,
-    <Realtime/>,
-    <Wifi/>
+  const pages = [{
+    header: <Header/>,
+    component: <Languages/>,
+  },
+    {
+      header: <Header
+        leftComponent={<BackButton onPress={handlePageBack}/>}
+        centerComponent={<PageTitle title={'quick'}/>}/>,
+      component: <Quick/>,
+    }, {
+      header: <Header
+        leftComponent={<BackButton onPress={handlePageBack}/>}
+        centerComponent={<PageTitle title={'convenient'}/>}/>,
+      component: <Convenient/>,
+    },
+    {
+      header: <Header
+        leftComponent={<BackButton onPress={handlePageBack}/>}
+        centerComponent={<PageTitle title={'realTime'}/>}/>,
+      component: <Realtime/>
+    },
+    {
+      header: <Header
+        leftComponent={<BackButton onPress={handlePageBack}/>}
+        centerComponent={<PageTitle title={'wifiConnection'}/>}/>,
+      component: <Wifi/>
+    },
   ];
   return (<PagesView
     goBack={count}
@@ -80,14 +104,17 @@ const OnBoardingScreen = () => {
 }
 
 export const OnBoardingOptions = (props: any) => {
-  const {navigation, route} = props;
-  const handleGoBackScreen = () => DeviceEventEmitter.emit(DeviceEventName.GoPageBack);
-  const BackButton = () => <HeaderBackButton
-    style={$backButton}
-    onPress={handleGoBackScreen}/>
   return {
-    headerShown: true,
-    headerLeft: () => <BackButton/>
+    ...StackScreenOptions(props),
+    headerShown: false, // mandatory
+    headerShadowVisible: false, // removed bottom border
+    headerBackTitleVisible: false,
+    headerBackTitleStyle: {
+      display: 'none',
+    },
+    headerBackImage: () => null,
+    headerTitle: () => null,
+    headerLeft: () => null
   }
 }
 

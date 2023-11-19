@@ -94,11 +94,11 @@ export const AccessSettings = ({deviceId, code}: AccessSettingsProps) => {
 
   return (<>
     <ListItem.Accordion
-      icon={<SimpleLineIcon name={'arrow-down'} color={palette.icon} size={12}/>}
+      icon={<SimpleLineIcon name={'arrow-down'} color={palette.green} size={12}/>}
       bottomDivider containerStyle={$listItem}
       content={
         <>
-          <SimpleLineIcon style={$accordionListItemIcon} name={'shield'} color={palette.icon} size={IconSize.ListItem}/>
+          <SimpleLineIcon style={$accordionListItemIcon} name={'shield'} color={palette.green} size={IconSize.ListItem}/>
           <ListItem.Content>
             <ListItem.Title><ListItemTitle title={'accessSettings'}/></ListItem.Title>
             <ListItem.Subtitle><ListItemSubtitle title={t('pinCode')}/></ListItem.Subtitle>
@@ -108,7 +108,7 @@ export const AccessSettings = ({deviceId, code}: AccessSettingsProps) => {
       isExpanded={expanded}
       onPress={() => setExpanded(!expanded)}>
       <ListItem containerStyle={$listItem} topDivider={true}>
-        <SimpleLineIcon name={'clock'} color={palette.icon} size={IconSize.ListItem}/>
+        <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'expirationTime'}/></ListItem.Title>
         </ListItem.Content>
@@ -117,17 +117,17 @@ export const AccessSettings = ({deviceId, code}: AccessSettingsProps) => {
         </TouchableOpacity>
       </ListItem>
       <ListItem containerStyle={$listItem} topDivider={true}>
-        <SimpleLineIcon name={'shield'} color={palette.icon} size={IconSize.ListItem}/>
+        <SimpleLineIcon name={'shield'} color={palette.green} size={IconSize.ListItem}/>
         <ListItem.Content>
           <ListItem.Title><ListItemTitle style={$listItemTitle} title={'pinCode'}/></ListItem.Title>
         </ListItem.Content>
         <TouchableOpacity disabled={false} onPress={handlePinCodePress}>
           <ListItem.Title><ListItemValue style={$listItemTitle} value={userDevice?.code}/></ListItem.Title>
         </TouchableOpacity>
-        <SimpleLineIcon name={'lock'} color={palette.icon} size={IconSize.ListItem}/>
+        <SimpleLineIcon name={'lock'} color={palette.green} size={IconSize.ListItem}/>
       </ListItem>
       <ListItem containerStyle={$listItem} topDivider={true}>
-        <SimpleLineIcon name={'user'} color={palette.icon} size={IconSize.ListItem}/>
+        <SimpleLineIcon name={'user'} color={palette.green} size={IconSize.ListItem}/>
         <ListItem.Content>
           <ListItem.Title><ListItemTitle style={$listItemTitle} title={'role'}/></ListItem.Title>
         </ListItem.Content>
@@ -135,7 +135,7 @@ export const AccessSettings = ({deviceId, code}: AccessSettingsProps) => {
           <ListItem.Subtitle><ListItemValue style={$listItemTitle}
                                             value={t(userDevice?.role)}/></ListItem.Subtitle>
         </TouchableOpacity>
-        <SimpleLineIcon name={'lock'} color={palette.icon} size={IconSize.ListItem}/>
+        <SimpleLineIcon name={'lock'} color={palette.green} size={IconSize.ListItem}/>
         {/*<ListItem.Chevron/>*/}
       </ListItem>
     </ListItem.Accordion>

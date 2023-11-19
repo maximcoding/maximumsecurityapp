@@ -16,9 +16,10 @@ import {IconSvg} from "../../../components";
 import {FlagName} from "../../../assets";
 
 export type ControlMenuTabsParamList = {
-  [SCREENS.ControlMenu]: undefined
-  [NAVIGATIONS.ReportsStack]: undefined
+  [NAVIGATIONS.RoomsStack]: undefined
   [NAVIGATIONS.ZonesStack]: undefined
+  [NAVIGATIONS.ReportsStack]: undefined
+
 }
 
 export type ControlMenuTabsProps<T extends keyof ControlMenuTabsParamList> = NativeStackScreenProps<ControlMenuTabsParamList, T>
@@ -31,12 +32,8 @@ const ControlMenuBottomTabIcon = (route: any, focused: boolean, color: string, s
   const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.DevicesStack;
   let iconName = FlagName.Israel;
   switch (route.name) {
-    case SCREENS.ControlMenu:
-      style = {
-        transform: [{rotate: '180deg'}]
-      };
-      break;
     case NAVIGATIONS.ReportsStack:
+    case NAVIGATIONS.RoomsStack:
       break;
     case NAVIGATIONS.ZonesStack:
       style = {transform: [{rotate: '180deg'}]};
@@ -67,12 +64,12 @@ export const ControlMenuTabs = ({route, navigation}: any) => {
   return (
     <Tab.Navigator
       screenOptions={(p) => ControlMenuTabOptions({...p, params})}
-      initialRouteName={SCREENS.ControlMenu}>
-      <Tab.Screen name={SCREENS.ControlMenu}
+      initialRouteName={NAVIGATIONS.RoomsStack}>
+      <Tab.Screen name={NAVIGATIONS.RoomsStack}
                   options={ControlMenuOptions}
                   initialParams={{...params}}
                   component={ControlMenu}/>
-      <Tab.Screen name={NAVIGATIONS.ReportsStack}
+      <Tab.Screen name={NAVIGATIONS.ZonesStack}
                   initialParams={{...params}}
                   options={ControlMenuTabOptions}
                   component={ReportsStack}/>

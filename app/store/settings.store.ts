@@ -2,67 +2,116 @@ import {StateCreator} from "zustand/esm";
 import {UserProfile} from "../types/userProfile";
 import {useApiService} from "../services/api.service";
 import {useStore} from "./index";
+import {UserSettings} from "../types/userSettings";
+import {ImageData} from "../types/imageData";
 
-export type UserSettings = {
-  enableMasterPinCode: boolean;
-  enableDeviceLock: boolean;
-  enablePinVisibility: boolean;
-  language: any;
-}
-
-type State = UserProfile & UserSettings;
+type State = {
+  userProfile: UserProfile,
+  userSettings: UserSettings,
+};
 
 type Actions = {
   setUserProfile: (user: UserProfile) => void;
-  setSettings: (settings: UserSettings) => void;
+  setUserProfileImage: (image: string) => void;
+  setSettings: (userSettings: UserSettings) => void;
   setFcmTokens: (token: string) => void;
   updateFcmTokens: () => void;
-  setLanguage: (value: string) => void;
+  setLanguage: (language: string) => void;
+  setRememberLogin: () => void;
+  createUser: (uid: string, profile: UserProfile) => void;
+  uploadUserImage: (uid, imageData: ImageData) => void;
 }
 
 export type SettingsState = State & Actions;
 
 const InitialState: State = {
-  name: '',
-  image: '',
-  tel: '',
-  fcmTokens: null,
-  language: '',
-  location: '',
-  isEmailVerified: false,
-  enableMasterPinCode: false,
-  enableDeviceLock: true,
-  enablePinVisibility: false,
+  userProfile: {
+    name: '',
+    phone: '',
+    email: '',
+    image: '',
+    location: '',
+    language: '',
+    fcmTokens: null,
+    phoneVerified: false,
+    emailVerified: false,
+  },
+  userSettings: {
+    rememberLogin: false,
+    enableMasterPinCode: false,
+    enableDeviceLock: false,
+    enablePinVisibility: false
+  }
 }
 
 
 const {
-  getUserProfile,
-  updateUserProfile
+  updateUser,
+  createUser,
+  getUser,
+  uploadUserImage,
+  downloadUserImage,
 } = useApiService();
 
 export const createSettingsState: StateCreator<SettingsState> = (set, get, api) => ({
   ...InitialState,
-  setSettings: (settings: UserSettings) => {
+  createUser: async (uid: string, profile: UserProfile) => {
+    if (uid) {
+      delete profile.password;
+      await createUser(uid, profile);
+      get().setUserProfile(profile);
+    }
+  },
+  uploadUserImage: async (uid: string, imageData: ImageData) => {
+    if (imageData) {
+      uploadUserImage(uid, imageData).then(res => {
+        const {metadata} = res;
+        let user = {...get().userProfile, image: metadata?.name};
+        updateUser(uid, user)
+        get().setUserProfile(user);
+      });
+    }
+  },
+  setRememberLogin: () => set(state => {
+    const {rememberLogin} = state.userSettings;
+    state.userSettings.rememberLogin = !rememberLogin;
+    return state;
+  }),
+  setUserProfile: (userProfile: UserProfile) => {
     set(state => {
-      state = {...state, ...settings};
+      state.userProfile = userProfile;
+      return state;
+    })
+  },
+  setSettings: (userSettings: UserSettings) => {
+    set(state => {
+      state.userSettings = userSettings;
       return state;
     })
   },
   setFcmTokens: (newToken: string) => {
     let fcmTokens = {['token1']: newToken};
-    set(state => ({...state, fcmTokens}));
+    set(state => {
+      state.userProfile.fcmTokens = fcmTokens;
+      return state;
+    });
+  },
+  setUserProfileImage: (image: string) => {
+    set(state => {
+      state.userProfile.image = image;
+      return state;
+    })
   },
   updateFcmTokens: async () => {
     const {setIsLoading, setError, uid} = useStore.getState();
     if (uid) {
       try {
         setIsLoading(true);
-        const fcmTokens = get().fcmTokens;
-        const userProfile: UserProfile = await getUserProfile(uid);
+        const fcmTokens = get().userProfile.fcmTokens;
+        const userProfile: UserProfile = await getUser(uid);
         if (userProfile?.fcmTokens !== fcmTokens) {
           const profile = {...userProfile, fcmTokens};
-          await updateUserProfile(uid, profile);
+          await updateUser(uid, profile);
           get().setUserProfile(profile);
         }
       } catch (e) {
@@ -72,15 +121,9 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
       }
     }
   },
-  setUserProfile: (user: UserProfile) => {
-    set(state => {
-      state = {...state, ...user};
-      return state;
-    })
-  },
   setLanguage: (language: string) => {
     set(state => {
-      state.language = language;
+      state.userProfile.language = language;
       return state;
     });
   }

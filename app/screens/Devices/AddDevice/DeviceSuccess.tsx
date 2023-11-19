@@ -1,14 +1,14 @@
 import React from "react"
 import {NAVIGATIONS, SCREENS} from "../../index";
-import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../../navigators";
+import {navigate} from "../../../navigators";
 import {Screen} from "../../../components/Screen";
-import {$screenCenter, $screenTitle, $scrollScreen, $subtitleStyle} from "../../../shared/styles";
+import {$headerTitle, $scrollScreen, $subtitleStyle} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Image, ImageStyle, Text, TextStyle, View, ViewStyle} from "react-native";
 import {ImagePng, ImageSvg} from "../../../assets";
 import {normalize} from "@rneui/themed";
 import {responsiveSize} from "../../../utils/responsive";
-import {palette} from "../../../theme/themes";
+import {palette} from "../../../theme";
 import {Button} from "../../../components";
 import {spacing} from "../../../theme";
 import {StackActions, useNavigation} from "@react-navigation/native";
@@ -95,13 +95,13 @@ const $continue: ViewStyle = {
 const $addDevice: ViewStyle = {
   ...$continue,
   backgroundColor: 'transparent',
-  borderColor: palette.borderColorDark,
+  borderColor: palette.gray0,
   borderWidth: 2,
 }
 
 
 const $title: TextStyle = {
-  ...$screenTitle,
+  ...$headerTitle,
   color: palette.white,
   fontSize: normalize(30),
 }

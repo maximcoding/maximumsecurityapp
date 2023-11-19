@@ -1,5 +1,5 @@
 import {Text, TextStyle} from "react-native";
-import {palette} from "../theme/themes";
+import {palette} from "../theme";
 import React from "react";
 import {useTranslation} from "react-i18next";
 
@@ -17,5 +17,5 @@ export const InputError = ({text}: InputErrorProps) => {
 }
 
 const $text: TextStyle = {
-  color: palette.danger,
+  color: palette.orange,
 }

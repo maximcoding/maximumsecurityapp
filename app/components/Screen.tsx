@@ -2,6 +2,7 @@ import {ScrollView, TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
 import {Loader} from "./Loader";
 import {useStore} from "../store";
+import {palette} from "../theme";
 
 export interface ScreenContainerProps {
   style?: ViewStyle;

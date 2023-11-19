@@ -1,6 +1,5 @@
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
-import {palette} from "../../theme/themes";
-import {IconSize} from "../../theme/sizing";
+import {palette} from "../../theme";
 import {TextInput} from "./TextInput";
 import {TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
@@ -30,7 +29,7 @@ export const SearchInput = (props: SearchInputProps) => {
     <TextInput
       onChange={(item: any) => onChange(item)}
       style={{...$searchInput}}
-      placeholderTextColor={placeholderColor || palette.placeholder}
+      placeholderTextColor={placeholderColor || palette.gray3}
       placeholder={placeholder || 'search'}/>
   </View>)
 }
@@ -41,7 +40,7 @@ const $searchContainer: ViewStyle = {
   alignItems: 'center',
   justifyContent: 'center',
   alignContent: 'center',
-  backgroundColor: palette.searchInput,
+  backgroundColor: palette.gray1,
   paddingLeft: spacing.xs,
   paddingTop: 0,
 }

@@ -1,4 +1,3 @@
-import {useState} from "react";
 import {Dialog} from "@rneui/themed";
 
 export interface DialogComponentProps {

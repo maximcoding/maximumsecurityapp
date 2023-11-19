@@ -1,6 +1,7 @@
 import {TextStyle, ViewStyle} from "react-native";
 import {spacing, typography} from "../theme";
-import {palette} from "../theme/themes";
+import {palette} from "../theme";
+import {normalize} from "@rneui/themed";
 
 export const $borderRadius = 8;
 
@@ -10,21 +11,20 @@ export const $grayedOut: ViewStyle = {
 
 export const $headerHeight = 80;
 
-export const $pageTitle: TextStyle = {
-  fontSize: typography.fontSize.xlarge,
-  textAlign: 'center',
-  fontWeight: '500',
-  color: palette.white
-}
 
-export const $screenTitle: TextStyle = {
+export const $headerTitle: TextStyle = {
   fontSize: typography.fontSize.large,
   textAlign: 'center',
   fontWeight: '500',
   color: palette.white
 }
 
-export const $headerBackButtonStyle: TextStyle = {
+export const $pageTitle: TextStyle = {
+  ...$headerTitle,
+  fontSize: typography.fontSize.xlarge,
+}
+
+export const $backButtonStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   textAlign: 'center',
   fontWeight: '500',
@@ -35,38 +35,39 @@ export const $titleStyle: TextStyle = {
   fontSize: typography.fontSize.medium,
   textAlign: 'center',
   fontWeight: '600',
-  color: palette.title,
+  color: palette.green,
   padding: spacing.md,
 }
 
 export const $subtitleStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   fontWeight: '400',
-  color: palette.text
+  color: palette.gray0
 }
 
 export const $sectionStyle: TextStyle = {
   fontSize: typography.fontSize.small,
   fontWeight: '500',
-  color: palette.text
+  color: palette.gray1
 }
 
 export const $textStyle: TextStyle = {
+  fontWeight: '400',
   fontSize: typography.fontSize.small,
-  color: palette.text
+  color: palette.gray1,
 }
 
 export const $textIconItem: TextStyle = {
-  fontSize: 12,
   fontWeight: '400',
-  color: palette.icon
+  fontSize: typography.fontSize.mini,
+  color: palette.green
 }
 
 
 export const $listItem: ViewStyle = {
-  backgroundColor: palette.background,
-  borderBottomWidth: 1,
-  borderColor: palette.borderColor
+  backgroundColor: palette.black,
+  borderBottomWidth: 0.6,
+  borderColor: palette.gray3
 };
 
 export const $accordionTitle: TextStyle = {
@@ -77,30 +78,29 @@ export const $accordionTitle: TextStyle = {
 
 export const $listItemTitle: TextStyle = {
   fontSize: typography.fontSize.small,
-  fontWeight: '500',
-  color: palette.text
+  color: palette.gray0
 }
 export const $listItemTitleDisabled: TextStyle = {
   ...$listItemTitle,
-  color: palette.disabled
+  color: palette.gray2
 }
 export const $listItemSubtitle: TextStyle = {
   fontSize: typography.fontSize.tiny,
   fontWeight: '500',
-  color: palette.subtitle
+  color: palette.white
 }
 export const $listItemSubtitleDisabled: TextStyle = {
   ...$listItemSubtitle,
-  color: palette.disabled
+  color: palette.gray2
 }
 export const $listItemValue: TextStyle = {
   fontSize: typography.fontSize.small,
   fontWeight: '600',
-  color: palette.text
+  color: palette.gray0
 }
 export const $listItemValueDisabled: TextStyle = {
   ...$listItemValue,
-  color: palette.disabled
+  color: palette.gray2
 }
 
 export const $tabBarLabelStyle: TextStyle = {
@@ -122,7 +122,7 @@ export const $inputLabel: ViewStyle = {
 export const $textError: TextStyle = {
   ...$listItemTitle,
   textAlign: 'center',
-  color: palette.danger
+  color: palette.orange
 }
 
 
@@ -152,7 +152,7 @@ export const $pinLock: ViewStyle = {
   flexDirection: 'row'
 }
 
-export const $background: ViewStyle = {backgroundColor: palette.background}
+export const $background: ViewStyle = {backgroundColor: palette.black}
 export const $shadowBlack: ViewStyle = {
   shadowColor: '#000',
   shadowOffset: {
@@ -164,7 +164,7 @@ export const $shadowBlack: ViewStyle = {
   elevation: 1,
 }
 export const $shadowWhite: ViewStyle = {
-  shadowColor: '#fff',
+  shadowColor: palette.white,
   shadowOffset: {
     width: 0,
     height: 10,
@@ -192,6 +192,14 @@ export const $screenWithPadding: ViewStyle = {
   ...$screen,
   ...$screenPadding
 }
+
+export const $center: ViewStyle = {
+  flex: 1,
+  flexDirection: "column",
+  alignItems: 'center',
+  justifyContent: 'center'
+};
+
 
 export const $screenCenter: ViewStyle = {
   ...$screen,

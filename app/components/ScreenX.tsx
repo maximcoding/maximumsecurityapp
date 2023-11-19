@@ -17,6 +17,7 @@ import {
   useSafeAreaInsetsStyle
 } from "../hooks/useSafeAreaInsetsStyle";
 import {isIOS} from "../utils";
+import useKeyboardListener from "../hooks/useKeyboardListener";
 
 /*
 * Example of use
@@ -200,6 +201,9 @@ function ScreenWithScrolling(props: ScreenProps) {
 }
 
 export function ScreenX(props: ScreenProps) {
+
+  const {isKeyboardOpen} = useKeyboardListener()
+
   const {
     backgroundColor = 'transparent',
     KeyboardAvoidingViewProps,
@@ -208,18 +212,6 @@ export function ScreenX(props: ScreenProps) {
     StatusBarProps,
     statusBarStyle
   } = props;
-
-  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
-
-  useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => setIsKeyboardOpen(true));
-    const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => setIsKeyboardOpen(false));
-
-    return () => {
-      keyboardDidShowListener.remove();
-      keyboardDidHideListener.remove();
-    };
-  }, []);
 
   const $containerInsets = useSafeAreaInsetsStyle(safeAreaEdges);
   return (
