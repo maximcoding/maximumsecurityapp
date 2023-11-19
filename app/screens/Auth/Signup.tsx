@@ -10,9 +10,6 @@ import {StyleSheet, View} from "react-native";
 import {UploadImage} from "../../components/UploadImage";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {useStore} from "../../store";
-import {requestAndroidCameraPermission} from "../../utils/permissions";
-import {isIOS} from "../../utils";
-import {launchCamera} from "react-native-image-picker";
 import {spacing} from "../../theme";
 import {useApiService} from "../../services/api.service";
 import useFrontCamera from "../../hooks/useFrontCamera";
@@ -31,7 +28,7 @@ export const Signup: FC<SignupScreenProps> = () => {
     setPasswordError,
   } = useStore(state => state);
 
-  const {cameraShot, openCamera} = useFrontCamera();
+  const {cameraShot, shotUri, openCamera} = useFrontCamera();
   const {isKeyboardOpen} = useKeyboardListener();
   const {handleSubmit} = useForm<FormData>();
   const [password, setPassword] = useState("");
@@ -134,9 +131,7 @@ export const Signup: FC<SignupScreenProps> = () => {
         <LinearGradient start={{x: 0, y: 2}} end={{x: 0, y: 0}}
                         colors={['#a1a0a0', 'rgba(255, 255, 255, 0)']}
                         style={styles.gradient}>
-          <UploadImage
-            uri={cameraShot}
-            onPress={openCamera}/>
+          <UploadImage uri={shotUri} onPress={openCamera}/>
         </LinearGradient>}
       <Grid style={$screenWithPadding}>
         <Row size={3} style={styles.fields}>

@@ -15,18 +15,21 @@ const useFrontCamera = (props: FrontCameraProps = {
 }) => {
 
   const [cameraShot, setCameraShot] = useState(null);
+  const [shotUri, setShotUri] = useState(null);
 
   const openCamera = async () => {
     const hasPermissions = await requestAndroidCameraPermission();
     if (isIOS || hasPermissions) {
       const {assets} = await launchCamera(props);
       setCameraShot(assets[0]);
+      setShotUri(assets[0].uri);
       return assets[0];
     }
   }
 
   return {
     cameraShot,
+    shotUri,
     openCamera
   }
 }

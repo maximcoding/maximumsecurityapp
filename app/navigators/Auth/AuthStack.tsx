@@ -22,7 +22,6 @@ import {spacing} from "../../theme";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {useStore} from "../../store";
 import {Loader} from "../../components/Loader";
-import {ScreenX} from "../../components";
 import {BackButton} from "../../components/Header/BackButton";
 import {createStackNavigator} from "@react-navigation/stack";
 import {Screen} from "../../components/Screen";
