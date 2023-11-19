@@ -1,6 +1,6 @@
 import React from "react";
 import {palette} from "../../theme";
-import {$headerHeight} from "../../shared/styles";
+import {$headerHeight, $screenPadding} from "../../shared/styles";
 
 const StackScreenOptions: any = (props: any) => ({
   ...props,
@@ -16,7 +16,7 @@ const StackScreenOptions: any = (props: any) => ({
   headerBackImage: () => null,
 });
 
-const StackScreenWithBackOptions: any = (props: any) => ({
+const StackScreenWithHeaderOptions: any = (props: any) => ({
   ...StackScreenOptions(props),
   headerShown: true, // mandatory
   headerStyle: {
@@ -52,6 +52,6 @@ const ModalScreenOptions: any = (props: any) => {
 
 export {
   StackScreenOptions,
-  StackScreenWithBackOptions,
+  StackScreenWithHeaderOptions,
   ModalScreenOptions,
 }

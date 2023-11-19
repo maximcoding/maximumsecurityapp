@@ -1,7 +1,6 @@
 import {TextStyle, ViewStyle} from "react-native";
 import {spacing, typography} from "../theme";
 import {palette} from "../theme";
-import {normalize} from "@rneui/themed";
 
 export const $borderRadius = 8;
 
@@ -12,12 +11,17 @@ export const $grayedOut: ViewStyle = {
 export const $headerHeight = 80;
 
 
+export const $textCenter: TextStyle = {
+  textAlign: 'center'
+};
+
 export const $headerTitle: TextStyle = {
+  ...$textCenter,
   fontSize: typography.fontSize.large,
-  textAlign: 'center',
   fontWeight: '500',
   color: palette.white
 }
+
 
 export const $pageTitle: TextStyle = {
   ...$headerTitle,
@@ -25,15 +29,15 @@ export const $pageTitle: TextStyle = {
 }
 
 export const $backButtonStyle: TextStyle = {
+  ...$textCenter,
   fontSize: typography.fontSize.small,
-  textAlign: 'center',
   fontWeight: '500',
   color: palette.white
 }
 
 export const $titleStyle: TextStyle = {
+  ...$textCenter,
   fontSize: typography.fontSize.medium,
-  textAlign: 'center',
   fontWeight: '600',
   color: palette.green,
   padding: spacing.md,
@@ -51,9 +55,25 @@ export const $sectionStyle: TextStyle = {
   color: palette.gray1
 }
 
-export const $textStyle: TextStyle = {
+export const $textWhite: TextStyle = {
   fontWeight: '400',
-  fontSize: typography.fontSize.small,
+  fontSize: typography.fontSize.normal,
+  color: palette.white,
+}
+
+export const $textGray: TextStyle = {
+  fontWeight: '400',
+  fontSize: typography.fontSize.normal,
+  color: palette.gray1,
+}
+
+export const $textSmallWhite: TextStyle = {
+  ...$textWhite,
+  fontSize: typography.fontSize.normal,
+}
+
+export const $textSmallGray: TextStyle = {
+  ...$textGray,
   color: palette.gray1,
 }
 
@@ -121,7 +141,7 @@ export const $inputLabel: ViewStyle = {
 
 export const $textError: TextStyle = {
   ...$listItemTitle,
-  textAlign: 'center',
+  ...$textCenter,
   color: palette.orange
 }
 
@@ -163,6 +183,18 @@ export const $shadowBlack: ViewStyle = {
   shadowRadius: 1.43,
   elevation: 1,
 }
+export const $glowingShadow = {
+  shadowColor: palette.white,
+  backgroundColor: palette.white,
+  borderRadius: 50,
+  shadowOffset: {
+    width: 0,
+    height: 0,
+  },
+  shadowOpacity: 0.2,
+  shadowRadius: 1.43,
+  elevation: 20,
+}
 export const $shadowWhite: ViewStyle = {
   shadowColor: palette.white,
   shadowOffset: {
@@ -171,7 +203,7 @@ export const $shadowWhite: ViewStyle = {
   },
   shadowOpacity: 1,
   shadowRadius: 1.41,
-  elevation: 1
+  elevation: 10
 }
 
 export const $scrollScreen: ViewStyle = {

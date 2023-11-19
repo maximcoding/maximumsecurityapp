@@ -64,19 +64,16 @@ const {
 export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
   ...InitialState,
   login: async (email: string, password: string) => {
-    const {setIsLoading} = useStore.getState();
     try {
-      setIsLoading(true);
       const response = await signInWithEmailAndPassword(email, password);
       get().setAuthError(response.user);
     } catch (authError) {
       get().setAuthError(authError);
     } finally {
-      setIsLoading(false);
     }
   },
   register: async (email: string, phone: string, password: string, imageData: ImageData) => {
-    const {setIsLoading, createUser, uploadUserImage, userProfile} = useStore.getState();
+    const {createUser, uploadUserImage, userProfile} = useStore.getState();
     try {
       const {user} = await createUserWithEmailAndPassword(email, password);
       get().setAuthUser(user);

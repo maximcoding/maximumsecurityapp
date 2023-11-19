@@ -6,7 +6,7 @@ import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useStore} from "../../store";
-import {$screenWithPadding, $shadowBlack, $textStyle} from "../../shared/styles";
+import {$screenWithPadding, $shadowBlack, $textSmallGray} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {spacing, typography} from "../../theme";
@@ -125,12 +125,12 @@ const styles = StyleSheet.create({
   underInput: {flexDirection: 'row'},
   rememberButton: {flexDirection: 'row'},
   rememberMe: {
-    ...$textStyle,
+    ...$textSmallGray,
   },
   rememberContainer: {backgroundColor: palette.transparent, paddingLeft: 0},
   forgotPassword: {
     flex: 1,
-    ...$textStyle,
+    ...$textSmallGray,
     flexDirection: 'row',
     justifyContent: `flex-${isRTL ? 'start' : 'end'}`,
     paddingTop: spacing.md,
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   login: {flexDirection: 'column', paddingTop: spacing.xs},
   orContainer: {alignItems: 'center', justifyContent: 'center', flexDirection: 'row', width: '100%'},
   orText: {
-    ...$textStyle,
+    ...$textSmallGray,
     fontSize: typography.fontSize.normal,
     paddingBottom: spacing.md,
     textAlign: 'center',

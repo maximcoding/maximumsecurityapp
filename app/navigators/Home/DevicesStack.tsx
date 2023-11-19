@@ -1,12 +1,17 @@
 import {NAVIGATIONS, SCREENS} from "../../screens"
 import {createStackNavigator} from '@react-navigation/stack';
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
-import {ModalScreenOptions, StackScreenOptions} from "../options/StackScreenOptions";
+import {ModalScreenOptions, StackScreenOptions, StackScreenWithHeaderOptions} from "../options/StackScreenOptions";
 import {useTranslation} from "react-i18next";
 import {navigate} from "../navigationUtilities";
 import {BackButton} from "../../components/Header/BackButton";
 import {DevicesScreen} from "../../screens/Devices/DevicesScreen";
 import {SelectedDevice} from "../../screens/Devices/SelectedDevice/SelectedDevice";
+import {AvatarName} from "../../components/Avatar/AvatarName";
+import {SandwichButton} from "../../components/SandwichButton";
+import {View} from "react-native";
+import {spacing} from "../../theme";
+import {$screenPadding} from "../../shared/styles";
 
 export type DevicesNavigatorParamList = {
   [SCREENS.Devices]: undefined
@@ -18,6 +23,16 @@ export type DevicesNavigatorParamList = {
 const Stack = createStackNavigator();
 
 export type DevicesNavigatorProps<T extends keyof DevicesNavigatorParamList> = NativeStackScreenProps<DevicesNavigatorParamList, T>
+
+
+export const DevicesScreenOptions = (props: any) => {
+  return {
+    headerTitleContainerStyle: {paddingVertical: 10},
+    ...StackScreenWithHeaderOptions(props),
+    headerLeft: () => <View style={{padding: spacing.lg}}><AvatarName/></View>,
+    headerRight: () => <View style={{padding: spacing.lg}}><SandwichButton/></View>,
+  }
+}
 
 export const DevicesStack = ({navigation}: any) => {
 
@@ -35,7 +50,7 @@ export const DevicesStack = ({navigation}: any) => {
 
   return (
     <Stack.Navigator
-      screenOptions={StackScreenOptions}
+      screenOptions={DevicesScreenOptions}
       initialRouteName={SCREENS.Devices}>
       <Stack.Screen name={SCREENS.Devices} component={DevicesScreen as any}/>
       <Stack.Group screenOptions={ModalScreenOptions}>

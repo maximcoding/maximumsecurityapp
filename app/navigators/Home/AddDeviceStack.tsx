@@ -5,7 +5,7 @@ import {DeviceSuccess} from "../../screens/Devices/AddDevice/DeviceSuccess";
 import {useTranslation} from "react-i18next";
 import {AddDevice} from "../../screens/Devices/AddDevice/AddDevice";
 import {
-  StackScreenWithBackOptions
+  StackScreenWithHeaderOptions
 } from "../options/StackScreenOptions";
 
 export type AddDeviceStackParamList = {
@@ -35,7 +35,7 @@ export const AddDeviceStack = ({navigation}) => {
 
   // const headerBackImage = (props: any) => (<BackButton {...props} onPress={handleBackButtonPress} title={NAVIGATIONS.DevicesStack}/>);
 
-  return <Stack.Navigator screenOptions={StackScreenWithBackOptions} initialRouteName={SCREENS.AddDevice}>
+  return <Stack.Navigator screenOptions={StackScreenWithHeaderOptions} initialRouteName={SCREENS.AddDevice}>
     <Stack.Screen name={SCREENS.AddDevice} component={AddDevice as any}/>
     <Stack.Screen name={SCREENS.DeviceSuccess} component={DeviceSuccess as any}/>
   </Stack.Navigator>

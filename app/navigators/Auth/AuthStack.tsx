@@ -16,7 +16,7 @@ import {
   $headerHeight,
   $headerTitle,
   $screen,
-  $textStyle
+  $textSmallGray
 } from "../../shared/styles";
 import {spacing} from "../../theme";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -148,7 +148,7 @@ class AuthTabs extends React.Component<any, any> {
 
 
 const $text: TextStyle = {
-  ...$textStyle,
+  ...$textSmallGray,
   color: palette.white
 }
 

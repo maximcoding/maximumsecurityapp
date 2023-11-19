@@ -5,6 +5,7 @@ import {
   ViewStyle,
 } from "react-native"
 import {FlagName, IconName, ImageName, AppIcon} from "../assets";
+import {palette} from "../theme";
 
 interface IconSvgProps extends TouchableOpacityProps {
   name: IconName | ImageName | FlagName;
@@ -19,7 +20,7 @@ interface IconSvgProps extends TouchableOpacityProps {
 export const IconSvg = (props: IconSvgProps) => {
   const {name, color, size, style} = props
   const Icon = name ? AppIcon[name] : AppIcon[FlagName.Israel];
-  return (<Icon stroke={color}/>)
+  return (<Icon fill={palette.black} stroke={color} strokeWidth={2}/>)
 }
 
 const $imageStyle: ImageStyle = {
