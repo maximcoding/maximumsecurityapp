@@ -7,6 +7,7 @@ export const fontSize = {
   tiny: normalize(10),
   mini: normalize(12),
   small: normalize(14),
+  normal: normalize(16),
   medium: normalize(18),
   large: normalize(20),
   xlarge: normalize(24),

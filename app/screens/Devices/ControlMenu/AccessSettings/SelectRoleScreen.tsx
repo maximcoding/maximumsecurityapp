@@ -5,7 +5,7 @@ import {useStore} from "../../../../store";
 import {UserRole} from "../../../../types";
 import {useTranslation} from "react-i18next";
 import {Button} from "../../../../components";
-import {palette} from "../../../../theme/themes";
+import {palette} from "../../../../theme";
 import {$borderRadius, $listItemTitle, $titleStyle} from "../../../../shared/styles";
 import {MessagePopup} from "../../../../components/messagePopup";
 import {spacing} from "../../../../theme";
@@ -21,12 +21,12 @@ export interface SelectRoleScreenParams {
   userDevice: UserDevice;
 }
 
-interface SelectRoleScreenRoute extends RouteProp<DevicesNavigatorParamList, SCREENS.SelectRole> {
+interface SelectRoleScreenRoute extends RouteProp<DevicesNavigatorParamList, any> {
   params: SelectRoleScreenParams | any
 }
 
-interface SelectRoleScreenProps extends DevicesNavigatorProps<SCREENS.SelectRole> {
-  navigation: NativeStackNavigationProp<DevicesNavigatorParamList, SCREENS.SelectRole>,
+interface SelectRoleScreenProps extends DevicesNavigatorProps<any> {
+  navigation: NativeStackNavigationProp<DevicesNavigatorParamList, any>,
   route: SelectRoleScreenRoute;
 }
 
@@ -66,14 +66,14 @@ export const SelectRoleScreen: FC<SelectRoleScreenProps> = ({navigation, route}:
 
 const styles = StyleSheet.create({
   modal: {
-    borderColor: palette.borderColor,
+    borderColor: palette.gray2,
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'center',
   },
   selectedRole: {
     ...$titleStyle,
-    color: palette.secondary,
+    color: palette.orange,
     padding: spacing.md,
     textAlign: 'center'
   },

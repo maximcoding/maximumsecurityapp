@@ -1,28 +1,19 @@
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {useStore} from "../store";
-import {I18nManager, SafeAreaView, ScrollView, ViewStyle} from "react-native";
-import {$screen, $scrollScreen} from "../shared/styles";
-import {palette} from "../theme/themes";
+import {I18nManager, StyleSheet, View} from "react-native";
 import {SearchItemList} from "../components/SearchItemList";
 import {currentLocale, i18n} from "../i18n";
 import {PageTitle} from "../components/PageTitle";
-import {useTranslation} from "react-i18next";
-import {Grid, Row} from "react-native-easy-grid";
 import {spacing} from "../theme";
 import RNRestart from 'react-native-restart';
-import {IconSvg, ScreenX} from "../components";
+import {IconSvg} from "../components";
 import {FlagName, ImageName} from "../assets";
-import {KeyboardView} from "../components/KeyboardView";
-
-interface Languages {
-}
 
 
-export const Languages = ({}: Languages) => {
+export const Languages = () => {
 
-  const {uid, logout, setLanguage, language, setIsLoading} = useStore();
-  const {t} = useTranslation();
+  const {userProfile, setLanguage, setIsLoading} = useStore();
   const [selected, setSelected] = useState<any>();
 
   let languages = [{
@@ -61,40 +52,41 @@ export const Languages = ({}: Languages) => {
   }
 
   useEffect(() => {
-    setSelected(findSelected(language || currentLocale));
+    setSelected(findSelected(userProfile.language || currentLocale));
   }, []);
 
   return (
-    <Grid style={{flexDirection: 'column'}}>
-      <Row size={1} style={{flexDirection: 'column', alignSelf: 'center'}}>
-        <IconSvg name={ImageName.Brand} style={$imageStyle}/>
-      </Row>
-      <Row size={1} style={{flexDirection: 'column', paddingTop: spacing.md}}>
+    <View style={styles.container}>
+      <View style={styles.image}>
+        <IconSvg name={ImageName.Brand} style={styles.image}/>
+      </View>
+      <View style={styles.title}>
         <PageTitle title={'language'}/>
-      </Row>
-      <Row size={10} style={{flexDirection: 'column', paddingTop: spacing.md}}>
-        <KeyboardView>
-          <SearchItemList onSelect={handleOnSelectChange}
-                          selected={selected}
-                          data={languages}
-                          placeholder={'findYourLanguage'}/>
-        </KeyboardView>
-      </Row>
-    </Grid>)
+      </View>
+      <View style={styles.dropdown}>
+        <SearchItemList onSelect={handleOnSelectChange}
+                        selected={selected}
+                        data={languages}
+                        placeholder={'findYourLanguage'}/>
+      </View>
+    </View>)
 }
 
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'column',
+    justifyContent: 'center'
+  },
+  image: {
+    alignSelf: 'center',
+  },
+  title: {
+    alignSelf: 'center',
+    paddingTop: spacing.xs
+  },
+  dropdown: {
+    flexDirection: 'column',
+    paddingTop: spacing.lg
+  }
+})
 
-const $imageStyle: ViewStyle = {
-  width: 200,
-  height: 200,
-  paddingTop: spacing.xs,
-  alignItems: 'center',
-  justifyContent: 'center',
-  alignSelf: 'center'
-}
-
-const $inputType: ViewStyle = {
-  flexDirection: 'row',
-  width: '100%',
-  backgroundColor: palette.white,
-}

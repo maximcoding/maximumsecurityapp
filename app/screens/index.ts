@@ -35,6 +35,7 @@ export enum SCREENS {
   Notifications = "notificationsScreen",
   Settings = "settingsScreen",
   Devices = "devicesScreen",
+  SelectedDevice = "selectedDevice",
   DeviceSuccess = 'deviceSuccess',
   ScanDevice = 'scanDevice',
   // register device
@@ -43,7 +44,6 @@ export enum SCREENS {
   SelectRole = 'selectRoleScreen',
 
   // control menu
-  ControlMenu = "controlMenuScreen",
   Reports = "reportsScreen",
   Zones = "zonesScreen",
 

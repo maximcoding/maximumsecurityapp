@@ -1,10 +1,10 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
 import {ViewStyle, TextInput as ReactTextInput, TextStyle} from "react-native";
-import {palette} from "../../theme/themes";
-import {$borderRadius, $textStyle} from "../../shared/styles";
+import {palette} from "../../theme";
+import {$borderRadius} from "../../shared/styles";
 import {isRTL} from "../../i18n";
-import {fontSize, spacing} from "../../theme";
+import {spacing} from "../../theme";
 
 
 export type TextInputProps = {
@@ -27,7 +27,7 @@ export const TextInput = (props: TextInputProps) => {
       textAlign={isRTL ? "right" : "left"}
       underlineColorAndroid="transparent"
       clearButtonMode={"while-editing"}
-      placeholderTextColor={placeholderTextColor || palette.placeholder}
+      placeholderTextColor={placeholderTextColor || palette.gray2}
       placeholder={t(placeholder || '')}
       onChangeText={onChange}
       {...other}
@@ -38,9 +38,9 @@ const $style: TextStyle = {
   opacity: 0.8,
   paddingTop: spacing.md,
   paddingBottom: spacing.xxs,
-  color: palette.textDark,
+  color: palette.black,
   backgroundColor: 'transparent',
-  borderColor: palette.borderColor,
+  borderColor: palette.gray2,
   borderBottomWidth: 1,
   borderRadius: $borderRadius,
 }

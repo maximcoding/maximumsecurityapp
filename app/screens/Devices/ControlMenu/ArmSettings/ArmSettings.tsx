@@ -19,7 +19,7 @@ export const ArmSettings = () => {
         type={IconType.Feather}
         name={'unlock'}
         size={IconSize.ListItem}
-        color={palette.icon}
+        color={palette.green}
       />
       <ListItem.Content onPress={handlePress}>
         <ListItem.Title><ListItemTitle title={'armSettings'}/></ListItem.Title>

@@ -1,6 +1,6 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
-import {palette} from "../../../../theme/themes";
+import {palette} from "../../../../theme";
 import {PhoneDial} from "../../../../components/PhoneDial/PhoneDial";
 import {useTranslation} from "react-i18next";
 import {Screen} from "../../../../components/Screen";
@@ -10,11 +10,9 @@ import {
   $textError,
   $titleStyle
 } from "../../../../shared/styles";
-import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../../../navigators";
+import {navigate} from "../../../../navigators";
 import {NAVIGATIONS, SCREENS} from "../../../index";
 import {ErrorType, useStore} from "../../../../store";
-import {NativeStackNavigationProp} from "@react-navigation/native-stack";
-import {RouteProp, useFocusEffect} from "@react-navigation/native";
 import {UserDevice} from "../../../../store/devices.store";
 import {ListItemTitle} from "../../../../components/ListItemTitle";
 import {spacing} from "../../../../theme";
@@ -227,19 +225,19 @@ const $pinHelperLink: TextStyle = {
   alignItems: 'center',
   textAlign: 'center',
   ...$pageTitle,
-  color: palette.disabled
+  color: palette.gray2
 }
 const styles = StyleSheet.create({
   initState: {
     ...$titleStyle,
-    color: palette.disabled
+    color: palette.gray2
   },
   validState: {
     ...$titleStyle,
   },
   invalidState: {
     ...$titleStyle,
-    color: palette.danger
+    color: palette.orange
   },
 });
 

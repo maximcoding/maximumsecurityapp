@@ -1,13 +1,14 @@
 import React, {FC} from "react";
-import {Alert, Share, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {Alert, Image, Share, TextStyle, ViewStyle} from "react-native";
 import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
-import {palette} from "../../theme/themes";
+import {palette} from "../../theme";
 import {ListItemValueButton} from "../../components/ListItemValueButton";
 import {ListItemTitle} from "../../components/ListItemTitle";
 import {Screen} from "../../components/Screen";
 import {useStore} from "../../store";
 import {ListItemSubtitle} from "../../components/ListItemSubTitle";
+import {AutoImage} from "../../components";
 
 
 interface SettingsScreenProps {
@@ -48,7 +49,7 @@ export const SettingsScreen: FC<SettingsScreenProps> = () => {
           <ListItem.Title><ListItemTitle title={'uid'}/></ListItem.Title>
           <ListItem.Subtitle><ListItemSubtitle title={uid ? uid : ''}/></ListItem.Subtitle>
         </ListItem.Content>
-        <ListItemValueButton color={palette.secondary} title={'share'} iconName={'share-alt'}
+        <ListItemValueButton color={palette.orange} title={'share'} iconName={'share-alt'}
                              onPress={handleShareButton}/>
       </ListItem>
 
@@ -63,7 +64,7 @@ export const SettingsScreen: FC<SettingsScreenProps> = () => {
 };
 
 const $lockScreen: ViewStyle = {
-  backgroundColor: palette.background,
+  backgroundColor: palette.black,
   width: '100%',
   position: 'absolute',
   alignSelf: 'center',
@@ -71,12 +72,12 @@ const $lockScreen: ViewStyle = {
 }
 
 const $listItem: ViewStyle = {
-  backgroundColor: palette.background
+  backgroundColor: palette.black
 };
 
 const $pinLock: ViewStyle = {
   flexDirection: 'row'
 }
 const $disableChevron: TextStyle = {
-  color: palette.disabled
+  color: palette.gray2
 }

@@ -1,35 +1,34 @@
-import {PageTitle} from "../PageTitle";
 import React from "react";
-import {$background, $headerHeight, $screenPadding, $screenWithPadding} from "../../shared/styles";
-import {StyleSheet, View} from "react-native";
-import {HeaderBackButton} from "./HeaderBackButton";
-import {spacing} from "../../theme";
-import {$backButton} from "../../screens/OnBoarding/OnBoarding";
+import {HeaderProps, Header as RnElementsHeader} from "@rneui/base";
+import {palette} from "../../theme";
+import {$headerHeight} from "../../shared/styles";
 
-export const Header = ({title}: any) => {
-  return (
-    <View style={styles.header}>
-      <View>
-        <HeaderBackButton style={styles.headerButton}/>
-      </View>
-      <PageTitle style={styles.title} title={title}/>
-    </View>)
+const Header = (props: HeaderProps) => {
+  return (<RnElementsHeader
+    barStyle={'default'}
+    containerStyle={[{
+      paddingVertical: 0,
+      alignContent: 'center',
+      height: $headerHeight,
+      borderBottomWidth: 0
+    }, props.containerStyle]
+    }
+    backgroundColor={palette.black}
+    backgroundImage={props.backgroundImage}
+    backgroundImageStyle={props.backgroundImageStyle}
+    rightComponent={props.rightComponent}
+    rightContainerStyle={props.rightContainerStyle}
+    leftComponent={props.leftComponent}
+    centerContainerStyle={[{
+      height: $headerHeight,
+      alignContent: 'center',
+    }, props.centerContainerStyle]}
+    leftContainerStyle={[{height: $headerHeight}, props.leftContainerStyle]}
+    centerComponent={props.centerComponent}
+    placement={props.placement}
+    {...props}
+  />)
 }
 
-const styles = StyleSheet.create({
-  header: {
-    // ...$screenPadding,
-    ...$background,
-    flexDirection: 'column',
-  },
-  headerButton: {
-    ...$backButton,
-    paddingTop: 0,
-    paddingLeft: 0,
-    height: $headerHeight + 10,
-  },
-  title: {
-    padding: spacing.md,
-  }
-})
+export default Header;
 

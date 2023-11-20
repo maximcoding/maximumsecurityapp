@@ -30,15 +30,12 @@ export const SearchItemList = (props: SearchButton) => {
   }
 
 
-  return (<View style={$scrollContainer}>
+  return (<>
     <SearchInput placeholder={placeholder} onChange={(value) => handleOnChange(value)}/>
     <ListItem.Accordion style={$scrollList} isExpanded={expanded}>
       <ItemList selected={selected} onSelect={onSelect} items={filteredItems}/>
     </ListItem.Accordion>
-  </View>)
+  </>)
 }
 
-const $scrollContainer: ViewStyle = {
-  flex: 1,
-}
-const $scrollList: ViewStyle = {display: 'none',}
+const $scrollList: ViewStyle = {display: 'none'}

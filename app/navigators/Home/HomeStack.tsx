@@ -3,7 +3,7 @@ import {NAVIGATIONS, SCREENS} from "../../screens";
 import React from "react";
 import {DevicesStack} from "./DevicesStack";
 import {SettingsStack} from "./SettingsStack";
-import {StackScreenOptions, StackScreenWithBackOptions} from "../options/StackScreenOptions";
+import {StackScreenOptions} from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
 import {RoomsStack} from "./RoomsStack";
@@ -35,14 +35,9 @@ export type HomeStackParamList = {
 }
 const Stack = createStackNavigator<HomeStackParamList>();
 
-const HomeStackScreenOptions = (props) => ({
-    ...StackScreenWithBackOptions(props),
-  }
-)
-
 
 export const HomeStack = () => {
-  return <Stack.Navigator screenOptions={HomeStackScreenOptions} initialRouteName={NAVIGATIONS.HomeTabs}>
+  return <Stack.Navigator screenOptions={StackScreenOptions} initialRouteName={NAVIGATIONS.HomeTabs}>
     <Stack.Screen name={NAVIGATIONS.HomeTabs} component={HomeTabs}/>
     <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}/>
   </Stack.Navigator>

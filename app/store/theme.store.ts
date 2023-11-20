@@ -1,5 +1,5 @@
 import {DarkTheme, DefaultTheme, Theme} from "@react-navigation/native";
-import {MyTheme, palette} from "../theme/themes";
+import {MyTheme, palette} from "../theme";
 import {StateCreator} from "zustand/esm";
 
 

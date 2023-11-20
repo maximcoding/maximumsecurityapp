@@ -6,53 +6,60 @@ import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useStore} from "../../store";
-import {$shadow, $textStyle} from "../../shared/styles";
+import {$screenWithPadding, $shadowBlack, $textSmallGray} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
-import {Keyboard, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
-import {spacing} from "../../theme";
-import {palette} from "../../theme/themes";
+import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {spacing, typography} from "../../theme";
+import {palette} from "../../theme";
 import {$textInput} from "../../components/TextInput/styles";
-import {normalize} from "@rneui/themed";
 import {isRTL} from "../../i18n";
 import {ImageSvg} from "../../assets";
+import {CheckBox} from '@rneui/themed';
+import {IconSize} from "../../theme/sizing";
+import Header from "../../components/Header/Header";
+import {BackButton} from "../../components/Header/BackButton";
+import {handlePageBack} from "../OnBoarding/OnBoarding";
+import {PageTitle} from "../../components/PageTitle";
+
 
 interface LoginScreenProps {
 }
 
-export const Login: FC<LoginScreenProps> = () => {
+export const Login: FC<LoginScreenProps> = (props) => {
 
   const {t} = useTranslation();
-  const {login, emailError, passwordError} = useStore(state => state);
+  const {
+    login,
+    emailError,
+    setEmailError,
+    setPasswordError,
+    setPhoneError,
+    passwordError,
+    setRememberLogin,
+    setUserProfile,
+    userSettings,
+    userProfile
+  } = useStore(state => state);
+  const {rememberLogin} = userSettings;
   const {handleSubmit} = useForm<Credentials>();
-  const [password, setPassword] = useState("");
-  const [email, setEmail] = useState("");
-  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
-
-
-  useEffect(() => {
-    Keyboard.addListener('keyboardDidShow', () => setIsKeyboardOpen(true));
-    Keyboard.addListener('keyboardDidHide', () => setIsKeyboardOpen(false));
-
-    return () => {
-      Keyboard.removeAllListeners('keyboardDidShow');
-    };
-  }, []);
-
+  const [password, setPassword] = useState(rememberLogin ? userProfile.password : '');
+  const [email, setEmail] = useState(rememberLogin ? userProfile.email : '');
   // after component did mount
   useLayoutEffect(() => {
   }, []);
 
   useEffect(() => {
-    setEmail("");
-    setPassword("");
-    // cleanup on unmount
-    return () => {
-      setPassword("");
-      setEmail("");
-    };
+    setEmailError('');
+    setPasswordError('');
+    setPhoneError('');
+    setEmail(userProfile.email);
+    setPassword(userProfile.password);
   }, []);
 
   const onLogin = async () => {
+    if (rememberLogin) {
+      setUserProfile({...userProfile, email, password});
+    }
     if (email && password) {
       await login(email, password);
     }
@@ -64,25 +71,41 @@ export const Login: FC<LoginScreenProps> = () => {
   const handleFacebook = () => {
   }
 
+  const handleEmail = (value: string) => setEmail(value?.trim());
+  const handlePassword = (value: string) => setPassword(value?.trim());
   const handleForgotPassword = () => {
-
   }
 
-  return (<Grid>
+  return (<Grid style={$screenWithPadding}>
     <Row size={2} style={styles.login}>
-      <EmailInput error={emailError} value={email} setValue={setEmail}/>
-      <PasswordInput placeholder={'password'} value={password} setValue={setPassword} error={passwordError}/>
-      <View
-        style={styles.forgotPassword}>
-        <TouchableOpacity onPress={handleForgotPassword}>
-          <Text style={$textInput}>{t('forgotPassword')}</Text>
+      <EmailInput error={emailError} value={email} setValue={handleEmail}/>
+      <PasswordInput placeholder={'password'} value={password} setValue={handlePassword} error={passwordError}/>
+      <View style={styles.underInput}>
+        <TouchableOpacity onPress={setRememberLogin} style={styles.rememberButton}>
+          <CheckBox
+            checked={userSettings.rememberLogin}
+            onPress={setRememberLogin}
+            size={IconSize.Button}
+            containerStyle={styles.rememberContainer}
+            textStyle={styles.rememberMe}
+            checkedColor={palette.green}
+            title={t('rememberMe')}
+            iconType="material-community"
+            checkedIcon="checkbox-outline"
+            uncheckedIcon={'checkbox-blank-outline'}
+          />
         </TouchableOpacity>
+        <View style={styles.forgotPassword}>
+          <TouchableOpacity onPress={handleForgotPassword}>
+            <Text style={$textInput}>{t('forgotPassword')}</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </Row>
-    <Row size={1} style={[styles.orContainer, {display: isKeyboardOpen ? 'none' : 'flex'}]}>
+    <Row size={1} style={[styles.orContainer]}>
       <Text style={styles.orText}>{t('or')}</Text>
     </Row>
-    <Row size={1} style={[styles.center, {display: isKeyboardOpen ? 'none' : 'flex'}]}>
+    <Row size={1} style={[styles.center]}>
       <TouchableOpacity
         onPress={handleGoogle}>
         <ImageSvg.Google height={70} width={70} style={styles.socialIcons}></ImageSvg.Google>
@@ -99,7 +122,15 @@ export const Login: FC<LoginScreenProps> = () => {
 };
 
 const styles = StyleSheet.create({
+  underInput: {flexDirection: 'row'},
+  rememberButton: {flexDirection: 'row'},
+  rememberMe: {
+    ...$textSmallGray,
+  },
+  rememberContainer: {backgroundColor: palette.transparent, paddingLeft: 0},
   forgotPassword: {
+    flex: 1,
+    ...$textSmallGray,
     flexDirection: 'row',
     justifyContent: `flex-${isRTL ? 'start' : 'end'}`,
     paddingTop: spacing.md,
@@ -109,16 +140,16 @@ const styles = StyleSheet.create({
   login: {flexDirection: 'column', paddingTop: spacing.xs},
   orContainer: {alignItems: 'center', justifyContent: 'center', flexDirection: 'row', width: '100%'},
   orText: {
-    ...$textStyle,
-    fontSize: normalize(16),
+    ...$textSmallGray,
+    fontSize: typography.fontSize.normal,
     paddingBottom: spacing.md,
     textAlign: 'center',
     width: 50,
     borderBottomWidth: 1,
-    borderBottomColor: palette.borderColor
+    borderBottomColor: palette.gray2
   },
   socialIcons: {
-    ...$shadow,
+    ...$shadowBlack,
     backgroundColor: '',
     borderRadius: 70,
     marginHorizontal: spacing.md,

@@ -1,7 +1,7 @@
 import {NavigationContainer} from "@react-navigation/native";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import React, {useEffect, useState} from "react";
-import {ActivityIndicator} from "react-native";
+import {ActivityIndicator, View} from "react-native";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
 import {NAVIGATIONS} from "../screens";
@@ -11,7 +11,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {getMessagingPermissionsToken} from "../utils/permissions";
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
-import {Auth} from "./Auth/Auth";
+import {AuthStack} from "./Auth/AuthStack";
 import BootSplash from 'react-native-bootsplash';
 
 /**
@@ -51,7 +51,7 @@ export const AppStack = (props: AppStackProps) => {
 
   const [loading, setLoading] = useState(true);
   const [isFirstTimeLoad, setIsFirstTimeLoad] = useState(false);
-  const {isAuthenticated, theme, fcmTokens, setFcmTokens} = useStore(state => state);
+  const {isAuthenticated, theme, setFcmTokens} = useStore(state => state);
   const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
 
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
@@ -95,7 +95,7 @@ export const AppStack = (props: AppStackProps) => {
         {...props}
       >
         {isFirstTimeLoad ? <OnBoardingStack {...props} onDone={handleOnBoardingDone}/> :
-          (isAuthenticated ? <HomeStack/> : <Auth/>)
+          (isAuthenticated ? <HomeStack/> : <AuthStack/>)
         }
       </NavigationContainer>
     </SafeAreaProvider>

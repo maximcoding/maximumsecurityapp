@@ -1,8 +1,12 @@
 export type UserProfile = {
-  tel: string;
+  phone: string;
+  email: string;
+  password?: string;
   fcmTokens?: Record<string, string> | null;
-  image?: string | null;
+  image?: string;
   location?: string;
   name?: string;
-  isEmailVerified?: boolean;
+  language: string;
+  emailVerified?: boolean;
+  phoneVerified?: boolean;
 }

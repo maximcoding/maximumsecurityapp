@@ -1,6 +1,5 @@
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
-import {palette} from "../../theme/themes";
-import {IconSize} from "../../theme/sizing";
+import {palette} from "../../theme";
 import {TextInput} from "./TextInput";
 import {TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
@@ -9,25 +8,29 @@ import {spacing} from "../../theme";
 import {normalize} from "@rneui/themed";
 
 export type SearchInputProps = {
-  placeholder: string;
+  placeholder?: string;
+  inputStyle?: TextStyle;
+  placeholderColor?: string;
+  containerStyle?: TextStyle;
+  iconStyle?: TextStyle;
+  iconSize?: number;
   onChange: (item: string) => any;
 }
 
 export const SearchInput = (props: SearchInputProps) => {
 
-  const {placeholder, onChange} = props;
+  const {placeholder, placeholderColor, inputStyle, iconStyle, containerStyle, onChange} = props;
 
-  return (<View style={$searchContainer}>
+  return (<View style={[$searchContainer, containerStyle]}>
     <Icon name="search"
           color={palette.black}
           type={IconType.Feather}
-          style={$searchIcon}
-          size={IconSize.RoundButton}/>
+          style={{...$searchIcon, ...iconStyle}}/>
     <TextInput
       onChange={(item: any) => onChange(item)}
-      style={$searchInput}
-      placeholderTextColor={palette.placeholder}
-      placeholder={placeholder}/>
+      style={{...$searchInput}}
+      placeholderTextColor={placeholderColor || palette.gray3}
+      placeholder={placeholder || 'search'}/>
   </View>)
 }
 
@@ -37,7 +40,7 @@ const $searchContainer: ViewStyle = {
   alignItems: 'center',
   justifyContent: 'center',
   alignContent: 'center',
-  backgroundColor: palette.searchInput,
+  backgroundColor: palette.gray1,
   paddingLeft: spacing.xs,
   paddingTop: 0,
 }
@@ -45,7 +48,7 @@ const $searchContainer: ViewStyle = {
 const $searchIcon: TextStyle = {
   paddingTop: 18,
   padding: spacing.xxs,
-  fontSize: normalize(24)
+  fontSize: normalize(20)
 }
 
 const $searchInput: TextStyle = {

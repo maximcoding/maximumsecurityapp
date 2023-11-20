@@ -1,12 +1,12 @@
 import React, {useEffect, useState} from "react"
-import {NAVIGATIONS, PicCodeMode, PinCodeScreenParams, ReportsScreen, SCREENS} from "../../index";
+import {NAVIGATIONS, SCREENS} from "../../index";
 import {navigate} from "../../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {RouteProp} from "@react-navigation/native";
-import {Alert, SafeAreaView, Share, Text, TouchableOpacity, View, ViewStyle} from "react-native";
+import {Alert, Share, TouchableOpacity} from "react-native";
 import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
-import {palette} from "../../../theme/themes";
+import {palette} from "../../../theme";
 import {ListItemValue} from "../../../components/ListItemValue";
 import {ListItemTitle} from "../../../components/ListItemTitle";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
@@ -14,13 +14,9 @@ import {useStore} from "../../../store";
 import {IconSize} from "../../../theme/sizing";
 import {UserDevice} from "../../../store/devices.store";
 import {createExpirationTime} from "../../../utils/expirationTime";
-import {spacing} from "../../../theme";
 import {
   $listItem,
-  $listItemTitleDisabled,
-  $listItemValueDisabled, $screen, $screenCenter,
 } from "../../../shared/styles";
-import {ListItemSubtitle} from "../../../components/ListItemSubTitle";
 import {useErrorMessage} from "../../../hooks/useErrorMessage";
 import {
   ControlMenuTabOptions,
@@ -31,20 +27,18 @@ import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {AccessSettings} from "./AccessSettings/AccessSettings";
 import {useApiService} from "../../../services/api.service";
 import {Button, TextInput} from "../../../components";
-import {HeaderBackButton} from "../../../components/Header/HeaderBackButton";
-
 
 export interface ControlMenuScreenParams {
   deviceId: string;
   code: number;
 }
 
-export interface ControlMenuScreenRoute extends RouteProp<ControlMenuTabsParamList, SCREENS.ControlMenu> {
+export interface ControlMenuScreenRoute extends RouteProp<ControlMenuTabsParamList, any> {
   params?: ControlMenuScreenParams | any
 }
 
-export interface ControlMenuScreenProps extends ControlMenuTabsProps<SCREENS.ControlMenu> {
-  navigation: NativeStackNavigationProp<ControlMenuTabsParamList, SCREENS.ControlMenu, undefined>,
+export interface ControlMenuScreenProps extends ControlMenuTabsProps<any> {
+  navigation: NativeStackNavigationProp<ControlMenuTabsParamList, any, undefined>,
   route: ControlMenuScreenRoute;
 }
 
@@ -58,7 +52,7 @@ export const ControlMenuOptions = (props: any) => {
     navigation.goBack(null);
     navigate(NAVIGATIONS.DevicesStack);
   };
-  // const BackButton = () => <HeaderBackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
+  // const BackButton = () => <BackButton onPress={handleBackButtonPress} title={SCREENS.Devices}/>
   const params = route.params;
   return {
     ...ControlMenuTabOptions,
@@ -164,7 +158,7 @@ export const ControlMenu = ({navigation, route}: ControlMenuScreenProps) => {
       <AccessSettings deviceId={deviceId} code={code}/>
 
       <ListItem containerStyle={$listItem} topDivider={true}>
-        <SimpleLineIcon name={'people'} color={palette.icon} size={IconSize.ListItem}/>
+        <SimpleLineIcon name={'people'} color={palette.green} size={IconSize.ListItem}/>
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'users'}/></ListItem.Title>
           <ListItem.Subtitle><ListItemValue value={t('')}/></ListItem.Subtitle>

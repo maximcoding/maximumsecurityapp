@@ -1,30 +1,21 @@
-import React, {FC, useEffect, useState} from "react"
-import {TouchableOpacity, ViewStyle} from "react-native"
-import {ScreenX} from "../../../../components";
+import React, {FC, useState} from "react"
+import {TouchableOpacity} from "react-native"
 import {useTranslation} from "react-i18next";
 import {useStore} from "../../../../store";
 import {UserDevice} from "../../../../store/devices.store";
 import {useErrorMessage} from "../../../../hooks/useErrorMessage";
-import {PicCodeMode, PinCodeScreenParams} from "../AccessSettings/PinCodeScreen";
 import {navigate} from "../../../../navigators";
-import {NAVIGATIONS, SCREENS} from "../../../index";
-import {createExpirationTime} from "../../../../utils/expirationTime";
-import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
+import {SCREENS} from "../../../index";
 import {ListItem} from "@rneui/base";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
-import {palette} from "../../../../theme/themes";
+import {palette} from "../../../../theme";
 import {
   $accordionListItemIcon,
   $listItem,
-  $listItemTitleDisabled,
-  $listItemValueDisabled
 } from "../../../../shared/styles";
 import {IconSize} from "../../../../theme/sizing";
 import {ListItemTitle} from "../../../../components/ListItemTitle";
-import {ListItemSubtitle} from "../../../../components/ListItemSubTitle";
 import {ListItemValue} from "../../../../components/ListItemValue";
-import DatePicker from "react-native-date-picker";
-import {minimumDate} from "../../../../utils/minimumDate";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 
 
@@ -52,11 +43,11 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
 
   return (<>
     <ListItem.Accordion
-      icon={<SimpleLineIcon name={'arrow-down'} color={palette.icon} size={12}/>}
+      icon={<SimpleLineIcon name={'arrow-down'} color={palette.green} size={12}/>}
       bottomDivider containerStyle={$listItem}
       content={
         <>
-          <SimpleLineIcon style={$accordionListItemIcon} name={'graph'} color={palette.warning}
+          <SimpleLineIcon style={$accordionListItemIcon} name={'graph'} color={palette.orange}
                           size={IconSize.ListItem}/>
           <ListItem.Content>
             <ListItem.Title><ListItemTitle title={'reports'}/></ListItem.Title>
@@ -71,7 +62,7 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
           type={IconType.Feather}
           name={'umbrella'}
           size={IconSize.Button}
-          color={palette.icon}
+          color={palette.green}
         />
         {/*<SimpleLineIcon name={'event'} color={palette.icon} size={IconSize.ListItem}/>*/}
         <ListItem.Content>
@@ -87,7 +78,7 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
           type={IconType.Feather}
           name={'cloud-drizzle'}
           size={IconSize.Button}
-          color={palette.danger}
+          color={palette.orange}
         />
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'failuresReports'}/></ListItem.Title>
@@ -103,7 +94,7 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
           type={IconType.Feather}
           name={'toggle-left'}
           size={IconSize.Button}
-          color={palette.icon}
+          color={palette.green}
         />
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'armDisarmReports'}/></ListItem.Title>
@@ -118,7 +109,7 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
           type={IconType.Feather}
           name={'radio'}
           size={IconSize.Button}
-          color={palette.icon}
+          color={palette.green}
         />
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'zoneEventsReports'}/></ListItem.Title>
@@ -133,7 +124,7 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
           type={IconType.Feather}
           name={'alert-triangle'}
           size={IconSize.Button}
-          color={palette.warning}
+          color={palette.orange}
         />
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'zoneStatusReport'}/></ListItem.Title>
@@ -145,7 +136,7 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
 
 
       <ListItem containerStyle={$listItem} topDivider={true}>
-        <SimpleLineIcon name={'energy'} color={palette.warning} size={IconSize.ListItem}/>
+        <SimpleLineIcon name={'energy'} color={palette.orange} size={IconSize.ListItem}/>
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'batteryReport'}/></ListItem.Title>
         </ListItem.Content>
@@ -159,7 +150,7 @@ export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({dev
           type={IconType.Feather}
           name={'radio'}
           size={IconSize.Button}
-          color={palette.secondary}
+          color={palette.orange}
         />
         <ListItem.Content>
           <ListItem.Title><ListItemTitle title={'rssiReport'}/></ListItem.Title>

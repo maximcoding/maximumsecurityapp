@@ -2,10 +2,10 @@ import React, {FC, useState} from "react"
 import {SCREENS} from "../../index";
 import {DevicesNavigatorParamList, DevicesNavigatorProps, navigate} from "../../../navigators";
 import {Button, ScreenX, TextInput} from "../../../components";
-import {$screenTitle} from "../../../shared/styles";
+import {$headerTitle} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
-import {palette} from "../../../theme/themes";
+import {palette} from "../../../theme";
 import {spacing} from "../../../theme";
 import {ErrorType, useStore} from "../../../store";
 import {RouteProp} from "@react-navigation/native";
@@ -15,7 +15,7 @@ import {createExpirationTime} from "../../../utils/expirationTime";
 import {UserDevice} from "../../../store/devices.store";
 import {UserRole} from "../../../types";
 import {ImageSvg} from "../../../assets";
-import {ScreenTitle} from "../../../components/ScreenTitle";
+import {HeaderTitle} from "../../../components/HeaderTitle";
 import {normalize} from "@rneui/themed";
 
 export interface ScanDeviceRouteParams {
@@ -99,7 +99,7 @@ export const ScanDevice: FC<ScanDeviceScreenProps> = (props?: ScanDeviceScreenPr
         <View style={$container}>
           <ImageSvg.Photo style={$photo}/>
           <View style={$title}>
-            <ScreenTitle title={t('pleaseAddYourHub')}/>
+            <HeaderTitle title={t('pleaseAddYourHub')}/>
           </View>
           <TouchableOpacity style={$scanner}>
             <ImageSvg.HubScan/>
@@ -171,7 +171,7 @@ const $scanner: ViewStyle = {
 };
 
 const $title: TextStyle = {
-  ...$screenTitle,
+  ...$headerTitle,
   color: palette.white,
   paddingTop: spacing.xs,
   paddingBottom: spacing.lg,
@@ -196,6 +196,6 @@ const $error: TextStyle = {
   textAlign: 'center',
   justifyContent: 'center',
   height: 20,
-  color: palette.danger,
+  color: palette.orange,
 }
 

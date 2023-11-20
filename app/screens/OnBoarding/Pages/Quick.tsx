@@ -3,12 +3,16 @@ import * as React from "react";
 import {useTranslation} from "react-i18next";
 import PageWrapper, {$slideDesc} from "../PageWrapper";
 import {ImageSvg} from "../../../assets";
+import {BackButton} from "../../../components/Header/BackButton";
+import {handlePageBack} from "../OnBoarding";
+import {PageTitle} from "../../../components/PageTitle";
+import Header from "../../../components/Header/Header";
 
-export const Quick = ({desc}: any) => {
+export const Quick = () => {
 
   const {t} = useTranslation();
   return (
-    <PageWrapper title={'quick'}>
+    <PageWrapper>
       <View>
         <ImageSvg.QuickRight style={$girlPic}/>
         <ImageSvg.Quick style={$girl}/>

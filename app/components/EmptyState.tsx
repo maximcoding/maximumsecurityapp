@@ -27,7 +27,7 @@ export const EmptyState: React.FC<ScreenEmptyProps> = ({style, title, subTitle, 
         type={IconType.SimpleLineIcons}
         name={'plus'}
         size={30}
-        color={palette.textDark}
+        color={palette.black}
       />
     </Button>
     {subTitle && <Text style={$subTitle}>{t(subTitle)}</Text>}
@@ -43,7 +43,7 @@ const $style: ViewStyle = {
 const $title: TextStyle = {
   fontWeight: '400',
   fontSize: 16,
-  color: palette.title,
+  color: palette.green,
   paddingVertical: spacing.md,
 }
 
@@ -53,7 +53,7 @@ const $subTitle: TextStyle = {
 }
 
 const $icon: TextStyle = {
-  color: palette.borderColor,
+  color: palette.gray2,
 }
 
 const $buttonStyle: ViewStyle = {
@@ -61,8 +61,8 @@ const $buttonStyle: ViewStyle = {
   alignSelf: 'center',
   alignItems: 'center',
   borderWidth: 3,
-  borderColor: palette.borderColor,
-  backgroundColor: palette.background,
+  borderColor: palette.gray2,
+  backgroundColor: palette.black,
   paddingHorizontal: spacing.md,
   paddingVertical: spacing.md,
 }

@@ -1,7 +1,7 @@
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
-import {palette} from "../../theme/themes";
+import {palette} from "../../theme";
 import {spacing} from "../../theme";
-import React, {useCallback, useEffect, useMemo, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing";
 import {useStore} from "../../store";
@@ -21,7 +21,7 @@ export interface PinCodeProps {
 export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholderChar = "*"}: PinCodeProps) => {
 
   const {t} = useTranslation();
-  const enablePinVisibility = useStore(state => state.enablePinVisibility);
+  const enablePinVisibility = useStore(state => state.userSettings.enablePinVisibility);
   // TODO Pin Code User SettingsScreen
   const [visible, setVisible] = useState(false);
   const [code, setCode] = useState('');
@@ -103,7 +103,7 @@ export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholder
         <TouchableOpacity disabled={!enablePinVisibility}
                           style={[$button, $eyeButton]} onPress={onEyePress}>
           <SimpleLineIcon name="eye"
-                          color={enablePinVisibility ? palette.icon : palette.disabled}
+                          color={enablePinVisibility ? palette.green : palette.gray2}
                           size={IconSize.RoundButton}/>
         </TouchableOpacity>
         <TouchableOpacity style={$button} onPress={() => onDigitPress(0)}>
@@ -127,8 +127,8 @@ const $codeDigit: TextStyle = {
   fontSize: 22,
   fontWeight: '800',
   padding: spacing.md,
-  color: palette.text,
-  borderColor: palette.background
+  color: palette.gray0,
+  borderColor: palette.black
 }
 
 const $codeDigitHidden: TextStyle = {
@@ -136,8 +136,8 @@ const $codeDigitHidden: TextStyle = {
   fontSize: 35,
   fontWeight: '300',
   padding: spacing.md,
-  color: palette.borderColor,
-  borderColor: palette.background
+  color: palette.gray2,
+  borderColor: palette.black
 }
 
 const $codeDigitHiddenValue: TextStyle = {
@@ -145,8 +145,8 @@ const $codeDigitHiddenValue: TextStyle = {
   fontSize: 35,
   fontWeight: '500',
   padding: spacing.md,
-  color: palette.textDark,
-  borderColor: palette.background
+  color: palette.black,
+  borderColor: palette.black
 }
 
 const $row: ViewStyle = {
@@ -169,12 +169,12 @@ const $button: ViewStyle = {
   borderRadius: $borderRadius,
   backgroundColor: palette.white,
   borderWidth: 2,
-  borderColor: palette.borderColor,
+  borderColor: palette.gray2,
   alignSelf: "flex-start"
 }
 
 const $eyeButton: ViewStyle = {
-  backgroundColor: palette.background,
+  backgroundColor: palette.black,
   justifyContent: 'center',
   alignItems: 'center',
   margin: spacing.xs,
@@ -182,18 +182,18 @@ const $eyeButton: ViewStyle = {
 
 
 const $clearButton: ViewStyle = {
-  backgroundColor: palette.background,
+  backgroundColor: palette.black,
 }
 
 const $clearButtonText: TextStyle = {
-  backgroundColor: palette.background,
-  color: palette.textDark,
+  backgroundColor: palette.black,
+  color: palette.black,
   fontWeight: '600',
   fontSize: 16,
-  borderColor: palette.background,
+  borderColor: palette.black,
 }
 
 const $text: TextStyle = {
-  color: palette.text,
+  color: palette.gray0,
   fontSize: 20,
 }
