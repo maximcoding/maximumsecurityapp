@@ -11,7 +11,7 @@ import {AvatarName} from "../../components/Avatar/AvatarName";
 import {SandwichButton} from "../../components/SandwichButton";
 import {View} from "react-native";
 import {spacing} from "../../theme";
-import {$screenPadding} from "../../shared/styles";
+import {useEffect} from "react";
 
 export type DevicesNavigatorParamList = {
   [SCREENS.Devices]: undefined
@@ -44,6 +44,7 @@ export const DevicesStack = ({navigation}: any) => {
     navigation?.goBack(null);
     navigate(NAVIGATIONS.DevicesStack);
   };
+
 
   const headerBackImage = (props: any) => (
     <BackButton {...props} onPress={handleBackButtonPress} title={NAVIGATIONS.DevicesStack}/>);

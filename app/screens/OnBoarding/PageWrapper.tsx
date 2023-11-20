@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, StyleSheet, Dimensions, TextStyle} from 'react-native';
-import {spacing} from "../../theme";
+import {fontSize, spacing} from "../../theme";
 import {normalize} from "@rneui/themed";
 import {palette} from "../../theme";
 
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
 export const $slideDesc: TextStyle = {
   alignSelf: 'center',
   textAlign: 'center',
-  fontSize: normalize(16),
+  fontSize: fontSize.normal,
   color: palette.white,
 }
 

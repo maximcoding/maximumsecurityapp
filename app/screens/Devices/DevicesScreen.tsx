@@ -1,7 +1,7 @@
-import React, {FC, useEffect, useState} from "react";
+import React, {FC, useEffect, useRef, useState} from "react";
 import {Login, PicCodeMode, PinCodeScreenParams, SCREENS, Signup} from "../index";
 import {HomeTabsParamList} from "../../navigators/Home/HomeStack";
-import {Animated, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {Animated, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle,} from "react-native";
 import DeviceUnit from "../../components/DeviceUnit";
 import {useStore} from "../../store";
 import {navigate} from "../../navigators";
@@ -10,7 +10,7 @@ import {IconSvg, ScreenX} from "../../components";
 import {
   $background,
   $borderRadius,
-  $glowingShadow, $textCenter,
+  $glowingShadow, $screenCenter, $textCenter,
   $textGray,
   $textSmallGray,
   $textSmallWhite,
@@ -21,11 +21,13 @@ import {AvatarHeader} from "../../components/Avatar/AvatarHeader";
 import {fontSize, palette, spacing, typography} from "../../theme";
 import {HeaderTitle} from "../../components/HeaderTitle";
 import {useTranslation} from "react-i18next";
-import {IconName} from "../../assets";
+import {IconName, ImageSvg} from "../../assets";
 import {SceneMap, TabView} from "react-native-tab-view";
 import {Screen} from "../../components/Screen";
 import {AllDevices} from "./AllDevices";
 import {Partitions} from "./Partitions";
+import AnimatedArrow from "../../components/AnimatedArrow";
+import {AnimatedOpacity} from "../../components/AnimatedOpacity";
 
 
 interface DevicesScreenProps extends HomeTabsParamList {
@@ -132,11 +134,9 @@ const $activeButtonTab: TextStyle = {
 
 export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(props: DevicesScreenProps) {
 
-  const [devices, setDevices] = useState<any>([]);
-  const navigation = useNavigation();
-  const {downloadUserImage} = useApiService();
-  const {setError, updateFcmTokens, getDevices, uid, userProfile} = useStore(state => state);
+  const {updateFcmTokens} = useStore(state => state);
   const {t} = useTranslation();
+
   // const handleAddDeviceUnit = () => {
   //   setError('');
   //   const mode = PicCodeMode.set;
@@ -147,65 +147,24 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(prop
   //   navigate(SCREENS.PinCode, pinCodeParams);
   // };
 
-  const handleOnPressDevice = (deviceId: string) => {
-    const mode = PicCodeMode.enter;
-    const pinCodeParamFs: PinCodeScreenParams = {deviceId, mode};
-    navigate(SCREENS.PinCode, pinCodeParamFs);
-  }
 
-  const handleOnPressAllDevices = () => {
-
-  }
-
-  const handleOnPressPartitions = () => {
-
-  }
-
-  const loadDevices = async () => {
-    const devices = await getDevices();
-    setDevices(devices ? Object?.keys(devices) : []);
-  };
   useEffect(() => {
-    loadDevices();
     updateFcmTokens();
-    // navigate(NAVIGATIONS.AddDeviceStack);
-    // navigation.navigate(SCREENS.SelectedDevice);
   }, []);
 
-  const renderItem = ({item}: any) => (<DeviceUnit onPress={() => handleOnPressDevice(item)} deviceId={item}/>);
   return (
     <ScreenX preset={'scroll'} style={$background}>
-      {/*<AvatarHeader/>*/}
-      <View style={{
-        flexDirection: 'row',
-        alignSelf: 'center',
-        alignItems: 'center',
-        padding: spacing.md,
-      }}>
-        <View>
-          <Text style={{
-            ...$textWhite,
-            fontSize: fontSize.large,
-            fontWeight: '400',
-          }}>{t('hubName')}</Text>
-        </View>
-        <View style={[$glowingShadow, {margin: spacing.md}]}>
-          <IconSvg
-            name={IconName.Plus}
-            size={20}
-            color={palette.green}
-          />
-        </View>
-        <View>
-          <Text style={{color: palette.white}}></Text>
-        </View>
+      <View style={styles.container}>
+        <Text style={styles.hubName}>{t('hubName')}</Text>
+        <AnimatedOpacity style={{margin: spacing.md}}>
+          <IconSvg name={IconName.Plus} size={20} color={palette.green}/>
+        </AnimatedOpacity>
+        <AnimatedArrow/>
       </View>
       <AllDevicesTabs/>
-      {/*<FlatList*/}
-      {/*  data={devices}*/}
-      {/*  renderItem={renderItem}*/}
-      {/*  keyExtractor={(item) => item}*/}
-      {/*/>*/}
+      <View style={$screenCenter}>
+        <ImageSvg.HubQR/>
+      </View>
     </ScreenX>
   );
 
@@ -213,6 +172,12 @@ export const DevicesScreen: FC<DevicesScreenProps> = function DevicesScreen(prop
 
 
 const styles = StyleSheet.create({
-  header: {}
+  container: {
+    flexDirection: 'row',
+    alignSelf: 'center',
+    alignItems: 'center',
+    padding: spacing.md,
+  },
+  hubName: {...$textWhite, fontSize: fontSize.large, fontWeight: '400'}
 });
 

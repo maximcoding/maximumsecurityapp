@@ -16,6 +16,8 @@ import {StackScreenOptions} from "../../navigators/options/StackScreenOptions";
 import Header from "../../components/Header/Header";
 import {BackButton} from "../../components/Header/BackButton";
 import {PageTitle} from "../../components/PageTitle";
+import {AddBattery} from "./Pages/AddBattery";
+import {EthernetCable} from "./Pages/EthernetCable";
 
 export type OnBoardingStackList = {
   [NAVIGATIONS.RoomsStack]: undefined
@@ -95,6 +97,18 @@ const OnBoarding = () => {
         leftComponent={<BackButton onPress={handlePageBack}/>}
         centerComponent={<PageTitle title={'wifiConnection'}/>}/>,
       component: <Wifi/>
+    },
+    {
+      header: <Header
+        leftComponent={<BackButton onPress={handlePageBack}/>}
+        centerComponent={<PageTitle title={'addBattery'}/>}/>,
+      component: <AddBattery/>
+    },
+    {
+      header: <Header
+        leftComponent={<BackButton onPress={handlePageBack}/>}
+        centerComponent={<PageTitle title={'ethernetCable'}/>}/>,
+      component: <EthernetCable/>
     },
   ];
   return (<PagesView
