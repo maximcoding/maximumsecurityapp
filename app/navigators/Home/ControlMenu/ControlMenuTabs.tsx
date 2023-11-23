@@ -29,7 +29,7 @@ const Tab = createBottomTabNavigator<ControlMenuTabsParamList>();
 
 const ControlMenuBottomTabIcon = (route: any, focused: boolean, color: string, size: number) => {
   let style = {};
-  const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.DevicesStack;
+  const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.HubsStack;
   let iconName = FlagName.Israel;
   switch (route.name) {
     case NAVIGATIONS.ReportsStack:

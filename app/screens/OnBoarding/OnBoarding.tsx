@@ -14,14 +14,14 @@ import {DeviceEventEmitter, TextStyle} from "react-native";
 import {DeviceEventName} from "../../hooks/useDeviceEmitter";
 import {StackScreenOptions} from "../../navigators/options/StackScreenOptions";
 import Header from "../../components/Header/Header";
-import {BackButton} from "../../components/Header/BackButton";
-import {PageTitle} from "../../components/PageTitle";
+import {BackButton} from "../../components/Buttons/BackButton";
+import {PageTitle} from "../../components/Titles/PageTitle";
 import {AddBattery} from "./Pages/AddBattery";
 import {EthernetCable} from "./Pages/EthernetCable";
 
 export type OnBoardingStackList = {
   [NAVIGATIONS.RoomsStack]: undefined
-  [NAVIGATIONS.DevicesStack]: undefined
+  [NAVIGATIONS.HubsStack]: undefined
   [NAVIGATIONS.NotificationStack]: undefined
   [NAVIGATIONS.SettingsStack]: undefined
 }

@@ -1,16 +1,16 @@
 export * from "./Auth/Login"
 export * from "./Auth/Signup"
-export * from "./Devices/ControlMenu/AccessSettings/PinCodeScreen"
-export * from "./Devices/ControlMenu/ControlMenu"
+export * from "./Hubs/ControlMenu/AccessSettings/PinCodeScreen"
+export * from "./Hubs/ControlMenu/ControlMenu"
 export * from "./Settings/SettingsScreen"
-export * from "./Devices/ControlMenu/Reports/ReportsScreen"
-export * from "./Devices/ControlMenu/Zones/ZonesScreen"
+export * from "./Hubs/ControlMenu/Reports/ReportsScreen"
+export * from "./Hubs/ControlMenu/Zones/ZonesScreen"
 
 
 export enum NAVIGATIONS {
   HomeTabs = "homeTabsNavigation",
   RoomsStack = "roomsStackNavigation",
-  DevicesStack = "devicesStackNavigation",
+  HubsStack = "devicesStackNavigation",
   NotificationStack = "notificationStackNavigation",
   ControlMenuTabs = "controlMenuTabsNavigation",
   AuthStack = "authStackNavigation",
@@ -34,16 +34,20 @@ export enum SCREENS {
   Rooms = "roomsScreen",
   Notifications = "notificationsScreen",
   Settings = "settingsScreen",
-  Devices = "devicesScreen",
-  SelectedDevice = "selectedDevice",
-  DeviceSuccess = 'deviceSuccess',
-  ScanDevice = 'scanDevice',
+  SelectedHub = "devicesScreen",
+  AllHubsModal = "selectedDevice",
+  // Add Device
+  AddHubSuccess = 'deviceSuccess',
+  ScanHubQR = 'scanDevice',
+  UseCamera = 'useCamera',
   // register device
-  AddDevice = 'addDeviceScreen',
+  AddHubPages = 'addDeviceScreen',
   PinCode = "pinCodeScreen",
   SelectRole = 'selectRoleScreen',
 
   // control menu
+  AllDevices = 'allDevices',
+  Partitions = 'partitions',
   Reports = "reportsScreen",
   Zones = "zonesScreen",
 

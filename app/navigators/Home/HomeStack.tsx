@@ -1,7 +1,7 @@
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {NAVIGATIONS, SCREENS} from "../../screens";
 import React from "react";
-import {DevicesStack} from "./DevicesStack";
+import {HubStack} from "./HubStack";
 import {SettingsStack} from "./SettingsStack";
 import {StackScreenOptions} from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
@@ -9,10 +9,11 @@ import {TabScreenOptions} from "../options/TabScreenOptions";
 import {RoomsStack} from "./RoomsStack";
 import {NotificationsStack} from "./NotificationsStack";
 import {AddDeviceStack} from "./AddDeviceStack";
+import useKeyboardListener from "../../hooks/useKeyboardListener";
 
 export type HomeTabsParamList = {
   [NAVIGATIONS.RoomsStack]: undefined
-  [NAVIGATIONS.DevicesStack]: undefined
+  [NAVIGATIONS.HubsStack]: undefined
   [NAVIGATIONS.NotificationStack]: undefined
   [NAVIGATIONS.SettingsStack]: undefined
 }
@@ -20,9 +21,9 @@ const Tab = createBottomTabNavigator<HomeTabsParamList>();
 
 const HomeTabs = () => {
   return (
-    <Tab.Navigator screenOptions={TabScreenOptions} initialRouteName={NAVIGATIONS.DevicesStack}>
+    <Tab.Navigator screenOptions={TabScreenOptions} initialRouteName={NAVIGATIONS.HubsStack}>
       <Tab.Screen name={NAVIGATIONS.RoomsStack} component={RoomsStack}/>
-      <Tab.Screen name={NAVIGATIONS.DevicesStack} component={DevicesStack}/>
+      <Tab.Screen name={NAVIGATIONS.HubsStack} component={HubStack}/>
       <Tab.Screen name={NAVIGATIONS.NotificationStack} component={NotificationsStack}/>
       <Tab.Screen name={NAVIGATIONS.SettingsStack} component={SettingsStack}/>
     </Tab.Navigator>

@@ -1,5 +1,5 @@
 export * from "./navigationUtilities"
 export * from "./AppStack"
-export * from "./Home/DevicesStack"
+export * from "./Home/HubStack"
 export * from "./Home/ControlMenu/ReportsStack"
 export * from "./Home/ControlMenu/ZonesStack"

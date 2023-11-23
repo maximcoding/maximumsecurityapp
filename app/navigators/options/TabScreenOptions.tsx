@@ -9,12 +9,12 @@ import {IconName} from "../../assets";
 const BottomTabIcon = (route: any, focused: boolean, defaultColor: string, size: number) => {
   let iconName = null;
   let color = focused ? palette.white : palette.gray2;
-  const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.DevicesStack;
+  const focusedRoute = getFocusedRouteNameFromRoute(route) ?? NAVIGATIONS.HubsStack;
   switch (route.name) {
     case NAVIGATIONS.RoomsStack:
       iconName = IconName.Rooms;
       break;
-    case NAVIGATIONS.DevicesStack:
+    case NAVIGATIONS.HubsStack:
       iconName = IconName.Plus;
       break;
     case NAVIGATIONS.NotificationStack:

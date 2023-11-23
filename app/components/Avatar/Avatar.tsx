@@ -16,9 +16,7 @@ import {palette} from "../../theme";
 
 
 export const StatusCircle = () => {
-
   const {sequence, timing, Value} = Animated;
-
   const animatedRotate = useRef(new Value(0)).current;
 
   const interpolateRotating = animatedRotate.interpolate({
@@ -69,17 +67,20 @@ export const StatusCircle = () => {
   );
 }
 
-
-export const Avatar = () => {
+export type AvatarProps = {
+  style?: any;
+  hideCircle?: boolean
+};
+export const Avatar = (props: AvatarProps) => {
 
   const {isLoading, handleCameraShot, uri} = userUserImage();
   if (isLoading) {
     return <ActivityIndicator size={35} style={[styles.loader]}/>
   }
 
-  const renderAvatar = () => <BorderGradient styles={styles.gradientBorder}>
+  const renderAvatar = () => <BorderGradient style={[styles.gradientBorder, props.style]}>
     <Image style={styles.image} source={{uri}}/>
-    <StatusCircle/>
+    {!props.hideCircle && <StatusCircle/>}
   </BorderGradient>;
 
   const renderPlaceholder = () => <ImageSvg.Photo style={styles.uploadAvatar} height={72} width={72}/>;

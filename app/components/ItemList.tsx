@@ -2,7 +2,7 @@ import React from "react";
 import {ScrollView, TouchableOpacity} from "react-native";
 import {ListItem} from "@rneui/base";
 import {$listItem} from "../shared/styles";
-import {ListItemTitle} from "./ListItemTitle";
+import {ListItemTitle} from "./ListItem/ListItemTitle";
 import {useTranslation} from "react-i18next";
 import {IconSvg} from "./IconSvg";
 import {IconName} from "../assets";

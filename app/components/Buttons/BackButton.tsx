@@ -1,0 +1,39 @@
+import {Text, TextStyle, TouchableOpacity, ViewStyle} from "react-native";
+import {palette} from "../../theme";
+import React from "react";
+import {useNavigation} from "@react-navigation/native";
+import {useTranslation} from "react-i18next";
+import usePreviousScreenName from "../../hooks/usePreviousScreenName";
+import {BackIcon} from "../Header/BackIcon";
+
+export type BackButton = {
+  title?: string;
+  showTitle?: boolean;
+  style?: ViewStyle;
+  onPress?: () => any;
+}
+
+export const BackButton = ({onPress, title, style, showTitle = false, ...props}: BackButton) => {
+
+  const {t} = useTranslation();
+  const previousScreenName = usePreviousScreenName();
+  const navigation = useNavigation();
+
+  const handleOnPress = () => {
+    if (onPress) {
+      onPress();
+    } else {
+      navigation.goBack();
+    }
+  }
+
+  const renderPreviousScreenTitle = () => (<Text style={{}}>{t(title || previousScreenName)}</Text>);
+
+  return (<TouchableOpacity
+    onPress={handleOnPress}>
+    <BackIcon disabled={false}/>
+    {showTitle && renderPreviousScreenTitle()}
+  </TouchableOpacity>);
+}
+
+export const $backButton: TextStyle = {color: palette.gray0}

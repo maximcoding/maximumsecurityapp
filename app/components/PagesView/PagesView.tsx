@@ -9,11 +9,11 @@ import {
 } from 'react-native';
 import {PageIndicator} from 'react-native-page-indicator';
 import {palette} from "../../theme";
-import {Button} from "../Button/Button";
+import {Button} from "../Buttons/Button";
 import {useTranslation} from "react-i18next";
 import {$background, $screenPadding} from "../../shared/styles";
 import {DeviceEventName} from "../../hooks/useDeviceEmitter";
-import {ScreenX} from "../ScreenX";
+import {ScreenX} from "../Screen/ScreenX";
 
 export type PagesViewProps = {
   pages: { header: any, component: any }[];
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     ...$screenPadding,
   },
   indicator: {
-    height: 60,
+    height: 80,
     ...$background,
   },
 })

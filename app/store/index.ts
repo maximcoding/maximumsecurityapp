@@ -1,7 +1,7 @@
 import {createJSONStorage, persist} from 'zustand/middleware';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {createAuthState, AuthState} from "./auth.store";
-import {createDeviceState, DeviceState} from "./devices.store";
+import {createHubState, HubState} from "./hubs.store";
 import {createThemeState, ThemeState} from "./theme.store";
 import {create} from "zustand";
 import {createSettingsState, SettingsState} from "./settings.store";
@@ -28,7 +28,7 @@ type Actions = {
 export type AppState = State & Actions;
 
 
-export interface IStore extends AppState, AuthState, DeviceState, ThemeState, SettingsState {
+export interface IStore extends AppState, AuthState, HubState, ThemeState, SettingsState {
 
 }
 
@@ -53,7 +53,7 @@ export const useStore = create<IStore>()(
         },
         setIsLoading: (isLoading: boolean) => set({isLoading}),
         ...createAuthState(set, get, api),
-        ...createDeviceState(set, get, api),
+        ...createHubState(set, get, api),
         ...createThemeState(set, get, api),
         ...createSettingsState(set, get, api)
       }), {

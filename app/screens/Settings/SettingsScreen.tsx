@@ -3,11 +3,11 @@ import {Alert, Image, Share, TextStyle, ViewStyle} from "react-native";
 import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
 import {palette} from "../../theme";
-import {ListItemValueButton} from "../../components/ListItemValueButton";
-import {ListItemTitle} from "../../components/ListItemTitle";
-import {Screen} from "../../components/Screen";
+import {ListItemValueButton} from "../../components/ListItem/ListItemValueButton";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
+import {Screen} from "../../components/Screen/Screen";
 import {useStore} from "../../store";
-import {ListItemSubtitle} from "../../components/ListItemSubTitle";
+import {ListItemSubtitle} from "../../components/ListItem/ListItemSubTitle";
 import {AutoImage} from "../../components";
 
 

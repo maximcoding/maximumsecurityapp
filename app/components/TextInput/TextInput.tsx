@@ -8,7 +8,7 @@ import {spacing} from "../../theme";
 
 
 export type TextInputProps = {
-  style?: ViewStyle;
+  style?: TextStyle | TextStyle[];
   placeholder?: string;
   placeholderTextColor?: string;
   value?: string;

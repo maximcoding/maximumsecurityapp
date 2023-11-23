@@ -4,6 +4,7 @@ import {useApiService} from "../services/api.service";
 import {useStore} from "./index";
 import {UserSettings} from "../types/userSettings";
 import {ImageData} from "../types/imageData";
+import {LanguageKey} from "../i18n";
 
 type State = {
   userProfile: UserProfile,
@@ -31,7 +32,7 @@ const InitialState: State = {
     email: '',
     image: '',
     location: '',
-    language: '',
+    language: LanguageKey.english,
     fcmTokens: null,
     phoneVerified: false,
     emailVerified: false,
@@ -123,7 +124,8 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
   },
   setLanguage: (language: string) => {
     set(state => {
-      state.userProfile.language = language;
+      const userProfile = {...state.userProfile, language};
+      state = {...state, userProfile};
       return state;
     });
   }

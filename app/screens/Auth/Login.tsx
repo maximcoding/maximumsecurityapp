@@ -16,10 +16,6 @@ import {isRTL} from "../../i18n";
 import {ImageSvg} from "../../assets";
 import {CheckBox} from '@rneui/themed';
 import {IconSize} from "../../theme/sizing";
-import Header from "../../components/Header/Header";
-import {BackButton} from "../../components/Header/BackButton";
-import {handlePageBack} from "../OnBoarding/OnBoarding";
-import {PageTitle} from "../../components/PageTitle";
 
 
 interface LoginScreenProps {
@@ -57,9 +53,11 @@ export const Login: FC<LoginScreenProps> = (props) => {
   }, []);
 
   const onLogin = async () => {
+    let withEmail = {...userProfile, email};
     if (rememberLogin) {
-      setUserProfile({...userProfile, email, password});
+      withEmail = {...userProfile, email, password};
     }
+    setUserProfile(withEmail);
     if (email && password) {
       await login(email, password);
     }
@@ -122,22 +120,34 @@ export const Login: FC<LoginScreenProps> = (props) => {
 };
 
 const styles = StyleSheet.create({
-  underInput: {flexDirection: 'row'},
-  rememberButton: {flexDirection: 'row'},
+  underInput: {
+    flexDirection: 'row',
+  },
+  rememberButton: {
+    flexDirection: 'row'
+  },
   rememberMe: {
     ...$textSmallGray,
   },
-  rememberContainer: {backgroundColor: palette.transparent, paddingLeft: 0},
+  rememberContainer: {
+    backgroundColor: palette.transparent,
+    padding: 0,
+    margin: 0,
+    paddingBottom: spacing.xs,
+  },
   forgotPassword: {
     flex: 1,
     ...$textSmallGray,
+    paddingBottom: spacing.xs,
     flexDirection: 'row',
     justifyContent: `flex-${isRTL ? 'start' : 'end'}`,
-    paddingTop: spacing.md,
     paddingRight: spacing.xxs
   },
   center: {justifyContent: "center"},
-  login: {flexDirection: 'column', paddingTop: spacing.xs},
+  login: {
+    flexDirection: 'column',
+    paddingTop: spacing.lg
+  },
   orContainer: {alignItems: 'center', justifyContent: 'center', flexDirection: 'row', width: '100%'},
   orText: {
     ...$textSmallGray,

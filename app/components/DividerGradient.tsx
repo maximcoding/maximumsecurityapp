@@ -1,7 +1,6 @@
 import LinearGradient from "react-native-linear-gradient";
 import React from "react";
 import {$screenPadding} from "../shared/styles";
-import {spacing} from "../theme";
 
 export const DividerGradient = () => {
 

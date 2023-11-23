@@ -1,7 +1,7 @@
 import {StyleSheet, Text, View} from "react-native";
 import {$screenPadding} from "../../shared/styles";
 import React from "react";
-import {SandwichButton} from "../SandwichButton";
+import {SandwichButton} from "../Buttons/SandwichButton";
 import {AvatarName} from "./AvatarName";
 
 export const AvatarHeader = () => {

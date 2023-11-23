@@ -1,6 +1,6 @@
 import React from "react";
 import {palette} from "../../theme";
-import {$headerHeight, $screenPadding} from "../../shared/styles";
+import {$headerHeight} from "../../shared/styles";
 
 const StackScreenOptions: any = (props: any) => ({
   ...props,
@@ -36,7 +36,7 @@ const ModalScreenOptions: any = (props: any) => {
     modalBackgroundOpacity: 1,
     detachPreviousScreen: false, // previous screen to be seen through the active screen
     contentStyle: {backgroundColor: "#2d2d2d"},
-    // cardOverlayEnabled: true,
+    cardOverlayEnabled: false,
     // cardOverlay: () => (),
     // presentation: "transparentModal",
     unmountOnBlur: false,

@@ -1,5 +1,4 @@
 import {Image, StyleSheet, TouchableOpacity} from "react-native";
-import LinearGradient from "react-native-linear-gradient";
 import React from "react";
 import {ImageSvg} from "../assets";
 

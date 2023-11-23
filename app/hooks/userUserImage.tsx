@@ -5,18 +5,18 @@ import useFrontCamera from "./useFrontCamera";
 
 const userUserImage = () => {
 
-  const {downloadUserImage} = useApiService();
+  const {downloadUserImage, getUser} = useApiService();
   const {openCamera} = useFrontCamera();
-  const {userProfile, uid, uploadUserImage} = useStore();
+  const {uid, uploadUserImage} = useStore();
   const [isLoading, setIsLoading] = useState(true);
   const [uri, setUri] = useState('');
 
 
   const getUserImage = async () => {
     try {
-      const {image} = userProfile;
       setIsLoading(true);
-      const uri = await downloadUserImage(uid, image);
+      const user = await getUser(uid);
+      const uri = await downloadUserImage(uid, user.image);
       setUri(uri);
     } catch (e) {
     } finally {
@@ -39,7 +39,7 @@ const userUserImage = () => {
 
   useEffect(() => {
     getUserImage();
-  }, [userProfile]);
+  }, []);
 
   // Sometimes we want to run side-effects when a screen is focused.
   // A side effect may involve things like adding an event listener,

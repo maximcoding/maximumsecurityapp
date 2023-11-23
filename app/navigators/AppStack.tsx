@@ -1,4 +1,4 @@
-import {NavigationContainer} from "@react-navigation/native";
+import {DefaultTheme, NavigationContainer, Theme} from "@react-navigation/native";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import React, {useEffect, useState} from "react";
 import {ActivityIndicator, View} from "react-native";
@@ -11,7 +11,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {getMessagingPermissionsToken} from "../utils/permissions";
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
-import {AuthStack} from "./Auth/AuthStack";
+import {AuthStack} from "./AuthStack";
 import BootSplash from 'react-native-bootsplash';
 
 /**
@@ -81,7 +81,6 @@ export const AppStack = (props: AppStackProps) => {
   if (!isRestored || loading) {
     return <ActivityIndicator/>;
   }
-
   return (
     <SafeAreaProvider>
       <NavigationContainer

@@ -9,15 +9,20 @@ import translationEN from "./en.json";
 import translationHE from "./he.json";
 import translationSP from "./sp.json";
 
+export enum LanguageKey {
+  english = 'english',
+  spanish = 'spanish',
+  hebrew = 'hebrew'
+}
 
 export const resources = {
-  en: {
+  [LanguageKey.english]: {
     translation: translationEN
   },
-  sp: {
+  [LanguageKey.spanish]: {
     translation: translationSP
   },
-  he: {
+  [LanguageKey.hebrew]: {
     translation: translationHE
   }
 };
@@ -28,12 +33,12 @@ if (currentLocale) {
   I18nManager.allowRTL(true);
 }
 
-const fallbackLng = 'en';
+const fallbackLng = LanguageKey.english;
 i18n
   .use(initReactI18next) // passes i18n down to react-i18next
   .init({
     compatibilityJSON: "v3",
-    lng: I18nManager.isRTL ? 'he' : fallbackLng,
+    lng: I18nManager.isRTL ? LanguageKey.hebrew : fallbackLng,
     resources,
     fallbackLng,
     keySeparator: false, // we do not use keys in form messages.welcome

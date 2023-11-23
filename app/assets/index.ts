@@ -47,7 +47,8 @@ import TamperPressed from './images/tamper-spring-pressed.svg';
 import TamperStage from './images/tamper-stage.svg';
 
 export const ImagePng = {
-  Hub: require('./images/hub.png')
+  HubBlack: require('./images/hub-black.png'),
+  HubWhite: require('./images/hub-white.png')
 }
 
 export const ImageSvg = {

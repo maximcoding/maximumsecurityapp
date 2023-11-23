@@ -3,7 +3,7 @@ import {palette} from "../../theme";
 import {TextInput} from "./TextInput";
 import {TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
-import {$buttonStyle, $buttonTextStyle} from "../Button/Button";
+import {$buttonStyle, $buttonTextStyle} from "../Buttons/Button";
 import {spacing} from "../../theme";
 import {normalize} from "@rneui/themed";
 

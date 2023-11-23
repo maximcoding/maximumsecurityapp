@@ -2,7 +2,7 @@ import React from "react"
 import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack"
 import {SCREENS, SettingsScreen} from "../../screens"
 import {createStackNavigator} from "@react-navigation/stack";
-import {DevicesNavigatorParamList} from "./DevicesStack";
+import {HubNavigatorParamList} from "./HubStack";
 import {StackScreenOptions} from "../options/StackScreenOptions";
 
 export type SettingsNavigatorParamList = {
@@ -24,6 +24,6 @@ export const SettingsStack = () => {
 
 const RootStack = createStackNavigator();
 
-export type DevicesNavigatorProps<T extends keyof DevicesNavigatorParamList> = NativeStackScreenProps<DevicesNavigatorParamList, T>
+export type DevicesNavigatorProps<T extends keyof HubNavigatorParamList> = NativeStackScreenProps<HubNavigatorParamList, T>
 
 

@@ -1,7 +1,7 @@
 import {auth, database, messaging, storage} from "../../firebase.config";
 //
 import {UserProfile} from "../types/userProfile";
-import {UserDevice} from "../store/devices.store";
+import {UserHub} from "../store/hubs.store";
 import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
 import {UserRole} from "../types";
@@ -30,11 +30,11 @@ export enum DBEventType {
 // await database().goOnline();
 
 export const databaseRef = (path: string) => database().ref(path);
-export const devices_id = (deviceId: string) => `devices/${deviceId}`;
-export const devices_id_acl = (deviceId: string) => `devices/${deviceId}/acl`;
+export const devices_id = (hubId: string) => `devices/${hubId}`;
+export const devices_id_acl = (hubId: string) => `devices/${hubId}/acl`;
 export const users_uid = (uid: any) => `users/${uid}`;
 export const users_uid_acl = (uid: any) => `users/${uid}/acl`;
-export const users_uid_acl_devices_id = (uid: any, deviceId: string) => users_uid_acl(uid) + '/' + devices_id(deviceId)
+export const users_uid_acl_devices_id = (uid: any, hubId: string) => users_uid_acl(uid) + '/' + devices_id(hubId)
 
 // One-time read
 // https://rnfirebase.io/database/usage
@@ -95,39 +95,39 @@ interface IApiService {
   updateUser: (uid: string, userProfile: UserProfile) => Promise<any>;
   getUser: (uid: string) => Promise<any>;
   getMessagingToken: () => Promise<any>;
-  checkUserDeviceExist: (uid: string, deviceId: string) => Promise<any>;
-  getArmedData: (deviceId: string) => Promise<any>;
+  checkUserHubExist: (uid: string, hubId: string) => Promise<any>;
+  getArmedData: (hubId: string) => Promise<any>;
 
   // register owner by technician
-  registerOwner: (deviceId: string, ownerUid: string) => Promise<any>;
+  registerOwner: (hubId: string, ownerUid: string) => Promise<any>;
 
   // CRUD user devices
-  // users/${uid}/acl/${deviceId}
-  getDevices: (item: any) => Promise<any>;
-  getUserDevice: (id: string, deviceId: string) => Promise<any>;
-  registerDevice: (uid: string, deviceId: string, userDevice: UserDevice) => Promise<any>;
-  updateUserDevice: (uid: string, deviceId: string, userDevice: UserDevice) => Promise<any>;
-  removeDevice: (uid: string, deviceId: string) => Promise<any>;
+  // users/${uid}/acl/${hubId}
+  getHubs: (item: any) => Promise<any>;
+  getUserHub: (id: string, hubId: string) => Promise<any>;
+  registerHub: (uid: string, hubId: string, userDevice: UserHub) => Promise<any>;
+  updateUserHub: (uid: string, hubId: string, userDevice: UserHub) => Promise<any>;
+  removeHub: (uid: string, hubId: string) => Promise<any>;
 
   // CRUD zones
-  // devices/${deviceId}/desired/configs/zones/
+  // devices/${hubId}/desired/configs/zones/
   getZones: (devicesId: string) => any;
-  addZone: (deviceId: string, zone: Zone) => any;
-  updateZone: (deviceId: string, zone: Zone) => any;
-  deleteZone: (deviceId: string, zoneId: string) => any;
+  addZone: (hubId: string, zone: Zone) => any;
+  updateZone: (hubId: string, zone: Zone) => any;
+  deleteZone: (hubId: string, zoneId: string) => any;
 
   // CRUD partitions
-  // devices/${deviceId}/desired/configs/sysParams/partitions
+  // devices/${hubId}/desired/configs/sysParams/partitions
   getPartitions: (devicesId: string) => any;
-  addPartition: (deviceId: string, partition: SystemParamPartition) => any;
-  updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
-  deletePartition: (deviceId: string, partitionId: string) => any;
+  addPartition: (hubId: string, partition: SystemParamPartition) => any;
+  updatePartition: (hubId: string, partition: SystemParamPartition) => any;
+  deletePartition: (hubId: string, partitionId: string) => any;
 
   // upload & download images
   downloadUserImage: (uid: string, url: string, image: any) => any;
   uploadUserImage: (uid: string, url: string, image: ImageData) => any;
-  downloadDeviceImage: (uid: string, deviceId: string, image: string) => any;
-  uploadDeviceImage: (url: string, deviceId: string, image: ImageData) => any;
+  downloadDeviceImage: (uid: string, hubId: string, image: string) => any;
+  uploadDeviceImage: (url: string, hubId: string, image: ImageData) => any;
 }
 
 
@@ -146,12 +146,12 @@ class ApiService implements IApiService {
     return storage().ref(`/images/users/${uid}/${image.fileName}`).putFile(image.uri);
   }
 
-  downloadDeviceImage = async (uid: string, deviceId: string, fileName) => {
-    return await storage().ref(`images/devices/${deviceId}/${fileName}`).getDownloadURL();
+  downloadDeviceImage = async (uid: string, hubId: string, fileName) => {
+    return await storage().ref(`images/devices/${hubId}/${fileName}`).getDownloadURL();
   }
 
-  uploadDeviceImage = async (uid: string, deviceId: string, image) => {
-    return storage().ref(`/images/devices/${deviceId}/${uid}/${image.fileName}`).putFile(image.uri);
+  uploadDeviceImage = async (uid: string, hubId: string, image) => {
+    return storage().ref(`/images/devices/${hubId}/${uid}/${image.fileName}`).putFile(image.uri);
   };
 
   signInWithEmailAndPassword = async (email: string, password: string) => {
@@ -225,7 +225,7 @@ class ApiService implements IApiService {
       console.log('listenDevices error : ', e);
     }
   }
-  getDevices = async (uid: string) => {
+  getHubs = async (uid: string) => {
     try {
       return await readFirebase(`/users/${uid}/acl/`);
     } catch (err) {
@@ -233,7 +233,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  getUserDevice = async (uid: string, deviceId: string): Promise<UserDevice> => {
+  getUserHub = async (uid: string, deviceId: string): Promise<UserHub> => {
     try {
       return await readFirebase(`users/${uid}/acl/${deviceId}`);
     } catch (err) {
@@ -241,7 +241,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  registerDevice = async (uid: string, deviceId: string, userDevice: UserDevice, onResponse?: any) => {
+  registerHub = async (uid: string, deviceId: string, userDevice: UserHub, onResponse?: any) => {
     const {role, code, expirationTime} = userDevice;
     try {
       // userDevice.role = UserRole.Technician;
@@ -257,7 +257,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  updateUserDevice = async (uid: string, deviceId: string, userDevice: UserDevice, onResponse?: any) => {
+  updateUserHub = async (uid: string, deviceId: string, userDevice: UserHub, onResponse?: any) => {
     const {code, expirationTime} = userDevice;
     try {
       await updateFirebase(`devices/${deviceId}/acl/${userDevice.role}`, {code, expirationTime}, onResponse);
@@ -267,7 +267,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  removeDevice = async (uid: string, deviceId: string, onEvent?: any) => {
+  removeHub = async (uid: string, deviceId: string, onEvent?: any) => {
     try {
       await writeFirebase(users_uid_acl_devices_id(uid, deviceId), null, onEvent);
       await writeFirebase(devices_id(deviceId), null, onEvent);
@@ -276,7 +276,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  checkUserDeviceExist = async (uid: string, deviceId: string) => {
+  checkUserHubExist = async (uid: string, deviceId: string) => {
     try {
       const response = await readFirebase(`users/${uid}/acl/${deviceId}`)
       const unitExists = response !== null;

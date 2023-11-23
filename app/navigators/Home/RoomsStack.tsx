@@ -7,6 +7,9 @@ export type RoomsNavigatorParamList = {
   [SCREENS.Rooms]: undefined
 }
 
+// TODO Animating elements between screens FOR PHOTOS !!
+// https://reactnavigation.org/docs/shared-element-transitions/
+
 const Stack = createNativeStackNavigator<RoomsNavigatorParamList>()
 export const RoomsStack = () => {
 

@@ -4,7 +4,7 @@ import {useStore} from "../store";
 import {I18nManager, StyleSheet, View} from "react-native";
 import {SearchItemList} from "../components/SearchItemList";
 import {currentLocale, i18n} from "../i18n";
-import {PageTitle} from "../components/PageTitle";
+import {PageTitle} from "../components/Titles/PageTitle";
 import {spacing} from "../theme";
 import RNRestart from 'react-native-restart';
 import {IconSvg} from "../components";

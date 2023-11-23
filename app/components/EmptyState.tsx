@@ -1,6 +1,6 @@
 import React from "react";
 import {Pressable, Text, TextStyle, View, ViewStyle} from "react-native";
-import {Button} from "./Button/Button";
+import {Button} from "./Buttons/Button";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {palette} from "../theme/themes";
 import {useTranslation} from "react-i18next";

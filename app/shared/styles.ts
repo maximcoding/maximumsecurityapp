@@ -35,6 +35,13 @@ export const $backButtonStyle: TextStyle = {
   color: palette.white
 }
 
+export const $buttonToTheBottom: ViewStyle = {
+  flex: 1,
+  width: '100%',
+  flexDirection: 'column',
+  justifyContent: 'flex-end'
+};
+
 export const $titleStyle: TextStyle = {
   ...$textCenter,
   fontSize: typography.fontSize.medium,

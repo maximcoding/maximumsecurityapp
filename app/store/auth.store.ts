@@ -56,6 +56,8 @@ const InitialState: State = {
 
 
 const {
+  updateUser,
+  getUser,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword
 } = useApiService();
@@ -64,9 +66,15 @@ const {
 export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
   ...InitialState,
   login: async (email: string, password: string) => {
+    const {userProfile, setUserProfile} = useStore.getState();
     try {
-      const response = await signInWithEmailAndPassword(email, password);
-      get().setAuthError(response.user);
+      const {user} = await signInWithEmailAndPassword(email, password);
+      get().setAuthUser(user);
+      const savedUser = await getUser(user.uid);
+      savedUser.language = userProfile.language;
+      savedUser.lastLogin = new Date().valueOf();
+      await updateUser(user.uid, savedUser);
+      setUserProfile(savedUser);
     } catch (authError) {
       get().setAuthError(authError);
     } finally {

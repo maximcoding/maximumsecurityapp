@@ -7,7 +7,7 @@ import {IconSize} from "../../theme/sizing";
 import {$textInput, $textInputError} from "./styles";
 import {spacing} from "../../theme";
 import {$inputLabel} from "../../shared/styles";
-import {InputError} from "../InputError";
+import {InputError} from "../Errors/InputError";
 import {IconSvg} from "../IconSvg";
 import {IconName} from "../../assets";
 
