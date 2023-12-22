@@ -1,16 +1,14 @@
-import {Text, View} from "react-native";
+import {Text} from "react-native";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
 import {$headerTitle} from "../../shared/styles";
 
-export type ScreenTitleProps = {
-  title: any;
+export type HeaderTitleProps = {
+  title: string;
 }
 
-export const HeaderTitle = (props: ScreenTitleProps) => {
+export const HeaderTitle = (props: HeaderTitleProps) => {
   const {title} = props;
   const {t} = useTranslation();
-  return (<><Text adjustsFontSizeToFit
-                  style={$headerTitle}>{t(title)}
-  </Text></>)
+  return <Text adjustsFontSizeToFit style={[$headerTitle, {letterSpacing: 0.2}]}>{t(title)}</Text>
 }

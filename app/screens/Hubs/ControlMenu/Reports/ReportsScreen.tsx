@@ -2,7 +2,7 @@ import React, {FC, useState} from "react"
 import {TouchableOpacity} from "react-native"
 import {useTranslation} from "react-i18next";
 import {useStore} from "../../../../store";
-import {UserHub} from "../../../../store/hubs.store";
+import {HubUnit} from "../../../../store/devices.store";
 import {useErrorMessage} from "../../../../hooks/useErrorMessage";
 import {navigate} from "../../../../navigators";
 import {SCREENS} from "../../../index";
@@ -26,8 +26,8 @@ interface ReportsScreenProps {
 export const ReportsScreen: FC<ReportsScreenProps> = function ReportsScreen({hubId}: any) {
 
   const {t} = useTranslation();
-  const {uid, getUserHub, updateUserHub, error, setError} = useStore(state => state);
-  const [userDevice, setUserDevice] = useState<UserHub>();
+  const {uid, getHubDevice, updateHubDevice, error, setError} = useStore(state => state);
+  const [userDevice, setUserDevice] = useState<HubUnit>();
   const [expanded, setExpanded] = useState(false);
 
   const errorMessage = useErrorMessage();

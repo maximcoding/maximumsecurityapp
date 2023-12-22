@@ -1,3 +1,5 @@
+import {Detector} from "./detectors";
+
 export enum FailResponse {
   Tamper = 1,
   LowBattery = 2,
@@ -5,48 +7,8 @@ export enum FailResponse {
   AntiMask = 8
 }
 
-export enum DetectorTypeName {
-  CurtainWireless = 'Curtain Wireless',
-  CurtainWirelessMini = 'Curtain Wireless mini',
-  MagnetWireless = 'Magnet wireless',
-  VIPWireless = 'VIP wireless',
-  CurtainProWireless = 'CurtainPro wireless',
-  GuardWireless = 'Guard wireless',
-  CornerWireless = 'Corner wireless',
-  OutSmartWireless = 'Out smart wireless',
-  SmokeWireless = 'Smoke wireless',
-  WirelessSirens = 'Wireless siren'
-}
-
-export const DetectorTypeId = {
-  [DetectorTypeName.CurtainWireless]: "1",
-  [DetectorTypeName.CurtainWirelessMini]: "2",
-  [DetectorTypeName.MagnetWireless]: "3",
-  [DetectorTypeName.VIPWireless]: "4",
-  [DetectorTypeName.CurtainProWireless]: "6",
-  [DetectorTypeName.GuardWireless]: "7",
-  [DetectorTypeName.CornerWireless]: "8",
-  [DetectorTypeName.OutSmartWireless]: "9",
-  [DetectorTypeName.SmokeWireless]: "10",
-  [DetectorTypeName.WirelessSirens]: "50",
-
-}
-
-export const deviceTypes = [
-  {id: '1', name: DetectorTypeName.CurtainWireless},
-  {id: '2', name: DetectorTypeName.CurtainWirelessMini},
-  {id: '3', name: DetectorTypeName.MagnetWireless},
-  {id: '4', name: DetectorTypeName.VIPWireless},
-  {id: '6', name: DetectorTypeName.CurtainProWireless},
-  {id: '7', name: DetectorTypeName.GuardWireless},
-  {id: '8', name: DetectorTypeName.CornerWireless},
-  {id: '9', name: DetectorTypeName.OutSmartWireless},
-  {id: '10', name: DetectorTypeName.SmokeWireless},
-  {id: '50', name: DetectorTypeName.WirelessSirens},
-];
-
-
 export type Zone = {
+  id?: number,
   name: string; // Leaving Room
   '24H': number; //
   bell: number; // 0 or 1
@@ -59,13 +21,32 @@ export type Zone = {
   counterEventNum: number; // 5
   failResponse: FailResponse;
   keepAlive: number; // delay in seconds 3600 ( min 1 hour , max 24hours )
-  detector: {
-    id: string;
-    type: DetectorTypeName;
-    params: any;
-  }
+  detector: Detector,
   slaveTo: string;
   master: number;
   autoDisableCount: number;
   relayActive: number;
+}
+
+export const defaultZoneObject = (zone?: Zone) => {
+  return {
+    name: '',
+    detector: {},
+    '24H': 0,
+    bell: 0,
+    disable: 0,
+    silent: 0,
+    userCanDisable: 1,
+    userDisabled: 0,
+    enterDelay: 10,
+    existDelay: 20,
+    counterEventNum: 5,
+    failResponse: FailResponse.Tamper,
+    keepAlive: 3600,
+    slaveTo: '',
+    master: 0,
+    autoDisableCount: 0,
+    relayActive: 0,
+    ...zone
+  } as Zone;
 }

@@ -1,6 +1,8 @@
 import React from "react";
 import {palette} from "../../theme";
-import {$headerHeight} from "../../shared/styles";
+import {$headerHeight, $headerTitle} from "../../shared/styles";
+import {BackButton} from "../../components/Buttons/BackButton";
+import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 
 const StackScreenOptions: any = (props: any) => ({
   ...props,
@@ -26,8 +28,42 @@ const StackScreenWithHeaderOptions: any = (props: any) => ({
   },
 })
 
+const StackScreenWithBackButtonOptions = (props: any) => {
+  return {
+    ...props,
+    headerShown: true, // mandatory
+    headerShadowVisible: false, // removed bottom border
+    headerBackTitleVisible: false,
+    headerTitleAlign: 'center',
+    headerTitleStyle: $headerTitle,
+    headerTintColor: palette.white,
+    headerStyle: {
+      height: $headerHeight,
+      backgroundColor: palette.transparent,
+      borderBottomWidth: 0
+    },
+    headerTitle: () => {},
+    headerBackImage: () => <BackButton showTitle={false} {...props}/>,
+  }
+}
 
-const ModalScreenOptions: any = (props: any) => {
+export const StackScreenWithBackButtonHeaderTitleOptions = (props) => {
+  const title = props?.route?.name;
+  return {
+    ...StackScreenWithBackButtonOptions(props),
+    headerTitle: (props) => <HeaderTitle {...props} title={title}/>
+  }
+}
+
+const StackTransparentScreenWithHeaderOptions = (props) => ({
+  ...StackScreenWithHeaderOptions(props),
+  cardStyle: {
+    backgroundColor: palette.transparent,
+    opacity: 0.8
+  },
+});
+
+const StackModalScreenOptions: any = (props: any) => {
   return {
     headerShown: false,
     presentation: 'modal',
@@ -35,7 +71,7 @@ const ModalScreenOptions: any = (props: any) => {
     cardShadowEnabled: true,
     modalBackgroundOpacity: 1,
     detachPreviousScreen: false, // previous screen to be seen through the active screen
-    contentStyle: {backgroundColor: "#2d2d2d"},
+    contentStyle: {backgroundColor: palette.black},
     cardOverlayEnabled: false,
     // cardOverlay: () => (),
     // presentation: "transparentModal",
@@ -53,5 +89,7 @@ const ModalScreenOptions: any = (props: any) => {
 export {
   StackScreenOptions,
   StackScreenWithHeaderOptions,
-  ModalScreenOptions,
+  StackScreenWithBackButtonOptions,
+  StackTransparentScreenWithHeaderOptions,
+  StackModalScreenOptions,
 }

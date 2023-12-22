@@ -1,57 +1,84 @@
+import {UserMenuNavigatorProps} from "../navigators/Home/UserMenuStack";
+
 export * from "./Auth/Login"
 export * from "./Auth/Signup"
 export * from "./Hubs/ControlMenu/AccessSettings/PinCodeScreen"
-export * from "./Hubs/ControlMenu/ControlMenu"
-export * from "./Settings/SettingsScreen"
+export * from "./Hubs/ControlMenu/HubControlMenuScreen"
+export * from "./Settings/UserMenuScreen"
 export * from "./Hubs/ControlMenu/Reports/ReportsScreen"
 export * from "./Hubs/ControlMenu/Zones/ZonesScreen"
 
 
 export enum NAVIGATIONS {
+  // Auth navigation
+  AuthTabsView = "authTabsView",
+  //
   HomeTabs = "homeTabsNavigation",
   RoomsStack = "roomsStackNavigation",
-  HubsStack = "devicesStackNavigation",
+  // Hub navigation
+  OnBoarding = 'onBoardingNavigation',
+  HubsStack = "hubsStackNavigation",
+  AddHubStack = "addHubStackNavigation",
+  // device
+  AddDeviceStack = 'addDeviceStackNavigation',
+  //
   NotificationStack = "notificationStackNavigation",
   ControlMenuTabs = "controlMenuTabsNavigation",
-  AuthStack = "authStackNavigation",
   ZonesStack = "zonesStackNavigation",
   ReportsStack = "reportsStackNavigation",
-  SettingsStack = "settingsStackNavigation",
-  AddDeviceStack = 'addDeviceNavigation'
+  SettingsStack = "settingsNavigation",
+  UsersStack = "usersNavigation",
+  UserMenuStack = "menuNavigation",
+  AccountStack = 'accountNavigation',
+  AdvancedSettingsStack = "advancedSettingsNavigation",
+  YoutubeStack = "youtubeStackNavigation"
 }
 
 export enum SCREENS {
-  // auth
-  OnBoarding = 'onBoarding',
+  // Auth screens
+  Login = "login",
+  Signup = "signUp",
+  SignupSuccess = "signUpSuccess",
+  VerificationCode = 'verificationCode',
+  // Onboarding pages
+  OnBoardingPages = 'onBoarding',
   Languages = 'languages',
   Quick = 'quick',
   Convenient = 'convenient',
   RealTime = 'realTime',
   Wifi = 'wifi',
-  Login = "loginScreen",
-  Signup = "signupScreen",
-  // home
-  Rooms = "roomsScreen",
-  Notifications = "notificationsScreen",
-  Settings = "settingsScreen",
-  SelectedHub = "devicesScreen",
-  AllHubsModal = "selectedDevice",
-  // Add Device
-  AddHubSuccess = 'deviceSuccess',
-  ScanHubQR = 'scanDevice',
-  UseCamera = 'useCamera',
-  // register device
-  AddHubPages = 'addDeviceScreen',
-  PinCode = "pinCodeScreen",
-  SelectRole = 'selectRoleScreen',
-
-  // control menu
-  AllDevices = 'allDevices',
+  AddBattery = 'addBattery',
+  EthernetCable = 'ethernetCable',
+  // Hub screens
+  AddHubPagesView = 'addHubPagesView',
+  AddHubScanQR = 'hubScanQR',
+  AddHubUseCamera = 'hubAddNewUseCamera',
+  AddHubSuccess = 'hubAddedSuccess',
+  SelectedHub = "selectedHub",
+  HubModalList = "hubListModal",
   Partitions = 'partitions',
-  Reports = "reportsScreen",
-  Zones = "zonesScreen",
-
-  // reports
+  AllDevices = 'allDevices',
+  // Hub Detectors ( Devices in UI )
+  AddDetectorDevicePagesView = 'addDetectorPagesView',
+  AddDetectorDevice = 'addDevice',
+  AddDetectorDeviceScanSN = 'addDeviceScanQR',
+  Instructions = 'instructions',
+  InstructionsAddBattery = 'instructionsAddBattery',
+  InstructionsPressTamper = 'instructionsPressTamper',
+  AddDetectorDeviceSuccess = 'addDetectorDeviceSuccess',
+  AddDetectorDeviceAllProducts = 'addDetectorDeviceAllProducts',
+  SelectDetectorDevice = "selectedDetectorDevice",
+  // no in use
+  PinCode = "pinCode",
+  SelectRole = 'selectRole',
+  Rooms = "rooms",
+  UserMenu = "menu",
+  Notifications = "notifications",
+  UserSettings = "userSettings",
+  Settings = "settings",
+  Reports = "reports",
+  Zones = "zones",
+  // Reports Views
   FullReport = "Full Report",
   FailuresReports = "Failures Reports",
   ArmDisarmReports = "Arm / Disarm Reports",
@@ -59,11 +86,11 @@ export enum SCREENS {
   ZoneStatusReport = "Zone Status Report",
   BatteryReport = "Battery Report",
   RssiReport = "RSSI Report",
-
-  ClockSettings = "clockSettingsScreen",
-  AddZone = 'addZoneScreen',
-  ZoneDetails = "zoneDetailsScreen",
-  NetworkSettings = 'networkSettingsScreen',
+  ClockSettings = "clockSettings",
+  AddZone = 'addZone',
+  ZoneDetails = "zoneDetails",
+  NetworkSettings = 'networkSettings',
+  Youtube = 'youtube'
 }
 
 

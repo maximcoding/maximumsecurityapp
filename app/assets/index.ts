@@ -7,8 +7,20 @@ import Youtube from './icons/youtube.svg';
 import Eye from './icons/eye.svg';
 import EyeClose from './icons/eye-close.svg';
 import Plus from './icons/plus.svg';
+import PlusSmall from './icons/plug-small.svg';
 import File from './icons/file.svg';
 import Sandwich from './icons/sandwich.svg';
+import Search from './icons/search.svg';
+import SearchSmall from './icons/search-small.svg';
+import Pencil from './icons/pencil.svg';
+
+import Settings from './icons/settings.svg';
+import AdvancedSettings from './icons/advanced-settings.svg';
+import Account from './icons/account.svg';
+import Users from './icons/users.svg';
+//
+import Signal from './icons/signal.svg';
+import Signal2 from './icons/signal-2.svg';
 
 
 import Usa from "./flags/usa.svg";
@@ -46,9 +58,32 @@ import TamperSpring from './images/tamper-spring.svg';
 import TamperPressed from './images/tamper-spring-pressed.svg';
 import TamperStage from './images/tamper-stage.svg';
 
+
+import {DetectorTypeName} from "../types/detectors";
+
+
+export const DevicePng = {
+  [DetectorTypeName.Corner]: require(`./images/devices/corner.png`),
+  [DetectorTypeName.CurtainMini]: require(`./images/devices/curtain-mini.png`),
+  [DetectorTypeName.CurtainPro]: require(`./images/devices/curtain-pro.png`),
+  [DetectorTypeName.CurtainSlim]: require(`./images/devices/curtain-slim.png`),
+  [DetectorTypeName.FloodDetector]: require(`./images/devices/flood-detector.png`),
+  [DetectorTypeName.Guard]: require(`./images/devices/guard.png`),
+  [DetectorTypeName.Magnet]: require(`./images/devices/magnet.png`),
+  [DetectorTypeName.Sig750]: require(`./images/devices/sig-750.png`),
+  [DetectorTypeName.Sirens]: require(`./images/devices/sirens.png`),
+  [DetectorTypeName.Smoke]: require(`./images/devices/smoke.png`),
+  [DetectorTypeName.SmokeHeat]: require(`./images/devices/smoke-heat.png`),
+};
+
 export const ImagePng = {
   HubBlack: require('./images/hub-black.png'),
-  HubWhite: require('./images/hub-white.png')
+  HubWhite: require('./images/hub-white.png'),
+  Confety: require('./images/confety.png'),
+  Confety2: require('./images/confety2.png'),
+  Confety3: require('./images/confety3.png'),
+  ConfetyCub1: require('./images/confety-cub1.png'),
+  ConfetyCub2: require('./images/confety-cub2.png'),
 }
 
 export const ImageSvg = {
@@ -63,6 +98,7 @@ export const ImageSvg = {
   Eye,
   EyeClose,
   Plus,
+  PlusSmall,
   Logo,
   Brand,
   Wifi,
@@ -92,7 +128,9 @@ export const ImageSvg = {
   PressHand,
   TamperSpring,
   TamperPressed,
-  TamperStage
+  TamperStage,
+  Signal,
+  Signal2
 }
 
 
@@ -105,8 +143,18 @@ export enum IconName {
   Eye = 'Eye',
   EyeClose = 'EyeClose',
   Plus = 'Plus',
+  PlusSmall = 'PlusSmall',
   File = 'File',
-  Sandwich = 'Sandwich'
+  Sandwich = 'Sandwich',
+  Search = 'Search',
+  SearchSmall = 'SearchSmall',
+  Pencil = 'pencil',
+  Settings = 'Settings',
+  Account = 'Account',
+  AdvancedSettings = 'AdvancedSettings',
+  Users = 'Users',
+  Signal = 'Signal',
+  Signal2 = 'Signal2'
 }
 
 
@@ -139,6 +187,7 @@ export const AppIcon = {
   [FlagName.Spain]: Spain,
   [IconName.Rooms]: Rooms,
   [IconName.Plus]: Plus,
+  [IconName.PlusSmall]: PlusSmall,
   [IconName.Bell]: Bell,
   [IconName.Selected]: Selected,
   [IconName.Youtube]: Youtube,
@@ -159,4 +208,14 @@ export const AppIcon = {
   [ImageName.RealTimeTop]: RealTimeTop,
   [IconName.File]: File,
   [IconName.Sandwich]: Sandwich,
+  [IconName.Search]: Search,
+  [IconName.SearchSmall]: SearchSmall,
+  [IconName.Pencil]: Pencil,
+  [IconName.Signal]: Signal,
+  [IconName.Signal2]: Signal2,
+  [IconName.Account]: Account,
+  [IconName.Settings]: Settings,
+  [IconName.Users]: Users,
+  [IconName.AdvancedSettings]: AdvancedSettings,
+
 }

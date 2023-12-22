@@ -4,8 +4,6 @@ import {palette} from "../../../../theme";
 import {
   $accordionListItemIcon,
   $listItem, $listItemTitle,
-  $listItemTitleDisabled,
-  $listItemValueDisabled
 } from "../../../../shared/styles";
 import {IconSize} from "../../../../theme/sizing";
 import {ListItemTitle} from "../../../../components/ListItem/ListItemTitle";
@@ -17,7 +15,7 @@ import {minimumDate} from "../../../../utils/minimumDate";
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useStore} from "../../../../store";
-import {UserHub} from "../../../../store/hubs.store";
+import {HubUnit} from "../../../../store/devices.store";
 import {useErrorMessage} from "../../../../hooks/useErrorMessage";
 import {PicCodeMode, PinCodeScreenParams} from "./PinCodeScreen";
 import {navigate} from "../../../../navigators";
@@ -33,8 +31,8 @@ export interface AccessSettingsProps {
 export const AccessSettings = ({hubId, code}: AccessSettingsProps) => {
 
   const {t} = useTranslation();
-  const {uid, getUserHub, getHubs, updateUserHub, error, setError} = useStore(state => state);
-  const [userDevice, setUserDevice] = useState<UserHub>();
+  const {uid, getHubDevice, updateHubDevice, error, setError} = useStore(state => state);
+  const [userDevice, setUserDevice] = useState<HubUnit>();
   const [expanded, setExpanded] = useState(false);
   const [openDatePicker, setOpenDatePicker] = useState(false);
   const [expirationTime, setExpirationTime] = useState<number | null>(null);
@@ -59,8 +57,8 @@ export const AccessSettings = ({hubId, code}: AccessSettingsProps) => {
     setOpenDatePicker(false);
     setExpirationTime(expirationTime);
     if (userDevice) {
-      const updatedUserDevice: UserHub = {...userDevice, expirationTime};
-      await updateUserHub(hubId, updatedUserDevice);
+      const updatedUserDevice: HubUnit = {...userDevice, expirationTime};
+      await updateHubDevice(hubId, updatedUserDevice);
       // TODO toast
     }
   };
@@ -75,7 +73,7 @@ export const AccessSettings = ({hubId, code}: AccessSettingsProps) => {
   const init = () => {
     setOpenDatePicker(false);
     if (hubId && !userDevice) {
-      getUserHub(hubId).then((device: UserHub) => {
+      getHubDevice(hubId).then((device: HubUnit) => {
         setUserDevice(device);
         setExpirationTime(device?.expirationTime);
         setDisplayTime(new Date(device?.expirationTime).toLocaleString());

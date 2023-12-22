@@ -10,13 +10,15 @@ import {
   $textError,
   $titleStyle
 } from "../../../../shared/styles";
-import {navigate} from "../../../../navigators";
+import {HubStackScreenList, HubStackScreenProps, navigate} from "../../../../navigators";
 import {NAVIGATIONS, SCREENS} from "../../../index";
 import {ErrorType, useStore} from "../../../../store";
-import {UserHub} from "../../../../store/hubs.store";
+import {HubUnit} from "../../../../store/devices.store";
 import {ListItemTitle} from "../../../../components/ListItem/ListItemTitle";
 import {spacing} from "../../../../theme";
 import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
+import {RouteProp} from "@react-navigation/native";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 
 
 export enum PicCodeMode {
@@ -32,14 +34,14 @@ export interface PinCodeScreenParams {
   mode: PicCodeMode;
 }
 
-// interface PinCodeParamsRoute extends RouteProp<DevicesNavigatorParamList, SCREENS.PinCode> {
-//   params: PinCodeScreenParams | any
-// }
-//
-// interface PinCodeScreenProps extends DevicesNavigatorProps<SCREENS.PinCode> {
-//   navigation: NativeStackNavigationProp<DevicesNavigatorParamList, SCREENS.PinCode>,
-//   route: PinCodeParamsRoute;
-// }
+interface PinCodeParamsRoute extends RouteProp<HubStackScreenList, SCREENS.PinCode> {
+  params: PinCodeScreenParams | any
+}
+
+interface PinCodeScreenProps extends HubStackScreenProps<SCREENS.PinCode> {
+  navigation: NativeStackNavigationProp<HubStackScreenList, SCREENS.PinCode>,
+  route: PinCodeParamsRoute;
+}
 
 
 const MAX_ATTEMPTS = 3;
@@ -49,35 +51,35 @@ export const PinCodeScreen = (props?: any) => {
   const {hubId, mode, code}: PinCodeScreenParams = props?.route?.params;
   const {t} = useTranslation();
   const {
-    devices,
-    getUserDevice,
-    updateUserDevice,
+    getHubDevices,
+    getHubDevice,
+    updateHubDevice,
     setAttempts,
     deleteAttempts,
-    lockUserDevice,
+    lockHubDevice,
     error,
     setError
   } = useStore(state => state);
-  const [userDevice, setUserDevice] = useState<UserHub | null>(null);
+  const [userDevice, setUserDevice] = useState<HubUnit | null>(null);
   const [isValid, setIsValid] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [pinCode, setPinCode] = useState<any>();
 
   const handleAttempt = async () => {
-    if (devices[hubId]) {
-      let attempts = devices[hubId].attempts;
+    if (getHubDevices[hubId]) {
+      let attempts = getHubDevices[hubId].attempts;
       if (attempts == null) {
         attempts = 0;
       }
       attempts = attempts + 1;
-      const userDevice = {...devices[hubId], attempts: attempts};
+      const userDevice = {...getHubDevices[hubId], attempts: attempts};
       setUserDevice(userDevice);
       setAttempts(hubId, userDevice);
       if (attempts === MAX_ATTEMPTS) {
         if (userDevice) {
           userDevice.isLocked = true;
           delete userDevice.attempts;
-          await lockUserDevice(hubId, userDevice);
+          await lockHubDevice(hubId, userDevice);
           setError({code: ErrorType.DeviceLocked});
           setIsValid(false);
           setIsSubmitted(true);
@@ -86,7 +88,7 @@ export const PinCodeScreen = (props?: any) => {
     }
   };
 
-  const validatePinCode = (code: string) => devices[hubId]?.code === parseInt(code);
+  const validatePinCode = (code: string) => getHubDevices[hubId]?.code === parseInt(code);
 
   const handleOnClear = () => {
     setPinCode('');
@@ -111,15 +113,15 @@ export const PinCodeScreen = (props?: any) => {
       const code = parseInt(value);
       switch (mode) {
         case PicCodeMode.set:
-          navigate(SCREENS.AddHubPages, {code});
+          navigate(SCREENS.AddHubPagesView, {code});
           break;
         case PicCodeMode.update:
           if (userDevice) {
             const valid = validatePinCode(value);
             setIsValid(valid);
             if (valid) {
-              const updatedUserDevice: UserHub = {...userDevice, code};
-              await updateUserDevice(hubId, updatedUserDevice);
+              const updatedObj: HubUnit = {...userDevice, code};
+              await updateHubDevice(hubId, updatedObj);
               // TODO toast
             }
           }
@@ -147,8 +149,8 @@ export const PinCodeScreen = (props?: any) => {
     setIsValid(false);
     setIsSubmitted(false);
     if (hubId) {
-      getUserDevice(hubId)
-        .then((device: UserHub) => {
+      getHubDevice(hubId)
+        .then((device: HubUnit) => {
           setUserDevice(device)
           if (device.isLocked) {
             setError({code: ErrorType.DeviceLocked});
@@ -157,18 +159,10 @@ export const PinCodeScreen = (props?: any) => {
     }
   }, []);
 
-  // useEffect(() => {
-  //   init();
-  // }, [])
-
   //clean
   onNavigationLeave(() => {
     handleOnClear();
   })
-
-  // re-render
-  // useFocusEffect(() => {
-  // });
 
   const titleStyle = () => {
     if (isSubmitted) {
@@ -241,3 +235,11 @@ const styles = StyleSheet.create({
   },
 });
 
+
+export const $pinCodeScreen: ViewStyle = {
+  backgroundColor: palette.black,
+  width: '100%',
+  position: 'absolute',
+  alignSelf: 'center',
+  justifyContent: 'center',
+}

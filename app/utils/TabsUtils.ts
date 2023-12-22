@@ -1,4 +1,4 @@
-import {TabScreenProps} from "../screens/Auth/TabsView";
+import {TabScreenProps} from "../components/TabsView/TabsView";
 
 export const createScene = (tabs: TabScreenProps[]) => tabs.reduce((acc, {key, component}) => ({
   ...acc,

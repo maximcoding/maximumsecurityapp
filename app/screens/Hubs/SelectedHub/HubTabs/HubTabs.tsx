@@ -1,43 +1,52 @@
-import {palette, spacing} from "../../../../theme";
-import {$textSmallGray} from "../../../../shared/styles";
-import {AllHubDevices} from "./AllHubDevices";
+import {fontSize, palette, spacing} from "../../../../theme";
+import {$textSmallGray, $textWhite} from "../../../../shared/styles";
+import {AllDevices} from "./AllDevices/AllDevices";
 import {Partitions} from "./Partitions";
-import React from "react";
-import {TextStyle, ViewStyle} from "react-native";
-import {TabsView} from "../../../Auth/TabsView";
+import React, {useState} from "react";
+import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {SCREENS} from "../../../index";
+import {TabButtons} from "../../../../components/Buttons/TabButtons";
+import {useTranslation} from "react-i18next";
 
 export const HubTabs = (props: any) => {
 
-  const tabScreens = [
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const {t} = useTranslation();
+  const screens = [
     {
       key: 'first',
-      title: SCREENS.AllDevices,
-      component: AllHubDevices,
+      title: t(SCREENS.AllDevices),
+      component: <AllDevices/>,
     },
     {
       key: 'second',
-      title: SCREENS.Partitions,
-      component: Partitions,
+      title: t(SCREENS.Partitions),
+      component: <Partitions {...props}/>,
     },
   ];
 
-  return (
-    <TabsView
-      tabProps={{
-        ...props,
-        tabBarStyle: $tabBarStyle,
-        buttonStyle: $buttonStyle,
-        buttonStyleText: $text,
-        activeButtonTextStyle: $activeText,
-        activeButtonStyle: $activeButtonStyle,
-      }}
-      tabScreens={tabScreens}/>)
+  const onIndexChange = i => setSelectedIndex(i);
+
+  const renderTabView = () => screens[selectedIndex].component;
+
+  return (<View style={{flex: 1}}>
+    <TabButtons routes={screens}
+                selectedIndex={selectedIndex}
+                onPress={onIndexChange}
+                tabBarStyle={$tabBarStyle}
+                buttonStyle={$buttonStyle}
+                buttonStyleText={$text}
+                activeButtonStyle={$activeButtonStyle}
+                activeButtonTextStyle={$activeText}/>
+    {renderTabView()}
+  </View>)
 }
 
 
 const $text: TextStyle = {
   ...$textSmallGray,
+  fontSize: fontSize.normal,
+  letterSpacing: 0.37,
   color: palette.gray2
 };
 const $activeText: TextStyle = {
@@ -45,17 +54,12 @@ const $activeText: TextStyle = {
   color: palette.white
 };
 const $tabBarStyle: ViewStyle = {
-  marginTop: spacing.xs,
-  flexDirection: 'row',
   alignItems: 'center',
   justifyContent: 'center',
 };
 const $buttonStyle: ViewStyle = {
-  // flex: 1,
-  alignItems: 'center',
-  marginHorizontal: spacing.md,
+  marginHorizontal: spacing.lg,
   paddingVertical: spacing.xxxs,
-  maxWidth: 100
 };
 const $activeButtonStyle: TextStyle = {
   ...$buttonStyle,

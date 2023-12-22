@@ -9,8 +9,7 @@ import {useTranslation} from "react-i18next";
 import {responsiveSize} from "../../utils/responsive";
 import {$borderRadius} from "../../shared/styles";
 
-
-export interface PinCodeProps {
+export type PhoneDialProps = {
   value?: number | null;
   maxNumbers?: number;
   onClear: () => void;
@@ -18,7 +17,7 @@ export interface PinCodeProps {
   placeholderChar?: any;
 }
 
-export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholderChar = "*"}: PinCodeProps) => {
+export const PhoneDial = ({value, onChange, onClear, maxNumbers = 4, placeholderChar = "*"}: PhoneDialProps) => {
 
   const {t} = useTranslation();
   const enablePinVisibility = useStore(state => state.userSettings.enablePinVisibility);

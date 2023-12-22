@@ -1,7 +1,7 @@
 import {createJSONStorage, persist} from 'zustand/middleware';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {createAuthState, AuthState} from "./auth.store";
-import {createHubState, HubState} from "./hubs.store";
+import {createDevicesState, DevicesState} from "./devices.store";
 import {createThemeState, ThemeState} from "./theme.store";
 import {create} from "zustand";
 import {createSettingsState, SettingsState} from "./settings.store";
@@ -17,7 +17,8 @@ export enum ErrorType {
   PermissionDenied = 'database/permission-denied',
   IsEmptyValidation = 'validation.cannotBeEmpty',
   AlreadyExistValidation = 'validation.alreadyExist',
-  DeviceLocked = 'client/deviceLocked'
+  DeviceLocked = 'client/deviceLocked',
+  InvalidSerialNumber = 'client/invalidSerialNumber'
 }
 
 type Actions = {
@@ -28,7 +29,7 @@ type Actions = {
 export type AppState = State & Actions;
 
 
-export interface IStore extends AppState, AuthState, HubState, ThemeState, SettingsState {
+export interface IStore extends AppState, AuthState, DevicesState, ThemeState, SettingsState {
 
 }
 
@@ -53,7 +54,7 @@ export const useStore = create<IStore>()(
         },
         setIsLoading: (isLoading: boolean) => set({isLoading}),
         ...createAuthState(set, get, api),
-        ...createHubState(set, get, api),
+        ...createDevicesState(set, get, api),
         ...createThemeState(set, get, api),
         ...createSettingsState(set, get, api)
       }), {

@@ -11,7 +11,7 @@ export const EthernetCable = () => {
   return (<PageWrapper title={'ethernetCable'}>
     <View>
       <ImageSvg.EthernetCable style={$ethernetCable}/>
-      <Text style={$desc}>{t('pleaseAddBattery')}</Text>
+      <Text style={$desc}>{t('pleaseAddBatteryToDevice')}</Text>
     </View>
   </PageWrapper>)
 }

@@ -10,7 +10,7 @@ export const AnimatedGlowingShadow = ({style, children}: AnimatedOpacityProps) =
 
   const {sequence, timing, Value} = Animated;
 
-  const animatedValue = useRef(new Value(1)).current;
+  const animatedValue = useRef(new Value(0)).current;
 
   const animate = () => {
     sequence([
@@ -20,7 +20,7 @@ export const AnimatedGlowingShadow = ({style, children}: AnimatedOpacityProps) =
         useNativeDriver: true,
       }),
       timing(animatedValue, {
-        toValue: 20,
+        toValue: 10,
         duration: 100,
         useNativeDriver: true,
       }),

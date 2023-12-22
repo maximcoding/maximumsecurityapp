@@ -4,7 +4,7 @@ import React from "react";
 import {useNavigation} from "@react-navigation/native";
 import {useTranslation} from "react-i18next";
 import usePreviousScreenName from "../../hooks/usePreviousScreenName";
-import {BackIcon} from "../Header/BackIcon";
+import {ChevronIcon} from "../Header/ChevronIcon";
 
 export type BackButton = {
   title?: string;
@@ -31,7 +31,7 @@ export const BackButton = ({onPress, title, style, showTitle = false, ...props}:
 
   return (<TouchableOpacity
     onPress={handleOnPress}>
-    <BackIcon disabled={false}/>
+    <ChevronIcon/>
     {showTitle && renderPreviousScreenTitle()}
   </TouchableOpacity>);
 }

@@ -1,13 +1,16 @@
 import {auth, database, messaging, storage} from "../../firebase.config";
 //
 import {UserProfile} from "../types/userProfile";
-import {UserHub} from "../store/hubs.store";
+import {HubsRecords, HubUnit} from "../store/devices.store";
 import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
 import {UserRole} from "../types";
 import {createExpirationTime, createRandom4DigitPinCode} from "../utils/expirationTime";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
+import {Detector} from "../types/detectors";
+import {de} from "date-fns/locale";
+import {flatMap, flattenArrayOfObjects} from "../utils";
 
 export enum DBEventType {
   value = "value",
@@ -30,11 +33,11 @@ export enum DBEventType {
 // await database().goOnline();
 
 export const databaseRef = (path: string) => database().ref(path);
-export const devices_id = (hubId: string) => `devices/${hubId}`;
-export const devices_id_acl = (hubId: string) => `devices/${hubId}/acl`;
+export const devices_id = (hubDeviceId: string) => `devices/${hubDeviceId}`;
+export const devices_id_acl = (hubDeviceId: string) => `devices/${hubDeviceId}/acl`;
 export const users_uid = (uid: any) => `users/${uid}`;
 export const users_uid_acl = (uid: any) => `users/${uid}/acl`;
-export const users_uid_acl_devices_id = (uid: any, hubId: string) => users_uid_acl(uid) + '/' + devices_id(hubId)
+export const users_uid_acl_devices_id = (uid: any, hubDeviceId: string) => users_uid_acl(uid) + '/' + devices_id(hubDeviceId)
 
 // One-time read
 // https://rnfirebase.io/database/usage
@@ -48,7 +51,6 @@ export const readFirebase = async (path: string) => {
 };
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
   const dbRef = databaseRef(path);
-  console.log('writing to path: ', path);
   if (onResponse) {
     const onChildAdd = dbRef.on(DBEventType.value, snapshot => {
       console.log(path + ' => response :', snapshot.val());
@@ -94,40 +96,39 @@ interface IApiService {
   createUser: (uid: string, userProfile: UserProfile) => Promise<any>;
   updateUser: (uid: string, userProfile: UserProfile) => Promise<any>;
   getUser: (uid: string) => Promise<any>;
-  getMessagingToken: () => Promise<any>;
-  checkUserHubExist: (uid: string, hubId: string) => Promise<any>;
-  getArmedData: (hubId: string) => Promise<any>;
+  checkHubDeviceExist: (uid: string, hubDeviceId: string) => Promise<any>;
+  getArmedData: (hubDeviceId: string) => Promise<any>;
 
   // register owner by technician
-  registerOwner: (hubId: string, ownerUid: string) => Promise<any>;
+  registerOwner: (hubDeviceId: string, ownerUid: string) => Promise<any>;
 
-  // CRUD user devices
-  // users/${uid}/acl/${hubId}
-  getHubs: (item: any) => Promise<any>;
-  getUserHub: (id: string, hubId: string) => Promise<any>;
-  registerHub: (uid: string, hubId: string, userDevice: UserHub) => Promise<any>;
-  updateUserHub: (uid: string, hubId: string, userDevice: UserHub) => Promise<any>;
-  removeHub: (uid: string, hubId: string) => Promise<any>;
+  // CRUD user hubs
+  // users/${uid}/acl/${hubDeviceId}
+  getDevices: (item: any) => Promise<HubUnit[]>;
+  getDevice: (id: string, deviceId: string) => Promise<any>;
+  registerDevice: (uid: string, deviceId: string, userHub: HubUnit, hubName: string, onResponse?: any) => Promise<any>;
+  updateHubDevice: (uid: string, deviceId: string, userHub: HubUnit) => Promise<any>;
+  removeHubDevice: (uid: string, deviceId: string) => Promise<any>;
 
   // CRUD zones
-  // devices/${hubId}/desired/configs/zones/
+  // devices/${deviceId}/desired/configs/zones/
   getZones: (devicesId: string) => any;
-  addZone: (hubId: string, zone: Zone) => any;
-  updateZone: (hubId: string, zone: Zone) => any;
-  deleteZone: (hubId: string, zoneId: string) => any;
+  addZone: (deviceId: string, zone: Zone) => any;
+  updateZone: (deviceId: string, zone: Zone) => any;
+  deleteZone: (deviceId: string, zoneId: string) => any;
 
   // CRUD partitions
-  // devices/${hubId}/desired/configs/sysParams/partitions
-  getPartitions: (devicesId: string) => any;
-  addPartition: (hubId: string, partition: SystemParamPartition) => any;
-  updatePartition: (hubId: string, partition: SystemParamPartition) => any;
-  deletePartition: (hubId: string, partitionId: string) => any;
+  // devices/${deviceId}/desired/configs/sysParams/partitions
+  getPartitions: (deviceId: string) => any;
+  addPartition: (deviceId: string, partition: SystemParamPartition) => any;
+  updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
+  deletePartition: (deviceId: string, partitionId: string) => any;
 
   // upload & download images
   downloadUserImage: (uid: string, url: string, image: any) => any;
   uploadUserImage: (uid: string, url: string, image: ImageData) => any;
-  downloadDeviceImage: (uid: string, hubId: string, image: string) => any;
-  uploadDeviceImage: (url: string, hubId: string, image: ImageData) => any;
+  downloadDeviceImage: (uid: string, deviceId: string, image: string) => any;
+  uploadDeviceImage: (url: string, deviceId: string, image: ImageData) => any;
 }
 
 
@@ -141,19 +142,41 @@ class ApiService implements IApiService {
   downloadUserImage = async (uid: string, imageName: string) => {
     return storage().ref(`images/users/${uid}/${imageName}`).getDownloadURL();
   }
-
   uploadUserImage = async (uid: string, image) => {
     return storage().ref(`/images/users/${uid}/${image.fileName}`).putFile(image.uri);
   }
-
-  downloadDeviceImage = async (uid: string, hubId: string, fileName) => {
-    return await storage().ref(`images/devices/${hubId}/${fileName}`).getDownloadURL();
+  downloadDeviceImage = async (uid: string, deviceId: string, fileName) => {
+    return await storage().ref(`images/devices/${deviceId}/${fileName}`).getDownloadURL();
   }
-
-  uploadDeviceImage = async (uid: string, hubId: string, image) => {
-    return storage().ref(`/images/devices/${hubId}/${uid}/${image.fileName}`).putFile(image.uri);
+  uploadDeviceImage = async (uid: string, deviceId: string, image) => {
+    return storage().ref(`/images/devices/${deviceId}/${uid}/${image.fileName}`).putFile(image.uri);
   };
 
+
+  sendPasswordResetEmail = async (email: string) => {
+    try {
+      return await auth().sendPasswordResetEmail(email);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  verifyPasswordResetCode = async (code: string) => {
+    try {
+      return await auth().verifyPasswordResetCode(code);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  confirmPasswordReset = async (code: string, newPassword: string) => {
+    try {
+      return await auth().confirmPasswordReset(code, newPassword);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
   signInWithEmailAndPassword = async (email: string, password: string) => {
     try {
       return await auth().signInWithEmailAndPassword(email, password);
@@ -170,6 +193,7 @@ class ApiService implements IApiService {
     } finally {
     }
   }
+
   getSounds = async () => await readFirebase(`/sounds`);
   getMessagingToken = async () => messaging().getToken();
 
@@ -198,42 +222,16 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-
-  // USER DEVICES
-  listenReportedAlerts = async (onResponse: (data: any, deviceId: string) => any) => {
+  getDevices = async (uid: string) => {
     try {
-      const data = await AsyncStorage.getItem('app-storage');
-      const {state} = JSON.parse(data);
-      const devices = state['devices'];
-      if (!devices) {
-        console.warn('no devices to listen');
-        return;
-      }
-      const deviceIds = Object.keys(devices);
-      deviceIds?.forEach(deviceId => {
-        console.log('listen deviceId: ', deviceId);
-        const dbRef = databaseRef(`devices/${deviceId}/reported/alerts/`)
-        let listener = this.listeners[deviceId];
-        // stop listen
-        // if (listener) {
-        //   dbRef.off(DBEventType.value, this.listeners[deviceId]);
-        // }
-        // listen
-        this.listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => onResponse(snapshot.val(), deviceId));
-      });
-    } catch (e) {
-      console.log('listenDevices error : ', e);
-    }
-  }
-  getHubs = async (uid: string) => {
-    try {
-      return await readFirebase(`/users/${uid}/acl/`);
+      const res = await readFirebase(`/users/${uid}/acl/`);
+      return flatMap(res);
     } catch (err) {
       throw err;
     } finally {
     }
   }
-  getUserHub = async (uid: string, deviceId: string): Promise<UserHub> => {
+  getDevice = async (uid: string, deviceId: string): Promise<HubUnit> => {
     try {
       return await readFirebase(`users/${uid}/acl/${deviceId}`);
     } catch (err) {
@@ -241,14 +239,17 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  registerHub = async (uid: string, deviceId: string, userDevice: UserHub, onResponse?: any) => {
-    const {role, code, expirationTime} = userDevice;
+  registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, hubDeviceName: string, onResponse?: any) => {
+    const {role, code, expirationTime} = hubDevice;
     try {
-      // userDevice.role = UserRole.Technician;
-      await writeFirebase(`users/${uid}/acl/${deviceId}`, userDevice, onResponse);
-      let addUserToDevice = userDevice.role === UserRole.Technician;
+      // hubDevice.role = UserRole.Technician;
+      await writeFirebase(`users/${uid}/acl/${deviceId}`, hubDevice, onResponse);
+      let addUserToDevice = hubDevice.role === UserRole.Technician;
       if (addUserToDevice) {
         await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
+        if (hubDeviceName) {
+          return await this.setDeviceInfo(deviceId, hubDeviceName);
+        }
       }
     } catch (err) {
       const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
@@ -257,26 +258,53 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  updateUserHub = async (uid: string, deviceId: string, userDevice: UserHub, onResponse?: any) => {
-    const {code, expirationTime} = userDevice;
+  registerOwner = async (deviceId: string, ownerUid: string) => {
     try {
-      await updateFirebase(`devices/${deviceId}/acl/${userDevice.role}`, {code, expirationTime}, onResponse);
-      await updateFirebase(`users/${uid}/acl/${deviceId}`, userDevice, onResponse);
+      const object = {
+        role: UserRole.Owner,
+        expirationTime: createExpirationTime(),
+        code: createRandom4DigitPinCode()
+      }
+      await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  };
+  registerOwnerDevice = async (deviceId, ownerUid: string) => {
+    const object = {
+      role: UserRole.Owner,
+      expirationTime: createExpirationTime(),
+      code: createRandom4DigitPinCode()
+    }
+    await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
+  };
+  setDeviceInfo = async (deviceId: string, hubName: string) => {
+    return await writeFirebase(`devices/${deviceId}/desired/info/name`, hubName);
+  }
+  getDeviceInfo = async (deviceId: string) => {
+    return await readFirebase(`devices/${deviceId}/desired/info/name`);
+  }
+  updateHubDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, onResponse?: any) => {
+    const {code, expirationTime} = hubDevice;
+    try {
+      await updateFirebase(`devices/${deviceId}/acl/${hubDevice.role}`, {code, expirationTime}, onResponse);
+      await updateFirebase(`users/${uid}/acl/${deviceId}`, hubDevice, onResponse);
     } catch (err) {
       throw err;
     } finally {
     }
   }
-  removeHub = async (uid: string, deviceId: string, onEvent?: any) => {
+  removeHubDevice = async (uid: string, deviceId: string, onEvent?: any) => {
     try {
       await writeFirebase(users_uid_acl_devices_id(uid, deviceId), null, onEvent);
-      await writeFirebase(devices_id(deviceId), null, onEvent);
+      await removeFirebase(`devices/${deviceId}/acl/${uid}`, null);
     } catch (err) {
       throw err;
     } finally {
     }
   }
-  checkUserHubExist = async (uid: string, deviceId: string) => {
+  checkHubDeviceExist = async (uid: string, deviceId: string) => {
     try {
       const response = await readFirebase(`users/${uid}/acl/${deviceId}`)
       const unitExists = response !== null;
@@ -296,10 +324,46 @@ class ApiService implements IApiService {
     }
   }
 
+  /// DETECTORS
+  addDetector = async (uid: string, deviceId: string, zoneId: number, detector: Detector) => {
+    await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}/detector`, detector)
+  }
+  listenReportedDetector = async (deviceId: string, onResponse: (data: any) => any) => {
+    try {
+      const dbRef = databaseRef(`devices/${deviceId}/reported/detectors`)
+      let listener = dbRef.on(DBEventType.childChanged, snapshot => {
+        onResponse(snapshot.val());
+        // dbRef.off(DBEventType.value, listener);
+      });
+    } catch (e) {
+      console.log('listen hub units error : ', e);
+    }
+  }
+  removeReportedDetectors = async (deviceId: string) => {
+    const dbRef = await writeFirebase(`devices/${deviceId}/reported/detectors/`, null)
+  }
+
   /// DEVICE ZONES
+  zoneLearn = (uid: string, deviceId: string, onResponse: (data: any) => any) => {
+    const dbRef = databaseRef(`devices/${deviceId}/reported/cmd`)
+    let listener = dbRef.on(DBEventType.childChanged, snapshot => {
+      onResponse(snapshot.val());
+      // dbRef.off(DBEventType.value, listener);
+    });
+    writeFirebase(`devices/${deviceId}/desired/cmd`, `zone learn start : ${uid}`)
+  }
   getZones = async (deviceId: string) => {
     try {
-      return await readFirebase(`devices/${deviceId}/desired/configs/zones`);
+      const zonesObj: HubsRecords = await readFirebase(`devices/${deviceId}/desired/configs/zones`);
+      return Object.keys(zonesObj)?.reduce((res, id) => {
+        if (!res) {
+          res = [];
+        }
+        if (id) {
+          res.push({id, ...zonesObj[id]});
+        }
+        return res;
+      }, []).filter(obj => !!obj.detector);
     } catch (err) {
       throw err
     } finally {
@@ -307,7 +371,10 @@ class ApiService implements IApiService {
   }
   addZone = async (deviceId: string, zone: Zone) => {
     try {
-      return await writeFirebase(`devices/${deviceId}/desired/configs/zones/`, zone);
+      const zones = await this.getZones(deviceId);
+      const zonesCount = zones ? Object.keys(zones)?.length : 1;
+      await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zonesCount}`, zone);
+      return zonesCount;
     } catch (err) {
       throw err
     } finally {
@@ -333,7 +400,8 @@ class ApiService implements IApiService {
   // DEVICE PARTITIONS
   getPartitions = async (deviceId: string) => {
     try {
-      return await readFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`);
+      const res = await readFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`);
+      return flatMap(res);
     } catch (err) {
       throw err
     } finally {
@@ -355,7 +423,7 @@ class ApiService implements IApiService {
     } finally {
     }
   };
-  deletePartition = async (deviceId: string, partitionId: string) => {
+  removePartition = async (deviceId: string, partitionId: string) => {
     try {
       return await removeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partitionId}`);
     } catch (err) {
@@ -363,29 +431,33 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  registerOwnerDevice = async (deviceId, ownerUid: string) => {
-    const object = {
-      role: UserRole.Owner,
-      expirationTime: createExpirationTime(),
-      code: createRandom4DigitPinCode()
-    }
-    await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
-  };
 
-  registerOwner = async (deviceId: string, ownerUid: string) => {
+  // ALERTS
+  // USER HUB UNITS ( BE DEVICES )
+  listenReportedAlerts = async (onResponse: (data: any, deviceId: string) => any) => {
     try {
-      const object = {
-        role: UserRole.Owner,
-        expirationTime: createExpirationTime(),
-        code: createRandom4DigitPinCode()
+      const data = await AsyncStorage.getItem('app-storage');
+      const {state} = JSON.parse(data);
+      const devices = state['devices'];
+      if (!devices) {
+        console.warn('no devices to listen');
+        return;
       }
-      await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
-    } catch (err) {
-      throw err
-    } finally {
+      const deviceIds = Object.keys(devices);
+      deviceIds?.forEach(deviceId => {
+        const dbRef = databaseRef(`devices/${deviceId}/reported/alerts/`)
+        let listener = this.listeners[deviceId];
+        // stop listen
+        // if (listener) {
+        //   dbRef.off(DBEventType.value, this.listeners[deviceId]);
+        // }
+        // listen
+        this.listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => onResponse(snapshot.val(), deviceId));
+      });
+    } catch (e) {
+      console.log('listen hub units error : ', e);
     }
-  };
-
+  }
 }
 
 const apiService = new ApiService();

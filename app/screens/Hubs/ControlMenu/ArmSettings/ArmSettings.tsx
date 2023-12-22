@@ -1,6 +1,5 @@
 import {ListItem} from "@rneui/base";
-import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
-import {palette} from "../../../../theme/themes";
+import {palette} from "../../../../theme";
 import {$listItem} from "../../../../shared/styles";
 import {ListItemTitle} from "../../../../components/ListItem/ListItemTitle";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
@@ -10,9 +9,7 @@ import React from "react";
 export const ArmSettings = () => {
 
   const handlePress = () => {
-
   }
-
   return (<>
     <ListItem bottomDivider containerStyle={$listItem}>
       <Icon

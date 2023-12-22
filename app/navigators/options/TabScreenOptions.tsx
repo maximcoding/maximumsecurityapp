@@ -20,7 +20,7 @@ const BottomTabIcon = (route: any, focused: boolean, defaultColor: string, size:
     case NAVIGATIONS.NotificationStack:
       iconName = IconName.Bell;
       break;
-    case NAVIGATIONS.SettingsStack:
+    case NAVIGATIONS.YoutubeStack:
       iconName = IconName.Youtube;
       break;
   }
@@ -43,11 +43,13 @@ export const TabTitle = (route: any, t: any) => {
 
 export const TabBarStyle = (route: any) => {
   return {
-    height: 60,
+    height: 100,
     // paddingBottom: spacing.md,
     backgroundColor: palette.black,
     // borderRadius: 10,
+    borderTopWidth: 0,
     borderWidth: 0,
+    elevation: 0,
     borderColor: palette.gray2
   };
 }
@@ -71,9 +73,8 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     tabBarLabel: TabTitle(route, t),
     // tabBarLabelPosition: 'below-icon', // 'beside-icon'
     tabBarLabelStyle: $tabBarLabelStyle,
-    tabBarOnPress: () => {
-      console.log('tabBarOnPress')
-    },
+    tabBarOnPress: () => {},
+    tabBarHideOnKeyboard: true,
     tabBarStyle: TabBarStyle(route),
     headerStyle: {
       backgroundColor: palette.black,

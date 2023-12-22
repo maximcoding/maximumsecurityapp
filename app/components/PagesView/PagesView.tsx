@@ -1,4 +1,4 @@
-import React, {ReactNode, useEffect, useRef, useState} from 'react';
+import React, {createRef, ReactNode, useEffect, useRef, useState} from 'react';
 import {
   Animated,
   StyleSheet,
@@ -12,43 +12,65 @@ import {palette} from "../../theme";
 import {Button} from "../Buttons/Button";
 import {useTranslation} from "react-i18next";
 import {$background, $screenPadding} from "../../shared/styles";
-import {DeviceEventName} from "../../hooks/useDeviceEmitter";
 import {ScreenX} from "../Screen/ScreenX";
+import {AnimatedScrollView} from "../AnimatedScrollView";
+import useKeyboardListener from "../../hooks/useKeyboardListener";
 
 export type PagesViewProps = {
-  pages: { header: any, component: any }[];
+  pages: { header?: ReactNode, component: any }[];
+  onLastPage?: () => any,
   goBack?: number;
+  showScrollIndicator?: boolean,
+  scrollEnabled?: boolean,
   goForward?: number;
-  showBackButton?: boolean;
   showContinue?: boolean;
   showPrevious?: boolean;
-  scrollEnabled?: boolean;
-  showScrollIndicator?: boolean
 }
 
 
 const PagesView = (props: PagesViewProps) => {
   const {
     pages = [],
+    onLastPage,
     goBack = 0,
     goForward = 0,
     showContinue = true,
     showPrevious = true,
-    scrollEnabled = true,
-    showScrollIndicator = true,
   } = props;
+
   const {t} = useTranslation();
   const {width} = useWindowDimensions();
-  let scrollX = useRef(new Animated.Value(0)).current;
-  const animatedCurrent = useRef(Animated.divide(scrollX, width)).current;
-  const animatedScrollViewRef = useRef(null);
-  const [currentPageIndex, setCurrentPageIndex] = useState(0);
+  const {isKeyboardOpen} = useKeyboardListener();
+  const scrollViewRef = useRef(null);
+
+  const scrollX = useRef(new Animated.Value(0)).current;
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+
   const scrollToPage = (index) => {
-    animatedScrollViewRef?.current?.scrollTo({
-      x: index * Dimensions.get('window').width,
+    scrollViewRef?.current?.scrollTo({
+      x: index * width,
       y: 0,
       animated: true,
     });
+  };
+
+  const handlePrevious = () => {
+    if (currentIndex === 0) {
+      return;
+    }
+    const prev = currentIndex - 1;
+    setCurrentIndex(prev);
+    scrollToPage(prev);
+  }
+
+  const handleNext = () => {
+    if (currentIndex === pages.length - 1) {
+      return onLastPage();
+    }
+    const next = currentIndex + 1;
+    setCurrentIndex(next);
+    scrollToPage(next);
   };
 
   useEffect(() => {
@@ -59,65 +81,49 @@ const PagesView = (props: PagesViewProps) => {
 
   useEffect(() => {
     if (goForward) {
-      handleContinue();
+      handleNext();
     }
-  }, [goForward])
+  }, [goForward]);
 
-  const handleContinue = () => {
-    if (currentPageIndex === pages.length - 1) {
-      DeviceEventEmitter.emit(DeviceEventName.BoardingDone);
-    }
-    const next = currentPageIndex + 1;
-    scrollToPage(next)
-    setCurrentPageIndex(next);
+  const scrollEnd = () => (event) => {
+    const scrollPosition = event.nativeEvent.contentOffset.x;
+    const index = Math.floor(scrollPosition / width);
+    setCurrentIndex(index);
   };
-
-  const handlePrevious = () => {
-    if (currentPageIndex === 0) {
-      return;
-    }
-    let prev = currentPageIndex - 1;
-    scrollToPage(prev);
-    setCurrentPageIndex(prev);
-  }
 
   if (!pages || !pages.length) return null;
 
+
   return (
     <ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
-      {pages[currentPageIndex].header}
-      <Animated.ScrollView
-        ref={animatedScrollViewRef}
-        horizontal
-        pagingEnabled={true}
-        scrollEnabled={scrollEnabled}
-        showsHorizontalScrollIndicator={showScrollIndicator}
-        scrollEventThrottle={16}
-        style={$background}
+
+      {pages[currentIndex]?.header}
+
+      <AnimatedScrollView
+        showScrollIndicator={props.showScrollIndicator}
+        scrollEnabled={props.scrollEnabled}
+        ref={scrollViewRef}
         onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollX}}}], {useNativeDriver: true})}
-        onMomentumScrollEnd={(event) => {
-          const scrollPosition = event.nativeEvent.contentOffset.x;
-          const newPageIndex = Math.floor(scrollPosition / width);
-          setCurrentPageIndex(newPageIndex);
-        }}
-      >
+        onScrollEnd={scrollEnd}>
         {pages.map(({component}, index) => (
           <View key={index} style={{...styles.page, width}}>
             {component}
           </View>
         ))}
-      </Animated.ScrollView>
+      </AnimatedScrollView>
+
       <View style={styles.buttons}>
-        {showContinue && <Button onPress={handleContinue} title={t('continue')}/>}
-        {showPrevious && <Button disabled={currentPageIndex === 0} onPress={handlePrevious} title="Previous"/>}
+        {showContinue && <Button onPress={handleNext} title={t('continue')}/>}
+        {showPrevious && <Button disabled={currentIndex === 0} onPress={handlePrevious} title="Previous"/>}
       </View>
+
       <PageIndicator
-        style={styles.indicator}
+        style={[styles.indicator, isKeyboardOpen && {display: 'none'}]}
         variant={'beads'}
         color={palette.white}
         activeColor={palette.green}
         count={pages.length}
-        current={animatedCurrent}
+        current={useRef(Animated.divide(scrollX, width)).current}
       />
     </ScreenX>);
 };

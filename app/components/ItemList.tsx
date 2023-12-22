@@ -9,7 +9,8 @@ import {IconName} from "../assets";
 
 
 export type ListItem = {
-  image: any;
+  image?: any;
+  icon?: any;
   title: string;
 };
 export type ItemListProps = {

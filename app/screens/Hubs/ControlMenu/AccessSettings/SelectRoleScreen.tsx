@@ -9,23 +9,23 @@ import {palette} from "../../../../theme";
 import {$borderRadius, $listItemTitle, $titleStyle} from "../../../../shared/styles";
 import {Popup} from "../../../../components/Popup";
 import {spacing} from "../../../../theme";
-import {UserHub} from "../../../../store/hubs.store";
+import {HubUnit} from "../../../../store/devices.store";
 import {RouteProp} from "@react-navigation/native";
-import {HubNavigatorParamList, HubNavigatorProps} from "../../../../navigators";
+import {HubStackScreenList, HubStackScreenProps} from "../../../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 
 
 export interface SelectRoleScreenParams {
   hubId: string;
-  userDevice: UserHub;
+  userDevice: HubUnit;
 }
 
-interface SelectRoleScreenRoute extends RouteProp<HubNavigatorParamList, any> {
+interface SelectRoleScreenRoute extends RouteProp<HubStackScreenList, any> {
   params: SelectRoleScreenParams | any
 }
 
-interface SelectRoleScreenProps extends HubNavigatorProps<any> {
-  navigation: NativeStackNavigationProp<HubNavigatorParamList, any>,
+interface SelectRoleScreenProps extends HubStackScreenProps<any> {
+  navigation: NativeStackNavigationProp<HubStackScreenList, any>,
   route: SelectRoleScreenRoute;
 }
 
@@ -35,14 +35,14 @@ export const SelectRoleScreen: FC<SelectRoleScreenProps> = ({navigation, route}:
 
   const {hubId, userDevice} = route.params;
   const role = userDevice.role;
-  const {updateUserHub, error} = useStore(state => state);
+  const {updateHubDevice, error} = useStore(state => state);
 
   const onRolePress = (role: UserRole) => {
     const onCancel = () => {
     };
     const onOk = async () => {
-      const updatedUserDevice: UserHub = {...userDevice, role};
-      await updateUserHub(hubId, updatedUserDevice);
+      const hubDevice: HubUnit = {...userDevice, role};
+      await updateHubDevice(hubId, hubDevice);
       navigation.goBack();
     }
     Popup(t, role, onCancel, onOk);

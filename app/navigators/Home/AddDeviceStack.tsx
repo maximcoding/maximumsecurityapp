@@ -1,84 +1,60 @@
 import {SCREENS} from "../../screens";
-import React, {useEffect} from "react";
+import React from "react";
 import {createStackNavigator} from "@react-navigation/stack";
-import {AddHubSuccess} from "../../screens/Hubs/SelectedHub/AddNewHub/AddHubSuccess";
-import {useTranslation} from "react-i18next";
-import {AddHubPages} from "../../screens/Hubs/SelectedHub/AddNewHub/AddHubPages";
-import {ModalScreenOptions, StackScreenWithHeaderOptions,} from "../options/StackScreenOptions";
-import {$headerHeight, $headerTitle} from "../../shared/styles";
-import {palette} from "../../theme";
-import {BackButton} from "../../components/Buttons/BackButton";
-import {UseCameraModal} from "../../screens/Hubs/SelectedHub/AddNewHub/UseCameraModal";
-import useKeyboardListener from "../../hooks/useKeyboardListener";
+import {
+  StackScreenWithBackButtonOptions
+} from "../options/StackScreenOptions";
+import {NativeStackScreenProps} from "@react-navigation/native-stack";
+import {ScanDeviceSN} from "../../screens/Devices/AddDevice/ScanDeviceSN";
+import {AddDeviceDetectorPages} from "../../screens/Devices/AddDevice/AddDeviceDetectorPages";
+import {AddDeviceDetectorSuccess} from "../../screens/Devices/AddDevice/AddDeviceDetectorSuccess";
+import {Instructions} from "../../screens/Devices/Instructions/Instructions";
+import {AddBattery} from "../../screens/Devices/Instructions/AddBattery";
+import {PressTamperScreen} from "../../screens/Devices/Instructions/PressTamperScreen";
+import {AllProducts} from "../../screens/Devices/AddDevice/AllProducts";
 
-export type AddDeviceStackParamList = {
-  [SCREENS.UseCamera]: undefined
-  [SCREENS.AddHubPages]: undefined
-  [SCREENS.ScanHubQR]: undefined
-  [SCREENS.AddHubSuccess]: undefined
+export type AddDeviceStackList = {
+  [SCREENS.AddDetectorDevicePagesView]: undefined,
+  [SCREENS.AddDetectorDevice]: undefined,
+  [SCREENS.AddDetectorDeviceScanSN]: undefined,
+  [SCREENS.AddDetectorDeviceSuccess]: undefined
+  [SCREENS.AddDetectorDeviceAllProducts]: undefined
+  [SCREENS.Instructions]: undefined,
+  [SCREENS.InstructionsAddBattery]: undefined,
+  [SCREENS.InstructionsPressTamper]: undefined,
 }
-const Stack = createStackNavigator<AddDeviceStackParamList>();
 
-export const AddDeviceStack = ({navigation}) => {
+export type AddDeviceStackScreenProps<T extends keyof AddDeviceStackList> = NativeStackScreenProps<AddDeviceStackList, T>
 
-  const {t} = useTranslation();
-  const {isKeyboardOpen} = useKeyboardListener();
+const Stack = createStackNavigator<AddDeviceStackList>();
 
-  // React.useEffect(() => {
-  //   navigation.setOptions({
-  //     title: '',
-  //     headerLeft: headerBackImage
-  //   });
-  // }, [navigation]);
-  // const handleBackButtonPress = () => {
-  //   navigation?.popToTop();
-  //   @ts-ignore
-  // navigation?.goBack(null);
-  // navigate(NAVIGATIONS.HubStack);
-  // };
-  // const headerBackImage = (props: any) => (<BackButton {...props} onPress={handleBackButtonPress} title={NAVIGATIONS.HubStack}/>);
-
-  return <Stack.Navigator screenOptions={AddDeviceOptions}
-                          initialRouteName={SCREENS.AddHubPages}>
-    <Stack.Screen
-      options={{headerShown: !isKeyboardOpen}}
-      name={SCREENS.AddHubPages}
-      component={AddHubPages as any}/>
-    <Stack.Screen
-      name={SCREENS.ScanHubQR}
-      component={AddHubSuccess as any}/>
-    <Stack.Screen
-      name={SCREENS.AddHubSuccess}
-      component={AddHubSuccess as any}/>
-    <Stack.Group screenOptions={ModalScreenOptions}>
-      <Stack.Screen options={(props) => ({
-        ...StackScreenWithHeaderOptions(props),
-        cardStyle: {
-          backgroundColor: palette.transparent,
-          opacity: 0.8
-        },
-      })} name={SCREENS.UseCamera} component={UseCameraModal as any}/>
+export const AddDeviceStack = (props) => {
+  return <Stack.Navigator initialRouteName={SCREENS.AddDetectorDevicePagesView}>
+    <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
+      <Stack.Screen
+        name={SCREENS.AddDetectorDevicePagesView}
+        component={AddDeviceDetectorPages}/>
+      <Stack.Screen
+        name={SCREENS.AddDetectorDeviceScanSN}
+        component={ScanDeviceSN}/>
+      <Stack.Screen
+        name={SCREENS.AddDetectorDeviceSuccess}
+        component={AddDeviceDetectorSuccess}/>
+      <Stack.Screen
+        name={SCREENS.AddDetectorDeviceAllProducts}
+        component={AllProducts}/>
+    </Stack.Group>
+    <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
+      <Stack.Screen
+        name={SCREENS.Instructions}
+        component={Instructions}/>
+      <Stack.Screen
+        name={SCREENS.InstructionsAddBattery}
+        component={AddBattery}/>
+      <Stack.Screen
+        name={SCREENS.InstructionsPressTamper}
+        component={PressTamperScreen}/>
     </Stack.Group>
   </Stack.Navigator>
-}
-
-export const AddDeviceOptions = (props: any) => {
-  return {
-    ...props,
-    headerShown: true, // mandatory
-    headerShadowVisible: false, // removed bottom border
-    headerBackTitleVisible: false,
-    headerTitleAlign: 'center',
-    headerTitleStyle: $headerTitle,
-    headerTintColor: palette.white,
-    headerStyle: {
-      height: $headerHeight,
-      backgroundColor: palette.black,
-      borderBottomWidth: 0
-    },
-    headerTitle: () => {
-    },
-    headerBackImage: () => (<BackButton showTitle={true} {...props}/>),
-  }
 }
 

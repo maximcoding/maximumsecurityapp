@@ -10,7 +10,7 @@ export const fontSize = {
   normal: normalize(16),
   medium: normalize(18),
   large: normalize(20),
-  xlarge: normalize(24),
+  xlarge: normalize(30),
 };
 
 export const typography = {

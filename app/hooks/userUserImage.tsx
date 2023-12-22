@@ -2,15 +2,16 @@ import {useApiService} from "../services/api.service";
 import {useEffect, useState} from "react";
 import {useStore} from "../store";
 import useFrontCamera from "./useFrontCamera";
+import {ca} from "date-fns/locale";
 
 const userUserImage = () => {
 
-  const {downloadUserImage, getUser} = useApiService();
-  const {openCamera} = useFrontCamera();
   const {uid, uploadUserImage} = useStore();
-  const [isLoading, setIsLoading] = useState(true);
-  const [uri, setUri] = useState('');
 
+  const {openCamera} = useFrontCamera();
+  const {downloadUserImage, getUser} = useApiService();
+  const [uri, setUri] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
 
   const getUserImage = async () => {
     try {
@@ -20,21 +21,15 @@ const userUserImage = () => {
       setUri(uri);
     } catch (e) {
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   }
 
   const handleCameraShot = async () => {
-    try {
-      setIsLoading(true);
-      const cameraShot = await openCamera();
-      const {fileName, uri} = cameraShot;
-      const res = uploadUserImage(uid, {fileName, uri});
-      await getUserImage();
-    } catch (e) {
-    } finally {
-      setIsLoading(false);
-    }
+    const cameraShot = await openCamera();
+    const {fileName, uri} = cameraShot;
+    const res = uploadUserImage(uid, {fileName, uri});
+    await getUserImage();
   }
 
   useEffect(() => {

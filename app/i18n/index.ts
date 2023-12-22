@@ -10,9 +10,9 @@ import translationHE from "./he.json";
 import translationSP from "./sp.json";
 
 export enum LanguageKey {
-  english = 'english',
-  spanish = 'spanish',
-  hebrew = 'hebrew'
+  english = 'en',
+  spanish = 'sp',
+  hebrew = 'he'
 }
 
 export const resources = {

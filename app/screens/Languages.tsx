@@ -1,14 +1,17 @@
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {useStore} from "../store";
-import {I18nManager, StyleSheet, View} from "react-native";
+import {I18nManager, StyleSheet, View, ViewStyle} from "react-native";
 import {SearchItemList} from "../components/SearchItemList";
-import {currentLocale, i18n} from "../i18n";
+import {currentLocale, i18n, LanguageKey} from "../i18n";
 import {PageTitle} from "../components/Titles/PageTitle";
-import {spacing} from "../theme";
+import {palette, spacing} from "../theme";
 import RNRestart from 'react-native-restart';
-import {IconSvg} from "../components";
+import {Button, IconSvg, ScreenX} from "../components";
 import {FlagName, ImageName} from "../assets";
+import {$headerHeight, $screenWithPadding} from "../shared/styles";
+import {navigate} from "../navigators";
+import {NAVIGATIONS, SCREENS} from "./index";
 
 
 export const Languages = () => {
@@ -18,24 +21,24 @@ export const Languages = () => {
 
   let languages = [{
     title: 'english',
-    key: 'en',
-    icon: <IconSvg name={FlagName.Usa} width={30} height={30}/>,
+    key: LanguageKey.english,
+    image: <IconSvg name={FlagName.Usa} width={30} height={30}/>,
   }, {
     title: 'spanish',
-    key: 'sp',
-    icon: <IconSvg name={FlagName.Spain} width={30} height={30}/>,
+    key: LanguageKey.spanish,
+    image: <IconSvg name={FlagName.Spain} width={30} height={30}/>,
   }, {
     title: 'hebrew',
-    key: 'he',
-    icon: <IconSvg name={FlagName.Israel} width={30} height={30}/>,
+    key: LanguageKey.hebrew,
+    image: <IconSvg name={FlagName.Israel} width={30} height={30}/>,
   }];
 
   const findSelected = (value: string) => languages?.find(item => value?.includes(item.key));
 
-  const handleOnSelectChange = async (selected: any) => {
+  const handleFindLanguage = async (selected: any) => {
     const {key} = selected;
     setLanguage(key);
-    const isRtl = key === 'he';
+    const isRtl = key === LanguageKey.hebrew;
     const isPrevRtl = I18nManager.isRTL;
     if (isRtl) {
       I18nManager.forceRTL(isRtl);
@@ -55,8 +58,14 @@ export const Languages = () => {
     setSelected(findSelected(userProfile.language || currentLocale));
   }, []);
 
+  const handleContinue = () => {
+    navigate(NAVIGATIONS.AuthTabsView);
+  };
+
   return (
-    <View style={styles.container}>
+    <ScreenX preset={'scroll'} contentContainerStyle={styles.container}
+             safeAreaEdges={["top", "bottom"]}>
+
       <View style={styles.image}>
         <IconSvg name={ImageName.Brand} style={styles.image}/>
       </View>
@@ -64,18 +73,28 @@ export const Languages = () => {
         <PageTitle title={'language'}/>
       </View>
       <View style={styles.dropdown}>
-        <SearchItemList onSelect={handleOnSelectChange}
+        <SearchItemList onSelect={handleFindLanguage}
                         selected={selected}
                         data={languages}
                         placeholder={'findYourLanguage'}/>
       </View>
-    </View>)
+      <View style={styles.continueContainer}>
+        <Button onPress={handleContinue} title={'continue'}/>
+      </View>
+    </ScreenX>)
 }
+
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'column',
-    justifyContent: 'center'
+    flex: 1,
+    paddingTop: $headerHeight,
+    ...$screenWithPadding
+  },
+  continueContainer: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    bottom: $headerHeight
   },
   image: {
     alignSelf: 'center',

@@ -10,7 +10,7 @@ import {spacing} from "../../theme";
 
 export interface IShareButton {
   title?: string;
-  iconName: string;
+  iconName?: string;
   disabled?: boolean;
   onPress: () => void;
   color?: string;

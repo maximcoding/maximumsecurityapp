@@ -1,8 +1,8 @@
 import React, {ReactNode} from 'react';
-import {TouchableOpacity, Text, ViewStyle, Dimensions, TextStyle} from 'react-native';
+import {TouchableOpacity, Text, ViewStyle, TextStyle} from 'react-native';
 import {useTranslation} from "react-i18next";
-import {fontSize, spacing, typography} from "../../theme";
-import {palette} from "../../theme/themes";
+import {fontSize, spacing} from "../../theme";
+import {palette} from "../../theme";
 import {$borderRadius} from "../../shared/styles";
 
 export enum ButtonType {
@@ -33,7 +33,7 @@ export const Button: React.FC<ButtonProps> = (props: ButtonProps) => {
       {title && <Text
         adjustsFontSizeToFit={true}
         numberOfLines={1}
-        style={{...$buttonTextStyle, ...textStyle}}
+        style={[$buttonTextStyle, textStyle]}
         testID="button-text">{t(title ? title : 'Missing button name')}
       </Text>}
     </TouchableOpacity>)
@@ -51,7 +51,7 @@ export const $buttonStyle: ViewStyle = {
   borderRadius: $borderRadius,
   backgroundColor: palette.white,
   borderColor: 'transparent',
-  paddingVertical: 6,
+  paddingVertical: spacing.xs,
   alignItems: 'center',
   alignSelf: 'center',
   width: '100%',

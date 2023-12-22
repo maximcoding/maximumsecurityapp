@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {NAVIGATIONS, SCREENS} from "../screens";
 import {palette} from "../theme";
 import {
@@ -7,22 +7,64 @@ import {
 } from "../shared/styles";
 import {BackButton} from "../components/Buttons/BackButton";
 import {createStackNavigator} from "@react-navigation/stack";
-import {AuthScreen} from "../screens/Auth/AuthScreen";
+import {AuthTabsView} from "../screens/Auth/AuthTabsView";
+import {Languages} from "../screens/Languages";
+import {VerificationCode} from "../screens/Auth/VerificationCode";
+import {SignupSuccess} from "../screens/Auth/SignupSuccess";
+import {useTranslation} from "react-i18next";
+import {HeaderTitle} from "../components/Titles/HeaderTitle";
+import {PageTitle} from "../components/Titles/PageTitle";
+import {useIsFirstTimeOpen} from "../hooks/useIsFirstTimeOpen";
+import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
+import {useStore} from "../store";
+import {ActivityIndicator} from "react-native";
+import {Spinner} from "../components/Spinner";
+import {StackScreenWithBackButtonHeaderTitleOptions} from "./options/StackScreenOptions";
 
 export type AuthTabsScreen = {
+  [SCREENS.Languages]: undefined
   [SCREENS.Login]: undefined,
+  [SCREENS.VerificationCode]: undefined,
   [SCREENS.Signup]: undefined
+  [SCREENS.SignupSuccess]: undefined
 }
 
 const Stack = createStackNavigator<any>();
 
 export const AuthStack = () => {
-  return <Stack.Navigator screenOptions={AuthOptions} initialRouteName={NAVIGATIONS.AuthStack}>
-    <Stack.Screen name={NAVIGATIONS.AuthStack} component={AuthScreen}/>
+
+  const [showLanguages, setShowLanguages] = useState(false);
+  const {userProfile} = useStore(state => state);
+  const {t} = useTranslation();
+  const {isFirstTimeOpen} = useIsFirstTimeOpen();
+
+  useEffect(() => {
+    setShowLanguages(userProfile.language === null);
+  }, [userProfile]);
+
+  if (!userProfile) {
+    return <Spinner/>
+  }
+
+  return <Stack.Navigator screenOptions={props => AuthStackOptions(props, t, isFirstTimeOpen)}
+                          initialRouteName={showLanguages ? SCREENS.Languages : NAVIGATIONS.AuthTabsView}>
+    <Stack.Screen name={NAVIGATIONS.AuthTabsView} component={AuthTabsView}/>
+    <Stack.Screen options={{headerShown: false}} name={SCREENS.Languages} component={Languages}/>
+    <Stack.Screen options={{headerShown: false}} name={NAVIGATIONS.OnBoarding} component={OnBoardingStack}/>
+    <Stack.Group screenOptions={props => ModalAuthOptions(props)}>
+      <Stack.Screen name={SCREENS.SignupSuccess} component={SignupSuccess}/>
+      <Stack.Screen name={SCREENS.VerificationCode} component={VerificationCode}/>
+    </Stack.Group>
   </Stack.Navigator>
 }
 
-export const AuthOptions = (props: any) => {
+export const AuthStackOptions = (props: any, t, isFirstTimeOpen) => ({
+  ...StackScreenWithBackButtonHeaderTitleOptions(props),
+  headerTitle: (props) => <HeaderTitle title={t(isFirstTimeOpen ? 'registration' : 'welcomeBack')}/>,
+});
+
+export const ModalAuthOptions = (props: any) => {
+  const route = props.route;
   return {
     ...props,
     headerShown: true, // mandatory
@@ -31,12 +73,9 @@ export const AuthOptions = (props: any) => {
     headerTitleAlign: 'center',
     headerTitleStyle: $headerTitle,
     headerTintColor: palette.white,
-    headerStyle: {
-      height: $headerHeight,
-      backgroundColor: palette.black,
-      borderBottomWidth: 0,
-    },
-    headerBackImage: () => (<BackButton showTitle={true} {...props}/>),
+    headerStyle: {height: $headerHeight, backgroundColor: palette.black, borderBottomWidth: 0},
+    headerTitle: (props) => <PageTitle title={route.name}/>,
+    headerBackImage: () => (<BackButton showTitle={false} {...props}/>),
   }
 }
 

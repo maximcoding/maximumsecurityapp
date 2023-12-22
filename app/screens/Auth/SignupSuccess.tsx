@@ -1,0 +1,113 @@
+import {useTranslation} from "react-i18next";
+import {Button, ScreenX} from "../../components";
+import {Image, ImageStyle, Text, View, ViewStyle} from "react-native";
+import {
+  $headerHeight,
+  $screenWithPadding,
+  $textCenter,
+  $textSmallWhite,
+} from "../../shared/styles";
+import React from "react";
+import {useStore} from "../../store";
+import {ImagePng, ImageSvg} from "../../assets";
+import {Avatar} from "../../components/Avatar/Avatar";
+import {spacing} from "../../theme";
+import {responsiveSize} from "../../utils/responsive";
+import {navigate} from "../../navigators";
+import {NAVIGATIONS} from "../index";
+
+export const SignupSuccess = () => {
+
+  const {userProfile} = useStore();
+  const {t} = useTranslation();
+
+  const handleContinue = () => {
+    navigate(NAVIGATIONS.OnBoarding);
+  }
+
+  return <ScreenX preset={'auto'} style={$screenWithPadding}>
+
+    <View style={{
+      alignContent: 'center',
+      justifyContent: 'center',
+      alignItems: 'center',
+      flex: 1
+    }}>
+      <Text style={[$textSmallWhite, $textCenter, {letterSpacing: 0.2}]}>
+        {t('welcome') + ' ' + userProfile.name}
+      </Text>
+      <View style={{
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
+      }}>
+        <View style={{
+          alignContent: 'center',
+          justifyContent: 'center',
+          alignItems: 'center',
+          width: 100,
+        }}>
+          <Image source={ImagePng.ConfetyCub1} style={$cubLeft}/>
+          <Image source={ImagePng.Confety} style={$confetyLeftUp}/>
+          <Image source={ImagePng.Confety2} style={$confetyLeftDown}/>
+        </View>
+        <Avatar
+          style={{height: 96, width: 96}}
+          placeholderHeight={120}
+          placeholderWidth={120}/>
+        <View style={{justifyContent: 'center', width: 100}}>
+          <Image source={ImagePng.ConfetyCub2} style={$cubRight}/>
+          <Image source={ImagePng.Confety3} style={$confetyRight}/>
+        </View>
+      </View>
+      <Text style={[$textSmallWhite,
+        $textCenter, {
+          width: 220,
+          paddingTop: 50,
+          letterSpacing: 0.1,
+          paddingVertical: spacing.xl
+        }]}>
+        {t('nowYouCanExperience')}
+      </Text>
+    </View>
+
+
+    <View style={$bottomButton}>
+      <Button onPress={handleContinue} title={'continue'}/>
+    </View>
+  </ScreenX>
+}
+
+const $bottomButton: ViewStyle = {
+  flex: 1,
+  justifyContent: 'flex-end',
+  bottom: $headerHeight
+}
+
+const $confetyLeftUp: ImageStyle = {
+  height: responsiveSize(20),
+  width: responsiveSize(30),
+}
+const $confetyLeftDown: ImageStyle = {
+  top: 10,
+  height: responsiveSize(20),
+  width: responsiveSize(30),
+}
+const $cubLeft: ImageStyle = {
+  top: 20,
+  height: responsiveSize(40),
+  width: responsiveSize(40),
+}
+
+
+const $confetyRight: ImageStyle = {
+  left: 20,
+  height: responsiveSize(20),
+  width: responsiveSize(30),
+}
+const $cubRight: ImageStyle = {
+  top: 20,
+  height: responsiveSize(60),
+  width: responsiveSize(60),
+}

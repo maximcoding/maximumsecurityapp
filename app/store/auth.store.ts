@@ -27,7 +27,7 @@ interface ILogin {
 }
 
 interface IRegister {
-  (email: string, phone: string, password: string, photo: any): void
+  (email: string, phone: string, password: string, photo: any, firstName: string, onSuccess: any): void
 }
 
 type Actions = {
@@ -35,7 +35,8 @@ type Actions = {
   register: IRegister;
   logout: () => any;
   clearStore: () => any;
-  setAuthUser: (user: any) => void;
+  setUserUid: (uid: string) => void;
+  setIsAuthenticated: (isAuthenticated: boolean) => void;
   setAuthError: (authError: any) => void;
   setPhoneError: (phoneError: any) => void;
   setEmailError: (emailError: string) => void;
@@ -59,7 +60,7 @@ const {
   updateUser,
   getUser,
   signInWithEmailAndPassword,
-  createUserWithEmailAndPassword
+  createUserWithEmailAndPassword,
 } = useApiService();
 
 
@@ -69,28 +70,43 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     const {userProfile, setUserProfile} = useStore.getState();
     try {
       const {user} = await signInWithEmailAndPassword(email, password);
-      get().setAuthUser(user);
       const savedUser = await getUser(user.uid);
       savedUser.language = userProfile.language;
-      savedUser.lastLogin = new Date().valueOf();
+      savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
       await updateUser(user.uid, savedUser);
       setUserProfile(savedUser);
+      get().setUserUid(user.uid);
+      get().setIsAuthenticated(true);
+      return user.uid;
     } catch (authError) {
       get().setAuthError(authError);
-    } finally {
     }
   },
-  register: async (email: string, phone: string, password: string, imageData: ImageData) => {
+  register: async (email: string,
+                   phone: string,
+                   password: string,
+                   imageData: ImageData,
+                   firstName: string,
+                   onSuccess: () => any) => {
     const {createUser, uploadUserImage, userProfile} = useStore.getState();
     try {
       const {user} = await createUserWithEmailAndPassword(email, password);
-      get().setAuthUser(user);
-      let profile: UserProfile = {...userProfile, email, phone};
-      await createUser(user.uid, profile);
-      await uploadUserImage(user.uid, imageData);
+      const uid = user.uid;
+      get().setUserUid(uid);
+      if (uid) {
+        await createUser(uid, {
+          ...userProfile, email,
+          lastSignInTime: user['lastSignInTime'] || new Date().valueOf(),
+          emailVerified: user.emailVerified,
+          name: firstName, phone
+        } as UserProfile);
+      }
+      if (imageData) {
+        await uploadUserImage(user.uid, imageData);
+      }
+      onSuccess();
     } catch (authError: any) {
       get().setAuthError(authError);
-    } finally {
     }
   },
   logout: async () => {
@@ -105,12 +121,8 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
       setIsLoading(false);
     }
   },
-  setAuthUser: (user: any) => {
-    set({
-      uid: user.uid,
-      isAuthenticated: true
-    });
-  },
+  setUserUid: (uid: string) => set({uid}),
+  setIsAuthenticated: (isAuthenticated: boolean) => set({isAuthenticated}),
   setAuthError: (error: any) => {
     const {setError} = useStore.getState();
     switch (error?.code) {

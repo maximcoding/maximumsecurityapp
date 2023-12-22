@@ -4,10 +4,9 @@ import {Quick} from "./Pages/Quick";
 import {Convenient} from "./Pages/Convenient";
 import {Realtime} from "./Pages/Realtime";
 import {Wifi} from "./Pages/Wifi";
-import {Languages} from "../Languages";
 
 
-import {NAVIGATIONS, SCREENS} from "../index";
+import {SCREENS} from "../index";
 import {createStackNavigator} from "@react-navigation/stack";
 import {useEffect, useState} from "react";
 import {DeviceEventEmitter, TextStyle} from "react-native";
@@ -18,74 +17,64 @@ import {BackButton} from "../../components/Buttons/BackButton";
 import {PageTitle} from "../../components/Titles/PageTitle";
 import {AddBattery} from "./Pages/AddBattery";
 import {EthernetCable} from "./Pages/EthernetCable";
+import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
 
-export type OnBoardingStackList = {
-  [NAVIGATIONS.RoomsStack]: undefined
-  [NAVIGATIONS.HubsStack]: undefined
-  [NAVIGATIONS.NotificationStack]: undefined
-  [NAVIGATIONS.SettingsStack]: undefined
-}
-
-export type HomeStackParamList = {
-  [SCREENS.OnBoarding]: undefined
-  [SCREENS.Languages]: undefined
+export type OnBoardingParamList = {
+  [SCREENS.OnBoardingPages]: undefined
   [SCREENS.Quick]: undefined
   [SCREENS.Convenient]: undefined
   [SCREENS.RealTime]: undefined
   [SCREENS.Wifi]: undefined
+  [SCREENS.AddBattery]: undefined
+  [SCREENS.EthernetCable]: undefined
 }
-const Stack = createStackNavigator<HomeStackParamList>();
+const Stack = createStackNavigator<OnBoardingParamList>();
 
 
 export const OnBoardingStack = (props) => {
 
+  const {handleOnBoardingDone} = useIsFirstTimeOpen();
+
   useEffect(() => {
     DeviceEventEmitter.addListener(DeviceEventName.BoardingDone, () => {
-      if (props.onDone) {
-        props.onDone();
-      }
+      handleOnBoardingDone();
     });
-    return () => {
-      DeviceEventEmitter.removeAllListeners(DeviceEventName.BoardingDone)
-    };
+    return () => DeviceEventEmitter.removeAllListeners(DeviceEventName.BoardingDone)
   }, []);
 
-
-  return (<Stack.Navigator screenOptions={OnBoardingOptions} initialRouteName={SCREENS.OnBoarding}>
-    <Stack.Screen name={SCREENS.OnBoarding} component={OnBoarding}/>
+  return (<Stack.Navigator screenOptions={OnBoardingOptions}>
+    <Stack.Screen name={SCREENS.OnBoardingPages} component={OnBoardingPages}/>
   </Stack.Navigator>)
 }
 
 export const handlePageBack = () => DeviceEventEmitter.emit(DeviceEventName.GoPageBack);
 
-const OnBoarding = () => {
+const OnBoardingPages = (props) => {
 
   const [count, setCount] = useState<number>(0);
 
   useEffect(() => {
-    DeviceEventEmitter.addListener(DeviceEventName.GoPageBack, () => {
-      setCount(Math.random());
-    });
-    return () => {
-      DeviceEventEmitter.removeAllListeners(DeviceEventName.GoPageBack)
-    };
+    DeviceEventEmitter.addListener(DeviceEventName.GoPageBack, () => setCount(Math.random()));
+    return () => DeviceEventEmitter.removeAllListeners(DeviceEventName.GoPageBack)
   }, []);
 
+  const goBack = () => {
+    props.navigation.goBack();
+  }
+
+  const handleLastPage = () => DeviceEventEmitter.emit(DeviceEventName.BoardingDone);
+
   const pages = [{
-    header: <Header/>,
-    component: <Languages/>,
+    header: <Header
+      leftComponent={<BackButton onPress={goBack}/>}
+      centerComponent={<PageTitle title={'quick'}/>}/>,
+    component: <Quick/>,
+  }, {
+    header: <Header
+      leftComponent={<BackButton onPress={handlePageBack}/>}
+      centerComponent={<PageTitle title={'convenient'}/>}/>,
+    component: <Convenient/>,
   },
-    {
-      header: <Header
-        leftComponent={<BackButton onPress={handlePageBack}/>}
-        centerComponent={<PageTitle title={'quick'}/>}/>,
-      component: <Quick/>,
-    }, {
-      header: <Header
-        leftComponent={<BackButton onPress={handlePageBack}/>}
-        centerComponent={<PageTitle title={'convenient'}/>}/>,
-      component: <Convenient/>,
-    },
     {
       header: <Header
         leftComponent={<BackButton onPress={handlePageBack}/>}
@@ -113,6 +102,7 @@ const OnBoarding = () => {
   ];
   return (<PagesView
     goBack={count}
+    onLastPage={handleLastPage}
     showPrevious={false}
     pages={pages}/>)
 }

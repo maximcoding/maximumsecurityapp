@@ -1,11 +1,11 @@
-import Icon, {IconType} from "react-native-dynamic-vector-icons";
-import {palette} from "../../theme";
+import {fontSize, palette} from "../../theme";
 import {TextInput} from "./TextInput";
 import {TextStyle, View, ViewStyle} from "react-native";
 import React from "react";
 import {$buttonStyle, $buttonTextStyle} from "../Buttons/Button";
 import {spacing} from "../../theme";
-import {normalize} from "@rneui/themed";
+import {IconName} from "../../assets";
+import {IconSvg} from "../IconSvg";
 
 export type SearchInputProps = {
   placeholder?: string;
@@ -22,38 +22,37 @@ export const SearchInput = (props: SearchInputProps) => {
   const {placeholder, placeholderColor, inputStyle, iconStyle, containerStyle, onChange} = props;
 
   return (<View style={[$searchContainer, containerStyle]}>
-    <Icon name="search"
-          color={palette.black}
-          type={IconType.Feather}
-          style={{...$searchIcon, ...iconStyle}}/>
+    <IconSvg
+      style={[$searchIcon, iconStyle]}
+      name={IconName.Search} fillColor={'#D9D9D9'} color={palette.black}/>
     <TextInput
       onChange={(item: any) => onChange(item)}
-      style={{...$searchInput}}
-      placeholderTextColor={placeholderColor || palette.gray3}
+      style={$searchInput}
+      placeholderTextColor={placeholderColor || palette.gray4}
       placeholder={placeholder || 'search'}/>
   </View>)
 }
 
 const $searchContainer: ViewStyle = {
   ...$buttonStyle,
+  paddingVertical: 2,
+  backgroundColor: '#D9D9D9',
   flexDirection: 'row',
-  alignItems: 'center',
   justifyContent: 'center',
-  alignContent: 'center',
-  backgroundColor: palette.gray1,
+  // alignContent: 'center',
   paddingLeft: spacing.xs,
   paddingTop: 0,
 }
 
 const $searchIcon: TextStyle = {
-  paddingTop: 18,
+  paddingTop: spacing.xxs,
   padding: spacing.xxs,
-  fontSize: normalize(20)
 }
 
 const $searchInput: TextStyle = {
-  ...$buttonTextStyle,
   flex: 1,
-  height: 44,
+  fontSize: fontSize.small,
+  paddingBottom: spacing.xs,
+  paddingTop: spacing.xs,
   borderBottomWidth: 0,
 }

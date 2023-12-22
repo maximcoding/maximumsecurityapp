@@ -51,7 +51,6 @@ const {
   createUser,
   getUser,
   uploadUserImage,
-  downloadUserImage,
 } = useApiService();
 
 export const createSettingsState: StateCreator<SettingsState> = (set, get, api) => ({
@@ -65,12 +64,11 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
   },
   uploadUserImage: async (uid: string, imageData: ImageData) => {
     if (imageData) {
-      uploadUserImage(uid, imageData).then(res => {
-        const {metadata} = res;
-        let user = {...get().userProfile, image: metadata?.name};
-        updateUser(uid, user)
-        get().setUserProfile(user);
-      });
+      const {metadata} = await uploadUserImage(uid, imageData);
+      let user = {...get().userProfile, image: metadata?.name};
+      await updateUser(uid, user);
+      get().setUserProfile(user);
+      return metadata;
     }
   },
   setRememberLogin: () => set(state => {
