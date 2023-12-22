@@ -59,21 +59,23 @@ import TamperPressed from './images/tamper-spring-pressed.svg';
 import TamperStage from './images/tamper-stage.svg';
 
 
-import {DetectorTypeName} from "../types/detectors";
+import {DetectorNameEnum} from "../types/detectors";
 
 
 export const DevicePng = {
-  [DetectorTypeName.Corner]: require(`./images/devices/corner.png`),
-  [DetectorTypeName.CurtainMini]: require(`./images/devices/curtain-mini.png`),
-  [DetectorTypeName.CurtainPro]: require(`./images/devices/curtain-pro.png`),
-  [DetectorTypeName.CurtainSlim]: require(`./images/devices/curtain-slim.png`),
-  [DetectorTypeName.FloodDetector]: require(`./images/devices/flood-detector.png`),
-  [DetectorTypeName.Guard]: require(`./images/devices/guard.png`),
-  [DetectorTypeName.Magnet]: require(`./images/devices/magnet.png`),
-  [DetectorTypeName.Sig750]: require(`./images/devices/sig-750.png`),
-  [DetectorTypeName.Sirens]: require(`./images/devices/sirens.png`),
-  [DetectorTypeName.Smoke]: require(`./images/devices/smoke.png`),
-  [DetectorTypeName.SmokeHeat]: require(`./images/devices/smoke-heat.png`),
+  [DetectorNameEnum.CurtainWirelessMini]: require(`./images/devices/curtain-mini-wireless.png`),
+  [DetectorNameEnum.CurtainProWireless]: require(`./images/devices/curtain-pro-wireless.png`),
+  [DetectorNameEnum.CurtainSlimWireless]: require(`./images/devices/curtain-slim-wireless.png`),
+
+  [DetectorNameEnum.GuardWireless]: require(`./images/devices/guard-wireless.png`),
+  [DetectorNameEnum.CornerWireless]: require(`./images/devices/corner-wireless.png`),
+  [DetectorNameEnum.MAGNETWireless]: require(`./images/devices/magnet-wireless.png`),
+  [DetectorNameEnum.WirelessSiren]: require(`./images/devices/wireless-siren.png`),
+  [DetectorNameEnum.SmokeWireless]: require(`./images/devices/smoke-wireless.png`),
+  [DetectorNameEnum.FloodWireless]: require(`./images/devices/flood-wireless.png`),
+
+  [DetectorNameEnum.SmokeHeat]: require(`./images/devices/smoke-heat.png`),
+  [DetectorNameEnum.Sig750]: require(`./images/devices/sig-750.png`),
 };
 
 export const ImagePng = {

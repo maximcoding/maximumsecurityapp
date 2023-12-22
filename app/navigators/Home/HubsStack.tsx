@@ -14,6 +14,7 @@ import {IconName} from "../../assets";
 import {navigate} from "../navigationUtilities";
 import {AllDevices} from "../../screens/Hubs/SelectedHub/HubTabs/AllDevices/AllDevices";
 import {Partitions} from "../../screens/Hubs/SelectedHub/HubTabs/Partitions";
+import {$screenPadding} from "../../shared/styles";
 
 const Stack = createStackNavigator();
 
@@ -30,7 +31,7 @@ export type HubStackScreenList = {
 
 export const SandwichButton = () => <TouchableOpacity
   onPress={() => navigate(NAVIGATIONS.UserMenuStack)}
-  style={{justifyContent: 'center'}}>
+  style={[{justifyContent: 'center', padding: spacing.lg}]}>
   <IconSvg name={IconName.Sandwich}/>
 </TouchableOpacity>
 
@@ -42,10 +43,8 @@ export const HubsStack = () => {
   const {loadHubs, uid} = useStore();
 
   useEffect(() => {
-    if (uid) {
-      loadHubs(uid);
-    }
-  }, [uid])
+    loadHubs(uid);
+  }, []);
 
   return (
     <Stack.Navigator initialRouteName={SCREENS.SelectedHub} screenOptions={HubsScreenOptions}>
@@ -66,8 +65,8 @@ export const HubsScreenOptions = (props: any) => {
     headerTitleContainerStyle: {
       paddingVertical: 10,
     },
-    headerLeft: () => <View style={{padding: spacing.lg}}><AvatarUserName/></View>,
-    headerRight: () => <View style={{padding: spacing.lg}}><SandwichButton/></View>,
+    headerLeft: () => <AvatarUserName/>,
+    headerRight: () => <SandwichButton/>,
   }
 }
 

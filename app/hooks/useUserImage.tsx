@@ -4,7 +4,7 @@ import {useStore} from "../store";
 import useFrontCamera from "./useFrontCamera";
 import {ca} from "date-fns/locale";
 
-const userUserImage = () => {
+const useUserImage = () => {
 
   const {uid, uploadUserImage} = useStore();
 
@@ -28,7 +28,7 @@ const userUserImage = () => {
   const handleCameraShot = async () => {
     const cameraShot = await openCamera();
     const {fileName, uri} = cameraShot;
-    const res = uploadUserImage(uid, {fileName, uri});
+    const res = await uploadUserImage(uid, {fileName, uri});
     await getUserImage();
   }
 
@@ -55,4 +55,4 @@ const userUserImage = () => {
     handleCameraShot
   }
 }
-export default userUserImage;
+export default useUserImage;

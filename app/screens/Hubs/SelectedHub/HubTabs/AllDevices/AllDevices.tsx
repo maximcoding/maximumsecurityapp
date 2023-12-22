@@ -20,7 +20,7 @@ export const AllDevices = () => {
 
   const {hubs, selectedHubId, loadZones, zones} = useStore();
   const {t} = useTranslation();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [showAddDevices, setShowAddDevices] = useState(false);
   const [showScanDeviceQR, setShowScanHubQR] = useState(false);
   const [allDevices, setAllDevices] = useState<any[]>([]);
@@ -40,10 +40,7 @@ export const AllDevices = () => {
     if (isLoading || zones?.length) {
       return mapDevices(zones);
     }
-    setIsLoading(true);
-    loadZones().then(res => {
-      setIsLoading(false);
-    });
+    loadZones().then(res => setIsLoading(false));
   }, []);
 
   useEffect(() => {

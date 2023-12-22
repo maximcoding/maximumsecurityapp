@@ -33,12 +33,12 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    ...$screenPadding,
   },
   leftContent: {
+    paddingLeft: spacing.sm,
     flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
-    flex: 1
   },
   text: {
     flexDirection: 'column',

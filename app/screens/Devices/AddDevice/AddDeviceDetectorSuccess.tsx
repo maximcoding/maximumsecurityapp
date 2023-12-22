@@ -11,7 +11,7 @@ import {fontSize, palette, spacing} from "../../../theme";
 import {Button} from "../../../components";
 import {StackActions, useNavigation} from "@react-navigation/native";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
-import {Detector, DetectorTypeName} from "../../../types/detectors";
+import {Detector, DetectorNameEnum} from "../../../types/detectors";
 import {useStore} from "../../../store";
 
 export type AddDeviceDetectorSuccessProps = {
@@ -50,7 +50,7 @@ export const AddDeviceDetectorSuccess = (props: AddDeviceDetectorSuccessProps) =
 
       <View style={$imageContainer}>
         {/*TODO detect added detector*/}
-        <Image source={DevicePng[DetectorTypeName.Magnet]} style={$image}/>
+        <Image source={DevicePng[DetectorNameEnum.MAGNETWireless]} style={$image}/>
       </View>
 
       <Text style={$name}>{t('name')}</Text>
@@ -62,7 +62,7 @@ export const AddDeviceDetectorSuccess = (props: AddDeviceDetectorSuccessProps) =
         </View>
         <View style={$row}>
           <Text style={$label}>{t('partition')}</Text>
-          <Button onPress={handleZonePress} style={$greenButton} textStyle={$buttonTitle} title={'Partition 1'}/>
+          <Button onPress={handlePartitionPress} style={$greenButton} textStyle={$buttonTitle} title={'Partition 1'}/>
         </View>
       </View>
 

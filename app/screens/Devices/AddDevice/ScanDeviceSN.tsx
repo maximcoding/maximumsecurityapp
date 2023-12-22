@@ -17,7 +17,7 @@ import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIco
 import {navigate} from "../../../navigators";
 import {useApiService} from "../../../services/api.service";
 import {defaultZoneObject} from "../../../types/zone";
-import {Detector, DetectorTypeId, DetectorTypeName} from "../../../types/detectors";
+import {Detector, DetectorIdNameMap} from "../../../types/detectors";
 
 export interface ScanDeviceSNRouteParams {
   code?: string;
@@ -34,8 +34,8 @@ interface ScanDeviceSNScreenProps extends AddDeviceStackScreenProps<SCREENS.AddD
 }
 
 export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNScreenProps) => {
-
-  const {addZone, addDetector} = useApiService();
+  const MAX_CHARACTERS = 9;
+  const {addZone, addDetector, getZones} = useApiService();
   const {error, setError, selectedHubId, uid} = useStore();
   const {t} = useTranslation();
   const {isKeyboardOpen} = useKeyboardListener();
@@ -44,23 +44,33 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
   const [serialNumber, setSerialNumber] = useState<string>(null);
   const [isEditable] = useState(true);
 
+  const validate = async (detectorId: string) => {
+    const zones = await getZones(selectedHubId);
+    const hasDuplicate = zones.find(zone => zone.detector.id === detectorId);
+    if (!isValid) {
+      setError({code: ErrorType.InvalidSerialNumber});
+      return false;
+    }
+    if (hasDuplicate) {
+      setError({code: ErrorType.DetectorAlreadyExist});
+      return false;
+    }
+    setError('');
+    return false;
+  }
   const handleSerialNumberChange = (value: string) => setSerialNumber(value?.trim())
 
   const handleContinuePress = async () => {
-    setError('');
-    if (!isValid) {
-      setError({code: ErrorType.InvalidSerialNumber});
-      return;
-    }
     try {
+      const [first, id] = serialNumber.split('-');
+      const type = DetectorIdNameMap[first];
+      const isValid = await validate(id);
+      if (!isValid) {
+        return;
+      }
       const newZone = defaultZoneObject();
       const zoneId = await addZone(selectedHubId, newZone);
-      //TODO detect type
-      const detector = {
-        id: serialNumber,
-        type: DetectorTypeId[DetectorTypeName.Guard],
-        params: ''
-      } as Detector;
+      const detector = {id: id, type: type, params: ''} as Detector;
       await addDetector(uid, selectedHubId, zoneId, detector);
       const {onContinue} = props;
       onContinue && onContinue(detector);
@@ -93,10 +103,11 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
           selectTextOnFocus={false}
           value={serialNumber}
           pattern={[
-            '^.{6,}$', // min 6 chars
-            '[0-9A-Fa-f]{6}', // hexadecimals only
+            '^[0-9A-Fa-f]{2}-', // '2 hex value and '-',
+            '[0-9A-Fa-f]{6}', // 6 hex value
+            `^.{${MAX_CHARACTERS},}$`, // exactly 9 chars
           ]}
-          maxLength={6}
+          maxLength={MAX_CHARACTERS}
           placeholderTextColor={palette.white}
           placeholder={'enterSN'}
           onValidation={isValid => setIsValid(isValid)}

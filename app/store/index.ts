@@ -18,7 +18,8 @@ export enum ErrorType {
   IsEmptyValidation = 'validation.cannotBeEmpty',
   AlreadyExistValidation = 'validation.alreadyExist',
   DeviceLocked = 'client/deviceLocked',
-  InvalidSerialNumber = 'client/invalidSerialNumber'
+  InvalidSerialNumber = 'client/invalidSerialNumber',
+  DetectorAlreadyExist = 'client/detectorAlreadyExist'
 }
 
 type Actions = {

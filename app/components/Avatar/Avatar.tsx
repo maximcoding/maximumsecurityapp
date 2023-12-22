@@ -11,7 +11,7 @@ import {
 import React, {useEffect, useRef, useState} from "react";
 import {BorderGradient} from "../BorderGradient";
 import {ImageSvg} from "../../assets";
-import userUserImage from "../../hooks/userUserImage";
+import useUserImage from "../../hooks/useUserImage";
 import {palette} from "../../theme";
 import {Spinner} from "../Spinner";
 
@@ -60,11 +60,15 @@ export type AvatarProps = {
   placeholderWidth?: number;
   showCircle?: boolean
 };
+
+const WIDTH = 75;
+
 export const Avatar = (props: AvatarProps) => {
 
-  const {handleCameraShot, uri, isLoading} = userUserImage();
+  const {handleCameraShot, uri, isLoading} = useUserImage();
 
-  if (isLoading) {
+
+  if (isLoading && !uri) {
     return <Spinner style={styles.loader}/>
   }
 
@@ -75,25 +79,35 @@ export const Avatar = (props: AvatarProps) => {
     handleCameraShot();
   }
 
-  const renderAvatar = () => <BorderGradient style={[styles.gradientBorder, props.style]}>
-    <Image style={styles.image} source={{uri}}/>
-    {props.showCircle && <StatusCircle/>}
-  </BorderGradient>;
 
-  const renderPlaceholder = () => <ImageSvg.Photo
-    style={styles.uploadAvatar}
-    height={props.placeholderHeight || 85}
-    width={props.placeholderWidth || 85}
-  />;
+  return (<TouchableOpacity
+    style={styles.container}
+    onPress={handleOnPress}>
 
-  return (<TouchableOpacity onPress={handleOnPress}>
-    {uri ? renderAvatar() : renderPlaceholder()}
+    {uri && <BorderGradient style={[styles.gradientBorder]}>
+      <Image style={styles.image} source={{uri}}/>
+      {props.showCircle && <StatusCircle/>}
+    </BorderGradient>}
+
+    {!uri && <ImageSvg.Photo
+      style={styles.uploadAvatar}
+      height={props.placeholderHeight || WIDTH}
+      width={props.placeholderWidth || WIDTH}
+    />}
+
   </TouchableOpacity>)
 }
 
 
 const styles = StyleSheet.create({
+  container: {
+    minWidth: WIDTH,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row'
+  },
   uploadAvatar: {
+    flexDirection: 'row',
     alignContent: 'center',
     alignSelf: 'center',
   },
@@ -118,15 +132,13 @@ const styles = StyleSheet.create({
     height: '100%'
   },
   gradientBorder: {
-    height: 54,
-    width: 54,
+    height: 55,
+    width: 55,
     borderRadius: 50, // <-- Outer Border Radius
   },
   loader: {
-    justifyContent: 'center',
-    alignSelf: 'center',
-    width: 54,
-    height: 54
+    minWidth: WIDTH,
+    minHeight: WIDTH
   },
   image: {
     height: '100%',

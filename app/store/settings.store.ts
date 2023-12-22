@@ -20,7 +20,7 @@ type Actions = {
   setLanguage: (language: string) => void;
   setRememberLogin: () => void;
   createUser: (uid: string, profile: UserProfile) => void;
-  uploadUserImage: (uid, imageData: ImageData) => void;
+  uploadUserImage: (uid, imageData: ImageData) => Promise<any>;
 }
 
 export type SettingsState = State & Actions;
