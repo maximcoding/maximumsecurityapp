@@ -1,20 +1,18 @@
 import {
+  SafeAreaView,
   ScrollView,
   Text,
   TouchableOpacity,
-  useWindowDimensions,
   View,
 } from "react-native";
 import {
   $rowCenter,
   $screenPadding,
-  $screenWithPadding,
   $textGray,
-  $textSmallWhite,
   $textWhite
 } from "../../../../shared/styles";
-import {IconSvg, ScreenX} from "../../../../components";
-import React, {useEffect} from "react";
+import {IconSvg} from "../../../../components";
+import React, {useEffect, useState} from "react";
 import {palette, spacing} from "../../../../theme";
 import {IconName} from "../../../../assets";
 import {IconSize} from "../../../../theme/sizing";
@@ -24,76 +22,90 @@ import {useStore} from "../../../../store";
 import {Spinner} from "../../../../components/Spinner";
 import {SearchItem} from "../../../../components/TextInput/SearchItem";
 import {GreenButton} from "../../../../components/Buttons/GreenButton";
+import {defaultPartition, SystemParamPartition} from "../../../../types/systemParams";
+import {AddHubState} from "./AllDevices/AddHubState";
 
-export const Partitions = ({navigation}) => {
+export const Partitions = () => {
 
   const {t} = useTranslation();
+  const {partitions, removePartition, addPartition, selectedHubId} = useStore();
 
-  const {height} = useWindowDimensions();
-  const {partitions, removePartition, loadPartitions} = useStore();
+  const [isLoading, setIsLoading] = useState(true);
+  const [partitionToAdd, setPartitionToAdd] = useState<SystemParamPartition>()
 
   const handleSearch = (value) => {
   }
+
   const handleAdd = () => {
+    if (!selectedHubId) {
+      return;
+    }
+    setIsLoading(true);
+    addPartition(partitionToAdd)
+      .then(() => {
+        setIsLoading(false);
+      });
   }
-  const handlePress = (id) => {
+
+  const handlePress = (id: number) => {
+  }
+
+  const handleRemove = async (id: number) => {
+    setIsLoading(true);
+    removePartition(id);
   }
 
   useEffect(() => {
-    if (partitions) {
-      return;
-    }
-    loadPartitions();
-  }, []);
+    setIsLoading(!partitions);
+    const newPartition = defaultPartition(Object.keys(partitions)?.length + 1 || 1);
+    setPartitionToAdd(newPartition);
+  }, [partitions]);
 
-  if (!partitions?.length) {
-    return <Spinner/>
-  }
-
-  const handleRemove = async (id: string) => removePartition(id);
-
-  const renderLeft = (item, disabled?: boolean) => (
+  const renderLeft = (item: SystemParamPartition, disabled?: boolean) => (
     <TouchableOpacity style={{flex: 1}} onPress={() => handlePress(item.id)}>
-      <Text style={disabled ? $textGray : $textWhite}>{item.id}</Text>
+      <Text style={disabled ? $textGray : $textWhite}>{item.name}</Text>
     </TouchableOpacity>);
 
-  const renderRight = (item) => (
+  const renderRight = (item?: SystemParamPartition) => (
     <View style={$rowCenter}>
       <View style={{paddingHorizontal: spacing.md}}>
         <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
       </View>
-      {item.id && <RedButton title={t('remove')} onPress={() => handleRemove(item.id)}/>}
-      {!item.id && <GreenButton title={t('add')} onPress={() => handleAdd()}/>}
+      {item && <RedButton title={t('remove')} onPress={() => handleRemove(item.id)}/>}
+      {!item && <GreenButton title={t('add')}
+                             onPress={handleAdd}/>}
     </View>)
 
-  return (<ScreenX preset={'scroll'}
-                   contentContainerStyle={[$screenPadding, {paddingVertical: spacing.lg}]}
-                   safeAreaEdges={["top", "bottom"]}>
+  if (!selectedHubId) {
+    return <AddHubState/>
+  }
 
-    <View style={$rowCenter}>
-      <View style={{flex: 1, paddingBottom: spacing.xs}}>
+  return (
+    <SafeAreaView style={{flex: 1, ...$screenPadding}}>
+      <View style={{paddingVertical: spacing.lg}}>
         <SearchItem iconStyle={{display: 'none'}}
                     placeholderColor={palette.gray0}
                     onChange={handleSearch}/>
       </View>
-    </View>
-    <ScrollView style={{flex: 1}}>
-      {partitions.map((item, index) => (
-          <View key={index} style={[{flex: 1, paddingLeft: spacing.md}]}>
-            <View style={[$rowCenter, {paddingVertical: spacing.sm}]}>
-              {renderLeft(item)}
-              {renderRight(item)}
+      {isLoading && <Spinner style={{paddingTop: 200}}/>}
+      {!isLoading && <ScrollView style={{flex: 1}}>
+        {(partitions || []).map((item, index) => (
+            <View key={index} style={[{flex: 1, paddingLeft: spacing.md}]}>
+              <View style={[$rowCenter, {paddingVertical: spacing.sm}]}>
+                {renderLeft(item)}
+                {renderRight(item)}
+              </View>
             </View>
+          )
+        )}
+        {selectedHubId && <View key={partitions?.length} style={[{flex: 1, paddingLeft: spacing.md}]}>
+          <View style={[$rowCenter, {paddingVertical: spacing.sm}]}>
+            {renderLeft(partitionToAdd, true)}
+            {renderRight()}
           </View>
-        )
-      )}
-      <View key={partitions?.length} style={[{flex: 1, paddingLeft: spacing.md}]}>
-        <View style={[$rowCenter, {paddingVertical: spacing.sm}]}>
-          {renderLeft({id: 'Partition 1', disabled: true})}
-          {renderRight({name: 'Partition 1'})}
-        </View>
-      </View>
-    </ScrollView>
-  </ScreenX>)
+        </View>}
+      </ScrollView>}
+    </SafeAreaView>
+  )
 }
 

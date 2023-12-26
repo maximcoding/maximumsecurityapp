@@ -3,6 +3,7 @@ import {useStore} from "./index";
 import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 import {Zone} from "../types/zone";
+import {defaultPartition, SystemParamPartition} from "../types/systemParams";
 
 export type HubUnit = {
   id?: string;
@@ -18,7 +19,7 @@ export type HubsRecords = Record<string, HubUnit>;
 type State = {
   error: any;
   hubs?: HubUnit[];
-  partitions: any;
+  partitions: SystemParamPartition[];
   selectedHubId?: string;
   selectedHubName?: string;
   zones?: Zone[];
@@ -28,7 +29,8 @@ type Actions = {
   registerHubDevice: (hubDeviceId: string, hub: HubUnit, hubName?: string, onSuccess?: any) => any;
   checkHubDeviceExist: (hubId: string) => any;
   removeHubDevice: (id: string) => any;
-  removePartition: (id: string) => any;
+  removePartition: (id: number) => any;
+  addPartition: (partition?: SystemParamPartition) => any;
   getHubDevice: (hubId: string) => any;
   updateHubDevice: (hubId: string, hub: HubUnit) => any;
   lockHubDevice: (hubId: string, hub: HubUnit) => any;
@@ -50,23 +52,24 @@ const {
   updateHubDevice,
   getDevice,
   removeHubDevice,
-  removePartition,
+  deletePartition,
   getPartitions,
   getZones,
+  addPartition,
   getDeviceInfo
 } = useApiService();
 
 export const createDevicesState: StateCreator<DevicesState> = (set, get, api) => ({
   hubs: null,
-  zones: null,
+  zones: [],
+  partitions: [],
   selectedHub: null,
-  partitions: null,
   error: '',
   loadZones: async () => {
-    const {setIsLoading, setError} = useStore.getState();
-    setIsLoading(true);
+    const {setIsLoading, setError, selectedHubId} = useStore.getState();
     try {
-      const zones = await getZones(get().selectedHubId);
+      setIsLoading(true);
+      const zones = selectedHubId ? await getZones(selectedHubId) : [];
       set(state => {
         state.zones = zones;
         return state;
@@ -99,7 +102,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     const {setIsLoading, setError, selectedHubId} = useStore.getState();
     try {
       setIsLoading(true);
-      const partitions = await getPartitions(selectedHubId);
+      const partitions = selectedHubId ? await getPartitions(selectedHubId) : [];
       set(state => {
         state.partitions = partitions;
         return state;
@@ -127,8 +130,8 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
       setIsLoading(true);
       if (uid) {
         const onResponse = (data: HubUnit, error?: any) => {
-          const updatedHubs = hubs || [];
-          updatedHubs.push({id: newHubId, ...data});
+          let updatedHubs = get().hubs || [];
+          updatedHubs.push({id: newHubId, ...hub});
           get().selectHub(newHubId);
           set(state => {
             state.hubs = updatedHubs;
@@ -141,6 +144,12 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
 
         };
         await registerDevice(uid, newHubId, hub, hubName, onResponse);
+
+        // create first default Partitions
+        await get().addPartition(defaultPartition(1));
+        await get().addPartition(defaultPartition(2));
+        await get().addPartition(defaultPartition(3));
+
         onSuccess();
       }
     } catch (error) {
@@ -229,18 +238,36 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
       setIsLoading(false);
     }
   },
-  removePartition: async (id: string) => {
-    const {setIsLoading, uid, setError, selectedHubId} = useStore.getState();
+  removePartition: async (partitionId: number) => {
+    const {setError, selectedHubId, partitions} = useStore.getState();
     try {
-      setIsLoading(true);
-      await removePartition(selectedHubId, id);
-      await get().loadHubs(uid);
+      await deletePartition(selectedHubId, partitionId);
+      const updatedPartitions = partitions.filter(obj => obj.id !== partitionId);
+      set(state => {
+        state.partitions = updatedPartitions;
+        return state;
+      })
+      return updatedPartitions;
     } catch (error) {
       setError(error)
     } finally {
-      setIsLoading(false);
     }
   },
+  addPartition: async (partition?: SystemParamPartition) => {
+    const {setError, selectedHubId, partitions} = useStore.getState();
+    try {
+      const added = await addPartition(selectedHubId, partition);
+      const updatedPartitions = [...partitions, added];
+      set(state => {
+        state.partitions = updatedPartitions;
+        return state;
+      })
+      return updatedPartitions;
+    } catch (error) {
+      setError(error)
+    } finally {
+    }
+  }
 });
 
 

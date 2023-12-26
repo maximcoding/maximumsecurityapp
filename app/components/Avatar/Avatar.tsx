@@ -84,7 +84,7 @@ export const Avatar = (props: AvatarProps) => {
     style={styles.container}
     onPress={handleOnPress}>
 
-    {uri && <BorderGradient style={[styles.gradientBorder]}>
+    {uri && <BorderGradient style={[styles.gradientBorder, props.style]}>
       <Image style={styles.image} source={{uri}}/>
       {props.showCircle && <StatusCircle/>}
     </BorderGradient>}

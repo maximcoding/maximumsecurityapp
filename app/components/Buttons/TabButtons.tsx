@@ -2,7 +2,7 @@ import {Animated, TextStyle, TouchableOpacity, View, ViewStyle} from "react-nati
 import React from "react";
 import {$textSmallGray} from "../../shared/styles";
 import {palette, spacing} from "../../theme";
-import {NavigationState} from "react-native-tab-view/lib/typescript/src/types";
+import {useTranslation} from "react-i18next";
 
 export type TabButtonProps = {
   routes: any[];
@@ -17,6 +17,9 @@ export type TabButtonProps = {
 }
 
 export const TabButtons = (props: TabButtonProps) => {
+
+  const {t} = useTranslation();
+
   const {
     routes,
     selectedIndex,
@@ -28,18 +31,17 @@ export const TabButtons = (props: TabButtonProps) => {
     activeButtonTextStyle
   } = props;
 
-  const isSelected = (i) => i === selectedIndex;
-
-  const renderButton = (i, title) => (<TouchableOpacity
-    key={i}
-    style={isSelected(i) ? [$activeButtonStyle, activeButtonStyle] : [$buttonStyle, buttonStyle]}
-    onPress={() => onPress(i)}>
-    <Animated.Text
-      style={isSelected(i) ? [$activeText, activeButtonTextStyle] : [$text, buttonStyleText]}>{title}</Animated.Text>
-  </TouchableOpacity>);
+  const textStyles = (i) => i === selectedIndex ? [$activeText, activeButtonTextStyle] : [$text, buttonStyleText];
+  const buttonStyles = (i) => i === selectedIndex ? [$activeButtonStyle, activeButtonStyle] : [$buttonStyle, buttonStyle];
 
   const TabBar = () => <View style={[$tabBarStyle, tabBarStyle]}>
-    {routes?.map((route, i) => renderButton(i, route.title))}
+    {routes?.map(({title}, i) => {
+      return <TouchableOpacity key={i}
+                               style={buttonStyles(i)}
+                               onPress={() => onPress(i)}>
+        <Animated.Text style={textStyles(i)}>{t(title)}</Animated.Text>
+      </TouchableOpacity>
+    })}
   </View>;
 
   return <TabBar/>

@@ -75,6 +75,6 @@ export const DetectorIdNameMap: { // @ts-ignore
 
 export type Detector = {
   id: string;
-  type?: DetectorType;
+  type?: number;
   params?: any;
 }

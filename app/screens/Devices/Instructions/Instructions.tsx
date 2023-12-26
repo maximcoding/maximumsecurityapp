@@ -11,36 +11,25 @@ import {DeviceEventName} from "../../../hooks/useDeviceEmitter";
 
 export const Instructions = (props: any) => {
 
+  const [serialNumber, setSerialNumber] = useState<string>('');
   const [count, setCount] = useState(0);
   const [pages, setPages] = useState([]);
-
-  const onSuccess = () => {
+  const nextPage = (serialNumber: string, hubName: string) => {
+    setSerialNumber(serialNumber);
     setCount(Math.random());
-    props.navigation.setOptions({headerShown: false});
   }
-
-  const goBack = () => {
-    props.navigation.goBack();
-  }
-
-  const handlePageBack = () => DeviceEventEmitter.emit(DeviceEventName.GoPageBack);
 
   useEffect(() => {
     AsyncStorage.getItem('showInstructions').then(res => {
       let steps = [];
       if (!res) {
         const firstPage = {
-          // header: <Header
-          //   centerComponent={<HeaderTitle title={'instructions'}/>}
-          //   leftComponent={<BackButton onPress={goBack}/>}
-          // />,
           component: <AddBattery/>
         }
         steps.push(firstPage)
       }
       const secondPage = {
-        // header: <Header leftComponent={<BackButton onPress={handlePageBack}/>}/>,
-        component: <PressTamperScreen/>,
+        component: <PressTamperScreen onContinue={nextPage}/>,
       }
       steps.push(secondPage);
       setPages(steps);
@@ -53,6 +42,7 @@ export const Instructions = (props: any) => {
   }
 
   return (<PagesView
+    goBack={count}
     goForward={count}
     showContinue={false}
     showPrevious={false}

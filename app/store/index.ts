@@ -19,7 +19,8 @@ export enum ErrorType {
   AlreadyExistValidation = 'validation.alreadyExist',
   DeviceLocked = 'client/deviceLocked',
   InvalidSerialNumber = 'client/invalidSerialNumber',
-  DetectorAlreadyExist = 'client/detectorAlreadyExist'
+  DeviceAlreadyExist = 'client/deviceAlreadyExist',
+  UnrecognizedDeviceType = 'client/unrecognizedDeviceType'
 }
 
 type Actions = {

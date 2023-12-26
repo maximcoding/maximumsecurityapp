@@ -2,47 +2,44 @@ import {fontSize, palette, spacing} from "../../../../theme";
 import {$textSmallGray, $textWhite} from "../../../../shared/styles";
 import {AllDevices} from "./AllDevices/AllDevices";
 import {Partitions} from "./Partitions";
-import React, {useState} from "react";
-import {TextStyle, View, ViewStyle} from "react-native";
+import React from "react";
+import {TextStyle, ViewStyle} from "react-native";
 import {SCREENS} from "../../../index";
-import {TabButtons} from "../../../../components/Buttons/TabButtons";
-import {useTranslation} from "react-i18next";
+import {TabsView} from "../../../../components/TabsView/TabsView";
 
-export const HubTabs = (props: any) => {
+export const HubTabs = (props) => {
 
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const {t} = useTranslation();
-
-  const screens = [
+  const tabScreens = [
     {
       key: 'first',
-      title: t(SCREENS.AllDevices),
-      component: <AllDevices/>,
+      title: SCREENS.AllDevices,
+      component: AllDevices
     },
     {
       key: 'second',
-      title: t(SCREENS.Partitions),
-      component: <Partitions {...props}/>,
+      title: SCREENS.Partitions,
+      component: Partitions
     },
   ];
 
-  const onIndexChange = i => setSelectedIndex(i);
 
-  const renderTabView = () => screens[selectedIndex].component;
+  const styles = {
+    tabBarStyle: $tabBarStyle,
+    buttonStyle: $buttonStyle,
+    buttonStyleText: $text,
+    activeButtonTextStyle: $activeText,
+    activeButtonStyle: $activeButtonStyle
+  }
 
-  return (<View style={{flex: 1}}>
-    <TabButtons routes={screens}
-                selectedIndex={selectedIndex}
-                onPress={onIndexChange}
-                tabBarStyle={$tabBarStyle}
-                buttonStyle={$buttonStyle}
-                buttonStyleText={$text}
-                activeButtonStyle={$activeButtonStyle}
-                activeButtonTextStyle={$activeText}/>
-    {renderTabView()}
-  </View>)
+  return (
+    <TabsView
+      tabProps={{
+        ...props,
+        ...styles,
+      }}
+      tabScreens={tabScreens}/>)
+
 }
-
 
 const $text: TextStyle = {
   ...$textSmallGray,

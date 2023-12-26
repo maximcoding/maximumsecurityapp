@@ -1,41 +1,59 @@
-import {Animated, Easing, View, ViewStyle} from "react-native";
+import {Animated, Easing, Text, TextStyle, View, ViewStyle} from "react-native";
 import {Avatar} from "../../../components/Avatar/Avatar";
 import {ImageSvg} from "../../../assets";
-import {spacing} from "../../../theme";
-import React, {useEffect, useRef} from "react";
+import {palette, spacing} from "../../../theme";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import {$headerHeight, $screenWithPadding} from "../../../shared/styles";
 import {Button} from "../../../components";
-import {navigate} from "../../../navigators";
 import {SCREENS} from "../../index";
 import {useApiService} from "../../../services/api.service";
 import {useStore} from "../../../store";
 import {PageTitle} from "../../../components/Titles/PageTitle";
-import {defaultZoneObject} from "../../../types/zone";
+import {useDetectorValidator} from "../../../hooks/useDetectorValidator";
+import {useTranslation} from "react-i18next";
+import {useFocusEffect} from "@react-navigation/native";
+import {decimalTypeToHex} from "../../../utils/DetectorUtils";
+import {AddDeviceStackList, AddDeviceStackScreenProps} from "../../../navigators/Home/AddDeviceStack";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {Detector} from "../../../types/detectors";
 
-export const PressTamperScreen = () => {
+interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.AddDetectorDeviceScanSN> {
+  navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.AddDetectorDeviceScanSN>,
+  route: any;
+  onContinue: (detector: Detector) => void;
+}
+
+export const PressTamperScreen = (props: PressTamperScreenProps) => {
+
+  const {t} = useTranslation();
 
   const {uid, selectedHubId} = useStore();
+
   const {
-    addZone,
-    addDetector,
     removeReportedDetectors,
     listenReportedDetector,
     zoneLearn
   } = useApiService();
 
+  const [detector, setDetector] = useState<Detector>(null);
   const {sequence, timing} = Animated;
 
   const handAnimation = useRef(new Animated.Value(0)).current;
   const springAnimation = useRef(new Animated.Value(0)).current;
 
+  const {validateValue, validateAndSave, error, setError} = useDetectorValidator();
 
   const onReportedDetector = async (res) => {
-    const newZone = defaultZoneObject();
-    const createdZoneId = await addZone(selectedHubId, newZone)
-    await addDetector(uid, selectedHubId, createdZoneId, {id: res.id, type: res.type});
-    // const detectorAdded = {hubId, mode, code: parseInt(code)};
-    // navigate(SCREENS.AddDetectorDeviceSuccess, detectorAdded);
-    // navigate(SCREENS.AddDetectorDeviceSuccess);
+
+    const hexType = decimalTypeToHex(res.type);
+    const hexId = res?.id;
+
+    const value = hexType + '-' + hexId;
+
+    validateValue(hexType + '-' + hexId);
+
+    const onSuccess = (detector: Detector) => setDetector(detector);
+    await validateAndSave(value, onSuccess);
   }
 
   const onZoneLearnResponse = (res) => {
@@ -44,11 +62,24 @@ export const PressTamperScreen = () => {
     }
   };
 
-  useEffect(() => {
-    removeReportedDetectors(selectedHubId);
-    listenReportedDetector(selectedHubId, onReportedDetector);
+  const handleContinue = () => {
+    const {onContinue} = props;
+    onContinue && onContinue(detector);
+  };
+
+  const learn = async () => {
+    setError('');
+    await removeReportedDetectors(selectedHubId);
+    await listenReportedDetector(selectedHubId, onReportedDetector);
     zoneLearn(uid, selectedHubId, onZoneLearnResponse);
-  }, []);
+  }
+
+  useFocusEffect(
+    useCallback(() => {
+      learn();
+    }, [])
+  );
+
 
   const animate = () => {
     sequence([
@@ -116,10 +147,6 @@ export const PressTamperScreen = () => {
     })
   }
 
-  const handleContinue = () => {
-    navigate(SCREENS.AddDetectorDeviceSuccess);
-  };
-
   useEffect(() => {
     animate();
     animate2();
@@ -148,8 +175,11 @@ export const PressTamperScreen = () => {
           <ImageSvg.TamperStage/>
         </View>
       </View>
+
+      <Text style={$error}>{t(error)}</Text>
+
       <View style={$buttons}>
-        <Button onPress={handleContinue} title={'continue'}/>
+        <Button disabled={!detector} onPress={handleContinue} title={'continue'}/>
       </View>
     </View>
   )
@@ -167,3 +197,11 @@ const avatar$ = {
   marginBottom:
   spacing.sm
 };
+
+const $error: TextStyle = {
+  flexDirection: 'row',
+  textAlign: 'center',
+  justifyContent: 'center',
+  height: 20,
+  color: palette.orange,
+}

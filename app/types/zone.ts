@@ -28,7 +28,7 @@ export type Zone = {
   relayActive: number;
 }
 
-export const defaultZoneObject = (zone?: Zone) => {
+export const defaultZone = (zone?: Zone) => {
   return {
     name: '',
     detector: {},

@@ -5,6 +5,7 @@ import {palette} from "../../theme";
 import {$borderRadius} from "../../shared/styles";
 import {isRTL} from "../../i18n";
 import {spacing} from "../../theme";
+import {useRegexValidator} from "../../hooks/useRegexValidator";
 
 
 export type TextInputProps = {
@@ -18,27 +19,16 @@ export type TextInputProps = {
 }
 
 export const TextInput = (props: TextInputProps) => {
-  const {style, placeholder, placeholderTextColor, value, onChange, ...other} = props;
-  const {t} = useTranslation();
 
-  const validate = (value) => {
-    const {pattern} = props;
-    if (!pattern) return true;
-    // string pattern, one validation rule
-    if (typeof pattern === 'string') {
-      const condition = new RegExp(pattern, 'g');
-      return condition.test(value);
-    }
-    // array patterns, multiple validation rules
-    if (typeof pattern === 'object') {
-      const conditions = pattern.map(rule => new RegExp(rule, 'g'));
-      return !conditions.map(condition => condition.test(value)).includes(false);
-    }
-  }
+  const {style, placeholder, placeholderTextColor, value, onChange, ...other} = props;
+
+  const {t} = useTranslation();
+  const {validatePattern} = useRegexValidator();
 
   const handleTextChange = (value) => {
     const {onChange, onValidation} = props;
-    const isValid = validate(value);
+    const {pattern} = props;
+    const isValid = validatePattern(value, pattern);
     onValidation && onValidation(isValid);
     onChange && onChange(value);
   }

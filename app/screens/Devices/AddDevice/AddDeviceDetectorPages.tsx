@@ -4,14 +4,15 @@ import {useState} from "react";
 import {ScanDeviceSN} from "./ScanDeviceSN";
 import {AddDeviceDetectorSuccess} from "./AddDeviceDetectorSuccess";
 import {AllProducts} from "./AllProducts";
+import {Detector} from "../../../types/detectors";
 
 export const AddDeviceDetectorPages = (props: any) => {
 
-  const [serialNumber, setSerialNumber] = useState<string>('');
+  const [detector, setDetector] = useState<Detector>(null);
   const [count, setCount] = useState(0);
 
-  const nextPage = (serialNumber: string, hubName: string) => {
-    setSerialNumber(serialNumber);
+  const nextPage = (detector: Detector) => {
+    setDetector(detector);
     setCount(Math.random());
   }
 
@@ -20,7 +21,7 @@ export const AddDeviceDetectorPages = (props: any) => {
   }, {
     component: <AddDeviceDetectorSuccess {...props}
                                          onContinue={nextPage}
-                                         serialNumber={serialNumber}/>
+                                         detector={detector}/>
   },
     {
       component: <AllProducts {...props}/>

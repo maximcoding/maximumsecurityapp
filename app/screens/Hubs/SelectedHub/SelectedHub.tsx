@@ -31,7 +31,7 @@ interface HeaderRightProps {
 
 export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
 
-  const {updateFcmTokens, selectedHubId} = useStore();
+  const {updateFcmTokens, loadPartitions, loadZones, selectedHubId} = useStore();
   const {t} = useTranslation();
 
   const [shouldAddHub] = useState(selectedHubId);
@@ -57,6 +57,14 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
   useEffect(() => {
     updateFcmTokens();
   }, []);
+
+
+  useEffect(() => {
+    if (selectedHubId) {
+      loadZones();
+      loadPartitions();
+    }
+  }, [selectedHubId]);
 
   const handleSearch = (value) => {
   }

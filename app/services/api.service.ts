@@ -3,13 +3,12 @@ import {auth, database, messaging, storage} from "../../firebase.config";
 import {UserProfile} from "../types/userProfile";
 import {HubsRecords, HubUnit} from "../store/devices.store";
 import {Zone} from "../types/zone";
-import {SystemParamPartition} from "../types/systemParams";
+import {defaultPartition, SystemParamPartition} from "../types/systemParams";
 import {UserRole} from "../types";
 import {createExpirationTime, createRandom4DigitPinCode} from "../utils/expirationTime";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
-import {de} from "date-fns/locale";
 import {flatMap, flattenArrayOfObjects} from "../utils";
 
 export enum DBEventType {
@@ -113,16 +112,16 @@ interface IApiService {
   // CRUD zones
   // devices/${deviceId}/desired/configs/zones/
   getZones: (devicesId: string) => any;
-  addZone: (deviceId: string, zone: Zone) => any;
+  addZone: (deviceId: string, zone: Zone) => Promise<number>;
   updateZone: (deviceId: string, zone: Zone) => any;
   deleteZone: (deviceId: string, zoneId: string) => any;
 
   // CRUD partitions
   // devices/${deviceId}/desired/configs/sysParams/partitions
   getPartitions: (deviceId: string) => any;
-  addPartition: (deviceId: string, partition: SystemParamPartition) => any;
+  addPartition: (deviceId: string, partition: SystemParamPartition) => Promise<SystemParamPartition>;
   updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
-  deletePartition: (deviceId: string, partitionId: string) => any;
+  deletePartition: (deviceId: string, partitionId: number) => any;
 
   // upload & download images
   downloadUserImage: (uid: string, url: string, image: any) => any;
@@ -350,12 +349,16 @@ class ApiService implements IApiService {
       onResponse(snapshot.val());
       // dbRef.off(DBEventType.value, listener);
     });
+    console.log('zoneLearn!!!');
     writeFirebase(`devices/${deviceId}/desired/cmd`, `zone learn start : ${uid}`)
   }
   getZones = async (deviceId: string) => {
     try {
       const zonesObj: HubsRecords = await readFirebase(`devices/${deviceId}/desired/configs/zones`);
-      return Object.keys(zonesObj)?.reduce((res, id) => {
+      if (!zonesObj) {
+        return [];
+      }
+      return Object.keys(zonesObj).reduce((res, id) => {
         if (!res) {
           res = [];
         }
@@ -371,10 +374,13 @@ class ApiService implements IApiService {
   }
   addZone = async (deviceId: string, zone: Zone) => {
     try {
-      const zones = await this.getZones(deviceId);
-      const zonesCount = zones ? Object.keys(zones)?.length : 1;
-      await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zonesCount}`, zone);
-      return zonesCount;
+      let zones = await this.getZones(deviceId);
+      if (!zones) {
+        zones = [];
+      }
+      const countId = zones ? Object.keys(zones)?.length + 1 : 1;
+      await writeFirebase(`devices/${deviceId}/desired/configs/zones/${countId}`, zone);
+      return countId
     } catch (err) {
       throw err
     } finally {
@@ -401,7 +407,10 @@ class ApiService implements IApiService {
   getPartitions = async (deviceId: string) => {
     try {
       const res = await readFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`);
-      return flatMap(res);
+      if (!res) {
+        return [];
+      }
+      return flatMap(res).filter(obj => obj.name);
     } catch (err) {
       throw err
     } finally {
@@ -409,7 +418,15 @@ class ApiService implements IApiService {
   };
   addPartition = async (deviceId: string, partition: SystemParamPartition) => {
     try {
-      return await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/`, partition);
+      let res = await this.getPartitions(deviceId);
+      if (!res) {
+        res = [];
+      }
+      const countId = Object.keys(res)?.length + 1 || 1;
+      const newPartition = partition || defaultPartition(countId);
+      await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${countId}`, newPartition);
+      newPartition.id = countId;
+      return newPartition;
     } catch (err) {
       throw err
     } finally {
@@ -423,9 +440,9 @@ class ApiService implements IApiService {
     } finally {
     }
   };
-  removePartition = async (deviceId: string, partitionId: string) => {
+  deletePartition = async (deviceId: string, partitionId: number) => {
     try {
-      return await removeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partitionId}`);
+      await removeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partitionId}`);
     } catch (err) {
       throw err
     } finally {

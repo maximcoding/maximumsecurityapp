@@ -19,6 +19,49 @@ export type TabsViewProps = {
   tabScreens: TabScreenProps[],
 }
 
+
+export const TabsView = ({
+                           tabProps,
+                           tabScreens,
+                         }: TabsViewProps) => {
+
+  const [routes] = useState(tabScreens);
+  const [index, setIndex] = useState(0);
+
+  const onIndexChange = i => setIndex(i);
+
+  const renderLazyPlaceholder = ({route}) => <Loader text={'loading'}/>;
+
+  const extractRoutes = (props) => (props.navigationState as NavigationState<any>).routes;
+
+  const renderTabBar = (props) => (<TabButtons
+    routes={extractRoutes(props)}
+    selectedIndex={index}
+    tabBarStyle={$tabBarStyle}
+    buttonStyle={$buttonStyle}
+    buttonStyleText={$text}
+    activeButtonStyle={$activeButtonStyle}
+    activeButtonTextStyle={$activeText}
+    {...tabProps}
+    onPress={onIndexChange}/>)
+
+  return (
+    <TabView
+      animationEnabled={true}
+      renderTabBar={renderTabBar}
+      renderScene={SceneMap(createScene(tabScreens))}
+      onIndexChange={onIndexChange}
+      navigationState={{index, routes}}
+      renderLazyPlaceholder={renderLazyPlaceholder}
+      pagerStyle={$background}
+      sceneContainerStyle={$background}
+      tabBarPosition={'top'}
+      lazy
+    />
+  )
+}
+
+
 const $text: TextStyle = {
   ...$textSmallGray,
   color: palette.white
@@ -49,43 +92,3 @@ const $activeButtonStyle: TextStyle = {
   borderRadius: 8,
   backgroundColor: palette.green,
 };
-
-export const TabsView = ({tabProps, tabScreens}: TabsViewProps) => {
-
-  const [routes, setRoutes] = useState(tabScreens);
-  const [index, setIndex] = useState(0);
-  const layout = useWindowDimensions();
-
-  const onIndexChange = i => setIndex(i);
-
-  const renderLazyPlaceholder = ({route}) => <Loader text={'loading'}/>;
-
-  const extractRoutes = (props) => (props.navigationState as NavigationState<any>).routes;
-
-  const renderTabBar = (props) => (<TabButtons
-    {...tabProps}
-    routes={extractRoutes(props)}
-    selectedIndex={index}
-    tabBarStyle={$tabBarStyle}
-    buttonStyle={$buttonStyle}
-    buttonStyleText={$text}
-    activeButtonStyle={$activeButtonStyle}
-    activeButtonTextStyle={$activeText}
-    onPress={onIndexChange}/>)
-
-  return (
-    <TabView
-      animationEnabled={true}
-      renderTabBar={renderTabBar}
-      renderScene={SceneMap(createScene(tabScreens))}
-      onIndexChange={onIndexChange}
-      navigationState={{index, routes}}
-      renderLazyPlaceholder={renderLazyPlaceholder}
-      pagerStyle={$background}
-      sceneContainerStyle={$background}
-      tabBarPosition={'top'}
-      lazy
-    />
-  )
-}
-

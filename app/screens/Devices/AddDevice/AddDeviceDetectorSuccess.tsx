@@ -11,8 +11,9 @@ import {fontSize, palette, spacing} from "../../../theme";
 import {Button} from "../../../components";
 import {StackActions, useNavigation} from "@react-navigation/native";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
-import {Detector, DetectorNameEnum} from "../../../types/detectors";
+import {Detector} from "../../../types/detectors";
 import {useStore} from "../../../store";
+import {decimalTypeToHex} from "../../../utils/DetectorUtils";
 
 export type AddDeviceDetectorSuccessProps = {
   detector?: Detector;
@@ -49,8 +50,7 @@ export const AddDeviceDetectorSuccess = (props: AddDeviceDetectorSuccessProps) =
                       subtitle={subTitle}>
 
       <View style={$imageContainer}>
-        {/*TODO detect added detector*/}
-        <Image source={DevicePng[DetectorNameEnum.MAGNETWireless]} style={$image}/>
+        {props.detector && <Image source={DevicePng[decimalTypeToHex(props.detector.type)]} style={$image}/>}
       </View>
 
       <Text style={$name}>{t('name')}</Text>

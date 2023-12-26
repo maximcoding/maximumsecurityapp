@@ -1,11 +1,10 @@
 import React, {FC, useState} from "react"
 import {SCREENS} from "../../index";
 import {Button, TextInput} from "../../../components";
-import {$textCenter, $textWhite} from "../../../shared/styles";
+import {$textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {fontSize, palette, spacing} from "../../../theme";
-import {ErrorType, useStore} from "../../../store";
 import {RouteProp} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
@@ -15,9 +14,8 @@ import {AddDeviceStackList, AddDeviceStackScreenProps} from "../../../navigators
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIcon";
 import {navigate} from "../../../navigators";
-import {useApiService} from "../../../services/api.service";
-import {defaultZoneObject} from "../../../types/zone";
-import {Detector, DetectorIdNameMap} from "../../../types/detectors";
+import {Detector} from "../../../types/detectors";
+import {useDetectorValidator} from "../../../hooks/useDetectorValidator";
 
 export interface ScanDeviceSNRouteParams {
   code?: string;
@@ -34,50 +32,36 @@ interface ScanDeviceSNScreenProps extends AddDeviceStackScreenProps<SCREENS.AddD
 }
 
 export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNScreenProps) => {
-  const MAX_CHARACTERS = 9;
-  const {addZone, addDetector, getZones} = useApiService();
-  const {error, setError, selectedHubId, uid} = useStore();
   const {t} = useTranslation();
   const {isKeyboardOpen} = useKeyboardListener();
-
-  const [isValid, setIsValid] = useState<boolean>(false);
   const [serialNumber, setSerialNumber] = useState<string>(null);
   const [isEditable] = useState(true);
 
-  const validate = async (detectorId: string) => {
-    const zones = await getZones(selectedHubId);
-    const hasDuplicate = zones.find(zone => zone.detector.id === detectorId);
-    if (!isValid) {
-      setError({code: ErrorType.InvalidSerialNumber});
-      return false;
-    }
-    if (hasDuplicate) {
-      setError({code: ErrorType.DetectorAlreadyExist});
-      return false;
-    }
-    setError('');
-    return false;
-  }
-  const handleSerialNumberChange = (value: string) => setSerialNumber(value?.trim())
+  const {
+    maxLength,
+    validateAndSave,
+    validateValue,
+    setError,
+    error,
+  } = useDetectorValidator();
 
-  const handleContinuePress = async () => {
+  const handleContinue = async () => {
     try {
-      const [first, id] = serialNumber.split('-');
-      const type = DetectorIdNameMap[first];
-      const isValid = await validate(id);
-      if (!isValid) {
-        return;
+      const onSuccess = (detector) => {
+        const {onContinue} = props;
+        onContinue && onContinue(detector);
       }
-      const newZone = defaultZoneObject();
-      const zoneId = await addZone(selectedHubId, newZone);
-      const detector = {id: id, type: type, params: ''} as Detector;
-      await addDetector(uid, selectedHubId, zoneId, detector);
-      const {onContinue} = props;
-      onContinue && onContinue(detector);
+      await validateAndSave(serialNumber, onSuccess);
     } catch (e) {
       setError(e);
     }
   };
+
+  const handleSerialNumberChange = (value: string) => {
+    const val = value?.trim();
+    validateValue(val);
+    setSerialNumber(val)
+  }
 
   const handleOtherOptionsPress = () => navigate(SCREENS.Instructions);
 
@@ -94,24 +78,20 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
                 onScan={(value) => setSerialNumber(value)}>
       <View style={$inputs}>
         {!isKeyboardOpen && <Text style={$orText}>{t('or')}</Text>}
+
         <TextInput
           clearButtonMode={"always"}
-          style={{color: palette.white}}
+          style={$textSmallWhite}
           letterSpacing={1}
           autoCorrect={false}
+          maxLength={maxLength}
           editable={isEditable}
           selectTextOnFocus={false}
           value={serialNumber}
-          pattern={[
-            '^[0-9A-Fa-f]{2}-', // '2 hex value and '-',
-            '[0-9A-Fa-f]{6}', // 6 hex value
-            `^.{${MAX_CHARACTERS},}$`, // exactly 9 chars
-          ]}
-          maxLength={MAX_CHARACTERS}
           placeholderTextColor={palette.white}
           placeholder={'enterSN'}
-          onValidation={isValid => setIsValid(isValid)}
           onChange={handleSerialNumberChange}/>
+
       </View>
       <Text style={$error}>{t(error)}</Text>
 
@@ -123,7 +103,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       </TouchableOpacity>
 
       <View style={$buttons}>
-        <Button onPress={handleContinuePress} title={'continue'}/>
+        <Button onPress={handleContinue} title={'continue'}/>
       </View>
     </ScanScreen>
   )
@@ -169,7 +149,6 @@ export const $orText: TextStyle = {
   paddingTop: spacing.md,
   fontSize: normalize(14),
 }
-
 
 const $error: TextStyle = {
   flexDirection: 'row',

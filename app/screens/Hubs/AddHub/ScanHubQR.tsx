@@ -55,7 +55,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     if (value && error) {
       setError('')
     }
-    setHubName(value?.trim());
+    setHubName(value);
   }
 
   const handlePasscodeChange = (value: string) => {

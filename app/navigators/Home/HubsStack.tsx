@@ -49,8 +49,6 @@ export const HubsStack = () => {
   return (
     <Stack.Navigator initialRouteName={SCREENS.SelectedHub} screenOptions={HubsScreenOptions}>
       <Stack.Screen name={SCREENS.SelectedHub} component={SelectedHub}/>
-      <Stack.Screen name={SCREENS.AllDevices} component={AllDevices}/>
-      <Stack.Screen name={SCREENS.Partitions} component={Partitions}/>
       <Stack.Group screenOptions={StackModalScreenOptions}>
         <Stack.Screen name={SCREENS.HubModalList} component={HubModalList}/>
         {/*<Stack.Screen options={(props) => ({...StackScreenWithBackOptions(props), headerBackImage, headerTitle: t(props.route?.name)})} name={SCREENS.SelectRole} component={SelectRoleScreen as any}/>*/}
