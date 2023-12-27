@@ -1,19 +1,20 @@
 import React, {FC, useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
-import {$buttonStyle, Button} from "../../components";
+import {$buttonStyle, Button, TextInput} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
-import {$screenWithPadding} from "../../shared/styles";
+import {$headerHeight, $screenWithPadding} from "../../shared/styles";
 import {Grid, Row} from "react-native-easy-grid";
-import {StyleSheet, View} from "react-native";
+import {StyleSheet, View, ViewStyle} from "react-native";
 import {UploadImage} from "../../components/UploadImage";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {useStore} from "../../store";
-import {spacing} from "../../theme";
-import {useApiService} from "../../services/api.service";
+import {palette, spacing} from "../../theme";
 import useFrontCamera from "../../hooks/useFrontCamera";
 import LinearGradient from "react-native-linear-gradient";
+import {navigate} from "../../navigators";
+import {SCREENS} from "../index";
 
 interface SignupScreenProps {
 }
@@ -36,11 +37,11 @@ export const Signup: FC<SignupScreenProps> = () => {
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [phoneMobileError, setPhoneMobileError] = useState("");
   const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
   const [phone, setPhone] = useState("");
   const [isAuthPasswordHidden, setIsAuthPasswordHidden] = useState(true);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [attemptsCount, setAttemptsCount] = useState(0);
-  const {createUserWithEmailAndPassword, uploadUserImage, createUser} = useApiService();
 
   const validateEmail = () => {
     if (email?.trim()?.length === 0) return "field can't be blank";
@@ -103,6 +104,8 @@ export const Signup: FC<SignupScreenProps> = () => {
     setPhone(value?.trim());
   }
 
+  const handleNameChange = (value: string) => setFirstName(value);
+
   useEffect(() => {
     // pre-fill from keychain or storage
     setEmail("");
@@ -118,10 +121,13 @@ export const Signup: FC<SignupScreenProps> = () => {
     };
   }, []);
 
-
   const onSignup = async () => {
     if (isValidForm()) {
-      await register(email, phone, password, cameraShot);
+      setIsSubmitted(true);
+      const onSuccess = () => {
+        navigate(SCREENS.SignupSuccess);
+      }
+      await register(email, phone, password, cameraShot, firstName, onSuccess);
     }
   }
 
@@ -150,17 +156,34 @@ export const Signup: FC<SignupScreenProps> = () => {
 
           <PhoneInput error={phoneMobileError} value={phone} setValue={handlePhoneChange}/>
 
+          {/*TODO TDB */}
+          {/*<TextInput*/}
+          {/*  autoCapitalize='none'*/}
+          {/*  autoCorrect={false}*/}
+          {/*  style={$textInput}*/}
+          {/*  placeholder={'name'}*/}
+          {/*  placeholderTextColor={palette.gray0}*/}
+          {/*  value={firstName}*/}
+          {/*  onChangeText={handleNameChange}*/}
+          {/*/>*/}
+
         </Row>
-        <Row size={1} style={styles.center}>
+        <View style={$buttons}>
           <Button
             disabled={!email || !password || !confirmPassword}
             style={$buttonStyle}
             title={'signUp'}
             onPress={handleSubmit(onSignup)}/>
-        </Row>
+        </View>
       </Grid>
     </View>
   )
+}
+
+const $buttons: ViewStyle = {
+  flex: 1,
+  justifyContent: 'flex-end',
+  bottom: $headerHeight
 }
 
 const styles = StyleSheet.create({

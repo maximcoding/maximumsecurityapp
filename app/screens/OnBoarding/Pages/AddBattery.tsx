@@ -10,7 +10,7 @@ export const AddBattery = () => {
 
   return (<PageWrapper title={'addBattery'}>
     <ImageSvg.AddBattery style={$addBattery}/>
-    <Text style={$desc}>{t('pleaseAddBattery')}</Text>
+    <Text style={$desc}>{t('pleaseAddBatteryToDevice')}</Text>
   </PageWrapper>)
 }
 

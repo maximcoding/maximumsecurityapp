@@ -3,7 +3,7 @@ import {palette} from "../theme";
 import {useTranslation} from "react-i18next";
 import {spacing} from "../theme";
 import {normalize} from "@rneui/themed";
-import {$center} from "../shared/styles";
+import {$columnCenter} from "../shared/styles";
 
 interface LoaderProps {
   text?: string;
@@ -13,7 +13,7 @@ interface LoaderProps {
 
 export const Loader = ({text, textStyle, style, ...other}: LoaderProps) => {
   const {t} = useTranslation()
-  return (<View style={$center}>
+  return (<View style={$columnCenter}>
     <ActivityIndicator
       size={40}
       color={palette.green

@@ -5,7 +5,7 @@ import React from "react";
 
 export type BorderGradientProps = {
   borderWidth?: number;
-  styles: ViewStyle;
+  style: ViewStyle | ViewStyle[];
   children: any;
 };
 
@@ -19,7 +19,7 @@ export const BorderGradient = (props: BorderGradientProps) => {
         colors={[palette.blue, palette.green]}
         start={{x: 0, y: 1}}
         end={{x: 0, y: 0}}
-        style={[styles.container, props.styles]}>
+        style={[styles.container, props.style]}>
         <View style={{
           margin: props.borderWidth || DEFAULT_BORDER_WIDTH
         }}>

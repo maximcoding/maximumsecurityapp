@@ -1,0 +1,126 @@
+import React, {FC, useEffect, useState} from "react";
+import {HomeTabsParamList} from "../../../navigators/Home/HomeStack";
+import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {useStore} from "../../../store";
+import {IconSvg, ScreenX} from "../../../components";
+import {
+  $background, $rowCenter,
+  $textWhite
+} from "../../../shared/styles";
+import {fontSize, palette, spacing} from "../../../theme";
+import {useTranslation} from "react-i18next";
+import {IconName} from "../../../assets";
+import {AnimatedGlowingShadow} from "../../../components/Animated/AnimatedGlowingShadow";
+import AnimatedArrow from "../../../components/Animated/AnimatedArrow";
+import {navigate} from "../../../navigators";
+import {NAVIGATIONS, PicCodeMode, PinCodeScreenParams, SCREENS} from "../../index";
+import {HubTabs} from "./HubTabs/HubTabs";
+import {useHubName} from "../../../hooks/useHubName";
+import {SearchItem} from "../../../components/TextInput/SearchItem";
+import {Screen} from "../../../components/Screen/Screen";
+
+interface HubScreenProps extends HomeTabsParamList {
+  navigation: any;
+  route?: any;
+}
+
+interface HeaderRightProps {
+  title: string;
+  onPress: any;
+}
+
+export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
+
+  const {updateFcmTokens, loadPartitions, loadZones, selectedHubId} = useStore();
+  const {t} = useTranslation();
+
+  const [shouldAddHub] = useState(selectedHubId);
+  const hubName = useHubName();
+
+  const handleOnHubAdd = () => {
+    if (hubName) {
+      navigate(SCREENS.HubModalList);
+    } else {
+      navigate(NAVIGATIONS.AddHubStack);
+    }
+  }
+  // TODO  In Case lock screen view
+  const handleAddDeviceUnit = () => {
+    const mode = PicCodeMode.set;
+    const pinCodeParams: PinCodeScreenParams = {
+      mode,
+      hubId: ''
+    };
+    navigate(SCREENS.PinCode, pinCodeParams);
+  };
+
+  useEffect(() => {
+    updateFcmTokens();
+  }, []);
+
+
+  useEffect(() => {
+    if (selectedHubId) {
+      loadZones();
+      loadPartitions();
+    }
+  }, [selectedHubId]);
+
+  const handleSearch = (value) => {
+  }
+
+  return (
+    <Screen style={$background}>
+      <View style={styles.hubAndPlus}>
+        <Text style={styles.hubName}>{hubName || t('hubName')}</Text>
+        <View style={styles.orangeIndicator}></View>
+
+        <TouchableOpacity onPress={handleOnHubAdd}>
+
+          {shouldAddHub && <View style={styles.plusButton}>
+            <IconSvg name={IconName.Plus} size={20} color={palette.green}/>
+          </View>}
+
+          {!shouldAddHub && <View style={styles.plusButton}>
+            <AnimatedGlowingShadow>
+              <IconSvg name={IconName.Plus} size={20} color={palette.green}/>
+            </AnimatedGlowingShadow>
+          </View>}
+
+        </TouchableOpacity>
+
+        {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
+
+      </View>
+      <HubTabs {...props}/>
+    </Screen>
+  );
+
+}
+
+const styles = StyleSheet.create({
+  orangeIndicator: {
+    bottom: 8,
+    left: 2,
+    backgroundColor: palette.orange,
+    width: 8,
+    height: 8,
+    borderRadius: 50
+  },
+  hubAndPlus: {
+    paddingVertical: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  plusButton: {
+    margin: spacing.xs,
+    paddingHorizontal: spacing.sm
+  },
+  hubName: {
+    ...$textWhite, fontSize:
+    fontSize.large,
+    fontWeight: '400'
+  }
+});
+

@@ -4,6 +4,7 @@ import {useApiService} from "../services/api.service";
 import {useStore} from "./index";
 import {UserSettings} from "../types/userSettings";
 import {ImageData} from "../types/imageData";
+import {LanguageKey} from "../i18n";
 
 type State = {
   userProfile: UserProfile,
@@ -19,7 +20,7 @@ type Actions = {
   setLanguage: (language: string) => void;
   setRememberLogin: () => void;
   createUser: (uid: string, profile: UserProfile) => void;
-  uploadUserImage: (uid, imageData: ImageData) => void;
+  uploadUserImage: (uid, imageData: ImageData) => Promise<any>;
 }
 
 export type SettingsState = State & Actions;
@@ -31,7 +32,7 @@ const InitialState: State = {
     email: '',
     image: '',
     location: '',
-    language: '',
+    language: LanguageKey.english,
     fcmTokens: null,
     phoneVerified: false,
     emailVerified: false,
@@ -50,7 +51,6 @@ const {
   createUser,
   getUser,
   uploadUserImage,
-  downloadUserImage,
 } = useApiService();
 
 export const createSettingsState: StateCreator<SettingsState> = (set, get, api) => ({
@@ -64,12 +64,11 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
   },
   uploadUserImage: async (uid: string, imageData: ImageData) => {
     if (imageData) {
-      uploadUserImage(uid, imageData).then(res => {
-        const {metadata} = res;
-        let user = {...get().userProfile, image: metadata?.name};
-        updateUser(uid, user)
-        get().setUserProfile(user);
-      });
+      const {metadata} = await uploadUserImage(uid, imageData);
+      let user = {...get().userProfile, image: metadata?.name};
+      await updateUser(uid, user);
+      get().setUserProfile(user);
+      return metadata;
     }
   },
   setRememberLogin: () => set(state => {
@@ -123,7 +122,8 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
   },
   setLanguage: (language: string) => {
     set(state => {
-      state.userProfile.language = language;
+      const userProfile = {...state.userProfile, language};
+      state = {...state, userProfile};
       return state;
     });
   }

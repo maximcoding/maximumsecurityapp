@@ -1,11 +1,10 @@
 import {TextStyle} from "react-native";
-import {palette} from "../../theme/themes";
-import {$textSmallGray} from "../../shared/styles";
-import {spacing} from "../../theme";
+import {palette} from "../../theme";
+import {$textSmallGray, $textSmallWhite} from "../../shared/styles";
 
 export const $textInputError: TextStyle = {
   borderColor: palette.orange,
   color: palette.gray0,
 }
 
-export const $textInput: TextStyle = $textSmallGray;
+export const $textInput: TextStyle = $textSmallWhite;

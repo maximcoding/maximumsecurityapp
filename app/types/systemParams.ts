@@ -27,6 +27,7 @@ export type InputRecord = Record<number, {
 }>;
 
 export type SystemParamPartition = {
+  id?: number;
   arm: BooleanType;
   name: string;
   zones: string;
@@ -48,4 +49,13 @@ export type SystemParams = {
   partitions: SystemParamPartitionRecord;
   rfJam: RjJam;
   shabbat: Shabbat;
+}
+
+export const defaultPartition = (count: number) => {
+  const defaultPartition: SystemParamPartition = {
+    arm: 0,
+    name: 'Partition' + ' ' + count,
+    zones: ''
+  }
+  return defaultPartition;
 }

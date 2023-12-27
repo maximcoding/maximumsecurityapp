@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {DeviceEventEmitter} from "react-native";
 import {PinCodeScreenParams} from "../screens";
-import {ScanDeviceRouteParams} from "../screens/Devices/AddDevice/ScanDevice";
+import {ScanHubQRRouteParams} from "../screens/Hubs/AddHub/ScanHubQR";
 
 
 export enum DeviceEventName {
@@ -11,7 +11,7 @@ export enum DeviceEventName {
   DevicesAdded = 'DevicesAdded'
 }
 
-export type ScreenNavigationParams = PinCodeScreenParams | ScanDeviceRouteParams;
+export type ScreenNavigationParams = PinCodeScreenParams | ScanHubQRRouteParams;
 
 export const useDeviceEmitter = () => {
 

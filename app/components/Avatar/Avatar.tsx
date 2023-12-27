@@ -3,22 +3,21 @@ import {
   Animated,
   Dimensions,
   Easing,
-  Image, PanResponder,
+  Image, ImageStyle, PanResponder,
   StyleSheet,
   TouchableOpacity,
-  View
+  View, ViewStyle
 } from "react-native";
 import React, {useEffect, useRef, useState} from "react";
 import {BorderGradient} from "../BorderGradient";
 import {ImageSvg} from "../../assets";
-import userUserImage from "../../hooks/userUserImage";
+import useUserImage from "../../hooks/useUserImage";
 import {palette} from "../../theme";
+import {Spinner} from "../Spinner";
 
 
 export const StatusCircle = () => {
-
   const {sequence, timing, Value} = Animated;
-
   const animatedRotate = useRef(new Value(0)).current;
 
   const interpolateRotating = animatedRotate.interpolate({
@@ -42,71 +41,104 @@ export const StatusCircle = () => {
       })
     ]).start();
   }
+
   useEffect(() => {
     animate();
   }, []);
 
   return (
-    <Animated.View
-      style={[{
-        borderRadius: 50,
-        position: 'absolute',
-        zIndex: 1,
-        height: 50,
-        width: 50,
-      }, animatedStyle]}
-    >
-      <View style={{
-        backgroundColor: palette.green,
-        position: 'absolute',
-        bottom: 0,
-        right: 2,
-        borderRadius: 20,
-        height: 10,
-        width: 10
-      }}></View>
+    <Animated.View style={[styles.animatedView, animatedStyle]}>
+      <View style={styles.circle}></View>
     </Animated.View>
   );
 }
 
+export type AvatarProps = {
+  style?: any;
+  disableUpload?: boolean;
+  placeholderHeight?: number;
+  placeholderWidth?: number;
+  showCircle?: boolean
+};
 
-export const Avatar = () => {
+const WIDTH = 75;
 
-  const {isLoading, handleCameraShot, uri} = userUserImage();
-  if (isLoading) {
-    return <ActivityIndicator size={35} style={[styles.loader]}/>
+export const Avatar = (props: AvatarProps) => {
+
+  const {handleCameraShot, uri, isLoading} = useUserImage();
+
+
+  if (isLoading && !uri) {
+    return <Spinner style={styles.loader}/>
   }
 
-  const renderAvatar = () => <BorderGradient styles={styles.gradientBorder}>
-    <Image style={styles.image} source={{uri}}/>
-    <StatusCircle/>
-  </BorderGradient>;
+  const handleOnPress = () => {
+    if (props.disableUpload) {
+      return;
+    }
+    handleCameraShot();
+  }
 
-  const renderPlaceholder = () => <ImageSvg.Photo style={styles.uploadAvatar} height={72} width={72}/>;
 
-  return (<TouchableOpacity onPress={handleCameraShot}>
-    {uri ? renderAvatar() : renderPlaceholder()}
+  return (<TouchableOpacity
+    style={styles.container}
+    onPress={handleOnPress}>
+
+    {uri && <BorderGradient style={[styles.gradientBorder, props.style]}>
+      <Image style={styles.image} source={{uri}}/>
+      {props.showCircle && <StatusCircle/>}
+    </BorderGradient>}
+
+    {!uri && <ImageSvg.Photo
+      style={styles.uploadAvatar}
+      height={props.placeholderHeight || WIDTH}
+      width={props.placeholderWidth || WIDTH}
+    />}
+
   </TouchableOpacity>)
 }
 
 
 const styles = StyleSheet.create({
+  container: {
+    minWidth: WIDTH,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row'
+  },
   uploadAvatar: {
+    flexDirection: 'row',
     alignContent: 'center',
     alignSelf: 'center',
+  },
+  animatedView: {
+    borderRadius: 50,
+    position: 'absolute',
+    zIndex: 1,
+    height: 50,
+    width: 50,
+  },
+  circle: {
+    backgroundColor: palette.green,
+    position: 'absolute',
+    bottom: 0,
+    right: 2,
+    borderRadius: 20,
+    height: 10,
+    width: 10
   },
   imagePlaceholder: {
     alignSelf: 'center',
     height: '100%'
   },
   gradientBorder: {
-    height: 54,
-    width: 54,
+    height: 55,
+    width: 55,
     borderRadius: 50, // <-- Outer Border Radius
   },
   loader: {
-    width: 54,
-    height: 54
+    minWidth: WIDTH,
+    minHeight: WIDTH
   },
   image: {
     height: '100%',

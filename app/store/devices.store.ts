@@ -1,9 +1,12 @@
 import {StateCreator} from "zustand";
-import {ErrorType, useStore} from "./index";
+import {useStore} from "./index";
 import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
+import {Zone} from "../types/zone";
+import {defaultPartition, SystemParamPartition} from "../types/systemParams";
 
-export type UserDevice = {
+export type HubUnit = {
+  id?: string;
   code: number;
   expirationTime: number;
   role?: UserRole | null;
@@ -11,79 +14,143 @@ export type UserDevice = {
   isLocked?: boolean;
 }
 
-
-export type DevicesRecord = Record<string, UserDevice>;
+export type HubsRecords = Record<string, HubUnit>;
 
 type State = {
   error: any;
-  devices?: DevicesRecord | any;
+  hubs?: HubUnit[];
+  partitions: SystemParamPartition[];
+  selectedHubId?: string;
+  selectedHubName?: string;
+  zones?: Zone[];
 }
 
 type Actions = {
-  getDevices: () => any;
-  registerUserDevice: (deviceId: string, userDevice: UserDevice) => any;
-  checkUserDeviceExist: (deviceId: string) => any;
-  removeUserDevice: (deviceId: string) => any
-  getUserDevice: (deviceId: string) => any;
-  updateUserDevice: (deviceId: string, device: UserDevice) => any;
-  lockUserDevice: (deviceId: string, device: UserDevice) => any;
-  setAttempts: (deviceId: string, device: UserDevice) => any;
-  deleteAttempts: (deviceId: string, device: UserDevice) => any;
+  registerHubDevice: (hubDeviceId: string, hub: HubUnit, hubName?: string, onSuccess?: any) => any;
+  checkHubDeviceExist: (hubId: string) => any;
+  removeHubDevice: (id: string) => any;
+  removePartition: (id: number) => any;
+  addPartition: (partition?: SystemParamPartition) => any;
+  getHubDevice: (hubId: string) => any;
+  updateHubDevice: (hubId: string, hub: HubUnit) => any;
+  lockHubDevice: (hubId: string, hub: HubUnit) => any;
+  setAttempts: (hubId: string, hub: HubUnit) => any;
+  deleteAttempts: (hubId: string, hub: HubUnit) => any;
+  selectHub: (hubId: string) => void;
+  loadHubs: (uid: string) => any;
+  loadPartitions: () => Promise<any>;
+  loadZones: () => Promise<Zone[]>;
 }
 
-// AsyncStorage.clear();
 
-export type DeviceState = State & Actions;
+export type DevicesState = State & Actions;
 
 const {
   getDevices,
   registerDevice,
-  checkUserDeviceExist,
-  updateUserDevice,
-  getUserDevice,
-  removeDevice
+  checkHubDeviceExist,
+  updateHubDevice,
+  getDevice,
+  removeHubDevice,
+  deletePartition,
+  getPartitions,
+  getZones,
+  addPartition,
+  getDeviceInfo
 } = useApiService();
 
-export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => ({
-  devices: null,
+export const createDevicesState: StateCreator<DevicesState> = (set, get, api) => ({
+  hubs: null,
+  zones: [],
+  partitions: [],
+  selectedHub: null,
   error: '',
-  getDevices: async () => {
-    const {setIsLoading, setError, uid} = useStore.getState();
+  loadZones: async () => {
+    const {setIsLoading, setError, selectedHubId} = useStore.getState();
     try {
       setIsLoading(true);
-      if (uid) {
-        const devices = await getDevices(uid);
-        set(state => {
-          state.devices = devices;
-          return state;
-        });
-        return devices;
-      }
+      const zones = selectedHubId ? await getZones(selectedHubId) : [];
+      set(state => {
+        state.zones = zones;
+        return state;
+      });
+      return zones;
+    } catch (e) {
+      setError(e);
+    } finally {
+      setIsLoading(false);
+    }
+  },
+  loadHubs: async (uid: string) => {
+    const {setIsLoading, setError} = useStore.getState();
+    try {
+      setIsLoading(true);
+      const hubs: HubUnit[] = await getDevices(uid);
+      const selectedHub = hubs.find(hub => hub.id === get()?.selectedHubId);
+      get().selectHub(selectedHub?.id);
+      set(state => {
+        state.hubs = hubs;
+        return state;
+      });
     } catch (error) {
       setError(error)
     } finally {
       setIsLoading(false);
     }
   },
-  registerUserDevice: async (newDeviceId: string, userDevice: UserDevice) => {
-    const {setIsLoading, uid, setError} = useStore.getState();
+  loadPartitions: async () => {
+    const {setIsLoading, setError, selectedHubId} = useStore.getState();
+    try {
+      setIsLoading(true);
+      const partitions = selectedHubId ? await getPartitions(selectedHubId) : [];
+      set(state => {
+        state.partitions = partitions;
+        return state;
+      });
+    } catch (error) {
+      setError(error)
+    } finally {
+      setIsLoading(false);
+    }
+  },
+  selectHub: async (hubId: string) => {
+    const {hubs} = useStore.getState();
+    const defaultHubId = hubs[0]?.id;
+    const selectedHubId = hubId || defaultHubId;
+    const selectedHubName = await getDeviceInfo(selectedHubId);
+    set(state => {
+      state.selectedHubName = selectedHubName;
+      state.selectedHubId = selectedHubId;
+      return state;
+    });
+  },
+  registerHubDevice: async (newHubId: string, hub: HubUnit, hubName: string, onSuccess: any) => {
+    const {setIsLoading, uid, setError, hubs} = useStore.getState();
     try {
       setIsLoading(true);
       if (uid) {
-        const onResponse = (data: UserDevice, error?: any) => set(state => {
-          if (error) {
-            setError(error);
+        const onResponse = (data: HubUnit, error?: any) => {
+          let updatedHubs = get().hubs || [];
+          updatedHubs.push({id: newHubId, ...hub});
+          get().selectHub(newHubId);
+          set(state => {
+            state.hubs = updatedHubs;
+            if (error) {
+              setError(error);
+              return state;
+            }
             return state;
-          }
-          let devices = state.devices;
-          if (!devices) {
-            devices = {};
-          }
-          devices[newDeviceId] = data;
-          state.devices = devices;
-          return state;
-        });
-        await registerDevice(uid, newDeviceId, userDevice, onResponse);
+          });
+
+        };
+        await registerDevice(uid, newHubId, hub, hubName, onResponse);
+
+        // create first default Partitions
+        await get().addPartition(defaultPartition(1));
+        await get().addPartition(defaultPartition(2));
+        await get().addPartition(defaultPartition(3));
+
+        onSuccess();
       }
     } catch (error) {
       setError(error)
@@ -91,12 +158,12 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false);
     }
   },
-  checkUserDeviceExist: async (newDeviceId: string) => {
+  checkHubDeviceExist: async (newHubId: string) => {
     const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
       if (uid) {
-        return await checkUserDeviceExist(uid, newDeviceId)
+        return await checkHubDeviceExist(uid, newHubId)
       }
     } catch (error) {
       setError(error);
@@ -104,34 +171,33 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false)
     }
   },
-  setAttempts: (deviceId: string, userDevice: UserDevice) => {
+  setAttempts: (hubId: string, hub: HubUnit) => {
     set(state => {
-      state.devices[deviceId] = userDevice;
+      state.hubs[hubId] = hub;
       return state;
     })
   },
-  deleteAttempts: (deviceId: string, userDevice: UserDevice) => {
-    delete userDevice?.attempts;
+  deleteAttempts: (hubId: string, hub: HubUnit) => {
+    delete hub?.attempts;
     set(state => {
-      state.devices[deviceId] = userDevice;
+      state.hubs[hubId] = hub;
       return state;
     })
   },
-  updateUserDevice: async (deviceId: string, userDevice: UserDevice) => {
+  updateHubDevice: async (hubId: string, hub: HubUnit) => {
     const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
-      if (deviceId && uid) {
-        const onResponse = (data: UserDevice, error: any) => set(state => {
+      if (hubId && uid) {
+        const onResponse = (data: HubUnit, error: any) => set(state => {
           if (error) {
             setError(error);
             return state;
           }
-          state.devices[deviceId] = data;
-          console.log('updateUserDevice state', data);
+          state.hubs[hubId] = data;
           return state;
         });
-        await updateUserDevice(uid, deviceId, userDevice, onResponse);
+        await updateHubDevice(uid, hubId, hub, onResponse);
       }
     } catch (error) {
       setError(error)
@@ -139,20 +205,20 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false);
     }
   },
-  lockUserDevice: async (deviceId: string, userDevice: UserDevice) => {
-    await get().updateUserDevice(deviceId, userDevice);
+  lockHubDevice: async (hubId: string, hub: HubUnit) => {
+    await get().updateHubDevice(hubId, hub);
   },
-  getUserDevice: async (deviceId: string) => {
+  getHubDevice: async (hubId: string) => {
     const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
-      if (deviceId && uid) {
-        const userDevice: UserDevice = await getUserDevice(uid, deviceId);
+      if (hubId && uid) {
+        const hub: HubUnit = await getDevice(uid, hubId);
         set(state => {
-          state.devices[deviceId] = userDevice;
+          state.hubs[hubId] = hub;
           return state;
         })
-        return userDevice;
+        return hub;
       }
     } catch (error) {
       setError(error)
@@ -160,20 +226,48 @@ export const createDeviceState: StateCreator<DeviceState> = (set, get, api) => (
       setIsLoading(false);
     }
   },
-  removeUserDevice: async (deviceId: string) => {
+  removeHubDevice: async (hubId: string) => {
     const {setIsLoading, uid, setError} = useStore.getState();
     try {
       setIsLoading(true);
-      if (uid) {
-        await removeDevice(uid, deviceId);
-        await get().getDevices();
-      }
+      await removeHubDevice(uid, hubId);
+      await get().loadHubs(uid);
     } catch (error) {
       setError(error)
     } finally {
       setIsLoading(false);
     }
   },
+  removePartition: async (partitionId: number) => {
+    const {setError, selectedHubId, partitions} = useStore.getState();
+    try {
+      await deletePartition(selectedHubId, partitionId);
+      const updatedPartitions = partitions.filter(obj => obj.id !== partitionId);
+      set(state => {
+        state.partitions = updatedPartitions;
+        return state;
+      })
+      return updatedPartitions;
+    } catch (error) {
+      setError(error)
+    } finally {
+    }
+  },
+  addPartition: async (partition?: SystemParamPartition) => {
+    const {setError, selectedHubId, partitions} = useStore.getState();
+    try {
+      const added = await addPartition(selectedHubId, partition);
+      const updatedPartitions = [...partitions, added];
+      set(state => {
+        state.partitions = updatedPartitions;
+        return state;
+      })
+      return updatedPartitions;
+    } catch (error) {
+      setError(error)
+    } finally {
+    }
+  }
 });
 
 

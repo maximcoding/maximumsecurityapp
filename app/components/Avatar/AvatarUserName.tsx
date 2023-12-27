@@ -1,0 +1,55 @@
+import {Avatar} from "./Avatar";
+import {StyleSheet, Text, View} from "react-native";
+import React from "react";
+import {$screenPadding} from "../../shared/styles";
+import {fontSize, palette, spacing} from "../../theme";
+import {useStore} from "../../store";
+import {useTranslation} from "react-i18next";
+
+export type UserNameProps = {
+  showWelcome?: boolean;
+}
+
+export const UserName = (props: UserNameProps) => {
+
+  const {t} = useTranslation();
+  const {email, name} = useStore(state => state.userProfile);
+
+  return (<View style={styles.text}>
+    {props?.showWelcome && <Text style={styles.welcomeTxt}>{t('welcome')}</Text>}
+    <Text style={styles.name}>{name || email}</Text>
+  </View>)
+};
+
+export const AvatarUserName = () => {
+
+  return (<View style={styles.leftContent}>
+    <Avatar showCircle={true}/>
+    <UserName showWelcome={true}/>
+  </View>)
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  leftContent: {
+    paddingLeft: spacing.sm,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  text: {
+    flexDirection: 'column',
+    paddingLeft: spacing.sm
+  },
+  welcomeTxt: {
+    color: palette.white,
+    fontSize: fontSize.mini
+  },
+  name: {
+    color: palette.white,
+    fontSize: fontSize.small
+  }
+})

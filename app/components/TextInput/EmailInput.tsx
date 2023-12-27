@@ -3,7 +3,7 @@ import React from "react";
 import {$textInput, $textInputError} from "./styles";
 import {View} from "react-native";
 import {$inputLabel} from "../../shared/styles";
-import {InputError} from "../InputError";
+import {InputError} from "../Errors/InputError";
 import {palette} from "../../theme";
 
 export interface EmailProps {

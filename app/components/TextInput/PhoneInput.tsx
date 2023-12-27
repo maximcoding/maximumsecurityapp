@@ -3,7 +3,7 @@ import React from "react";
 import {$inputLabel, $textError} from "../../shared/styles";
 import {$textInput} from "./styles";
 import {View} from "react-native";
-import {InputError} from "../InputError";
+import {InputError} from "../Errors/InputError";
 import {palette} from "../../theme";
 
 export interface PhoneProps {

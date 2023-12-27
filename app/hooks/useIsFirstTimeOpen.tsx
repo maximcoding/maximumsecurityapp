@@ -1,0 +1,35 @@
+import {useEffect, useState} from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {useStore} from "../store";
+
+export const useIsFirstTimeOpen = () => {
+
+  const [isFirstTimeOpen, setIsFirstTimeOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const {setIsAuthenticated} = useStore();
+
+  const init = async () => {
+    const result = await AsyncStorage.getItem('isFirstTimeOpen');
+    if (result === null) {
+      setIsFirstTimeOpen(true);
+    }
+  }
+
+  const handleOnBoardingDone = async () => {
+    await AsyncStorage.setItem('isFirstTimeOpen', '!!');
+    setIsFirstTimeOpen(false);
+    setIsAuthenticated(true);
+  }
+
+  useEffect(() => {
+    init().then(res => {
+      setIsLoading(false);
+    });
+  }, []);
+
+  return {
+    isLoading,
+    isFirstTimeOpen,
+    handleOnBoardingDone
+  }
+}

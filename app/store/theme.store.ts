@@ -1,27 +1,11 @@
 import {DarkTheme, DefaultTheme, Theme} from "@react-navigation/native";
 import {MyTheme, palette} from "../theme";
 import {StateCreator} from "zustand/esm";
-
-
-
-let theme: Theme | undefined = {
-  colors: {
-    ...DefaultTheme.colors,
-    ...palette,
-  },
-  ...MyTheme,
-  dark: true,
-};
-
+import {$background} from "../shared/styles";
 
 type State = {
   theme: Theme,
   isDarkMode: boolean;
-}
-
-const initialState: State = {
-  theme: theme,
-  isDarkMode: theme.dark
 }
 
 type Actions = {
@@ -29,10 +13,25 @@ type Actions = {
   setIsDarkMode: (value: boolean) => void;
 }
 
+let theme: Theme | undefined = {
+  colors: {
+    ...DefaultTheme.colors,
+    ...palette,
+    background: palette.black,
+  },
+  ...MyTheme,
+  dark: true,
+};
+
+const INITIAL_STATE: State = {
+  theme,
+  isDarkMode: theme.dark,
+}
+
 export type ThemeState = State & Actions;
 
 export const createThemeState: StateCreator<ThemeState> = (set, get, api) => ({
-  ...initialState,
+  ...INITIAL_STATE,
   setIsDarkMode: (isDarkMode: boolean) => {
     set({isDarkMode})
     set({isDarkMode})

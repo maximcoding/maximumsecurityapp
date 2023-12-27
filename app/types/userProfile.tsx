@@ -7,6 +7,7 @@ export type UserProfile = {
   location?: string;
   name?: string;
   language: string;
+  lastSignInTime?: any;
   emailVerified?: boolean;
   phoneVerified?: boolean;
 }

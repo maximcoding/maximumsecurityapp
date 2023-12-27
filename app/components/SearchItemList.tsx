@@ -2,7 +2,7 @@ import {ListItem} from "@rneui/base";
 import {ItemList} from "./ItemList";
 import React, {useState} from "react";
 import {SearchInput} from "./TextInput/SearchInput";
-import {View, ViewStyle} from "react-native";
+import {ViewStyle} from "react-native";
 
 export type SearchButton = {
   data: any[];
@@ -38,4 +38,6 @@ export const SearchItemList = (props: SearchButton) => {
   </>)
 }
 
-const $scrollList: ViewStyle = {display: 'none'}
+const $scrollList: ViewStyle = {
+  display: 'none'
+}

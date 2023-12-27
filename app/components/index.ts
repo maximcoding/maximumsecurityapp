@@ -1,5 +1,5 @@
 export * from "./AutoImage";
 export * from "./IconSvg";
-export * from "./ScreenX";
+export * from "./Screen/ScreenX";
 export * from "./TextInput/TextInput";
-export * from "./Button/Button";
+export * from "./Buttons/Button";

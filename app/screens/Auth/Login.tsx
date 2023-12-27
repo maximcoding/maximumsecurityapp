@@ -6,26 +6,26 @@ import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useStore} from "../../store";
-import {$screenWithPadding, $shadowBlack, $textSmallGray} from "../../shared/styles";
+import {$headerHeight, $screenWithPadding, $shadowBlack, $textSmallGray} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
-import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {StyleSheet, Text, TouchableOpacity, View, ViewStyle} from "react-native";
 import {spacing, typography} from "../../theme";
 import {palette} from "../../theme";
 import {$textInput} from "../../components/TextInput/styles";
 import {isRTL} from "../../i18n";
 import {ImageSvg} from "../../assets";
-import {CheckBox} from '@rneui/themed';
-import {IconSize} from "../../theme/sizing";
-import Header from "../../components/Header/Header";
-import {BackButton} from "../../components/Header/BackButton";
-import {handlePageBack} from "../OnBoarding/OnBoarding";
-import {PageTitle} from "../../components/PageTitle";
+import {CheckboxText} from "../../components/CheckboxText";
+import useKeyboardListener from "../../hooks/useKeyboardListener";
+import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
 
 
 interface LoginScreenProps {
 }
 
 export const Login: FC<LoginScreenProps> = (props) => {
+
+  const {isKeyboardOpen} = useKeyboardListener();
+  const {isFirstTimeOpen} = useIsFirstTimeOpen();
 
   const {t} = useTranslation();
   const {
@@ -57,9 +57,11 @@ export const Login: FC<LoginScreenProps> = (props) => {
   }, []);
 
   const onLogin = async () => {
+    let withEmail = {...userProfile, email};
     if (rememberLogin) {
-      setUserProfile({...userProfile, email, password});
+      withEmail = {...userProfile, email, password};
     }
+    setUserProfile(withEmail);
     if (email && password) {
       await login(email, password);
     }
@@ -81,63 +83,67 @@ export const Login: FC<LoginScreenProps> = (props) => {
       <EmailInput error={emailError} value={email} setValue={handleEmail}/>
       <PasswordInput placeholder={'password'} value={password} setValue={handlePassword} error={passwordError}/>
       <View style={styles.underInput}>
-        <TouchableOpacity onPress={setRememberLogin} style={styles.rememberButton}>
-          <CheckBox
-            checked={userSettings.rememberLogin}
-            onPress={setRememberLogin}
-            size={IconSize.Button}
-            containerStyle={styles.rememberContainer}
-            textStyle={styles.rememberMe}
-            checkedColor={palette.green}
-            title={t('rememberMe')}
-            iconType="material-community"
-            checkedIcon="checkbox-outline"
-            uncheckedIcon={'checkbox-blank-outline'}
-          />
-        </TouchableOpacity>
+
+        {!isFirstTimeOpen && <CheckboxText title={'rememberMe'}
+                                          checked={userSettings.rememberLogin}
+                                          onPress={setRememberLogin}/>}
+
         <View style={styles.forgotPassword}>
           <TouchableOpacity onPress={handleForgotPassword}>
             <Text style={$textInput}>{t('forgotPassword')}</Text>
           </TouchableOpacity>
         </View>
+
       </View>
     </Row>
-    <Row size={1} style={[styles.orContainer]}>
-      <Text style={styles.orText}>{t('or')}</Text>
-    </Row>
-    <Row size={1} style={[styles.center]}>
-      <TouchableOpacity
-        onPress={handleGoogle}>
-        <ImageSvg.Google height={70} width={70} style={styles.socialIcons}></ImageSvg.Google>
-      </TouchableOpacity>
-      <TouchableOpacity
-        onPress={handleFacebook}>
-        <ImageSvg.Facebook height={70} width={70} style={styles.socialIcons}></ImageSvg.Facebook>
-      </TouchableOpacity>
-    </Row>
-    <Row size={1} style={styles.center}>
-      <Button disabled={!email || !password} style={[$buttonStyle]} title={'signUp'} onPress={handleSubmit(onLogin)}/>
-    </Row>
+    {!isKeyboardOpen && <>
+      <Row size={1} style={[styles.orContainer]}>
+        <Text style={styles.orText}>{t('or')}</Text>
+      </Row>
+      <Row size={1} style={[styles.center]}>
+        <TouchableOpacity
+          style={styles.socialIcons}
+          onPress={handleGoogle}>
+          <ImageSvg.Google height={70} width={70}></ImageSvg.Google>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.socialIcons}
+          onPress={handleFacebook}>
+          <ImageSvg.Facebook height={70} width={70}></ImageSvg.Facebook>
+        </TouchableOpacity>
+      </Row>
+    </>}
+    <View style={$buttons}>
+      <Button disabled={!email || !password} style={$buttonStyle} title={'signUp'} onPress={handleSubmit(onLogin)}/>
+    </View>
   </Grid>);
 };
 
+const $buttons: ViewStyle = {
+  flex: 1,
+  justifyContent: 'flex-end',
+  bottom: $headerHeight
+}
+
 const styles = StyleSheet.create({
-  underInput: {flexDirection: 'row'},
-  rememberButton: {flexDirection: 'row'},
-  rememberMe: {
-    ...$textSmallGray,
+  underInput: {
+    flexDirection: 'row',
   },
-  rememberContainer: {backgroundColor: palette.transparent, paddingLeft: 0},
   forgotPassword: {
     flex: 1,
     ...$textSmallGray,
+    paddingBottom: spacing.xs,
     flexDirection: 'row',
     justifyContent: `flex-${isRTL ? 'start' : 'end'}`,
-    paddingTop: spacing.md,
     paddingRight: spacing.xxs
   },
-  center: {justifyContent: "center"},
-  login: {flexDirection: 'column', paddingTop: spacing.xs},
+  center: {
+    justifyContent: "center"
+  },
+  login: {
+    flexDirection: 'column',
+    paddingTop: spacing.lg
+  },
   orContainer: {alignItems: 'center', justifyContent: 'center', flexDirection: 'row', width: '100%'},
   orText: {
     ...$textSmallGray,
@@ -146,11 +152,14 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     width: 50,
     borderBottomWidth: 1,
-    borderBottomColor: palette.gray2
+    borderBottomColor: palette.gray4
   },
   socialIcons: {
+    height: 60,
+    width: 60,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
     ...$shadowBlack,
-    backgroundColor: '',
     borderRadius: 70,
     marginHorizontal: spacing.md,
   }

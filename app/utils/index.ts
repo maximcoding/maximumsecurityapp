@@ -1,6 +1,6 @@
 // useful functions!
 import {Dimensions, PixelRatio, Platform} from "react-native";
-import {DevicesRecord} from "../store/devices.store";
+import {HubsRecords} from "../store/devices.store";
 
 
 const {
@@ -12,7 +12,9 @@ export const flattenArrayOfObjects = (arr: any[]) =>
   arr.flatMap(Object.entries).map(([k, v]) => ({[k]: v}));
 
 
-export const flatMap = (value: DevicesRecord) => Object.entries(value).flatMap((r) => ({id: r[0], ...r[1]}))
+export const flatMap = (value: Object) => Object.entries(value).flatMap((r) => {
+  return ({id: r[0], ...r[1]})
+})
 
 const normalize = (size: number) => {
   const scale = SCREEN_WIDTH / 320;

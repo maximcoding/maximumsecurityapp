@@ -1,18 +1,17 @@
 import {NavigationContainer} from "@react-navigation/native";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
-import React, {useEffect, useState} from "react";
+import React, {useEffect} from "react";
 import {ActivityIndicator, View} from "react-native";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
 import {NAVIGATIONS} from "../screens";
 import {HomeStack} from "./Home/HomeStack";
 import {useStore} from "../store";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {getMessagingPermissionsToken} from "../utils/permissions";
 import {SafeAreaProvider} from "react-native-safe-area-context";
-import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
-import {AuthStack} from "./Auth/AuthStack";
+import {AuthStack} from "./AuthStack";
 import BootSplash from 'react-native-bootsplash';
+import {Loader} from "../components/Loader";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -28,7 +27,7 @@ import BootSplash from 'react-native-bootsplash';
 export type AppStackParamList = {
   [NAVIGATIONS.HomeTabs]: undefined,
   [NAVIGATIONS.ControlMenuTabs]: undefined,
-  [NAVIGATIONS.AuthStack]: undefined;
+  [NAVIGATIONS.AuthTabsView]: undefined;
 }
 
 /**
@@ -48,55 +47,35 @@ const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 export const AppStack = (props: AppStackProps) => {
 
-
-  const [loading, setLoading] = useState(true);
-  const [isFirstTimeLoad, setIsFirstTimeLoad] = useState(false);
   const {isAuthenticated, theme, setFcmTokens} = useStore(state => state);
+
   const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
 
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
-  const checkForFirstTimeLoaded = async () => {
-    const result = await AsyncStorage.getItem('isFirstTimeOpen');
-    if (result === null) {
-      setIsFirstTimeLoad(true);
-    }
-    setLoading(false);
-  };
-
-  const handleOnBoardingDone = () => {
-    setIsFirstTimeLoad(false);
-    AsyncStorage.setItem('isFirstTimeOpen', 'no');
-  };
+  const handleNavigationOnReady = () => {
+    BootSplash.hide({fade: true});
+  }
 
   useEffect(() => {
     getMessagingPermissionsToken().then(token => setFcmTokens(token));
   }, []);
 
-  useEffect(() => {
-    checkForFirstTimeLoaded();
-  }, []);
-
-
-  if (!isRestored || loading) {
-    return <ActivityIndicator/>;
+  if (!isRestored) {
+    return <Loader/>;
   }
 
   return (
     <SafeAreaProvider>
       <NavigationContainer
+        ref={navigationRef}
         initialState={initialState}
         onStateChange={onStateChange}
-        ref={navigationRef}
-        onReady={() => {
-          BootSplash.hide({fade: true});
-        }}
+        onReady={handleNavigationOnReady}
         theme={theme}
         {...props}
       >
-        {isFirstTimeLoad ? <OnBoardingStack {...props} onDone={handleOnBoardingDone}/> :
-          (isAuthenticated ? <HomeStack/> : <AuthStack/>)
-        }
+        {isAuthenticated ? <HomeStack {...props}/> : <AuthStack/>}
       </NavigationContainer>
     </SafeAreaProvider>
   );

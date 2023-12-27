@@ -1,42 +1,60 @@
 import {SCREENS} from "../../screens";
 import React from "react";
 import {createStackNavigator} from "@react-navigation/stack";
-import {DeviceSuccess} from "../../screens/Devices/AddDevice/DeviceSuccess";
-import {useTranslation} from "react-i18next";
-import {AddDevice} from "../../screens/Devices/AddDevice/AddDevice";
 import {
-  StackScreenWithHeaderOptions
+  StackScreenWithBackButtonOptions
 } from "../options/StackScreenOptions";
+import {NativeStackScreenProps} from "@react-navigation/native-stack";
+import {ScanDeviceSN} from "../../screens/Devices/AddDevice/ScanDeviceSN";
+import {AddDeviceDetectorPages} from "../../screens/Devices/AddDevice/AddDeviceDetectorPages";
+import {AddDeviceDetectorSuccess} from "../../screens/Devices/AddDevice/AddDeviceDetectorSuccess";
+import {Instructions} from "../../screens/Devices/Instructions/Instructions";
+import {AddBattery} from "../../screens/Devices/Instructions/AddBattery";
+import {PressTamperScreen} from "../../screens/Devices/Instructions/PressTamperScreen";
+import {AllProducts} from "../../screens/Devices/AddDevice/AllProducts";
 
-export type AddDeviceStackParamList = {
-  [SCREENS.AddDevice]: undefined
-  [SCREENS.ScanDevice]: undefined
-  [SCREENS.DeviceSuccess]: undefined
+export type AddDeviceStackList = {
+  [SCREENS.AddDetectorDevicePagesView]: undefined,
+  [SCREENS.AddDetectorDevice]: undefined,
+  [SCREENS.AddDetectorDeviceScanSN]: undefined,
+  [SCREENS.AddDetectorDeviceSuccess]: undefined
+  [SCREENS.AddDetectorDeviceAllProducts]: undefined
+  [SCREENS.Instructions]: undefined,
+  [SCREENS.InstructionsAddBattery]: undefined,
+  [SCREENS.InstructionsPressTamper]: undefined,
 }
-const Stack = createStackNavigator<AddDeviceStackParamList>();
 
-export const AddDeviceStack = ({navigation}) => {
+export type AddDeviceStackScreenProps<T extends keyof AddDeviceStackList> = NativeStackScreenProps<AddDeviceStackList, T>
 
-  const {t} = useTranslation();
+const Stack = createStackNavigator<AddDeviceStackList>();
 
-  // React.useEffect(() => {
-  //   navigation.setOptions({
-  //     title: '',
-  //     headerLeft: headerBackImage
-  //   });
-  // }, [navigation]);
-
-  // const handleBackButtonPress = () => {
-  //   navigation?.popToTop();
-  //   @ts-ignore
-  // navigation?.goBack(null);
-  // navigate(NAVIGATIONS.DevicesStack);
-  // };
-
-  // const headerBackImage = (props: any) => (<BackButton {...props} onPress={handleBackButtonPress} title={NAVIGATIONS.DevicesStack}/>);
-
-  return <Stack.Navigator screenOptions={StackScreenWithHeaderOptions} initialRouteName={SCREENS.AddDevice}>
-    <Stack.Screen name={SCREENS.AddDevice} component={AddDevice as any}/>
-    <Stack.Screen name={SCREENS.DeviceSuccess} component={DeviceSuccess as any}/>
+export const AddDeviceStack = (props) => {
+  return <Stack.Navigator initialRouteName={SCREENS.AddDetectorDevicePagesView}>
+    <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
+      <Stack.Screen
+        name={SCREENS.AddDetectorDevicePagesView}
+        component={AddDeviceDetectorPages}/>
+      <Stack.Screen
+        name={SCREENS.AddDetectorDeviceScanSN}
+        component={ScanDeviceSN}/>
+      <Stack.Screen
+        name={SCREENS.AddDetectorDeviceSuccess}
+        component={AddDeviceDetectorSuccess}/>
+      <Stack.Screen
+        name={SCREENS.AddDetectorDeviceAllProducts}
+        component={AllProducts}/>
+    </Stack.Group>
+    <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
+      <Stack.Screen
+        name={SCREENS.Instructions}
+        component={Instructions}/>
+      <Stack.Screen
+        name={SCREENS.InstructionsAddBattery}
+        component={AddBattery}/>
+      <Stack.Screen
+        name={SCREENS.InstructionsPressTamper}
+        component={PressTamperScreen}/>
+    </Stack.Group>
   </Stack.Navigator>
 }
+

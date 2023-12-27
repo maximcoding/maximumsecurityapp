@@ -5,31 +5,44 @@ import {palette} from "../../theme";
 import {$borderRadius} from "../../shared/styles";
 import {isRTL} from "../../i18n";
 import {spacing} from "../../theme";
+import {useRegexValidator} from "../../hooks/useRegexValidator";
 
 
 export type TextInputProps = {
-  style?: ViewStyle;
+  style?: TextStyle | TextStyle[];
   placeholder?: string;
   placeholderTextColor?: string;
   value?: string;
   onChange?: (value: string) => void;
-
+  onValidation?: (isValid: boolean) => void;
   [x: string]: any;
 }
 
 export const TextInput = (props: TextInputProps) => {
+
   const {style, placeholder, placeholderTextColor, value, onChange, ...other} = props;
+
   const {t} = useTranslation();
+  const {validatePattern} = useRegexValidator();
+
+  const handleTextChange = (value) => {
+    const {onChange, onValidation} = props;
+    const {pattern} = props;
+    const isValid = validatePattern(value, pattern);
+    onValidation && onValidation(isValid);
+    onChange && onChange(value);
+  }
+
   return (
     <ReactTextInput
-      style={{...$style, ...style}}
+      style={[$style, style]}
       value={value}
       textAlign={isRTL ? "right" : "left"}
       underlineColorAndroid="transparent"
       clearButtonMode={"while-editing"}
       placeholderTextColor={placeholderTextColor || palette.gray2}
       placeholder={t(placeholder || '')}
-      onChangeText={onChange}
+      onChangeText={handleTextChange}
       {...other}
     />)
 }
@@ -40,7 +53,7 @@ const $style: TextStyle = {
   paddingBottom: spacing.xxs,
   color: palette.black,
   backgroundColor: 'transparent',
-  borderColor: palette.gray2,
-  borderBottomWidth: 1,
+  borderColor: palette.gray4,
+  borderBottomWidth: 0.7,
   borderRadius: $borderRadius,
 }

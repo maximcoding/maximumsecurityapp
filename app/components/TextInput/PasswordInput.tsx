@@ -7,7 +7,7 @@ import {IconSize} from "../../theme/sizing";
 import {$textInput, $textInputError} from "./styles";
 import {spacing} from "../../theme";
 import {$inputLabel} from "../../shared/styles";
-import {InputError} from "../InputError";
+import {InputError} from "../Errors/InputError";
 import {IconSvg} from "../IconSvg";
 import {IconName} from "../../assets";
 
@@ -27,13 +27,17 @@ export const PasswordInput = ({placeholder, value, setValue, error}: PasswordErr
   };
 
   const passwordIcon = showPassword ?
-    (<IconSvg name={IconName.Eye} color={palette.white} size={IconSize.Button}/>) :
-    (<IconSvg name={IconName.EyeClose} color={palette.white} size={IconSize.Button}/>);
+    (<IconSvg name={IconName.Eye}
+              strokeWidth={0.1}
+              color={palette.white}
+              size={IconSize.Button}/>) :
+    (<IconSvg name={IconName.EyeClose} color={palette.white}
+              size={IconSize.Button}/>);
 
   return (<View>
     {/*<View style={$inputLabel}>*/}
-      {/*<InputLabel text={title} color={error ? palette.danger : ''}/>*/}
-      {/*<InputError text={error}/>*/}
+    {/*<InputLabel text={title} color={error ? palette.danger : ''}/>*/}
+    {/*<InputError text={error}/>*/}
     {/*</View>*/}
     <View style={{justifyContent: 'center'}}>
       <TextInput

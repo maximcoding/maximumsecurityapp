@@ -35,6 +35,13 @@ export const $backButtonStyle: TextStyle = {
   color: palette.white
 }
 
+export const $buttonToTheBottom: ViewStyle = {
+  flex: 1,
+  width: '100%',
+  flexDirection: 'column',
+  justifyContent: 'flex-end'
+};
+
 export const $titleStyle: TextStyle = {
   ...$textCenter,
   fontSize: typography.fontSize.medium,
@@ -69,11 +76,12 @@ export const $textGray: TextStyle = {
 
 export const $textSmallWhite: TextStyle = {
   ...$textWhite,
-  fontSize: typography.fontSize.normal,
+  fontSize: typography.fontSize.small,
 }
 
 export const $textSmallGray: TextStyle = {
   ...$textGray,
+  fontSize: typography.fontSize.small,
   color: palette.gray1,
 }
 
@@ -86,8 +94,6 @@ export const $textIconItem: TextStyle = {
 
 export const $listItem: ViewStyle = {
   backgroundColor: palette.black,
-  borderBottomWidth: 0.6,
-  borderColor: palette.gray3
 };
 
 export const $accordionTitle: TextStyle = {
@@ -97,16 +103,17 @@ export const $accordionTitle: TextStyle = {
 }
 
 export const $listItemTitle: TextStyle = {
-  fontSize: typography.fontSize.small,
-  color: palette.gray0
+  fontSize: typography.fontSize.normal,
+  fontWeight: '400',
+  color: palette.white
 }
 export const $listItemTitleDisabled: TextStyle = {
   ...$listItemTitle,
   color: palette.gray2
 }
 export const $listItemSubtitle: TextStyle = {
-  fontSize: typography.fontSize.tiny,
-  fontWeight: '500',
+  fontWeight: '400',
+  fontSize: typography.fontSize.mini,
   color: palette.white
 }
 export const $listItemSubtitleDisabled: TextStyle = {
@@ -167,6 +174,15 @@ export const $accordionListItemIcon: ViewStyle = {
   paddingRight: spacing.md
 }
 
+export const $underLine: TextStyle = {
+  textDecorationLine: 'underline',
+}
+
+export const $borderBottom: TextStyle = {
+  borderBottomWidth: 1,
+  borderBottomColor: palette.white,
+}
+
 
 export const $pinLock: ViewStyle = {
   flexDirection: 'row'
@@ -177,23 +193,23 @@ export const $shadowBlack: ViewStyle = {
   shadowColor: '#000',
   shadowOffset: {
     width: 0,
-    height: -15,
+    height: -10,
   },
-  shadowOpacity: 0.2,
+  shadowOpacity: 0.7,
   shadowRadius: 1.43,
-  elevation: 1,
+  elevation: 4
 }
 export const $glowingShadow = {
   shadowColor: palette.white,
   backgroundColor: palette.white,
-  borderRadius: 50,
+  borderRadius: 10,
   shadowOffset: {
     width: 0,
-    height: 0,
+    height: -100,
   },
-  shadowOpacity: 0.2,
+  shadowOpacity: 0.4,
   shadowRadius: 1.43,
-  elevation: 20,
+  elevation: 30,
 }
 export const $shadowWhite: ViewStyle = {
   shadowColor: palette.white,
@@ -225,7 +241,16 @@ export const $screenWithPadding: ViewStyle = {
   ...$screenPadding
 }
 
-export const $center: ViewStyle = {
+export const alignSelfCenter$: ViewStyle = {
+  alignSelf: 'center'
+}
+
+export const $rowCenter: ViewStyle = {
+  flexDirection: 'row',
+  alignItems: 'center'
+};
+
+export const $columnCenter: ViewStyle = {
   flex: 1,
   flexDirection: "column",
   alignItems: 'center',

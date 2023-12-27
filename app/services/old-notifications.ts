@@ -61,28 +61,28 @@ const sendNotification = (message) => {
 };
 
 const getAlertArray = async (userUid) => {
-  const allDevices = await readFirebase(`/users/${userUid}/acl/`);
+  const allHubs = await readFirebase(`/users/${userUid}/acl/`);
   // @ts-ignore
-  const allowedDevices = Object.entries(allDevices).flatMap(([id, device]) => ({id, ...device}));
+  const allowedHubs = Object.entries(allHubs).flatMap(([id, device]) => ({id, ...device}));
 
   const getAlert = async (unitId, userUid) => (await AsyncStorage.getItem(`alert-${userUid}-${unitId}`)) === 'true';
 
-  const armedDevices = await Promise.allSettled(allowedDevices.map((device) =>
-      readFirebase(`/devices/${device.id}/reported/configs/sysParams/arm`)
-        .then((armed) => ({id: device.id, armed}))
-        .catch(() => ({id: device.id, armed: -1})),
+  const armedHubs = await Promise.allSettled(allowedHubs.map(({hubId}) =>
+      readFirebase(`/devices/${hubId}/reported/configs/sysParams/arm`)
+        .then((armed) => ({id: hubId, armed}))
+        .catch(() => ({id: hubId, armed: -1})),
     ),
   );
 
-  const newArray = await Promise.all(allowedDevices.map(async (device) => ({
+  const newArray = await Promise.all(allowedHubs.map(async (device) => ({
       id: device.id,
       alert: await getAlert(device.id, userUid)
     })),
   );
 
-  const rr = allowedDevices.map((unit) => ({
+  const rr = allowedHubs.map((unit) => ({
     ...unit,
-    ...armedDevices.find((item) => item?.value?.id === unit.id)?.value,
+    ...armedHubs.find((item) => item?.value?.id === unit.id)?.value,
     ...newArray.find((item) => item.id === unit.id),
   }));
   console.log('🟪 rr: ', rr);
@@ -94,7 +94,7 @@ const listenEvents = async (user) => {
   try {
     console.log('📣 Trying events subscription');
 
-    // getUserDevicesWithNotificationsEnabled()
+    // getUserHubsWithNotificationsEnabled()
     const preunits = await getAlertArray(user);
 
     const units = preunits
