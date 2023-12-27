@@ -17,6 +17,8 @@ import {DividerGradient} from "./DividerGradient";
 import {ListItemSubtitle} from "./ListItem/ListItemSubTitle";
 import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
 import {useStore} from "../store";
+import {SystemParamPartition} from "../types/systemParams";
+import {decimalTypeToHex, getDetectorImage, getDetectorName} from "../utils/DetectorUtils";
 
 export interface DeviceItemProps {
   item: IDeviceItem;
@@ -25,38 +27,29 @@ export interface DeviceItemProps {
 }
 
 export interface IDeviceItem {
-  zoneId: number;
-  zoneName: string;
-  detectorName: DetectorNameEnum;
-  detectorImage: any;
-  partitionName: string;
+  zone: Zone;
+  partitions: SystemParamPartition[];
   battery: any;
   rssi: any;
 }
 
 export const DeviceItem = ({item}: DeviceItemProps) => {
-  const {t} = useTranslation();
   const handleOnPress = () => navigate(NAVIGATIONS.SettingsStack);
+  const detectorImage = getDetectorImage(item.zone);
+  const partitionNames = item?.partitions?.map(p => p.name).join(',');
   return (<>
     <ListItem
       onPress={handleOnPress}
       containerStyle={[$listItem]}>
-      <Image source={item.detectorImage} style={styles.image}/>
+      <Image source={detectorImage} style={styles.image}/>
       <ListItem.Content>
-        <ListItem.Title><ListItemTitle title={item.zoneName || t('zone') + ' ' + item.zoneId}/></ListItem.Title>
-        {item.partitionName && <ListItem.Subtitle><ListItemSubtitle title={item.partitionName}/></ListItem.Subtitle>}
-        <View style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          alignContent: 'center',
-          justifyContent: 'center',
-        }}>
-          <View style={{paddingTop: spacing.xxs, paddingRight: spacing.xs}}>
-            {/*{detector.battery}*/}
+        <ListItem.Title><ListItemTitle title={item?.zone?.name}/></ListItem.Title>
+        {partitionNames?.length && <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
+        <View style={styles.icons}>
+          <View style={styles.battery}>
             <IconSvg name={IconName.Battery} color={palette.green}/>
           </View>
           <View>
-            {/*{detector.rssi}*/}
             <IconSvg name={IconName.Signal}/>
           </View>
         </View>
@@ -73,6 +66,16 @@ const styles = StyleSheet.create({
   image: {
     height: responsiveSize(30),
     width: responsiveSize(25),
+  },
+  battery: {
+    paddingTop: spacing.xxs,
+    paddingRight: spacing.xs
+  },
+  icons: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignContent: 'center',
+    justifyContent: 'center',
   },
   container: {}
 });

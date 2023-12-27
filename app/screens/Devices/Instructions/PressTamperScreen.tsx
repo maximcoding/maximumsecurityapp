@@ -16,11 +16,13 @@ import {decimalTypeToHex} from "../../../utils/DetectorUtils";
 import {AddDeviceStackList, AddDeviceStackScreenProps} from "../../../navigators/Home/AddDeviceStack";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {Detector} from "../../../types/detectors";
+import {Zone} from "../../../types/zone";
+import {SystemParamPartition} from "../../../types/systemParams";
 
-interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.AddDetectorDeviceScanSN> {
-  navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.AddDetectorDeviceScanSN>,
+interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
+  navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
   route: any;
-  onContinue: (detector: Detector) => void;
+  onContinue: (zone: Zone, partition: SystemParamPartition) => void;
 }
 
 export const PressTamperScreen = (props: PressTamperScreenProps) => {
@@ -35,8 +37,9 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     zoneLearn
   } = useApiService();
 
-  const [detector, setDetector] = useState<Detector>(null);
   const {sequence, timing} = Animated;
+  const [zone, setZone] = useState<Zone>(null);
+  const [partition, setPartition] = useState<SystemParamPartition>(null);
 
   const handAnimation = useRef(new Animated.Value(0)).current;
   const springAnimation = useRef(new Animated.Value(0)).current;
@@ -52,7 +55,10 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     validateValue(hexType + '-' + hexId);
 
-    const onSuccess = (detector: Detector) => setDetector(detector);
+    const onSuccess = (zone: Zone, partition: SystemParamPartition) => {
+      setZone(zone);
+      setPartition(partition)
+    }
     await validateAndSave(value, onSuccess);
   }
 
@@ -64,7 +70,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
   const handleContinue = () => {
     const {onContinue} = props;
-    onContinue && onContinue(detector);
+    onContinue && onContinue(zone, partition);
   };
 
   const learn = async () => {
@@ -179,7 +185,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       <Text style={$error}>{t(error)}</Text>
 
       <View style={$buttons}>
-        <Button disabled={!detector} onPress={handleContinue} title={'continue'}/>
+        <Button disabled={!zone} onPress={handleContinue} title={'continue'}/>
       </View>
     </View>
   )
@@ -188,7 +194,6 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 const $buttons: ViewStyle = {
   flex: 1,
   justifyContent: 'flex-end',
-  bottom: $headerHeight
 }
 
 const avatar$ = {

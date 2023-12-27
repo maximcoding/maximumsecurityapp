@@ -82,7 +82,7 @@ const $buttonStyle: ViewStyle = {
   marginHorizontal: spacing.md,
   paddingVertical: spacing.xxxs,
   minWidth: 73,
-  maxWidth: 90
+  maxWidth: 90,
 };
 const $activeButtonStyle: TextStyle = {
   ...$buttonStyle,

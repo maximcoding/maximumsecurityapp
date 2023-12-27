@@ -2,20 +2,28 @@ import PagesView from "../../../components/PagesView/PagesView";
 import * as React from "react";
 import {useEffect, useState} from "react";
 import {PressTamperScreen} from "./PressTamperScreen";
-import {AddBattery} from "./AddBattery";
+import {AddBatteryInstructions} from "./AddBatteryInstructions";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {DeviceEventEmitter} from "react-native";
 import {Spinner} from "../../../components/Spinner";
 import {DeviceEventName} from "../../../hooks/useDeviceEmitter";
+import {Zone} from "../../../types/zone";
+import {SystemParamPartition} from "../../../types/systemParams";
+import {ScanDeviceSN} from "../AddDevice/ScanDeviceSN";
+import {AddDeviceDetectorSuccess} from "../AddDevice/AddDeviceDetectorSuccess";
+import {AllProducts} from "../AddDevice/AllProducts";
 
 
 export const Instructions = (props: any) => {
 
-  const [serialNumber, setSerialNumber] = useState<string>('');
   const [count, setCount] = useState(0);
   const [pages, setPages] = useState([]);
-  const nextPage = (serialNumber: string, hubName: string) => {
-    setSerialNumber(serialNumber);
+  const [zone, setZone] = useState<Zone>(null);
+  const [partition, setPartition] = useState<SystemParamPartition>(null);
+
+  const nextPage = (zone: Zone, partition: SystemParamPartition) => {
+    setZone(zone);
+    setPartition(partition);
     setCount(Math.random());
   }
 
@@ -24,14 +32,20 @@ export const Instructions = (props: any) => {
       let steps = [];
       if (!res) {
         const firstPage = {
-          component: <AddBattery/>
+          component: <AddBatteryInstructions/>
         }
         steps.push(firstPage)
       }
-      const secondPage = {
-        component: <PressTamperScreen onContinue={nextPage}/>,
-      }
-      steps.push(secondPage);
+      steps.push({
+        component: <PressTamperScreen {...props} onContinue={nextPage}/>,
+      });
+      steps.push({
+        component: <AddDeviceDetectorSuccess {...props}
+                                             onContinue={nextPage}
+                                             zone={zone}
+                                             partition={partition}/>
+      });
+      steps.push({component: <AllProducts {...props}/>});
       setPages(steps);
     });
   }, []);

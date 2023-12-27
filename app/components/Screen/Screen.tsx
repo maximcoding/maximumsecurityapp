@@ -1,20 +1,28 @@
-import {View, ViewStyle} from "react-native";
+import {SafeAreaView, View, ViewStyle} from "react-native";
 import React from "react";
 import {Loader} from "../Loader";
 import {useStore} from "../../store";
+import {$screenPadding} from "../../shared/styles";
 
 export interface ScreenContainerProps {
   style?: ViewStyle | ViewStyle[];
   children: any;
+  loaderText?: string;
   title?: string;
 }
 
-export const Screen: React.FC<ScreenContainerProps> = ({style, children, title}) => {
+export const Screen: React.FC<ScreenContainerProps> = ({style, children, title, loaderText}: ScreenContainerProps) => {
 
   const {isLoading} = useStore();
 
-  return (<View style={[style$, style]}>{isLoading ? <Loader/> : children}</View>)
+  return (
+    <SafeAreaView style={{flex: 1}}>
+      <View pointerEvents={isLoading ? "none" : "box-none"} style={[style$, style]}>
+        {isLoading && <Loader text={loaderText}/>}
+        {children}</View>
+    </SafeAreaView>)
 }
+
 
 const style$: ViewStyle = {
   flex: 1,

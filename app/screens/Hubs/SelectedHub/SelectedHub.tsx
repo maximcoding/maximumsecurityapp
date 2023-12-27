@@ -16,8 +16,8 @@ import {navigate} from "../../../navigators";
 import {NAVIGATIONS, PicCodeMode, PinCodeScreenParams, SCREENS} from "../../index";
 import {HubTabs} from "./HubTabs/HubTabs";
 import {useHubName} from "../../../hooks/useHubName";
-import {SearchItem} from "../../../components/TextInput/SearchItem";
 import {Screen} from "../../../components/Screen/Screen";
+import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
 
 interface HubScreenProps extends HomeTabsParamList {
   navigation: any;
@@ -31,10 +31,11 @@ interface HeaderRightProps {
 
 export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
 
-  const {updateFcmTokens, loadPartitions, loadZones, selectedHubId} = useStore();
+  const {updateFcmTokens, loadPartitions, loadZones, selectedHubId, hubs} = useStore();
   const {t} = useTranslation();
 
   const [shouldAddHub] = useState(selectedHubId);
+  const [showScanDeviceQR, setShowScanHubQR] = useState(false);
   const hubName = useHubName();
 
   const handleOnHubAdd = () => {
@@ -57,6 +58,10 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
   useEffect(() => {
     updateFcmTokens();
   }, []);
+
+  useEffect(() => {
+    setShowScanHubQR(!hubs?.length);
+  }, [hubs]);
 
 
   useEffect(() => {
@@ -92,7 +97,8 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
         {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
 
       </View>
-      <HubTabs {...props}/>
+      {showScanDeviceQR && <AddHubState/>}
+      {!showScanDeviceQR && <HubTabs {...props}/>}
     </Screen>
   );
 

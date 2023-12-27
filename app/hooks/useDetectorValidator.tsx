@@ -2,9 +2,10 @@ import {ErrorType, useStore} from "../store";
 import {useApiService} from "../services/api.service";
 import {useState} from "react";
 import {Detector, DetectorIdNameMap, DetectorType, DetectorTypeId} from "../types/detectors";
-import {defaultZone} from "../types/zone";
+import {defaultZone, Zone} from "../types/zone";
 import {useRegexValidator} from "./useRegexValidator";
 import {hexTypeToDecimal} from "../utils/DetectorUtils";
+import {SystemParamPartition} from "../types/systemParams";
 
 export const useDetectorValidator = () => {
 
@@ -17,7 +18,7 @@ export const useDetectorValidator = () => {
   ];
 
   const {getZones, addZone, addDetector} = useApiService();
-  const {setError, error, selectedHubId, uid} = useStore();
+  const {setError, error, selectedHubId, uid, updatePartition, partitions} = useStore();
 
   const {validatePattern} = useRegexValidator();
 
@@ -25,7 +26,7 @@ export const useDetectorValidator = () => {
 
   const parseValue = (value: string) => value?.toLocaleUpperCase().split('-');
 
-  const validateAndSave = async (value: string, onSuccess: (detector) => any) => {
+  const validateAndSave = async (value: string, onSuccess: (zone: Zone, partition: SystemParamPartition) => any) => {
 
     const isValid = await validate(value);
 
@@ -35,18 +36,21 @@ export const useDetectorValidator = () => {
     }
   }
 
-  const saveData = async (hexType, hexId, onSuccess: (detector) => any) => {
+  const saveData = async (hexType, hexId, onSuccess: (zone: Zone, partition: SystemParamPartition) => any) => {
 
-    const zoneId: number = await addZone(selectedHubId, defaultZone());
-
-    if (zoneId) {
-      const detector = {
-        id: hexId,
-        type: hexTypeToDecimal(hexType),
-        params: '',
-      } as Detector;
-      await addDetector(uid, selectedHubId, zoneId, detector);
-      onSuccess(detector);
+    const detector = {
+      id: hexId,
+      type: hexTypeToDecimal(hexType),
+      params: '',
+    } as Detector;
+    const zone: Zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
+    if (zone) {
+      const firstPartition = {...partitions[0]};
+      const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
+      zones.push(zone.id.toString());
+      firstPartition.zones = zones.join(',');
+      const partition = await updatePartition(firstPartition);
+      onSuccess(zone, partition);
     }
   }
 

@@ -12,7 +12,7 @@ import {SystemParamPartition} from "../../../../../types/systemParams";
 import {Zone} from "../../../../../types/zone";
 import {DevicePng} from "../../../../../assets";
 import {DetectorIdNameMap, DetectorNameEnum, DetectorType, DetectorTypeId} from "../../../../../types/detectors";
-import {decimalTypeToHex} from "../../../../../utils/DetectorUtils";
+import {decimalTypeToHex, getDetectorImage} from "../../../../../utils/DetectorUtils";
 
 export const AllDevices = () => {
 
@@ -20,17 +20,16 @@ export const AllDevices = () => {
   const {hubs, zones, selectedHubId, partitions} = useStore();
   const [isLoading, setIsLoading] = useState(true);
   const [showAddDevices, setShowAddDevices] = useState(false);
-  const [showScanDeviceQR, setShowScanHubQR] = useState(false);
   const [allDevices, setAllDevices] = useState<any[]>([]);
-  const [zoneHelperMap, setZoneHelperMap] = useState<any>({});
+  const [zoneMap, setZoneMap] = useState<any>({});
+  const [partitionMap, setPartitionMap] = useState<any>({});
   const handleOnPressDevice = (item: any) => {
     // const mode = PicCodeMode.enter;
     // const pinCodeParamFs: PinCodeScreenParams = {hubId, mode};
     // navigate(SCREENS.PinCode, pinCodeParamFs);
   }
 
-  const setPartitionToZone = (zones: Zone[]) => {
-
+  const setHelpers = (zones: Zone[], partitions: SystemParamPartition[]) => {
     const zoneHelperMap = zones.reduce((zoneMap, zone) => {
       if (zone.detector) {
         return {
@@ -39,22 +38,21 @@ export const AllDevices = () => {
         }
       }
     }, {});
-
-    partitions.forEach((partition: SystemParamPartition) => {
-      const zoneIds = partition.zones?.split(',').map(Number);
-      if (zoneIds) {
-        zoneIds.forEach((zoneId: number) => {
-          const zoneObj: any = zoneHelperMap[zoneId + ''];
-          if (zoneObj) {
-            if (!zoneObj?.partitions) {
-              zoneObj.partitions = [];
-            }
-            zoneObj?.partitions?.push(partition);
-          }
-        });
-      }
-    });
-    setZoneHelperMap(zoneHelperMap);
+    setZoneMap(zoneHelperMap);
+    const partitionMap = partitions.reduce((res, part: SystemParamPartition) => {
+      const zoneIds = part.zones.split(',').map(Number);
+      return zoneIds.reduce((res, zoneId: number) => {
+        if (!res) {
+          res = {};
+        }
+        if (!res[zoneId]) {
+          res[zoneId] = [];
+        }
+        res[zoneId].push(part);
+        return res;
+      }, {});
+    }, {});
+    setPartitionMap(partitionMap)
   }
 
   const initialized = useRef(false);
@@ -63,17 +61,12 @@ export const AllDevices = () => {
     if (!initialized.current) {
       initialized.current = true
     }
-    setPartitionToZone(zones);
+    setHelpers(zones, partitions);
+
     const items = zones.map((zone: Zone) => {
-      const hexType: DetectorType = decimalTypeToHex(zone.detector.type);
-      const detectorName = DetectorIdNameMap[hexType];
-      const zoneName = zoneHelperMap[zone?.id]?.name;
       const item: IDeviceItem = {
-        detectorName,
-        detectorImage: DevicePng[DetectorIdNameMap[hexType]],
-        partitionName: zoneHelperMap[zone?.id]?.partitions?.join(','),
-        zoneName,
-        zoneId: zone.id,
+        partitions: partitionMap[zone.id],
+        zone: zone,
         rssi: 'a',
         battery: 'a',
       }
@@ -87,10 +80,6 @@ export const AllDevices = () => {
     setShowAddDevices(selectedHubId && !allDevices?.length);
   }, [selectedHubId, allDevices]);
 
-  useEffect(() => {
-    setShowScanHubQR(!hubs?.length);
-  }, [hubs]);
-
 
   const renderItem = ({item}: any) => {
     return <DeviceItem
@@ -102,9 +91,6 @@ export const AllDevices = () => {
 
   if (isLoading) {
     return <Spinner/>
-  }
-  if (showScanDeviceQR && !showAddDevices) {
-    return <AddHubState/>
   }
 
   if (showAddDevices) {

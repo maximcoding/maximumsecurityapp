@@ -51,10 +51,10 @@ export type SystemParams = {
   shabbat: Shabbat;
 }
 
-export const defaultPartition = (count: number) => {
+export const defaultPartition = (id: number) => {
   const defaultPartition: SystemParamPartition = {
     arm: 0,
-    name: 'Partition' + ' ' + count,
+    name: 'Partition' + ' ' + id,
     zones: ''
   }
   return defaultPartition;

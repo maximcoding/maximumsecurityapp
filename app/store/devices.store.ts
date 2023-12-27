@@ -31,6 +31,7 @@ type Actions = {
   removeHubDevice: (id: string) => any;
   removePartition: (id: number) => any;
   addPartition: (partition?: SystemParamPartition) => any;
+  updatePartition: (partition?: SystemParamPartition) => any;
   getHubDevice: (hubId: string) => any;
   updateHubDevice: (hubId: string, hub: HubUnit) => any;
   lockHubDevice: (hubId: string, hub: HubUnit) => any;
@@ -56,6 +57,7 @@ const {
   getPartitions,
   getZones,
   addPartition,
+  updatePartition,
   getDeviceInfo
 } = useApiService();
 
@@ -130,7 +132,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
       setIsLoading(true);
       if (uid) {
         const onResponse = (data: HubUnit, error?: any) => {
-          let updatedHubs = get().hubs || [];
+          let updatedHubs = hubs?.length ? hubs : [];
           updatedHubs.push({id: newHubId, ...hub});
           get().selectHub(newHubId);
           set(state => {
@@ -248,6 +250,17 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         return state;
       })
       return updatedPartitions;
+    } catch (error) {
+      setError(error)
+    } finally {
+    }
+  },
+  updatePartition: async (partition?: SystemParamPartition) => {
+    const {setError, selectedHubId} = useStore.getState();
+    try {
+      const updated = await updatePartition(selectedHubId, partition);
+      await get().loadPartitions();
+      return updated;
     } catch (error) {
       setError(error)
     } finally {
