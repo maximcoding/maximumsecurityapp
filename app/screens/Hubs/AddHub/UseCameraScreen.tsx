@@ -15,7 +15,7 @@ export const UseCameraScreen = (props) => {
     // AsyncStorage.setItem('hideUseCamera', 'true');
     navigation.goBack();
   }
-  return (<Screen style={{paddingBottom: 100}}>
+  return (<Screen style={{paddingBottom: 100, ...$screenWithPadding}}>
     <ImageSvg.HubQR style={{alignSelf: 'center', marginTop: 150}}/>
     <View style={[$buttonToTheBottom]}>
       <Button onPress={handleOnPressOk} title={'ok'}

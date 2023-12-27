@@ -239,16 +239,25 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, hubDeviceName: string, onResponse?: any) => {
+
+  getDeviceConfigs = async (uid: string, deviceId: string): Promise<HubUnit> => {
+    try {
+      return await readFirebase(`users/${uid}/acl/${deviceId}/desired/configs`);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, name: string, onResponse?: any) => {
     const {role, code, expirationTime} = hubDevice;
     try {
       // hubDevice.role = UserRole.Technician;
-      await writeFirebase(`users/${uid}/acl/${deviceId}`, hubDevice, onResponse);
+      await writeFirebase(`users/${uid}/acl/${deviceId}`, {...hubDevice, name}, onResponse);
       let addUserToDevice = hubDevice.role === UserRole.Technician;
       if (addUserToDevice) {
         await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
-        if (hubDeviceName) {
-          return await this.setDeviceInfo(deviceId, hubDeviceName);
+        if (name) {
+          return await this.setDeviceInfo(deviceId, name);
         }
       }
     } catch (err) {
@@ -297,8 +306,7 @@ class ApiService implements IApiService {
   }
   removeHubDevice = async (uid: string, deviceId: string, onEvent?: any) => {
     try {
-      await writeFirebase(users_uid_acl_devices_id(uid, deviceId), null, onEvent);
-      await writeFirebase(`devices/${deviceId}/acl/${uid}`, null);
+      await writeFirebase(`users/${uid}/acl/${deviceId}`, null, onEvent);
     } catch (err) {
       throw err;
     } finally {
@@ -436,12 +444,10 @@ class ApiService implements IApiService {
     } finally {
     }
   };
+
   deletePartition = async (deviceId: string, partitionId: number) => {
     try {
-      const res = await readFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`);
-      const partitions = {...res};
-      delete partitions[partitionId];
-      await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`, partitions);
+      await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partitionId}`, null);
     } catch (err) {
       throw err
     } finally {

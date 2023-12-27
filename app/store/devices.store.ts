@@ -10,6 +10,7 @@ export type HubUnit = {
   code: number;
   expirationTime: number;
   role?: UserRole | null;
+  name?: string;
   attempts?: number;
   isLocked?: boolean;
 }
@@ -132,7 +133,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
       setIsLoading(true);
       if (uid) {
         const onResponse = (data: HubUnit, error?: any) => {
-          let updatedHubs = hubs?.length ? hubs : [];
+          let updatedHubs = hubs?.length ? [...hubs] : [];
           updatedHubs.push({id: newHubId, ...hub});
           get().selectHub(newHubId);
           set(state => {

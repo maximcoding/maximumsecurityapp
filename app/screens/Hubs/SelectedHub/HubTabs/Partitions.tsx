@@ -37,10 +37,7 @@ export const Partitions = () => {
   const [list, setList] = useState<any>([]);
 
   const handleSearch = (value) => {
-    let filtered = partitions;
-    if (value.length > 1) {
-      filtered = partitions.filter(p => p.name.includes(value?.trim()))
-    }
+    const filtered = partitions.filter(p => p.name.includes(value?.trim()))
     setList(filtered);
   }
 
