@@ -11,19 +11,21 @@ import {fontSize, palette, spacing} from "../../../theme";
 import {Button} from "../../../components";
 import {StackActions, useNavigation} from "@react-navigation/native";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
-import {Detector} from "../../../types/detectors";
 import {useStore} from "../../../store";
-import {decimalTypeToHex} from "../../../utils/DetectorUtils";
+import {decimalTypeToHex, getDetectorImage} from "../../../utils/DetectorUtils";
+import {Zone} from "../../../types/zone";
+import {SystemParamPartition} from "../../../types/systemParams";
 
 export type AddDeviceDetectorSuccessProps = {
-  detector?: Detector;
+  zone?: Zone;
+  partition?: SystemParamPartition;
   onContinue: () => any;
 }
 
 export const AddDeviceDetectorSuccess = (props: AddDeviceDetectorSuccessProps) => {
 
   const {selectedHubId, loadZones} = useStore();
-
+  const {zone, partition} = props
   const {t} = useTranslation();
   const navigation = useNavigation();
 
@@ -50,7 +52,8 @@ export const AddDeviceDetectorSuccess = (props: AddDeviceDetectorSuccessProps) =
                       subtitle={subTitle}>
 
       <View style={$imageContainer}>
-        {props.detector && <Image source={DevicePng[decimalTypeToHex(props.detector.type)]} style={$image}/>}
+        {zone?.detector &&
+          <Image source={getDetectorImage(zone)} style={$image}/>}
       </View>
 
       <Text style={$name}>{t('name')}</Text>
@@ -58,11 +61,11 @@ export const AddDeviceDetectorSuccess = (props: AddDeviceDetectorSuccessProps) =
       <View style={$grid}>
         <View style={$row}>
           <Text style={$label}>{t('zoneNumber')}</Text>
-          <Button onPress={handleZonePress} style={$whiteButton} textStyle={$buttonTitle} title={'Zone 1'}/>
+          <Button onPress={handleZonePress} style={$whiteButton} textStyle={$buttonTitle} title={zone?.name}/>
         </View>
         <View style={$row}>
           <Text style={$label}>{t('partition')}</Text>
-          <Button onPress={handlePartitionPress} style={$greenButton} textStyle={$buttonTitle} title={'Partition 1'}/>
+          <Button onPress={handlePartitionPress} style={$greenButton} textStyle={$buttonTitle} title={partition?.name}/>
         </View>
       </View>
 

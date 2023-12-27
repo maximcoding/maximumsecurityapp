@@ -6,7 +6,7 @@ import {$buttonStyle} from "../Buttons/Button";
 import {spacing} from "../../theme";
 import {IconName} from "../../assets";
 import {IconSvg} from "../IconSvg";
-import {$borderRadius} from "../../shared/styles";
+import {$borderRadius, $textWhite} from "../../shared/styles";
 
 export type SearchItemProps = {
   placeholder?: string;
@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
+    color: palette.white,
     fontSize: fontSize.normal,
     paddingLeft: spacing.xs,
     paddingBottom: spacing.xs,

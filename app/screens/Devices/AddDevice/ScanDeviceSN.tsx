@@ -16,6 +16,8 @@ import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIco
 import {navigate} from "../../../navigators";
 import {Detector} from "../../../types/detectors";
 import {useDetectorValidator} from "../../../hooks/useDetectorValidator";
+import {Zone} from "../../../types/zone";
+import {SystemParamPartition} from "../../../types/systemParams";
 
 export interface ScanDeviceSNRouteParams {
   code?: string;
@@ -28,7 +30,7 @@ interface ScanDeviceSNRoute extends RouteProp<AddDeviceStackList, SCREENS.AddDet
 interface ScanDeviceSNScreenProps extends AddDeviceStackScreenProps<SCREENS.AddDetectorDeviceScanSN> {
   navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.AddDetectorDeviceScanSN>,
   route: ScanDeviceSNRoute;
-  onContinue: (detector: Detector) => void;
+  onContinue: (zone: Zone, partition: SystemParamPartition) => void;
 }
 
 export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNScreenProps) => {
@@ -47,9 +49,9 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
 
   const handleContinue = async () => {
     try {
-      const onSuccess = (detector) => {
+      const onSuccess = (zone, partition) => {
         const {onContinue} = props;
-        onContinue && onContinue(detector);
+        onContinue && onContinue(zone, partition);
       }
       await validateAndSave(serialNumber, onSuccess);
     } catch (e) {

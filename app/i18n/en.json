@@ -137,6 +137,7 @@
   "minutes": "Minutes",
   "own": "Owner",
   "loading": "Loading...",
+  "processing": "Processing...",
   "pinCode": "PIN Code",
   "attemptsLeft": "Attempts left: ",
   "validation.alreadyExist": "Already exist",

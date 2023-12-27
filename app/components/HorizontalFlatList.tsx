@@ -81,6 +81,6 @@ export const HorizontalFlatList = ({data, renderItem}: HorizontalFlatListProps) 
 const $container: ViewStyle = {
   flexDirection: 'column',
   flexWrap: 'wrap',
-  justifyContent: 'center',
+  // justifyContent: 'center',
   // flex: 1,
 }

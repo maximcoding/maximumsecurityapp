@@ -17,6 +17,7 @@ import {Zone} from "../../../types/zone";
 import {Detector, DetectorIdNameMap} from "../../../types/detectors";
 import {useFocusEffect} from "@react-navigation/native";
 import {HorizontalFlatList} from "../../../components/HorizontalFlatList";
+import {decimalTypeToHex, getDetectorImage} from "../../../utils/DetectorUtils";
 
 interface AllProductsScreenProps extends AddDeviceStackScreenProps<SCREENS.AddDetectorDeviceAllProducts> {
   navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.AddDetectorDeviceAllProducts>,
@@ -27,11 +28,10 @@ interface ProductItemProps {
   t: any;
 }
 
-export const ProductItem = ({zone, t}: ProductItemProps) => {
-  const image = (zone: Zone) => DevicePng[DetectorIdNameMap[zone.detector?.type]];
-  const name = (zone: Zone) => zone?.name || t('zone') + ' ' + zone['id'];
+export const ProductItem = ({zone}: ProductItemProps) => {
+  const name = (zone: Zone) => zone?.name;
   return <View style={$product}>
-    <Image source={image(zone)} style={$image}/>
+    <Image source={getDetectorImage(zone)} style={$image}/>
     <Text style={$textSmallWhite}>{name(zone)}</Text>
   </View>;
 }

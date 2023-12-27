@@ -12,7 +12,8 @@ import {CheckboxText} from "../../../components/CheckboxText";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
-export const AddBattery = () => {
+export const AddBatteryInstructions = () => {
+
   const {t} = useTranslation();
 
   const [doNotShowAgain, setDoNotShowAgain] = useState(false);
