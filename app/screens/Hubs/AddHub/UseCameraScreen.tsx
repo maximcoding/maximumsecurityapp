@@ -1,4 +1,4 @@
-import {$buttonToTheBottom, $screenWithPadding} from "../../../shared/styles";
+import {$buttonTextWhite, $buttonToTheBottom, $screenWithPadding} from "../../../shared/styles";
 import {palette} from "../../../theme";
 import {ImageSvg} from "../../../assets";
 import {View} from "react-native";
@@ -23,9 +23,7 @@ export const UseCameraScreen = (props) => {
                 backgroundColor: palette.transparent,
                 borderColor: palette.white
               }}
-              textStyle={{
-                color: palette.white
-              }}
+              textStyle={$buttonTextWhite}
       />
     </View>
   </Screen>)

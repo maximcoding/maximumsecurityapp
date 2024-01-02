@@ -13,6 +13,8 @@ import Sandwich from './icons/sandwich.svg';
 import Search from './icons/search.svg';
 import SearchSmall from './icons/search-small.svg';
 import Pencil from './icons/pencil.svg';
+import Camera from './icons/camera.svg';
+
 
 import Settings from './icons/settings.svg';
 import AdvancedSettings from './icons/advanced-settings.svg';
@@ -132,7 +134,7 @@ export const ImageSvg = {
   TamperPressed,
   TamperStage,
   Signal,
-  Signal2
+  Signal2,
 }
 
 
@@ -151,6 +153,7 @@ export enum IconName {
   Search = 'Search',
   SearchSmall = 'SearchSmall',
   Pencil = 'pencil',
+  Camera = 'camera',
   Settings = 'Settings',
   Account = 'Account',
   AdvancedSettings = 'AdvancedSettings',
@@ -180,7 +183,7 @@ export enum ImageName {
   ConvenientLeft = 'ConvenientLeft',
   RealTime = 'RealTime',
   RealTimeTop = 'RealTimeTop',
-  Arrow = 'Arrow'
+  Arrow = 'Arrow',
 }
 
 export const AppIcon = {
@@ -213,6 +216,7 @@ export const AppIcon = {
   [IconName.Search]: Search,
   [IconName.SearchSmall]: SearchSmall,
   [IconName.Pencil]: Pencil,
+  [IconName.Camera]: Camera,
   [IconName.Signal]: Signal,
   [IconName.Signal2]: Signal2,
   [IconName.Account]: Account,

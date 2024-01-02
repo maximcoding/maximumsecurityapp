@@ -13,9 +13,8 @@ import {IconSvg, ScreenX} from "../../components";
 import {IconName, ImagePng} from "../../assets";
 import {responsiveSize} from "../../utils/responsive";
 import {fontSize, palette} from "../../theme";
-import {spacing, typography} from "../../theme";
+import {spacing} from "../../theme";
 import {normalize} from "@rneui/themed";
-import {SearchInput} from "../../components/TextInput/SearchInput";
 import {useTranslation} from "react-i18next";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconSize} from "../../theme/sizing";
@@ -35,7 +34,11 @@ export const HubModalList = ({navigation}) => {
   const [list, setList] = useState<any>([]);
 
   const handleSearch = (value: string) => {
-    const filtered = hubs.filter(hub => hub.id.includes(value?.trim()))
+    const trimmed = value?.trim();
+    const filtered = hubs.filter(hub => {
+      hub.name.includes(trimmed) ||
+      hub.id?.includes(trimmed)
+    })
     setList(filtered);
   }
 

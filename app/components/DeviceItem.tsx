@@ -4,10 +4,8 @@ import {$listItem} from "../shared/styles";
 import {palette, spacing} from "../theme";
 import {DeviceStatus} from "../types/device";
 import {Zone} from "../types/zone";
-import {DevicePng, IconName} from "../assets";
-import {DetectorIdNameMap, DetectorNameEnum, DetectorType} from "../types/detectors";
+import { IconName} from "../assets";
 import {IconSvg} from "./IconSvg";
-import {useTranslation} from "react-i18next";
 import {responsiveSize} from "../utils/responsive";
 import {ListItemTitle} from "./ListItem/ListItemTitle";
 import {ListItem} from "@rneui/base";
@@ -16,9 +14,8 @@ import {NAVIGATIONS} from "../screens";
 import {DividerGradient} from "./DividerGradient";
 import {ListItemSubtitle} from "./ListItem/ListItemSubTitle";
 import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
-import {useStore} from "../store";
 import {SystemParamPartition} from "../types/systemParams";
-import {decimalTypeToHex, getDetectorImage, getDetectorName} from "../utils/DetectorUtils";
+import {getDetectorImage} from "../utils/DetectorUtils";
 
 export interface DeviceItemProps {
   item: IDeviceItem;

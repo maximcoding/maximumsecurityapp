@@ -1,20 +1,21 @@
 import {
-  ActivityIndicator,
+  ActivityIndicator, Modal,
   SafeAreaView,
   ScrollView, StyleSheet,
-  Text,
-  TouchableOpacity,
+  Text, TextStyle,
+  TouchableOpacity, TouchableWithoutFeedback,
   View,
 } from "react-native";
 import {
-  $rowCenter,
-  $screenPadding,
-  $textGray,
+  $borderRadius,
+  $rowCenter, $screenOverlayCenter,
+  $screenPadding, $text,
+  $textGray, $textSmall, $textSmallGray, $textSmallWhite,
   $textWhite
 } from "../../../../shared/styles";
-import {IconSvg} from "../../../../components";
-import React, {useEffect, useState} from "react";
-import {palette, spacing} from "../../../../theme";
+import {Button, IconSvg} from "../../../../components";
+import React, {ReactNode, useEffect, useState} from "react";
+import {fontSize, palette, spacing} from "../../../../theme";
 import {IconName} from "../../../../assets";
 import {IconSize} from "../../../../theme/sizing";
 import {RedButton} from "../../../../components/Buttons/RedButton";
@@ -26,6 +27,9 @@ import {defaultPartition, SystemParamPartition} from "../../../../types/systemPa
 import {AddHubState} from "./AllDevices/AddHubState";
 import {incrementId} from "../../../../utils/DetectorUtils";
 import {Screen} from "../../../../components/Screen/Screen";
+import {ConfirmModal} from "../../../../components/Modal/ConfirmModal";
+import {navigate} from "../../../../navigators";
+import {SCREENS} from "../../../index";
 
 export const Partitions = () => {
 
@@ -33,12 +37,18 @@ export const Partitions = () => {
   const {partitions, removePartition, addPartition, selectedHubId, setIsLoading} = useStore();
 
   const [partitionToAdd, setPartitionToAdd] = useState<SystemParamPartition>()
-
   const [list, setList] = useState<any>([]);
+
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [partitionToRemove, setPartitionToRemove] = useState<SystemParamPartition>();
 
   const handleSearch = (value) => {
     const filtered = partitions.filter(p => p.name.includes(value?.trim()))
     setList(filtered);
+  }
+
+  const handleEdit = (partitionId: number) => {
+    navigate(SCREENS.PartitionModal, {partitionId})
   }
 
   const handleAdd = () => {
@@ -55,9 +65,21 @@ export const Partitions = () => {
   const handlePress = (id: number) => {
   }
 
-  const handleRemove = async (id: number) => {
-    setIsLoading(true);
-    removePartition(id);
+
+  const handleRemove = (partitionId) => {
+    const found = partitions.find(p => p.id === partitionId);
+    setPartitionToRemove(found)
+    setModalVisible(!!partitionId);
+  }
+
+  const hideModal = () => {
+    setModalVisible(false);
+    setPartitionToRemove(null);
+  }
+
+  const confirmRemove = async () => {
+    await removePartition(partitionToRemove.id);
+    hideModal();
   }
 
   useEffect(() => {
@@ -67,18 +89,18 @@ export const Partitions = () => {
     setList(partitions);
   }, [partitions]);
 
-  const renderLeft = (item: SystemParamPartition, disabled?: boolean) => (
+  const renderLeft = (item: SystemParamPartition, isLast?: boolean) => (
     <TouchableOpacity style={{flex: 1}} onPress={() => handlePress(item?.id)}>
-      <Text style={disabled ? $textGray : $textWhite}>{item?.name}</Text>
+      <Text style={isLast ? $textGray : $textWhite}>{item?.name}</Text>
     </TouchableOpacity>);
 
-  const renderRight = (item?: SystemParamPartition) => (
+  const renderRight = (item?: SystemParamPartition, isLast?: boolean) => (
     <View style={$rowCenter}>
-      <View style={{paddingHorizontal: spacing.md}}>
+      {!isLast && <TouchableOpacity onPress={() => handleEdit(item?.id)} style={{paddingHorizontal: spacing.md}}>
         <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
-      </View>
-      {item && <RedButton title={t('remove')} onPress={() => handleRemove(item?.id)}/>}
-      {!item && <GreenButton title={t('add')}
+      </TouchableOpacity>}
+      {item && !isLast && <RedButton title={t('remove')} onPress={() => handleRemove(item?.id)}/>}
+      {isLast && <GreenButton title={t('add')}
                              onPress={handleAdd}/>}
     </View>)
 
@@ -86,12 +108,34 @@ export const Partitions = () => {
     return <AddHubState/>
   }
 
+
+  const renderAddItem = () => {
+    if (selectedHubId) {
+      return (<View key={partitions?.length} style={[{flex: 1, paddingLeft: spacing.md}]}>
+        <View style={[$rowCenter, {paddingVertical: spacing.sm}]}>
+          {renderLeft(partitionToAdd, true)}
+          {renderRight(partitionToAdd, true)}
+        </View>
+      </View>)
+    }
+  }
+
   return (<Screen style={$screenPadding} loaderText={'processing'}>
+
+    <ConfirmModal isVisible={isModalVisible} title={'partitionRemoval'}
+                  onConfirm={confirmRemove}
+                  onDismiss={hideModal}>
+
+      <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToRemove')}
+        <Text style={$removeItemStyle}> '{partitionToRemove?.name}'<Text> ? </Text></Text>
+      </Text>
+
+    </ConfirmModal>
+
     <View style={{paddingVertical: spacing.lg}}>
-      <SearchItem iconStyle={{display: 'none'}}
-                  placeholderColor={palette.gray0}
-                  onChange={handleSearch}/>
+      <SearchItem iconStyle={{display: 'none'}} placeholderColor={palette.gray0} onChange={handleSearch}/>
     </View>
+
     <ScrollView style={{flex: 1}}>
       {list.map((item, index) => (
           <View key={index} style={[{flex: 1, paddingLeft: spacing.md}]}>
@@ -102,13 +146,21 @@ export const Partitions = () => {
           </View>
         )
       )}
-      {selectedHubId && <View key={partitions?.length} style={[{flex: 1, paddingLeft: spacing.md}]}>
-        <View style={[$rowCenter, {paddingVertical: spacing.sm}]}>
-          {renderLeft(partitionToAdd, true)}
-          {renderRight()}
-        </View>
-      </View>}
+      {renderAddItem()}
     </ScrollView>
+
   </Screen>)
 }
 
+const $removeItemStyle: TextStyle = {
+  ...$textSmall,
+  fontWeight: 'bold',
+};
+const $areYouSureTextStyle: TextStyle = {
+  ...$textSmall,
+  flex: 1,
+  lineHeight: 20,
+  justifyContent: 'center',
+  paddingTop: spacing.xs,
+  fontWeight: '500'
+}

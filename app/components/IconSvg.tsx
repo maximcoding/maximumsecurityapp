@@ -20,8 +20,18 @@ interface IconSvgProps extends TouchableOpacityProps {
 }
 
 export const IconSvg = (props: IconSvgProps) => {
-  const {name, color, fillColor, size, style, strokeWidth} = props
+  const {name, color, height, width, fillColor, size, style, strokeWidth} = props
   const Icon = name ? AppIcon[name] : AppIcon[FlagName.Israel];
+  if (height && width) {
+    <View style={style}>
+      return (<Icon
+      height={height}
+      width={width}
+      fill={fillColor || palette.black}
+      stroke={color}
+      strokeWidth={strokeWidth || 2}/>)
+    </View>
+  }
   return (<View style={style}>
     <Icon fill={fillColor || palette.black} stroke={color} strokeWidth={strokeWidth || 2}/>
   </View>)

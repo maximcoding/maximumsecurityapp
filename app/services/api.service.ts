@@ -367,7 +367,7 @@ class ApiService implements IApiService {
       if (!zonesObj) {
         return [];
       }
-      return Object.keys(zonesObj).reduce((res, id) => {
+      return Object.keys(zonesObj)?.reduce((res, id) => {
         if (!res) {
           res = [];
         }

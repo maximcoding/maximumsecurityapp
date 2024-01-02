@@ -62,35 +62,49 @@ export const $sectionStyle: TextStyle = {
   color: palette.gray1
 }
 
-export const $textWhite: TextStyle = {
+export const $text: TextStyle = {
   fontWeight: '400',
   fontSize: typography.fontSize.normal,
+  color: palette.blackLight,
+}
+
+export const $textWhite: TextStyle = {
+  ...$text,
   color: palette.white,
 }
 
 export const $textGray: TextStyle = {
-  fontWeight: '400',
-  fontSize: typography.fontSize.normal,
+  ...$text,
   color: palette.gray1,
 }
 
+export const $textSmall: TextStyle = {
+  ...$text, fontSize: typography.fontSize.small,
+}
 export const $textSmallWhite: TextStyle = {
-  ...$textWhite,
-  fontSize: typography.fontSize.small,
+  ...$textSmall, color: palette.white,
 }
 
 export const $textSmallGray: TextStyle = {
-  ...$textGray,
-  fontSize: typography.fontSize.small,
-  color: palette.gray1,
+  ...$textSmall, color: palette.gray1,
+}
+
+export const $buttonText: TextStyle = {
+  ...$text,
+  textAlign: 'center',
+  fontWeight: '500',
+  fontSize: typography.fontSize.medium,
+}
+
+export const $buttonTextWhite: TextStyle = {
+  ...$textWhite, ...$buttonText,
+  backgroundColor: palette.transparent,
+  borderColor: palette.white
 }
 
 export const $textIconItem: TextStyle = {
-  fontWeight: '400',
-  fontSize: typography.fontSize.mini,
-  color: palette.green
+  ...$textSmall, color: palette.green
 }
-
 
 export const $listItem: ViewStyle = {
   backgroundColor: palette.black,
@@ -103,8 +117,7 @@ export const $accordionTitle: TextStyle = {
 }
 
 export const $listItemTitle: TextStyle = {
-  fontSize: typography.fontSize.normal,
-  fontWeight: '400',
+  ...$textWhite,
   color: palette.white
 }
 export const $listItemTitleDisabled: TextStyle = {
@@ -112,8 +125,7 @@ export const $listItemTitleDisabled: TextStyle = {
   color: palette.gray2
 }
 export const $listItemSubtitle: TextStyle = {
-  fontWeight: '400',
-  fontSize: typography.fontSize.mini,
+  ...$textSmallWhite,
   color: palette.white
 }
 export const $listItemSubtitleDisabled: TextStyle = {
@@ -262,4 +274,14 @@ export const $screenCenter: ViewStyle = {
   ...$screen,
   flexDirection: "column",
   justifyContent: 'center',
+}
+
+export const $screenOverlayCenter: ViewStyle = {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  justifyContent: 'center',
+  alignItems: 'center'
 }
