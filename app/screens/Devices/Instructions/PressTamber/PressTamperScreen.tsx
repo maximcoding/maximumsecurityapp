@@ -1,8 +1,8 @@
 import {Text, TextStyle, View, ViewStyle} from "react-native";
 import {Avatar} from "../../../../components/Avatar/Avatar";
-import {palette, spacing} from "../../../../theme";
+import {fontSize, palette, spacing} from "../../../../theme";
 import React, {useEffect, useState} from "react";
-import {$screenWithPadding} from "../../../../shared/styles";
+import {$columnCenter, $screenWithPadding, $textSmallGray, $textWhite} from "../../../../shared/styles";
 import {SCREENS} from "../../../index";
 import {databaseRef, DBEventType, useApiService, writeFirebase} from "../../../../services/api.service";
 import {ErrorType, useStore} from "../../../../store";
@@ -18,6 +18,8 @@ import {decimalTypeToHex} from "../../../../utils/DetectorUtils";
 import {PressTamperAnimation} from "./PressTamperAnimation";
 import {RNAlert} from "../../../../components/RNAlert";
 import {Spinner} from "../../../../components/Spinner";
+import {DetectorIdNameMap, DetectorNameEnum} from "../../../../types/detectors";
+import {Loader} from "../../../../components/Loader";
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
   navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
@@ -149,7 +151,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   useEffect(() => {
     if (!showPressTamper && selectedHubId) {
       setShowPressTamper(true);
-      // zoneCommand();
+      zoneCommand();
     }
   }, []);
 
@@ -185,23 +187,20 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
   return (
     <View style={$screenWithPadding}>
-      <View style={{alignItems: 'center'}}>
-        <Avatar style={avatar$}/>
-        <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
-        {!showPressTamper && <Spinner/>}
-        <PressTamperAnimation show={showPressTamper}/>
-      </View>
+      <Avatar style={avatar$}/>
+      <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
+      <PressTamperAnimation show={showPressTamper}/>
+      {!showPressTamper && <Loader text={'loading'}/>}
       {error && <Text style={$error}>{t(error)}</Text>}
-      {showSuccess && <View style={{flex: 1, flexDirection: 'column'}}>
-        <Text style={$success}>{t('succeed')}</Text></View>}
-
+      {showSuccess && <View style={$columnCenter}>
+        <Text style={$success}>{t('success')}</Text>
+        <Text style={[$textWhite, {fontWeight: 'bold'}]}>
+          {DetectorIdNameMap[decimalTypeToHex(zone?.detector?.type)]}
+          <Text style={$textWhite}> {'has been added'}</Text>
+        </Text>
+      </View>}
     </View>
   )
-}
-
-const $buttons: ViewStyle = {
-  flex: 1,
-  justifyContent: 'flex-end',
 }
 
 const avatar$ = {
@@ -223,5 +222,7 @@ const $error: TextStyle = {
 const $success: TextStyle = {
   flex: 1,
   textAlign: 'center',
+  fontSize: fontSize.xlarge,
+  fontWeight: 'bold',
   color: palette.green,
 }
