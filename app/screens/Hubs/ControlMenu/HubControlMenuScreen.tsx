@@ -152,8 +152,7 @@ export const HubControlMenuScreen = ({navigation, route}: ControlMenuScreenProps
 
       {/*// P3lVQtPMQxSjKyVklznOW78Atj62 */}
       <TextInput value={ownerUid} placeholderTextColor={'owner id'} onChange={(value) => setOwnerUid(value)}/>
-      <Button onPress={handleAddOwner} title={'add owner'}>
-      </Button>
+      <Button onPress={handleAddOwner} title={'add owner'}/>
 
       {/*<ArmSettings/>*/}
 

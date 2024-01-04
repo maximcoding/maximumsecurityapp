@@ -1,4 +1,4 @@
-import {$buttonToTheBottom, $screenWithPadding} from "../../../shared/styles";
+import {$buttonTextWhite, $buttonToTheBottom, $screenWithPadding} from "../../../shared/styles";
 import {palette} from "../../../theme";
 import {ImageSvg} from "../../../assets";
 import {View} from "react-native";
@@ -15,7 +15,7 @@ export const UseCameraScreen = (props) => {
     // AsyncStorage.setItem('hideUseCamera', 'true');
     navigation.goBack();
   }
-  return (<Screen style={{paddingBottom: 100}}>
+  return (<Screen style={{paddingBottom: 100, ...$screenWithPadding}}>
     <ImageSvg.HubQR style={{alignSelf: 'center', marginTop: 150}}/>
     <View style={[$buttonToTheBottom]}>
       <Button onPress={handleOnPressOk} title={'ok'}
@@ -23,9 +23,7 @@ export const UseCameraScreen = (props) => {
                 backgroundColor: palette.transparent,
                 borderColor: palette.white
               }}
-              textStyle={{
-                color: palette.white
-              }}
+              textStyle={$buttonTextWhite}
       />
     </View>
   </Screen>)

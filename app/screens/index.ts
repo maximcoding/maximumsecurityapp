@@ -55,8 +55,9 @@ export enum SCREENS {
   AddHubUseCamera = 'hubAddNewUseCamera',
   AddHubSuccess = 'hubAddedSuccess',
   SelectedHub = "selectedHub",
-  HubModalList = "hubListModal",
+  HubsModal = "hubsModal",
   Partitions = 'partitions',
+  PartitionModal = 'partitionModal',
   AllDevices = 'allDevices',
   // Hub Detectors ( Devices in UI )
   AddDetectorDevicePagesView = 'addDetectorPagesView',

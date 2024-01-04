@@ -3,7 +3,7 @@ import {TouchableOpacity, Text, ViewStyle, TextStyle} from 'react-native';
 import {useTranslation} from "react-i18next";
 import {fontSize, spacing} from "../../theme";
 import {palette} from "../../theme";
-import {$borderRadius} from "../../shared/styles";
+import {$borderRadius, $buttonText, $textGray} from "../../shared/styles";
 
 export enum ButtonType {
   regular,
@@ -29,7 +29,6 @@ export const Button: React.FC<ButtonProps> = (props: ButtonProps) => {
       testID="button"
       style={[props.disabled ? $disabledButtonStyle : $buttonStyle, style]}
       onPress={onPress}>
-      {children}
       {title && <Text
         adjustsFontSizeToFit={true}
         numberOfLines={1}
@@ -41,9 +40,8 @@ export const Button: React.FC<ButtonProps> = (props: ButtonProps) => {
 
 
 export const $buttonTextStyle: TextStyle = {
-  fontSize: fontSize.medium,
-  fontWeight: '500',
-  color: palette.black
+  width: '100%',
+  ...$buttonText,
 }
 
 export const $buttonStyle: ViewStyle = {
@@ -51,9 +49,8 @@ export const $buttonStyle: ViewStyle = {
   borderRadius: $borderRadius,
   backgroundColor: palette.white,
   borderColor: 'transparent',
-  paddingVertical: spacing.xs,
-  alignItems: 'center',
-  alignSelf: 'center',
+  height: 50,
+  justifyContent: 'center',
   width: '100%',
 };
 

@@ -5,16 +5,15 @@ import {StackModalScreenOptions, StackScreenWithHeaderOptions} from "../options/
 import {SelectedHub} from "../../screens/Hubs/SelectedHub/SelectedHub";
 import {HubModalList} from "../../screens/Hubs/HubModalList";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
-import {TouchableOpacity, View} from "react-native";
-import {palette, spacing} from "../../theme";
+import {TouchableOpacity} from "react-native";
+import {spacing} from "../../theme";
 import {useStore} from "../../store";
-import React, {useCallback, useEffect} from "react";
+import React, {useEffect} from "react";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {navigate} from "../navigationUtilities";
-import {AllDevices} from "../../screens/Hubs/SelectedHub/HubTabs/AllDevices/AllDevices";
-import {Partitions} from "../../screens/Hubs/SelectedHub/HubTabs/Partitions";
-import {$screenPadding} from "../../shared/styles";
+import {PartitionModal} from "../../screens/Hubs/PartitionModal";
+import {useAndroidToast} from "../../hooks/useAndroidToast";
 
 const Stack = createStackNavigator();
 
@@ -22,7 +21,7 @@ export type HubStackScreenList = {
   [SCREENS.SelectedHub]: undefined
   [SCREENS.AddHubScanQR]: undefined
   [SCREENS.AddHubSuccess]: undefined
-  [SCREENS.HubModalList]: undefined
+  [SCREENS.HubsModal]: undefined
   [SCREENS.PinCode]: undefined
   [NAVIGATIONS.SettingsStack]: undefined
   [SCREENS.AllDevices]: undefined
@@ -41,16 +40,16 @@ export type HubStackScreenProps<T extends keyof HubStackScreenList> = NativeStac
 export const HubsStack = () => {
 
   const {loadHubs, uid} = useStore();
-
   useEffect(() => {
     loadHubs(uid);
-  }, []);
+  }, [uid]);
 
   return (
     <Stack.Navigator initialRouteName={SCREENS.SelectedHub} screenOptions={HubsScreenOptions}>
       <Stack.Screen name={SCREENS.SelectedHub} component={SelectedHub}/>
       <Stack.Group screenOptions={StackModalScreenOptions}>
-        <Stack.Screen name={SCREENS.HubModalList} component={HubModalList}/>
+        <Stack.Screen name={SCREENS.HubsModal} component={HubModalList}/>
+        <Stack.Screen name={SCREENS.PartitionModal} component={PartitionModal}/>
         {/*<Stack.Screen options={(props) => ({...StackScreenWithBackOptions(props), headerBackImage, headerTitle: t(props.route?.name)})} name={SCREENS.SelectRole} component={SelectRoleScreen as any}/>*/}
       </Stack.Group>
     </Stack.Navigator>

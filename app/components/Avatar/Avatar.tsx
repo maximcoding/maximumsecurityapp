@@ -1,57 +1,15 @@
 import {
-  ActivityIndicator,
-  Animated,
-  Dimensions,
-  Easing,
-  Image, ImageStyle, PanResponder,
+  Image,
   StyleSheet,
   TouchableOpacity,
-  View, ViewStyle
 } from "react-native";
-import React, {useEffect, useRef, useState} from "react";
+import React from "react";
 import {BorderGradient} from "../BorderGradient";
 import {ImageSvg} from "../../assets";
 import useUserImage from "../../hooks/useUserImage";
-import {palette} from "../../theme";
 import {Spinner} from "../Spinner";
+import {StatusCircle} from "./StatusCircle";
 
-
-export const StatusCircle = () => {
-  const {sequence, timing, Value} = Animated;
-  const animatedRotate = useRef(new Value(0)).current;
-
-  const interpolateRotating = animatedRotate.interpolate({
-    inputRange: [0, 1],
-    outputRange: ["0deg", "360deg"],
-  });
-
-  const animatedStyle = {
-    transform: [{
-      rotateZ: interpolateRotating
-    }]
-  };
-
-  const animate = () => {
-    sequence([
-      timing(animatedRotate, {
-        toValue: 1,
-        duration: 2000,
-        useNativeDriver: true,
-        easing: Easing.bezier(0.86, 0.0, 0.07, 1.0)
-      })
-    ]).start();
-  }
-
-  useEffect(() => {
-    animate();
-  }, []);
-
-  return (
-    <Animated.View style={[styles.animatedView, animatedStyle]}>
-      <View style={styles.circle}></View>
-    </Animated.View>
-  );
-}
 
 export type AvatarProps = {
   style?: any;
@@ -62,11 +20,9 @@ export type AvatarProps = {
 };
 
 const WIDTH = 75;
-
 export const Avatar = (props: AvatarProps) => {
 
   const {handleCameraShot, uri, isLoading} = useUserImage();
-
 
   if (isLoading && !uri) {
     return <Spinner style={styles.loader}/>
@@ -78,7 +34,6 @@ export const Avatar = (props: AvatarProps) => {
     }
     handleCameraShot();
   }
-
 
   return (<TouchableOpacity
     style={styles.container}
@@ -111,32 +66,13 @@ const styles = StyleSheet.create({
     alignContent: 'center',
     alignSelf: 'center',
   },
-  animatedView: {
-    borderRadius: 50,
-    position: 'absolute',
-    zIndex: 1,
-    height: 50,
-    width: 50,
-  },
-  circle: {
-    backgroundColor: palette.green,
-    position: 'absolute',
-    bottom: 0,
-    right: 2,
-    borderRadius: 20,
-    height: 10,
-    width: 10
-  },
-  imagePlaceholder: {
-    alignSelf: 'center',
-    height: '100%'
-  },
   gradientBorder: {
     height: 55,
     width: 55,
     borderRadius: 50, // <-- Outer Border Radius
   },
   loader: {
+    alignSelf: 'center',
     minWidth: WIDTH,
     minHeight: WIDTH
   },

@@ -10,7 +10,7 @@ import {AddDeviceDetectorPages} from "../../screens/Devices/AddDevice/AddDeviceD
 import {AddDeviceDetectorSuccess} from "../../screens/Devices/AddDevice/AddDeviceDetectorSuccess";
 import {Instructions} from "../../screens/Devices/Instructions/Instructions";
 import {AddBatteryInstructions} from "../../screens/Devices/Instructions/AddBatteryInstructions";
-import {PressTamperScreen} from "../../screens/Devices/Instructions/PressTamperScreen";
+import {PressTamperScreen} from "../../screens/Devices/Instructions/PressTamber/PressTamperScreen";
 import {AllProducts} from "../../screens/Devices/AddDevice/AllProducts";
 
 export type AddDeviceStackList = {

@@ -1,11 +1,11 @@
 import {createJSONStorage, persist} from 'zustand/middleware';
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {createAuthState, AuthState} from "./auth.store";
 import {createDevicesState, DevicesState} from "./devices.store";
 import {createThemeState, ThemeState} from "./theme.store";
 import {create} from "zustand";
 import {createSettingsState, SettingsState} from "./settings.store";
 import {immer} from "zustand/middleware/immer";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 interface State {
   isLoading: boolean;
@@ -20,7 +20,8 @@ export enum ErrorType {
   DeviceLocked = 'client/deviceLocked',
   InvalidSerialNumber = 'client/invalidSerialNumber',
   DeviceAlreadyExist = 'client/deviceAlreadyExist',
-  UnrecognizedDeviceType = 'client/unrecognizedDeviceType'
+  UnrecognizedDeviceType = 'client/unrecognizedDeviceType',
+  RetryZoneLearn = 'client/retryZoneLearn'
 }
 
 type Actions = {
@@ -61,8 +62,14 @@ export const useStore = create<IStore>()(
         ...createSettingsState(set, get, api)
       }), {
         name: 'app-storage',
+        version: 1, // a migration will be triggered if the version in the storage mismatches this one
         storage: createJSONStorage(() => AsyncStorage),
+        skipHydration: false,
         onRehydrateStorage: () => (state) => {
+          state.hubs = null;
+          state.zones = null;
+          state.partitions = null;
+          return state;
         }
       }
     ))

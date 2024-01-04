@@ -7,7 +7,7 @@ import {useTranslation} from "react-i18next";
 import {Button} from "../../../../components";
 import {palette} from "../../../../theme";
 import {$borderRadius, $listItemTitle, $titleStyle} from "../../../../shared/styles";
-import {Popup} from "../../../../components/Popup";
+import {RNAlert} from "../../../../components/RNAlert";
 import {spacing} from "../../../../theme";
 import {HubUnit} from "../../../../store/devices.store";
 import {RouteProp} from "@react-navigation/native";
@@ -45,7 +45,7 @@ export const SelectRoleScreen: FC<SelectRoleScreenProps> = ({navigation, route}:
       await updateHubDevice(hubId, hubDevice);
       navigation.goBack();
     }
-    Popup(t, role, onCancel, onOk);
+    RNAlert(role, '', onCancel, onOk);
   }
 
 

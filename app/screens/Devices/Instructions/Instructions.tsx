@@ -1,7 +1,7 @@
 import PagesView from "../../../components/PagesView/PagesView";
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {PressTamperScreen} from "./PressTamperScreen";
+import {PressTamperScreen} from "./PressTamber/PressTamperScreen";
 import {AddBatteryInstructions} from "./AddBatteryInstructions";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {DeviceEventEmitter} from "react-native";

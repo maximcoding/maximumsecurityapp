@@ -10,14 +10,11 @@ import {$screenPadding} from "../../../../../shared/styles";
 import {Spinner} from "../../../../../components/Spinner";
 import {SystemParamPartition} from "../../../../../types/systemParams";
 import {Zone} from "../../../../../types/zone";
-import {DevicePng} from "../../../../../assets";
-import {DetectorIdNameMap, DetectorNameEnum, DetectorType, DetectorTypeId} from "../../../../../types/detectors";
-import {decimalTypeToHex, getDetectorImage} from "../../../../../utils/DetectorUtils";
 
 export const AllDevices = () => {
 
   const {t} = useTranslation();
-  const {hubs, zones, selectedHubId, partitions} = useStore();
+  const {zones, selectedHubId, partitions} = useStore();
   const [isLoading, setIsLoading] = useState(true);
   const [showAddDevices, setShowAddDevices] = useState(false);
   const [allDevices, setAllDevices] = useState<any[]>([]);
@@ -61,8 +58,10 @@ export const AllDevices = () => {
     if (!initialized.current) {
       initialized.current = true
     }
+    if (!selectedHubId || !zones?.length || !partitions?.length) {
+      return;
+    }
     setHelpers(zones, partitions);
-
     const items = zones.map((zone: Zone) => {
       const item: IDeviceItem = {
         partitions: partitionMap[zone.id],
@@ -74,7 +73,7 @@ export const AllDevices = () => {
     });
     setAllDevices(items);
     setIsLoading(false);
-  }, [zones, selectedHubId]);
+  }, [zones, selectedHubId, partitions]);
 
   useEffect(() => {
     setShowAddDevices(selectedHubId && !allDevices?.length);

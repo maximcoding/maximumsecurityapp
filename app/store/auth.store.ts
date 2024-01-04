@@ -4,6 +4,7 @@ import {useApiService} from "../services/api.service";
 import {useStore} from "./index";
 import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export interface Credentials {
   email: string,

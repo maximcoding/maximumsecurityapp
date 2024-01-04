@@ -1,23 +1,29 @@
-import messaging from '@react-native-firebase/messaging';
 import {PermissionsAndroid} from 'react-native';
 import {isIOS} from "./index";
+import {messaging} from "../../firebase.config";
+import {getMessagingToken} from "../services/messaging";
 
 export const requestIOSMessagingPermissions = async () => {
   const authStatus = await messaging().requestPermission();
   const enabled = authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+  return enabled;
 }
 
-export const requestAndroidMessagingPermissions = () => PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+export const requestAndroidMessagingPermissions = async () => {
+  return await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
+}
 
 
 export const getMessagingPermissionsToken = async () => {
+  let status = null;
   if (isIOS) {
-    await requestIOSMessagingPermissions();
+    status = await requestIOSMessagingPermissions();
   } else {
-    await requestAndroidMessagingPermissions();
+    status = await requestAndroidMessagingPermissions();
   }
-  return await messaging().getToken();
+  const newToken = await getMessagingToken();
+  return {status, newToken};
 }
 
 

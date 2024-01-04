@@ -52,11 +52,11 @@ export const readFirebase = async (path: string) => {
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
   const dbRef = databaseRef(path);
   if (onResponse) {
-    const onChildAdd = dbRef.on(DBEventType.value, snapshot => {
-      console.log(path + ' => response :', snapshot.val());
+    const onValueAdd = dbRef.on(DBEventType.value, snapshot => {
+      console.info(`[response] ${path}`, snapshot.val());
       onResponse(snapshot.val());
       // stop listen
-      return () => dbRef.off(DBEventType.value, onChildAdd);
+      return () => dbRef.off(DBEventType.value, onValueAdd);
     });
   }
   // update
@@ -68,6 +68,7 @@ export const updateFirebase = async (path: string, objValue: any, onResponse?: (
 
   if (onResponse) {
     const onChildAdd = dbRef.on(DBEventType.childChanged, snapshot => {
+      console.info(`[response] ${path}`, snapshot.val());
       onResponse(snapshot.val());
       // stop listen
       return () => dbRef.off(DBEventType.childChanged, onChildAdd);
@@ -195,7 +196,6 @@ class ApiService implements IApiService {
   }
 
   getSounds = async () => await readFirebase(`/sounds`);
-  getMessagingToken = async () => messaging().getToken();
 
   // USER PROFILE
   getUser = async (uid: string): Promise<UserProfile> => {
@@ -225,6 +225,9 @@ class ApiService implements IApiService {
   getDevices = async (uid: string) => {
     try {
       const res = await readFirebase(`/users/${uid}/acl/`);
+      if (!res || !Object.keys(res)?.length) {
+        return [];
+      }
       return flatMap(res);
     } catch (err) {
       throw err;
@@ -239,16 +242,25 @@ class ApiService implements IApiService {
     } finally {
     }
   }
-  registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, hubDeviceName: string, onResponse?: any) => {
+
+  getDeviceConfigs = async (uid: string, deviceId: string): Promise<HubUnit> => {
+    try {
+      return await readFirebase(`users/${uid}/acl/${deviceId}/desired/configs`);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
+  registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, name: string, onResponse?: any) => {
     const {role, code, expirationTime} = hubDevice;
     try {
       // hubDevice.role = UserRole.Technician;
-      await writeFirebase(`users/${uid}/acl/${deviceId}`, hubDevice, onResponse);
+      await writeFirebase(`users/${uid}/acl/${deviceId}`, {...hubDevice, name}, onResponse);
       let addUserToDevice = hubDevice.role === UserRole.Technician;
       if (addUserToDevice) {
         await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
-        if (hubDeviceName) {
-          return await this.setDeviceInfo(deviceId, hubDeviceName);
+        if (name) {
+          return await this.setDeviceInfo(deviceId, name);
         }
       }
     } catch (err) {
@@ -297,8 +309,7 @@ class ApiService implements IApiService {
   }
   removeHubDevice = async (uid: string, deviceId: string, onEvent?: any) => {
     try {
-      await writeFirebase(users_uid_acl_devices_id(uid, deviceId), null, onEvent);
-      await writeFirebase(`devices/${deviceId}/acl/${uid}`, null);
+      await writeFirebase(`users/${uid}/acl/${deviceId}`, null, onEvent);
     } catch (err) {
       throw err;
     } finally {
@@ -328,38 +339,18 @@ class ApiService implements IApiService {
   addDetector = async (uid: string, deviceId: string, zoneId: number, detector: Detector) => {
     await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}/detector`, detector)
   }
-  listenReportedDetector = async (deviceId: string, onResponse: (data: any) => any) => {
-    try {
-      const dbRef = databaseRef(`devices/${deviceId}/reported/detectors`)
-      let listener = dbRef.on(DBEventType.childChanged, snapshot => {
-        onResponse(snapshot.val());
-        // dbRef.off(DBEventType.value, listener);
-      });
-    } catch (e) {
-      console.log('listen hub units error : ', e);
-    }
-  }
+
   removeReportedDetectors = async (deviceId: string) => {
     const dbRef = await writeFirebase(`devices/${deviceId}/reported/detectors/`, null)
   }
 
-  /// DEVICE ZONES
-  zoneLearn = (uid: string, deviceId: string, onResponse: (data: any) => any) => {
-    const dbRef = databaseRef(`devices/${deviceId}/reported/cmd`)
-    let listener = dbRef.on(DBEventType.childChanged, snapshot => {
-      onResponse(snapshot.val());
-      // dbRef.off(DBEventType.value, listener);
-    });
-    console.log('zoneLearn!!!');
-    writeFirebase(`devices/${deviceId}/desired/cmd`, `zone learn start : ${uid}`)
-  }
   getZones = async (deviceId: string) => {
     try {
       const zonesObj = await readFirebase(`devices/${deviceId}/desired/configs/zones`);
       if (!zonesObj) {
         return [];
       }
-      return Object.keys(zonesObj).reduce((res, id) => {
+      return Object.keys(zonesObj)?.reduce((res, id) => {
         if (!res) {
           res = [];
         }
@@ -409,7 +400,7 @@ class ApiService implements IApiService {
       if (!res || !Object.keys(res)?.length) {
         return [];
       }
-      return flatMap(res).filter(obj => obj.name);
+      return flatMap(res)?.filter(obj => obj.name);
     } catch (err) {
       throw err
     } finally {
@@ -436,12 +427,10 @@ class ApiService implements IApiService {
     } finally {
     }
   };
+
   deletePartition = async (deviceId: string, partitionId: number) => {
     try {
-      const res = await readFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`);
-      const partitions = {...res};
-      delete partitions[partitionId];
-      await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`, partitions);
+      await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partitionId}`, null);
     } catch (err) {
       throw err
     } finally {

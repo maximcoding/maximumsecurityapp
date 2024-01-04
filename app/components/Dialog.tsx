@@ -98,6 +98,7 @@ const Dialogs: React.FunctionComponent<DialogComponentProps> = () => {
         <Dialog.Title title="Dialog Title"/>
         <Text>Dialog body text. Add relevant information here.</Text>
       </Dialog>
+
       <Dialog
         isVisible={visible2}
         onBackdropPress={toggleDialog2}
@@ -109,9 +110,11 @@ const Dialogs: React.FunctionComponent<DialogComponentProps> = () => {
           <Dialog.Button title="ACTION 2" onPress={() => console.log('Secondary Action Clicked!')}/>
         </Dialog.Actions>
       </Dialog>
+
       <Dialog isVisible={visible3} onBackdropPress={toggleDialog3}>
         <Dialog.Loading/>
       </Dialog>
+
       <Dialog
         isVisible={visible4}
         onBackdropPress={toggleDialog4}
@@ -147,6 +150,7 @@ const Dialogs: React.FunctionComponent<DialogComponentProps> = () => {
           <Dialog.Button title="CANCEL" onPress={toggleDialog5}/>
         </Dialog.Actions>
       </Dialog>
+
       <Dialog
         isVisible={visible6}
         onBackdropPress={toggleDialog6}
@@ -171,6 +175,7 @@ const Dialogs: React.FunctionComponent<DialogComponentProps> = () => {
           </ListItem>
         ))}
       </Dialog>
+      
     </View>
   );
 };
