@@ -65,8 +65,8 @@ export const AllProducts: FC<AllProductsScreenProps> = (props?: AllProductsScree
                       hasPadding={false}
                       showScanner={false}>
 
-      <HorizontalFlatList data={products}
-                          renderItem={renderItem}/>
+      {/*<HorizontalFlatList data={products}*/}
+      {/*                    renderItem={renderItem}/>*/}
       <View style={$buttons}>
         <Button onPress={handleContinuePress} title={'continue'}/>
       </View>

@@ -59,10 +59,16 @@ export const HorizontalFlatList = ({data, renderItem}: HorizontalFlatListProps) 
   }, [data])
 
   return (
-    <View style={{flex: 1, flexDirection: 'row', justifyContent: 'center'}}>
+    <View style={{
+      flex: 1, flexDirection: 'row',
+      justifyContent: 'center'
+    }}>
       <LeftChevron onPress={scrollLeft}/>
       <FlatList
-        style={{flex: 1, height: '100%', flexWrap: "wrap"}}
+        style={{
+          flex: 1, height: '100%',
+          flexWrap: "wrap"
+        }}
         contentContainerStyle={$container}
         horizontal={true}
         ref={flatListRef}
@@ -80,7 +86,7 @@ export const HorizontalFlatList = ({data, renderItem}: HorizontalFlatListProps) 
 
 const $container: ViewStyle = {
   flexDirection: 'column',
-  flexWrap: 'wrap',
+  flexWrap: "wrap",
   // justifyContent: 'center',
   // flex: 1,
 }

@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useLayoutEffect, useState} from "react";
+import React, {FC, useCallback, useEffect, useLayoutEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {useTranslation} from "react-i18next";
 import {$buttonStyle, Button} from "../../components";
@@ -8,7 +8,7 @@ import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useStore} from "../../store";
 import {$headerHeight, $screenWithPadding, $shadowBlack, $textSmallGray} from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
-import {StyleSheet, Text, TouchableOpacity, View, ViewStyle} from "react-native";
+import {Alert, StyleSheet, Text, ToastAndroid, TouchableOpacity, View, ViewStyle} from "react-native";
 import {spacing, typography} from "../../theme";
 import {palette} from "../../theme";
 import {$textInput} from "../../components/TextInput/styles";
@@ -17,6 +17,11 @@ import {ImageSvg} from "../../assets";
 import {CheckboxText} from "../../components/CheckboxText";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {useAndroidToast} from "../../hooks/useAndroidToast";
+import {useFocusEffect} from "@react-navigation/native";
+import {messaging} from "../../../firebase.config";
+import RNRestart from "react-native-restart";
 
 
 interface LoginScreenProps {
@@ -26,7 +31,7 @@ export const Login: FC<LoginScreenProps> = (props) => {
 
   const {isKeyboardOpen} = useKeyboardListener();
   const {isFirstTimeOpen} = useIsFirstTimeOpen();
-
+  const {showToast} = useAndroidToast();
   const {t} = useTranslation();
   const {
     login,
@@ -44,9 +49,18 @@ export const Login: FC<LoginScreenProps> = (props) => {
   const {handleSubmit} = useForm<Credentials>();
   const [password, setPassword] = useState(rememberLogin ? userProfile.password : '');
   const [email, setEmail] = useState(rememberLogin ? userProfile.email : '');
+
   // after component did mount
   useLayoutEffect(() => {
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      showToast('Clearing data ..');
+      AsyncStorage.clear();
+    }, [])
+  );
+
 
   useEffect(() => {
     setEmailError('');
@@ -85,8 +99,8 @@ export const Login: FC<LoginScreenProps> = (props) => {
       <View style={styles.underInput}>
 
         {!isFirstTimeOpen && <CheckboxText title={'rememberMe'}
-                                          checked={userSettings.rememberLogin}
-                                          onPress={setRememberLogin}/>}
+                                           checked={userSettings.rememberLogin}
+                                           onPress={setRememberLogin}/>}
 
         <View style={styles.forgotPassword}>
           <TouchableOpacity onPress={handleForgotPassword}>

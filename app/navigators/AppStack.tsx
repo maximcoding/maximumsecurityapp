@@ -1,7 +1,6 @@
-import {NavigationContainer} from "@react-navigation/native";
+import {NavigationContainer, useFocusEffect} from "@react-navigation/native";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
-import React, {useEffect} from "react";
-import {ActivityIndicator, View} from "react-native";
+import React, {useCallback, useEffect} from "react";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
 import {NAVIGATIONS} from "../screens";
@@ -12,6 +11,9 @@ import {SafeAreaProvider} from "react-native-safe-area-context";
 import {AuthStack} from "./AuthStack";
 import BootSplash from 'react-native-bootsplash';
 import {Loader} from "../components/Loader";
+import {Alert, Modal} from "react-native";
+import {useAndroidToast} from "../hooks/useAndroidToast";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -50,16 +52,10 @@ export const AppStack = (props: AppStackProps) => {
   const {isAuthenticated, theme, setFcmTokens} = useStore(state => state);
 
   const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
-
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
-
   const handleNavigationOnReady = () => {
     BootSplash.hide({fade: true});
   }
-
-  useEffect(() => {
-    getMessagingPermissionsToken().then(token => setFcmTokens(token));
-  }, []);
 
   if (!isRestored) {
     return <Loader/>;

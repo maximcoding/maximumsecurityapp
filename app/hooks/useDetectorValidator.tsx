@@ -100,6 +100,7 @@ export const useDetectorValidator = () => {
   };
 
   return {
+    inputValid,
     maxLength,
     validateValue,
     validateAndSave,

@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {ViewStyle, TextInput as ReactTextInput, TextStyle} from "react-native";
+import {TextInput as ReactTextInput, TextStyle} from "react-native";
 import {palette} from "../../theme";
 import {$borderRadius} from "../../shared/styles";
 import {isRTL} from "../../i18n";

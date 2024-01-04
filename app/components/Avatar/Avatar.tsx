@@ -72,6 +72,7 @@ const styles = StyleSheet.create({
     borderRadius: 50, // <-- Outer Border Radius
   },
   loader: {
+    alignSelf: 'center',
     minWidth: WIDTH,
     minHeight: WIDTH
   },

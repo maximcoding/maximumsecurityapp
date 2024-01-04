@@ -13,6 +13,7 @@ import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {navigate} from "../navigationUtilities";
 import {PartitionModal} from "../../screens/Hubs/PartitionModal";
+import {useAndroidToast} from "../../hooks/useAndroidToast";
 
 const Stack = createStackNavigator();
 
@@ -39,10 +40,9 @@ export type HubStackScreenProps<T extends keyof HubStackScreenList> = NativeStac
 export const HubsStack = () => {
 
   const {loadHubs, uid} = useStore();
-
   useEffect(() => {
     loadHubs(uid);
-  }, []);
+  }, [uid]);
 
   return (
     <Stack.Navigator initialRouteName={SCREENS.SelectedHub} screenOptions={HubsScreenOptions}>

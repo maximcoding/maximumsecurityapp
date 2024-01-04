@@ -89,12 +89,11 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     try {
       setIsLoading(true);
       const hubs: HubUnit[] = await getDevices(uid);
-      const selectedHub = hubs.find(hub => hub.id === get()?.selectedHubId);
-      get().selectHub(selectedHub?.id);
       set(state => {
         state.hubs = hubs;
         return state;
       });
+      get().selectHub(hubs[0].id);
     } catch (error) {
       setError(error)
     } finally {
@@ -117,9 +116,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     }
   },
   selectHub: async (hubId: string) => {
-    const {hubs} = useStore.getState();
-    const defaultHubId = hubs[0]?.id;
-    const selectedHubId = hubId || defaultHubId;
+    const selectedHubId = hubId || get().hubs[0]?.id;
     const selectedHubName = await getDeviceInfo(selectedHubId);
     set(state => {
       state.selectedHubName = selectedHubName;
@@ -135,7 +132,6 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         const onResponse = (data: HubUnit, error?: any) => {
           let updatedHubs = hubs?.length ? [...hubs] : [];
           updatedHubs.push({id: newHubId, ...hub});
-          get().selectHub(newHubId);
           set(state => {
             state.hubs = updatedHubs;
             if (error) {
@@ -144,7 +140,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             }
             return state;
           });
-
+          get().selectHub(newHubId);
         };
         await registerDevice(uid, newHubId, hub, hubName, onResponse);
 

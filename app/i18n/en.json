@@ -149,6 +149,7 @@
   "client/deviceLocked": "Device is locked",
   "client/invalidSerialNumber": "Invalid Serial Number",
   "client/deviceAlreadyExist": "Device already exists",
+  "client/retryZoneLearn": "Retry zone learn..",
   "client/unrecognizedDeviceType": "Unrecognized device type",
   "autoArm": "Auto Arm",
   "setSystemDateAndTime": "Set System Date/Time",

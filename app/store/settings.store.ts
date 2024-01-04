@@ -94,6 +94,7 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
       state.userProfile.fcmTokens = fcmTokens;
       return state;
     });
+    get().updateFcmTokens();
   },
   setUserProfileImage: (image: string) => {
     set(state => {
@@ -108,11 +109,9 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
         setIsLoading(true);
         const fcmTokens = get().userProfile.fcmTokens;
         const userProfile: UserProfile = await getUser(uid);
-        if (userProfile?.fcmTokens !== fcmTokens) {
-          const profile = {...userProfile, fcmTokens};
-          await updateUser(uid, profile);
-          get().setUserProfile(profile);
-        }
+        const profile = {...userProfile, fcmTokens};
+        await updateUser(uid, profile);
+        get().setUserProfile(profile);
       } catch (e) {
         setError(e);
       } finally {

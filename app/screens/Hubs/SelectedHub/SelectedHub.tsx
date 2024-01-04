@@ -1,6 +1,6 @@
-import React, {FC, useEffect, useState} from "react";
+import React, {FC, useCallback, useEffect, useState} from "react";
 import {HomeTabsParamList} from "../../../navigators/Home/HomeStack";
-import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Alert, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {useStore} from "../../../store";
 import {IconSvg, ScreenX} from "../../../components";
 import {
@@ -18,6 +18,9 @@ import {HubTabs} from "./HubTabs/HubTabs";
 import {useHubName} from "../../../hooks/useHubName";
 import {Screen} from "../../../components/Screen/Screen";
 import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
+import {useFocusEffect} from "@react-navigation/native";
+import {getMessagingPermissionsToken} from "../../../utils/permissions";
+import {useAndroidToast} from "../../../hooks/useAndroidToast";
 
 interface HubScreenProps extends HomeTabsParamList {
   navigation: any;
@@ -31,9 +34,10 @@ interface HeaderRightProps {
 
 export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
 
-  const {updateFcmTokens, loadPartitions, loadZones, selectedHubId, hubs} = useStore();
-  const {t} = useTranslation();
+  const {loadPartitions, loadZones, selectedHubId, hubs, setFcmTokens} = useStore();
 
+  const {t} = useTranslation();
+  const {showToast} = useAndroidToast();
   const [shouldAddHub] = useState(selectedHubId);
   const [showScanDeviceQR, setShowScanHubQR] = useState(false);
   const hubName = useHubName();
@@ -55,9 +59,15 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
     navigate(SCREENS.PinCode, pinCodeParams);
   };
 
-  useEffect(() => {
-    updateFcmTokens();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      getMessagingPermissionsToken().then(res => {
+        const {status, newToken} = res;
+        showToast(`Token ${status}: ${newToken.substring(0, 5)} ...`);
+        setFcmTokens(newToken);
+      });
+    }, [])
+  );
 
   useEffect(() => {
     setShowScanHubQR(!hubs?.length);
