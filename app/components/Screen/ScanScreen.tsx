@@ -1,11 +1,17 @@
 import {ScreenX} from "./ScreenX";
-import {StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {fontSize, palette, spacing} from "../../theme";
 import {Avatar} from "../Avatar/Avatar";
 import React, {ReactNode} from "react";
 import {useTranslation} from "react-i18next";
-import {$headerHeight, $headerTitle, $subtitleStyle} from "../../shared/styles";
-import {HeaderTitle} from "../Titles/HeaderTitle";
+import {
+  $headerHeight,
+  $headerTitle,
+  $subtitleStyle,
+  $textSmall,
+  $textSmallWhite,
+  $textWhite
+} from "../../shared/styles";
 import {ImageSvg} from "../../assets";
 import {normalize} from "@rneui/themed";
 
@@ -16,6 +22,7 @@ export type ScanScreenProps = {
   onScan?: (data: any) => void;
   title?: string;
   subtitle?: string;
+  counter?: number;
   children: ReactNode;
 }
 export const ScanScreen = (props: ScanScreenProps) => {
@@ -29,13 +36,37 @@ export const ScanScreen = (props: ScanScreenProps) => {
     onScan(someData);
   };
 
+  const renderBasket = () => {
+    return (<View style={{
+      zIndex: 1,
+      position: 'absolute',
+      bottom: -3,
+      right: 20
+    }}>
+      <ImageSvg.Basket/>
+      <Text style={[$textSmallWhite, {
+        textAlign: 'center',
+        fontSize: fontSize.tiny,
+        fontWeight: 'bold',
+        right: 2,
+        bottom: 23,
+      }]}>{props.counter}</Text>
+      <Text style={[$textSmallWhite, {
+        fontSize: fontSize.tiny,
+        bottom: 15,
+      }]}>{t('products')}</Text>
+    </View>)
+  }
+
+
   return (<ScreenX preset={'scroll'}>
+
     <View style={styles.avatarContainer}>
       <Avatar style={styles.avatar}/>
     </View>
     <View style={[styles.container, hasPadding && {paddingHorizontal: spacing.lg}]}>
       {headerTitle && <View style={styles.headerTitle}>
-        <HeaderTitle title={t(headerTitle)}/>
+        <Text style={styles.headerTitle}>{t(headerTitle)}</Text>
       </View>}
       {(title || subtitle) && <View style={styles.titleContainer}>
         {title && <Text style={styles.title}>{t(title)}</Text>}
@@ -44,10 +75,14 @@ export const ScanScreen = (props: ScanScreenProps) => {
       {showScanner && <TouchableOpacity
         onPress={handleOnPressScanner}
         style={styles.scanner}>
-        <ImageSvg.HubScan/>
+        <View>
+          {!!props.counter && renderBasket()}
+          <ImageSvg.HubScan/>
+        </View>
       </TouchableOpacity>}
       {children}
     </View>
+
   </ScreenX>)
 }
 
@@ -69,11 +104,15 @@ const styles = StyleSheet.create({
   },
   scanner: {
     alignSelf: 'center',
+    paddingVertical: spacing.md,
   },
   headerTitle: {
-    ...$headerTitle,
+    fontSize: normalize(20),
+    fontWeight: 'bold',
+    letterSpacing: 0.7,
+    textAlign: 'center',
     color: palette.white,
-    paddingVertical: spacing.lg,
+    paddingTop: spacing.sm,
   },
   titleContainer: {
     flexDirection: 'column',

@@ -42,18 +42,25 @@ export const users_uid_acl_devices_id = (uid: any, hubDeviceId: string) => users
 // One-time read
 // https://rnfirebase.io/database/usage
 export const readFirebase = async (path: string) => {
+  console.info(`[req][read] ${path}`);
   return databaseRef(path)
     .once('value')
-    .then((response) => response.val())
+    .then((response) => {
+      console.info(`[res][read] ${path} ${JSON.stringify(response.val())}`);
+      return response.val();
+    })
     .catch((err) => {
       throw err;
     });
+
 };
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
   const dbRef = databaseRef(path);
+
+  console.info(`[req][write] ${path}`);
   if (onResponse) {
     const onValueAdd = dbRef.on(DBEventType.value, snapshot => {
-      console.info(`[response] ${path}`, snapshot.val());
+      console.info(`[res][write] ${path}`, JSON.stringify(snapshot.val()));
       onResponse(snapshot.val());
       // stop listen
       return () => dbRef.off(DBEventType.value, onValueAdd);
@@ -63,12 +70,12 @@ export const writeFirebase = async (path: string, objValue: any, onResponse?: (d
   await dbRef.set(objValue);
 }
 export const updateFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
-
   const dbRef = databaseRef(path);
 
+  console.info(`[req][update] ${path}`);
   if (onResponse) {
     const onChildAdd = dbRef.on(DBEventType.childChanged, snapshot => {
-      console.info(`[response] ${path}`, snapshot.val());
+      console.info(`[res][update] ${path}`, snapshot.val());
       onResponse(snapshot.val());
       // stop listen
       return () => dbRef.off(DBEventType.childChanged, onChildAdd);
@@ -126,10 +133,10 @@ interface IApiService {
   deletePartition: (deviceId: string, partitionId: number) => any;
 
   // upload & download images
-  downloadUserImage: (uid: string, url: string, image: any) => any;
+  downloadUserImage: (uid: string, url: string) => any;
   uploadUserImage: (uid: string, url: string, image: ImageData) => any;
-  downloadDeviceImage: (uid: string, deviceId: string, image: string) => any;
-  uploadDeviceImage: (url: string, deviceId: string, image: ImageData) => any;
+  downloadDeviceImage: (uid: string, deviceId: string, zone: Zone) => any;
+  uploadDeviceImage: (url: string, deviceId: string, zone: Zone, image: ImageData) => any;
 }
 
 
@@ -146,11 +153,11 @@ class ApiService implements IApiService {
   uploadUserImage = async (uid: string, image) => {
     return storage().ref(`/images/users/${uid}/${image.fileName}`).putFile(image.uri);
   }
-  downloadDeviceImage = async (uid: string, deviceId: string, fileName) => {
-    return await storage().ref(`images/devices/${deviceId}/${fileName}`).getDownloadURL();
+  downloadDeviceImage = async (uid: string, deviceId: string, zone: Zone) => {
+    return await storage().ref(`images/devices/${deviceId}/${zone.name}`).getDownloadURL();
   }
-  uploadDeviceImage = async (uid: string, deviceId: string, image) => {
-    return storage().ref(`/images/devices/${deviceId}/${uid}/${image.fileName}`).putFile(image.uri);
+  uploadDeviceImage = async (uid: string, deviceId: string, zone: Zone, image) => {
+    return storage().ref(`/images/devices/${deviceId}/${zone.name}`).putFile(image.uri);
   };
 
 
@@ -410,7 +417,7 @@ class ApiService implements IApiService {
     try {
       const partitions = await this.getPartitions(deviceId);
       const id = incrementId(partitions);
-      const partition = part || defaultPartition(id);
+      const partition = part || defaultPartition(id || 1);
       await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${id}`, partition);
       return {...partition, id};
     } catch (err) {

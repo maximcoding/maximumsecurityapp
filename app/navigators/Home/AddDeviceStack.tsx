@@ -38,9 +38,6 @@ export const AddDeviceStack = (props) => {
       <Stack.Screen
         name={SCREENS.AddDetectorDeviceScanSN}
         component={ScanDeviceSN}/>
-      <Stack.Screen
-        name={SCREENS.AddDetectorDeviceSuccess}
-        component={AddDeviceDetectorSuccess}/>
     </Stack.Group>
 
     <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
@@ -56,6 +53,12 @@ export const AddDeviceStack = (props) => {
     </Stack.Group>
 
     <Stack.Screen
+      options={StackScreenWithBackButtonOptions}
+      name={SCREENS.AddDetectorDeviceSuccess}
+      component={AddDeviceDetectorSuccess}/>
+
+    <Stack.Screen
+      options={StackScreenWithBackButtonOptions}
       name={SCREENS.AddDetectorDeviceAllProducts}
       component={AllProducts}/>
 

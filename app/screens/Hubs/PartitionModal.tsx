@@ -10,13 +10,14 @@ import {useTranslation} from "react-i18next";
 import {DividerGradient} from "../../components/DividerGradient";
 import {$rowCenter, $screenPadding, $textSmallWhite, $textWhite} from "../../shared/styles";
 import {useStore} from "../../store";
-import {Picture} from "../../components/Picture";
+import {ZonePicture} from "../../components/ZonePicture";
 import {HubStackScreenList} from "../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {IconName} from "../../assets";
 import {IconSize} from "../../theme/sizing";
 import {RedButton} from "../../components/Buttons/RedButton";
 import {GreenButton} from "../../components/Buttons/GreenButton";
+import {Zone} from "../../types/zone";
 
 interface PartitionModalRoute {
   params: any
@@ -34,7 +35,7 @@ export const PartitionModal = (props: PartitionModalProps) => {
   const {height} = useWindowDimensions();
   const {zones, partitions} = useStore();
 
-  const [list, setList] = useState<any>([]);
+  const [zoneList, setZoneList] = useState<any>([]);
   const [partition, setPartition] = useState<any>([]);
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export const PartitionModal = (props: PartitionModalProps) => {
       const found = partitions.find(p => p.id === params.partitionId);
       setPartition(found);
     }
-    setList(zones);
+    setZoneList(zones);
   }, [zones]);
 
   // const handleRemoveHub = async (hubId: string) => removeHubDevice(hubId);
@@ -63,27 +64,28 @@ export const PartitionModal = (props: PartitionModalProps) => {
           </TouchableOpacity>}
         </View>
 
-        {list.map((obj, index) => (
-          <View key={index} style={[$screenPadding, {flex: 1, minHeight: 150}]}>
+        {zoneList.map((zone: Zone, index) => (
+          <View key={index} style={[$screenPadding, {flex: 1}]}>
             <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
 
               <View style={{flexDirection: 'row', flex: 1}}>
 
                 <View style={{paddingRight: spacing.md}}>
-                  <Picture/>
+                  <ZonePicture zone={zone}/>
                 </View>
 
                 <View style={{paddingRight: spacing.md, flex: 1}}>
                   <View style={{flex: 1}}>
-                    <Text style={$textWhite}>{obj.name}</Text>
-                    <Text style={$textSmallWhite}>{obj.id}</Text>
+                    <Text style={$textWhite}>{zone.name}</Text>
+                    <Text style={$textSmallWhite}>{zone.id}</Text>
                   </View>
                 </View>
 
                 <View style={{justifyContent: 'flex-end'}}>
                   {/*<RedButton title={t('remove')} onPress={() => {}}/>*/}
                   <GreenButton title={t('link')}
-                               onPress={() => {}}/>
+                               onPress={() => {
+                               }}/>
                 </View>
 
               </View>

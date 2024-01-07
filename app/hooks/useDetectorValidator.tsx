@@ -26,31 +26,37 @@ export const useDetectorValidator = () => {
 
   const parseValue = (value: string) => value?.toLocaleUpperCase().split('-');
 
-  const validateAndSave = async (value: string, onSuccess: (zone: Zone, partition: SystemParamPartition) => any) => {
-
-    const isValid = await validate(value);
-
-    if (isValid) {
-      const {hexType, hexId} = isValid;
-      await saveData(hexType, hexId, onSuccess);
+  const validateAndSave = async (value: string) => {
+    try {
+      const isValid = await validate(value);
+      if (isValid) {
+        const {hexType, hexId} = isValid;
+        return await saveData(hexType, hexId);
+      }
+      return isValid;
+    } catch (e) {
+      return e;
     }
   }
 
-  const saveData = async (hexType, hexId, onSuccess: (zone: Zone, partition: SystemParamPartition) => any) => {
-
-    const detector = {
-      id: hexId,
-      type: hexTypeToDecimal(hexType),
-      params: '',
-    } as Detector;
-    const zone: Zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
-    if (zone) {
-      const firstPartition = {...partitions[0]};
-      const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
-      zones.push(zone.id.toString());
-      firstPartition.zones = zones.join(',');
-      const partition = await updatePartition(firstPartition);
-      onSuccess(zone, partition);
+  const saveData = async (hexType, hexId) => {
+    try {
+      const detector = {
+        id: hexId,
+        type: hexTypeToDecimal(hexType),
+        params: '',
+      } as Detector;
+      const zone: Zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
+      if (zone) {
+        const firstPartition = {...partitions[0]};
+        const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
+        zones.push(zone.id.toString());
+        firstPartition.zones = zones.join(',');
+        const partition = await updatePartition(firstPartition);
+        return {zone, partition}
+      }
+    } catch (e) {
+      return e;
     }
   }
 
@@ -102,6 +108,7 @@ export const useDetectorValidator = () => {
   return {
     inputValid,
     maxLength,
+    validate,
     validateValue,
     validateAndSave,
     error,

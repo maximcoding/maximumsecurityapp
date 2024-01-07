@@ -4,6 +4,7 @@ import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 import {Zone} from "../types/zone";
 import {defaultPartition, SystemParamPartition} from "../types/systemParams";
+import {ImageData} from "../types/imageData";
 
 export type HubUnit = {
   id?: string;
@@ -24,6 +25,7 @@ type State = {
   selectedHubId?: string;
   selectedHubName?: string;
   zones?: Zone[];
+  scannedItems?: string[];
 }
 
 type Actions = {
@@ -32,6 +34,7 @@ type Actions = {
   removeHubDevice: (id: string) => any;
   removePartition: (id: number) => any;
   addPartition: (partition?: SystemParamPartition) => any;
+  uploadDeviceImage: (uid: string, zone: Zone, imageData: ImageData) => any;
   updatePartition: (partition?: SystemParamPartition) => any;
   getHubDevice: (hubId: string) => any;
   updateHubDevice: (hubId: string, hub: HubUnit) => any;
@@ -42,10 +45,22 @@ type Actions = {
   loadHubs: (uid: string) => any;
   loadPartitions: () => Promise<any>;
   loadZones: () => Promise<Zone[]>;
+  resetDevices: () => void;
+  setScannedItems: (scannedItems: string[]) => void;
+  resetScannedProducts: () => void;
 }
 
-
 export type DevicesState = State & Actions;
+
+const InitialState: State = {
+  hubs: null,
+  zones: [],
+  partitions: [],
+  selectedHubId: null,
+  selectedHubName: null,
+  error: '',
+  scannedItems: []
+};
 
 const {
   getDevices,
@@ -59,15 +74,12 @@ const {
   getZones,
   addPartition,
   updatePartition,
-  getDeviceInfo
+  getDeviceInfo,
+  uploadDeviceImage
 } = useApiService();
 
 export const createDevicesState: StateCreator<DevicesState> = (set, get, api) => ({
-  hubs: null,
-  zones: [],
-  partitions: [],
-  selectedHub: null,
-  error: '',
+  ...InitialState,
   loadZones: async () => {
     const {setIsLoading, setError, selectedHubId} = useStore.getState();
     try {
@@ -145,9 +157,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         await registerDevice(uid, newHubId, hub, hubName, onResponse);
 
         // create first default Partitions
-        await get().addPartition(defaultPartition(1));
-        await get().addPartition(defaultPartition(2));
-        await get().addPartition(defaultPartition(3));
+        await get().addPartition();
 
         onSuccess();
       }
@@ -278,7 +288,25 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
       setError(error)
     } finally {
     }
-  }
+  },
+  uploadDeviceImage: async (uid: string, zone: Zone, imageData: ImageData) => {
+    if (imageData) {
+      return await uploadDeviceImage(uid, zone, imageData);
+    }
+  },
+  setScannedItems: (scannedItems: any[]) => {
+    set(state => {
+      state.scannedItems = scannedItems;
+      return state;
+    });
+  },
+  resetScannedProducts: () => {
+    set(state => {
+      state.scannedItems = [];
+      return state;
+    });
+  },
+  resetDevices: () => set(InitialState),
 });
 
 

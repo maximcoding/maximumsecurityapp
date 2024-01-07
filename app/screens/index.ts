@@ -89,7 +89,7 @@ export enum SCREENS {
   RssiReport = "RSSI Report",
   ClockSettings = "clockSettings",
   AddZone = 'addZone',
-  ZoneDetails = "zoneDetails",
+  ZoneFeatures = "zoneFeatures",
   NetworkSettings = 'networkSettings',
   Youtube = 'youtube'
 }

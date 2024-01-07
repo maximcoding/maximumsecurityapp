@@ -1,16 +1,16 @@
-import React, {ReactNode} from 'react';
-import {Image, StyleSheet, View} from 'react-native';
+import React from 'react';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {$listItem} from "../shared/styles";
 import {palette, spacing} from "../theme";
 import {DeviceStatus} from "../types/device";
 import {Zone} from "../types/zone";
-import { IconName} from "../assets";
+import {IconName, ImagePng} from "../assets";
 import {IconSvg} from "./IconSvg";
 import {responsiveSize} from "../utils/responsive";
 import {ListItemTitle} from "./ListItem/ListItemTitle";
 import {ListItem} from "@rneui/base";
 import {navigate} from "../navigators";
-import {NAVIGATIONS} from "../screens";
+import {SCREENS} from "../screens";
 import {DividerGradient} from "./DividerGradient";
 import {ListItemSubtitle} from "./ListItem/ListItemSubTitle";
 import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
@@ -31,14 +31,18 @@ export interface IDeviceItem {
 }
 
 export const DeviceItem = ({item}: DeviceItemProps) => {
-  const handleOnPress = () => navigate(NAVIGATIONS.SettingsStack);
+
+  const handleZoneFeatures = (zoneId: number) => {
+    navigate(SCREENS.ZoneFeatures, {zoneId});
+  }
+
   const detectorImage = getDetectorImage(item.zone);
   const partitionNames = item?.partitions?.map(p => p.name).join(',');
+
+
   return (<>
-    <ListItem
-      onPress={handleOnPress}
-      containerStyle={[$listItem]}>
-      <Image source={detectorImage} style={styles.image}/>
+    <ListItem containerStyle={[$listItem]}>
+      <Image source={detectorImage || ImagePng.HubBlack} style={styles.image}/>
       <ListItem.Content>
         <ListItem.Title><ListItemTitle title={item?.zone?.name}/></ListItem.Title>
         {partitionNames?.length && <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
@@ -51,7 +55,9 @@ export const DeviceItem = ({item}: DeviceItemProps) => {
           </View>
         </View>
       </ListItem.Content>
-      <ChevronIcon direction={ChevronIconDir.right} size={24} disabled={true}/>
+      <TouchableOpacity onPress={() => handleZoneFeatures(item?.zone?.id)}>
+        <ChevronIcon direction={ChevronIconDir.right} size={24} disabled={true}/>
+      </TouchableOpacity>
     </ListItem>
     <DividerGradient/>
   </>);

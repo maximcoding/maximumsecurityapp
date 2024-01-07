@@ -14,8 +14,7 @@ export enum DetectorNameEnum {
   SmokeWireless = 'Smoke Wireless',
 
   WirelessSiren = 'Wireless Siren',
-
-  Sig750 = 'SIG 750',
+  Sig750 = 'SIG-750',
   SmokeHeat = 'Smoke Heat'
 }
 
@@ -36,7 +35,7 @@ export type DetectorType =
 export const DetectorTypeId: { // @ts-ignore
   [key: DetectorNameEnum]: DetectorType } = {
   [DetectorNameEnum.Sig750]: '01',
-  // [DetectorNameEnum.CurtainWireless]: '01',
+  [DetectorNameEnum.CurtainWireless]: '01',
   [DetectorNameEnum.CurtainWirelessMini]: '02',
   [DetectorNameEnum.MAGNETWireless]: '03',
   [DetectorNameEnum.VIPWireless]: '04',

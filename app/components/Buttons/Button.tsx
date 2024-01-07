@@ -41,7 +41,7 @@ export const Button: React.FC<ButtonProps> = (props: ButtonProps) => {
 
 export const $buttonTextStyle: TextStyle = {
   width: '100%',
-  ...$buttonText,
+  ...$buttonText
 }
 
 export const $buttonStyle: ViewStyle = {
@@ -49,7 +49,7 @@ export const $buttonStyle: ViewStyle = {
   borderRadius: $borderRadius,
   backgroundColor: palette.white,
   borderColor: 'transparent',
-  height: 50,
+  height: 38,
   justifyContent: 'center',
   width: '100%',
 };

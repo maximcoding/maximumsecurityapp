@@ -4,15 +4,17 @@ import {launchCamera} from "react-native-image-picker";
 import {useState} from "react";
 
 export type FrontCameraProps = {
-  mediaType: 'photo',
-  cameraType: 'front', saveToPhotos: true
+  cameraType: 'front' | 'back',
+  mediaType: 'photo' | 'video' | 'mixed',
+  saveToPhotos?: true,
+  selectionLimit?: number;
 };
 
-const useFrontCamera = (props: FrontCameraProps = {
-  mediaType: 'photo',
-  cameraType: 'front',
-  saveToPhotos: true
-}) => {
+const useCamera = (props: FrontCameraProps) => {
+
+  let cameraType = props?.cameraType || 'back'
+  let mediaType = props?.mediaType || 'photo';
+  let saveToPhotos = props?.saveToPhotos || true;
 
   const [cameraShot, setCameraShot] = useState(null);
   const [shotUri, setShotUri] = useState(null);
@@ -20,7 +22,11 @@ const useFrontCamera = (props: FrontCameraProps = {
   const openCamera = async () => {
     const hasPermissions = await requestAndroidCameraPermission();
     if (isIOS || hasPermissions) {
-      const {assets} = await launchCamera(props);
+      const {assets} = await launchCamera({
+        cameraType,
+        mediaType,
+        saveToPhotos,
+      });
       setCameraShot(assets[0]);
       setShotUri(assets[0].uri);
       return assets[0];
@@ -34,4 +40,4 @@ const useFrontCamera = (props: FrontCameraProps = {
   }
 }
 
-export default useFrontCamera;
+export default useCamera;

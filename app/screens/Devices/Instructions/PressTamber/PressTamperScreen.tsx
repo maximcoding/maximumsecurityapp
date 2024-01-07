@@ -1,8 +1,8 @@
-import {Text, TextStyle, View, ViewStyle} from "react-native";
+import {Text, TextStyle, View} from "react-native";
 import {Avatar} from "../../../../components/Avatar/Avatar";
 import {fontSize, palette, spacing} from "../../../../theme";
 import React, {useEffect, useState} from "react";
-import {$columnCenter, $screenWithPadding, $textSmallGray, $textWhite} from "../../../../shared/styles";
+import {$columnCenter, $screenWithPadding, $textWhite} from "../../../../shared/styles";
 import {SCREENS} from "../../../index";
 import {databaseRef, DBEventType, useApiService, writeFirebase} from "../../../../services/api.service";
 import {ErrorType, useStore} from "../../../../store";
@@ -17,9 +17,13 @@ import {useAndroidToast} from "../../../../hooks/useAndroidToast";
 import {decimalTypeToHex} from "../../../../utils/DetectorUtils";
 import {PressTamperAnimation} from "./PressTamperAnimation";
 import {RNAlert} from "../../../../components/RNAlert";
-import {Spinner} from "../../../../components/Spinner";
-import {DetectorIdNameMap, DetectorNameEnum} from "../../../../types/detectors";
+import {DetectorIdNameMap} from "../../../../types/detectors";
 import {Loader} from "../../../../components/Loader";
+import {Screen} from "../../../../components/Screen/Screen";
+import {$indicatorStyle} from "../../../../components/PagesView/PagesView";
+import {PageIndicator} from "react-native-page-indicator";
+import {ScreenX} from "../../../../components";
+import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
   navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
@@ -52,10 +56,25 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   const [reportedDetectorRef, setReportedDetectorRef] = useState<any>();
   const [reportedCmdRef, setReportedCmdRef] = useState<any>();
   const [commandTime, setCommandTime] = useState<string>();
+
   const handleContinue = () => {
     const {onContinue} = props;
     onContinue && onContinue(zone, partition);
   };
+
+  const saveData = async (serialNumber: string) => {
+    validateAndSave(serialNumber)
+      .then(succeed => {
+        if (succeed) {
+          onSuccess(succeed);
+        }
+      });
+    const onSuccess = ({zone, partition}) => {
+      setZone(zone);
+      setPartition(partition);
+      handleContinue();
+    }
+  }
 
   const parseReportedDetector = (res) => {
     const keys = Object.keys(res);
@@ -171,22 +190,17 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       // unlisten all
       unListenReportedDetector();
       unListenReportedCommand();
-
-      const onSuccess = (zone: Zone, partition: SystemParamPartition) => {
-        setZone(zone);
-        setPartition(partition);
-        setTimeout(() => {
-          handleContinue();
-        }, 1500);
-      }
-
-      validateAndSave(serialNumber, onSuccess);
+      saveData(serialNumber);
     }
   }, [inputValid, serialNumber]);
 
 
-  return (
-    <View style={$screenWithPadding}>
+  return (<ScreenX
+      style={$screenWithPadding}
+      preset={'scroll'}
+      contentContainerStyle={{flex: 1}}
+      safeAreaEdges={["top", "bottom"]}>
+
       <Avatar style={avatar$}/>
       <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
       <PressTamperAnimation show={showPressTamper}/>
@@ -199,7 +213,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
           <Text style={$textWhite}> {'has been added'}</Text>
         </Text>
       </View>}
-    </View>
+    </ScreenX>
   )
 }
 

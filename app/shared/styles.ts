@@ -1,5 +1,5 @@
 import {TextStyle, ViewStyle} from "react-native";
-import {spacing, typography} from "../theme";
+import {fontSize, spacing, typography} from "../theme";
 import {palette} from "../theme";
 
 export const $borderRadius = 8;
@@ -84,20 +84,27 @@ export const $textSmall: TextStyle = {
 export const $textSmallWhite: TextStyle = {
   ...$textSmall, color: palette.white,
 }
-
 export const $textSmallGray: TextStyle = {
   ...$textSmall, color: palette.gray1,
+}
+
+export const $textTiny: TextStyle = {
+  ...$text, fontSize: typography.fontSize.mini,
+}
+
+export const $textTinyWhite: TextStyle = {
+  ...$textTiny, color: palette.white,
 }
 
 export const $buttonText: TextStyle = {
   ...$text,
   textAlign: 'center',
   fontWeight: '500',
-  fontSize: typography.fontSize.medium,
+  fontSize: fontSize.medium,
 }
 
 export const $buttonTextWhite: TextStyle = {
-  ...$textWhite, ...$buttonText,
+  ...$buttonText, ...$textWhite,
   backgroundColor: palette.transparent,
   borderColor: palette.white
 }

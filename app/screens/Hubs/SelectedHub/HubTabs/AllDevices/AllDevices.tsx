@@ -59,6 +59,7 @@ export const AllDevices = () => {
       initialized.current = true
     }
     if (!selectedHubId || !zones?.length || !partitions?.length) {
+      setIsLoading(false);
       return;
     }
     setHelpers(zones, partitions);

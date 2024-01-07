@@ -1,16 +1,16 @@
-import React, {FC, useCallback, useEffect, useState} from "react"
+import React, {FC, useCallback, useEffect, useRef, useState} from "react"
 import {NAVIGATIONS, SCREENS} from "../../index";
-import {Button} from "../../../components";
+import {Button, ScreenX} from "../../../components";
 import {useTranslation} from "react-i18next";
-import {Image, ImageStyle, Text, View, ViewStyle} from "react-native";
-import {spacing} from "../../../theme";
+import {Animated, Image, ImageStyle, Text, View, ViewStyle} from "react-native";
+import {palette, spacing} from "../../../theme";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {AddDeviceStackList, AddDeviceStackScreenProps} from "../../../navigators/Home/AddDeviceStack";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {navigate} from "../../../navigators";
-import {DevicePng} from "../../../assets";
+import {DevicePng, ImagePng} from "../../../assets";
 import {responsiveSize} from "../../../utils/responsive";
-import {$screenPadding, $textSmallWhite} from "../../../shared/styles";
+import {$screenPadding, $screenWithPadding, $textSmallWhite} from "../../../shared/styles";
 import {useApiService} from "../../../services/api.service";
 import {useStore} from "../../../store";
 import {Zone} from "../../../types/zone";
@@ -18,6 +18,8 @@ import {Detector, DetectorIdNameMap} from "../../../types/detectors";
 import {useFocusEffect} from "@react-navigation/native";
 import {HorizontalFlatList} from "../../../components/HorizontalFlatList";
 import {decimalTypeToHex, getDetectorImage} from "../../../utils/DetectorUtils";
+import {PageIndicator} from "react-native-page-indicator";
+import {$indicatorStyle} from "../../../components/PagesView/PagesView";
 
 interface AllProductsScreenProps extends AddDeviceStackScreenProps<SCREENS.AddDetectorDeviceAllProducts> {
   navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.AddDetectorDeviceAllProducts>,
@@ -30,8 +32,9 @@ interface ProductItemProps {
 
 export const ProductItem = ({zone}: ProductItemProps) => {
   const name = (zone: Zone) => zone?.name;
+  const imageSource = getDetectorImage(zone);
   return <View style={$product}>
-    <Image source={getDetectorImage(zone)} style={$image}/>
+    <Image source={imageSource || ImagePng.HubBlack} style={$image}/>
     <Text style={$textSmallWhite}>{name(zone)}</Text>
   </View>;
 }
@@ -45,7 +48,7 @@ const $product: ViewStyle = {
 export const AllProducts: FC<AllProductsScreenProps> = (props?: AllProductsScreenProps) => {
 
   const {t} = useTranslation();
-  const {zones} = useStore();
+  const {zones, resetScannedProducts} = useStore();
   const [products, setProducts] = useState<Zone[]>([]);
 
   useEffect(() => {
@@ -55,22 +58,39 @@ export const AllProducts: FC<AllProductsScreenProps> = (props?: AllProductsScree
   }, [zones]);
 
 
-  const handleContinuePress = async () => navigate(NAVIGATIONS.HubsStack);
+  const handleContinuePress = async () => {
+    resetScannedProducts();
+    navigate(NAVIGATIONS.HubsStack);
+  }
 
   const renderItem = ({item}) => {
     return <ProductItem zone={item} t={t}/>;
   };
 
-  return (<ScanScreen headerTitle={'allYourProducts'}
-                      hasPadding={false}
-                      showScanner={false}>
+  return (
+    <ScreenX
+      style={$screenWithPadding}
+      preset={'scroll'}
+      contentContainerStyle={{flex: 1}}
+      safeAreaEdges={["top", "bottom"]}>
 
-      {/*<HorizontalFlatList data={products}*/}
-      {/*                    renderItem={renderItem}/>*/}
-      <View style={$buttons}>
-        <Button onPress={handleContinuePress} title={'continue'}/>
-      </View>
-    </ScanScreen>
+      <ScanScreen headerTitle={'allYourProducts'} hasPadding={false} showScanner={false}>
+        <HorizontalFlatList data={products}
+                            renderItem={renderItem}/>
+        <View style={$buttons}>
+          <Button onPress={handleContinuePress} title={'continue'}/>
+        </View>
+      </ScanScreen>
+
+      <PageIndicator
+        style={$indicatorStyle}
+        variant={'beads'}
+        color={palette.white}
+        activeColor={palette.green}
+        count={3}
+        current={2}
+      />
+    </ScreenX>
   )
 }
 

@@ -11,7 +11,7 @@ import {UploadImage} from "../../components/UploadImage";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {useStore} from "../../store";
 import {palette, spacing} from "../../theme";
-import useFrontCamera from "../../hooks/useFrontCamera";
+import useCamera from "../../hooks/useCamera";
 import LinearGradient from "react-native-linear-gradient";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../index";
@@ -29,7 +29,7 @@ export const Signup: FC<SignupScreenProps> = () => {
     setPasswordError,
   } = useStore(state => state);
 
-  const {cameraShot, shotUri, openCamera} = useFrontCamera();
+  const {cameraShot, shotUri, openCamera} = useCamera({cameraType: 'front', mediaType: 'photo'});
   const {isKeyboardOpen} = useKeyboardListener();
   const {handleSubmit} = useForm<FormData>();
   const [password, setPassword] = useState("");

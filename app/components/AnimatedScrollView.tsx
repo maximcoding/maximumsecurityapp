@@ -1,6 +1,6 @@
 import {$background} from "../shared/styles";
-import {Animated, Dimensions, useWindowDimensions} from "react-native";
-import {forwardRef, ReactNode, Ref, useRef, useState} from "react";
+import {Animated} from "react-native";
+import {forwardRef, ReactNode, Ref} from "react";
 
 export interface AnimatedScrollViewProps {
   onScroll: any;
