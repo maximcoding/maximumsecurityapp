@@ -42,11 +42,11 @@ export const users_uid_acl_devices_id = (uid: any, hubDeviceId: string) => users
 // One-time read
 // https://rnfirebase.io/database/usage
 export const readFirebase = async (path: string) => {
-  console.info(`[req][read] ${path}`);
+  // console.info(`[req][read] ${path}`);
   return databaseRef(path)
     .once('value')
     .then((response) => {
-      console.info(`[res][read] ${path} ${JSON.stringify(response.val())}`);
+      // console.info(`[res][read] ${path} ${JSON.stringify(response.val())}`);
       return response.val();
     })
     .catch((err) => {
@@ -72,10 +72,10 @@ export const writeFirebase = async (path: string, objValue: any, onResponse?: (d
 export const updateFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
   const dbRef = databaseRef(path);
 
-  console.info(`[req][update] ${path}`);
+  // console.info(`[req][update] ${path}`);
   if (onResponse) {
     const onChildAdd = dbRef.on(DBEventType.childChanged, snapshot => {
-      console.info(`[res][update] ${path}`, snapshot.val());
+      // console.info(`[res][update] ${path}`, snapshot.val());
       onResponse(snapshot.val());
       // stop listen
       return () => dbRef.off(DBEventType.childChanged, onChildAdd);

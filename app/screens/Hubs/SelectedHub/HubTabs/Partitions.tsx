@@ -27,6 +27,7 @@ import {Screen} from "../../../../components/Screen/Screen";
 import {ConfirmModal} from "../../../../components/Modal/ConfirmModal";
 import {navigate} from "../../../../navigators";
 import {SCREENS} from "../../../index";
+import {useZoneHelper} from "../../../../hooks/useZoneHelper";
 
 export const Partitions = () => {
 
@@ -54,9 +55,7 @@ export const Partitions = () => {
     }
     setIsLoading(true);
     addPartition(partitionToAdd)
-      .then(() => {
-        setIsLoading(false);
-      });
+      .then(() => setIsLoading(false));
   }
 
   const handlePress = (id: number) => {
@@ -93,7 +92,7 @@ export const Partitions = () => {
 
   const renderRight = (item?: SystemParamPartition, isFirst?: boolean, isLast?: boolean) => (
     <View style={$rowCenter}>
-      {!isLast && <TouchableOpacity onPress={() => handleEdit(item?.id)} style={{paddingHorizontal: spacing.md}}>
+      {!isLast && <TouchableOpacity onPress={() => handleEdit(item?.id)} style={$pencil}>
         <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
       </TouchableOpacity>}
       {item && !isLast && <RedButton
@@ -149,6 +148,13 @@ export const Partitions = () => {
 
   </Screen>)
 }
+
+const $pencil: TextStyle = {
+  justifyContent: 'center',
+  alignItems: 'center',
+  height: 30,
+  width: 45,
+};
 
 const $removeItemStyle: TextStyle = {
   ...$textSmall,

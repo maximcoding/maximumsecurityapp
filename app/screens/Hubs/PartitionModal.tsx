@@ -1,23 +1,37 @@
-import {ImageStyle, View, ScrollView, useWindowDimensions, TextStyle, Text, TouchableOpacity} from "react-native";
-import React, {useEffect, useState} from "react";
+import {
+  View,
+  useWindowDimensions,
+  TextStyle,
+  Text,
+  TouchableOpacity,
+  ViewStyle
+} from "react-native";
+import DismissableFlatList from "../../components/Dismissable/DismissableFlatList";
+
+import React, {useCallback, useEffect, useState} from "react";
 import {ScreenModal} from "../../components/Screen/ScreenModal";
-import {IconSvg, ScreenX} from "../../components";
-import {responsiveSize} from "../../utils/responsive";
+import {IconSvg} from "../../components";
 import {palette} from "../../theme";
 import {spacing} from "../../theme";
-import {normalize} from "@rneui/themed";
 import {useTranslation} from "react-i18next";
-import {DividerGradient} from "../../components/DividerGradient";
-import {$rowCenter, $screenPadding, $textSmallWhite, $textWhite} from "../../shared/styles";
+import {$rowCenter, $screenPadding, $screenWithPadding, $textSmallWhite, $textWhite} from "../../shared/styles";
 import {useStore} from "../../store";
 import {ZonePicture} from "../../components/ZonePicture";
 import {HubStackScreenList} from "../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {IconName} from "../../assets";
 import {IconSize} from "../../theme/sizing";
-import {RedButton} from "../../components/Buttons/RedButton";
 import {GreenButton} from "../../components/Buttons/GreenButton";
+import {useZoneHelper} from "../../hooks/useZoneHelper";
+import {IZoneWithPartitions} from "../../components/DeviceItem";
+import {Divider} from "../../components/Divider";
 import {Zone} from "../../types/zone";
+import {RedButton} from "../../components/Buttons/RedButton";
+import {fi, is} from "date-fns/locale";
+import {SystemParamPartition} from "../../types/systemParams";
+import {Loader} from "../../components/Loader";
+import {Spinner} from "../../components/Spinner";
+import {Screen} from "../../components/Screen/Screen";
 
 interface PartitionModalRoute {
   params: any
@@ -33,80 +47,114 @@ export const PartitionModal = (props: PartitionModalProps) => {
   const params = props.route.params;
   const {t} = useTranslation();
   const {height} = useWindowDimensions();
-  const {zones, partitions} = useStore();
+  const {updatePartition, isLoading} = useStore();
+  const {partitions} = useStore();
+  const {zonesWithPartitions} = useZoneHelper();
 
   const [zoneList, setZoneList] = useState<any>([]);
-  const [partition, setPartition] = useState<any>([]);
+  const [selectedPartition, setSelectedPartition] = useState<any>([]);
 
   useEffect(() => {
     if (partitions) {
       const found = partitions.find(p => p.id === params.partitionId);
-      setPartition(found);
+      setSelectedPartition(found);
     }
-    setZoneList(zones);
-  }, [zones]);
+    setZoneList(zonesWithPartitions);
+  }, [zonesWithPartitions]);
 
   // const handleRemoveHub = async (hubId: string) => removeHubDevice(hubId);
 
-  return (<ScreenX>
-    <ScreenModal style={{...$screenPadding, height}}>
+  const zoneHasOnePartition = (partitions) => partitions?.length === 1;
 
-      <DividerGradient/>
+  const zonePartitionsNames = (zone: Zone) => {
+    return partitions?.filter(p => !!p.zones)?.map(p => {
+      if (p.zones.includes(zone.id.toString())) {
+        return p.name;
+      }
+    }).join(', ');
+  }
+  const isLinked = (zone: Zone) =>
+    selectedPartition?.zones?.includes(zone.id);
 
-      <ScrollView style={{flex: 1}}>
-        <View style={[$rowCenter, $screenPadding, {paddingTop: spacing.md}]}>
-          <Text style={[$textSmallWhite, {fontWeight: 'bold', flex: 1}]}>
-            {partition?.name}
-          </Text>
-          {<TouchableOpacity onPress={() => {
-          }}>
-            <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
-          </TouchableOpacity>}
-        </View>
+  const opacityForLinked: Function = useCallback((zone: Zone) => {
+    return {opacity: isLinked(zone) ? 0.9 : 0.2};
+  }, [selectedPartition, partitions]);
 
-        {zoneList.map((zone: Zone, index) => (
-          <View key={index} style={[$screenPadding, {flex: 1}]}>
-            <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
+  const handleRemove = (zone: Zone) => {
+    if (selectedPartition.zones.includes(zone.id)) {
+      let zones = selectedPartition.zones.split(',');
+      zones = zones.filter(zoneId => zoneId !== zone.id).join(',');
+      const obj = {...selectedPartition, zones};
+      updatePartition(obj);
+      setSelectedPartition(obj);
+    }
+  }
 
-              <View style={{flexDirection: 'row', flex: 1}}>
+  const handleLink = (zone: Zone) => {
+    selectedPartition?.zones?.split(',')?.push(zone.id);
+    let zones = selectedPartition?.zones?.length ? selectedPartition?.zones?.split(',') : [];
+    zones.push(zone.id);
+    zones = zones.join(',');
+    const obj = {...selectedPartition, zones};
+    updatePartition(obj);
+    setSelectedPartition(obj);
+  }
 
-                <View style={{paddingRight: spacing.md}}>
-                  <ZonePicture zone={zone}/>
-                </View>
-
-                <View style={{paddingRight: spacing.md, flex: 1}}>
-                  <View style={{flex: 1}}>
-                    <Text style={$textWhite}>{zone.name}</Text>
-                    <Text style={$textSmallWhite}>{zone.id}</Text>
-                  </View>
-                </View>
-
-                <View style={{justifyContent: 'flex-end'}}>
-                  {/*<RedButton title={t('remove')} onPress={() => {}}/>*/}
-                  <GreenButton title={t('link')}
-                               onPress={() => {
-                               }}/>
-                </View>
-
-              </View>
-
-
+  const renderItem = ({item}) => {
+    const {zone, partitions} = item as IZoneWithPartitions;
+    return (<View style={[$screenPadding, {flex: 1}]}>
+      <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
+        <View style={[$content]}>
+          <View style={[$imageContainer]}>
+            <ZonePicture style={opacityForLinked(zone)} zone={zone}/>
+          </View>
+          <View style={[$contentText, opacityForLinked(zone)]}>
+            <View style={{flex: 1}}>
+              <Text style={$textWhite}>{zone.name}</Text>
+              <Text style={$textSmallWhite}>{zonePartitionsNames(zone)}</Text>
             </View>
-            <DividerGradient/>
-          </View>)
-        )}
-      </ScrollView>
-    </ScreenModal>
-  </ScreenX>)
+          </View>
+
+          <View style={{justifyContent: 'flex-end'}}>
+            {isLinked(zone) && <RedButton disabled={zoneHasOnePartition(partitions)}
+                                          title={t('remove')} onPress={() => handleRemove(zone)}/>}
+            {!isLinked(zone) && <GreenButton title={t('link')} onPress={() => handleLink(zone)}/>}
+          </View>
+        </View>
+      </View>
+      <Divider/>
+    </View>)
+  }
+
+  return (<ScreenModal style={{height}}>
+    <View style={[$rowCenter, {paddingTop: spacing.xxl, ...$screenPadding}]}>
+      <Text style={$partitionName}>{selectedPartition?.name}</Text>
+      {<TouchableOpacity onPress={() => {
+      }}>
+        <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
+      </TouchableOpacity>}
+    </View>
+    {isLoading && <Loader/>}
+    <View style={{flex: 1}}>
+      <DismissableFlatList
+        data={zoneList}
+        showsVerticalScrollIndicator={true}
+        renderItem={renderItem}
+        keyExtractor={(item, index) => index.toString()}
+      />
+    </View>
+  </ScreenModal>)
 }
 
-const $partitionText: TextStyle = {
-  fontSize: normalize(16),
-  color: palette.white,
-  padding: spacing.xs
-};
-
-const $image: ImageStyle = {
-  height: responsiveSize(60),
-  width: responsiveSize(60),
+const $partitionName: TextStyle = {
+  ...$textSmallWhite,
+  fontWeight: 'bold',
+  flex: 1,
+  padding: 1
 }
+const $imageContainer: ViewStyle = {paddingRight: spacing.md};
+const $content: ViewStyle = {flexDirection: 'row', flex: 1};
+const $contentText: ViewStyle = {paddingRight: spacing.md, flex: 1};
+
+
+

@@ -22,6 +22,7 @@ import {ImageSvg} from "../../../assets";
 import {ZonePicture} from "../../../components/ZonePicture";
 import {responsiveSize} from "../../../utils/responsive";
 import {Loader} from "../../../components/Loader";
+import {useApiService} from "../../../services/api.service";
 
 
 export interface ZoneFeaturesPropsParams {
@@ -39,16 +40,21 @@ export interface ZoneFeaturesProps {
 
 export const ZoneFeatures = ({route}: ZoneFeaturesProps) => {
 
-  const {zones} = useStore();
+  const {zones, selectedHubId, uid} = useStore();
+  const {downloadDeviceImage} = useApiService();
   const {zoneId} = route.params;
   const {t} = useTranslation();
-
   const [zoneEnable, setZoneEnable] = useState<boolean>(false);
   const [selectedZone, setSelectedZone] = useState<Zone>();
 
   useEffect(() => {
-    const found = zones.find(zone => zone.id === zoneId);
-    setSelectedZone(found);
+  }, []);
+
+  useEffect(() => {
+    const zone = zones.find(zone => zone.id === zoneId);
+    if (zone) {
+      setSelectedZone(zone);
+    }
   }, [zoneId, zones]);
 
   if (!selectedZone) {
@@ -60,8 +66,8 @@ export const ZoneFeatures = ({route}: ZoneFeaturesProps) => {
       <View>
         <ZonePicture
           style={{
-            width: '100%',
-            height: 100,
+            width: responsiveSize(200),
+            height: responsiveSize(70),
             borderRadius: 0,
           }}
           placeholderStyle={{
@@ -69,12 +75,13 @@ export const ZoneFeatures = ({route}: ZoneFeaturesProps) => {
             borderRadius: 0,
             height: responsiveSize(100),
           }}
+          showCamera={true}
           zone={selectedZone}/>
 
-        <View style={[$zoneFeaturesRow, {position: 'absolute', bottom: 0, left: 10}]}>
-          <TextLabelBold text={selectedZone?.name}/>
-          <ImageSvg.Tag/>
-        </View>
+        {/*<View style={[$zoneFeaturesRow, {position: 'absolute', bottom: 0, left: 10}]}>*/}
+        {/*  <TextLabelBold text={selectedZone?.name}/>*/}
+        {/*  <ImageSvg.Tag/>*/}
+        {/*</View>*/}
       </View>
 
       <View style={styles.container}>

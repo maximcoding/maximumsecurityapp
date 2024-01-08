@@ -1,6 +1,6 @@
 import React from 'react';
 import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
-import {$listItem} from "../shared/styles";
+import {$listItem, $screenPadding} from "../shared/styles";
 import {palette, spacing} from "../theme";
 import {DeviceStatus} from "../types/device";
 import {Zone} from "../types/zone";
@@ -16,6 +16,7 @@ import {ListItemSubtitle} from "./ListItem/ListItemSubTitle";
 import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
 import {SystemParamPartition} from "../types/systemParams";
 import {getDetectorImage} from "../utils/DetectorUtils";
+import {Divider} from "./Divider";
 
 export interface DeviceItemProps {
   item: IDeviceItem;
@@ -23,9 +24,12 @@ export interface DeviceItemProps {
   onPress: (event: any) => any;
 }
 
-export interface IDeviceItem {
+export interface IZoneWithPartitions {
   zone: Zone;
   partitions: SystemParamPartition[];
+}
+
+export interface IDeviceItem extends IZoneWithPartitions {
   battery: any;
   rssi: any;
 }
@@ -59,7 +63,7 @@ export const DeviceItem = ({item}: DeviceItemProps) => {
         <ChevronIcon direction={ChevronIconDir.right} size={24} disabled={true}/>
       </TouchableOpacity>
     </ListItem>
-    <DividerGradient/>
+    <View style={[$screenPadding]}><Divider/></View>
   </>);
 };
 

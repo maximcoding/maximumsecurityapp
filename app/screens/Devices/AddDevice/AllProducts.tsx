@@ -1,23 +1,20 @@
-import React, {FC, useCallback, useEffect, useRef, useState} from "react"
+import React, {FC, useEffect, useState} from "react"
 import {NAVIGATIONS, SCREENS} from "../../index";
 import {Button, ScreenX} from "../../../components";
 import {useTranslation} from "react-i18next";
-import {Animated, Image, ImageStyle, Text, View, ViewStyle} from "react-native";
+import {Image, ImageStyle, Text, View, ViewStyle} from "react-native";
 import {palette, spacing} from "../../../theme";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {AddDeviceStackList, AddDeviceStackScreenProps} from "../../../navigators/Home/AddDeviceStack";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {navigate} from "../../../navigators";
-import {DevicePng, ImagePng} from "../../../assets";
+import {ImagePng} from "../../../assets";
 import {responsiveSize} from "../../../utils/responsive";
 import {$screenPadding, $screenWithPadding, $textSmallWhite} from "../../../shared/styles";
-import {useApiService} from "../../../services/api.service";
 import {useStore} from "../../../store";
 import {Zone} from "../../../types/zone";
-import {Detector, DetectorIdNameMap} from "../../../types/detectors";
-import {useFocusEffect} from "@react-navigation/native";
 import {HorizontalFlatList} from "../../../components/HorizontalFlatList";
-import {decimalTypeToHex, getDetectorImage} from "../../../utils/DetectorUtils";
+import {getDetectorImage} from "../../../utils/DetectorUtils";
 import {PageIndicator} from "react-native-page-indicator";
 import {$indicatorStyle} from "../../../components/PagesView/PagesView";
 
@@ -63,9 +60,7 @@ export const AllProducts: FC<AllProductsScreenProps> = (props?: AllProductsScree
     navigate(NAVIGATIONS.HubsStack);
   }
 
-  const renderItem = ({item}) => {
-    return <ProductItem zone={item} t={t}/>;
-  };
+  const renderItem = ({item}) => <ProductItem zone={item} t={t}/>;
 
   return (
     <ScreenX

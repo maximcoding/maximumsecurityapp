@@ -34,7 +34,7 @@ type Actions = {
   removeHubDevice: (id: string) => any;
   removePartition: (id: number) => any;
   addPartition: (partition?: SystemParamPartition) => any;
-  uploadDeviceImage: (uid: string, zone: Zone, imageData: ImageData) => any;
+  // uploadDeviceImage: (zone: Zone, imageData: ImageData) => any;
   updatePartition: (partition?: SystemParamPartition) => any;
   getHubDevice: (hubId: string) => any;
   updateHubDevice: (hubId: string, hub: HubUnit) => any;
@@ -264,14 +264,16 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     }
   },
   updatePartition: async (partition?: SystemParamPartition) => {
-    const {setError, selectedHubId} = useStore.getState();
+    const {setError, selectedHubId, setIsLoading} = useStore.getState();
     try {
+      setIsLoading(true)
       const updated = await updatePartition(selectedHubId, partition);
       await get().loadPartitions();
       return updated;
     } catch (error) {
       setError(error)
     } finally {
+      setIsLoading(false)
     }
   },
   addPartition: async (partition?: SystemParamPartition) => {
@@ -287,11 +289,6 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     } catch (error) {
       setError(error)
     } finally {
-    }
-  },
-  uploadDeviceImage: async (uid: string, zone: Zone, imageData: ImageData) => {
-    if (imageData) {
-      return await uploadDeviceImage(uid, zone, imageData);
     }
   },
   setScannedItems: (scannedItems: any[]) => {

@@ -3,16 +3,17 @@ import {
   StyleSheet,
   TouchableOpacity, View, ViewStyle,
 } from "react-native";
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {Spinner} from "./Spinner";
 import {IconName, ImageSvg} from "../assets";
 import {$borderRadius, $shadowBlack} from "../shared/styles";
 import {IconSvg} from "./IconSvg";
 import {IconSize} from "../theme/sizing";
-import {palette} from "../theme";
+import {palette, spacing} from "../theme";
 import {Zone} from "../types/zone";
 import useZoneImage from "../hooks/useZoneImage";
 import {responsiveSize} from "../utils/responsive";
+import {ca} from "date-fns/locale";
 
 
 export type ZonePictureProps = {
@@ -23,7 +24,7 @@ export type ZonePictureProps = {
   placeholderWidth?: number;
   showCircle?: boolean;
   zone: Zone;
-  linked?: boolean;
+  showCamera?: boolean;
 };
 
 const WIDTH = 80;
@@ -40,15 +41,20 @@ export const ZonePicture = (props: ZonePictureProps) => {
     handleCameraShot();
   }
 
-  const opacity = props?.linked ? 0.9 : 0.2;
+  const cameraIcon = (styles?: any) => {
+    return (<View style={styles}>
+      <IconSvg name={IconName.Camera}
+               size={IconSize.Button}
+               fillColor={palette.gray4}/></View>)
+  }
 
   return (<TouchableOpacity
     style={styles.container}
     onPress={handleOnPress}>
 
-
-    {uri && <View style={[styles.imageShadow, {opacity}]}>
+    {uri && <View style={[styles.imageShadow]}>
       <Image style={[$image, props.style]} source={{uri}}/>
+      {props.showCamera && cameraIcon($topLeft)}
     </View>}
 
     {!uri &&
@@ -56,14 +62,13 @@ export const ZonePicture = (props: ZonePictureProps) => {
         props.placeholderStyle,
         isLoading ? {backgroundColor: palette.transparent} : {}]}>
         {isLoading && <Spinner/>}
-        {!isLoading && <IconSvg name={IconName.Camera}
-                                size={IconSize.Button}
-                                fillColor={palette.gray4}/>}
+        {!isLoading && cameraIcon(props.showCamera ? $topLeft: {})}
       </View>}
 
   </TouchableOpacity>)
 }
 
+const $topLeft = {position: 'absolute', top: spacing.sm, left: spacing.sm};
 
 const $image = {
   borderRadius: $borderRadius,

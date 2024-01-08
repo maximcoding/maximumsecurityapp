@@ -144,6 +144,7 @@
   "minutes": "Minutes",
   "own": "Owner",
   "loading": "Loading...",
+  "updating": "Updating...",
   "processing": "Processing...",
   "pinCode": "PIN Code",
   "attemptsLeft": "Attempts left: ",
