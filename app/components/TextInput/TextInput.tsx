@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import {TextInput as ReactTextInput, TextStyle} from "react-native";
 import {palette} from "../../theme";
@@ -14,13 +14,18 @@ export type TextInputProps = {
   placeholderTextColor?: string;
   value?: string;
   onChange?: (value: string) => void;
+  maxLength?: number;
+  keyboardType?: any;
+  shouldFocusInput?: boolean;
+  pattern?: string[],
   onValidation?: (isValid: boolean) => void;
   [x: string]: any;
 }
 
 export const TextInput = (props: TextInputProps) => {
 
-  const {style, placeholder, placeholderTextColor, value, onChange, ...other} = props;
+  const inputRef = useRef(null);
+  const {style, placeholder, placeholderTextColor, shouldFocusInput, value, onChange, ...other} = props;
 
   const {t} = useTranslation();
   const {validatePattern} = useRegexValidator();
@@ -33,10 +38,22 @@ export const TextInput = (props: TextInputProps) => {
     onChange && onChange(value);
   }
 
+  useEffect(() => {
+    if (shouldFocusInput) {
+      if (inputRef.current) {
+        inputRef.current?.blur();
+        inputRef.current?.focus();
+      }
+    }
+  }, [shouldFocusInput]);
+
   return (
     <ReactTextInput
+      ref={inputRef}
       style={[$style, style]}
       value={value}
+      keyboardType={props.keyboardType || 'default'}
+      maxLength={props.maxLength}
       textAlign={isRTL ? "right" : "left"}
       underlineColorAndroid="transparent"
       clearButtonMode={"while-editing"}

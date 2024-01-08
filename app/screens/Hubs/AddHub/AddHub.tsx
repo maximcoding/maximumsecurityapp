@@ -44,6 +44,7 @@ export const AddHub = (props: any) => {
 
   return (<PagesView
     goForward={count}
+    scrollEnabled={false}
     showContinue={false}
     showPrevious={false}
     showScrollIndicator={false}

@@ -59,7 +59,7 @@ const StackTransparentScreenWithHeaderOptions = (props) => ({
   ...StackScreenWithHeaderOptions(props),
   cardStyle: {
     backgroundColor: palette.transparent,
-    opacity: 0.8
+    opacity: 0.9
   },
 });
 

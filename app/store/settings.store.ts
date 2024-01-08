@@ -21,6 +21,7 @@ type Actions = {
   setRememberLogin: () => void;
   createUser: (uid: string, profile: UserProfile) => void;
   uploadUserImage: (uid, imageData: ImageData) => Promise<any>;
+  resetSettings: () => void;
 }
 
 export type SettingsState = State & Actions;
@@ -103,20 +104,22 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
     })
   },
   updateFcmTokens: async () => {
-    const {setIsLoading, setError, uid} = useStore.getState();
-    if (uid) {
-      try {
-        setIsLoading(true);
-        const fcmTokens = get().userProfile.fcmTokens;
-        const userProfile: UserProfile = await getUser(uid);
+    const {setIsLoading, setError, uid, logout} = useStore.getState();
+    try {
+      setIsLoading(true);
+      const fcmTokens = get().userProfile.fcmTokens;
+      const userProfile: UserProfile = await getUser(uid);
+      if (userProfile) {
         const profile = {...userProfile, fcmTokens};
         await updateUser(uid, profile);
         get().setUserProfile(profile);
-      } catch (e) {
-        setError(e);
-      } finally {
-        setIsLoading(false);
       }
+    } catch (e) {
+      console.log('ERRRROR', e);
+      setError(e);
+      logout();
+    } finally {
+      setIsLoading(false);
     }
   },
   setLanguage: (language: string) => {
@@ -125,6 +128,7 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
       state = {...state, userProfile};
       return state;
     });
-  }
+  },
+  resetSettings: () => set(InitialState),
 });
 

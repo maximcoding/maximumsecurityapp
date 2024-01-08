@@ -13,7 +13,8 @@ export const hexTypeToDecimal = (hexType: DetectorType) => {
 }
 
 export const getDetectorImage = (zone: Zone) => {
-  return DevicePng[DetectorIdNameMap[decimalTypeToHex(zone.detector.type)]];
+  const detectorName = DetectorIdNameMap[decimalTypeToHex(zone.detector.type)];
+  return DevicePng[detectorName];
 }
 
 export const getDetectorName = (zone: Zone) => {

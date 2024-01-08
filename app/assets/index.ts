@@ -4,6 +4,7 @@ import Rooms from "./icons/rooms.svg";
 import Bell from './icons/bell.svg';
 import Battery from './icons/battery.svg';
 import Youtube from './icons/youtube.svg';
+import YoutubeBlack from './icons/youtube-black.svg';
 import Eye from './icons/eye.svg';
 import EyeClose from './icons/eye-close.svg';
 import Plus from './icons/plus.svg';
@@ -14,6 +15,16 @@ import Search from './icons/search.svg';
 import SearchSmall from './icons/search-small.svg';
 import Pencil from './icons/pencil.svg';
 import Camera from './icons/camera.svg';
+import Exclamation from './icons/exclamation.svg';
+import Reset from './icons/reset.svg';
+import Tag from './icons/tag.svg';
+import TT from './icons/tt.svg';
+
+import Moked from './icons/moked.svg';
+import Dial from './icons/dial.svg';
+import Push from './icons/push.svg';
+import SMS from './icons/sms.svg';
+import Mail from './icons/mail.svg';
 
 
 import Settings from './icons/settings.svg';
@@ -59,6 +70,7 @@ import PressHand from './images/press-hand.svg';
 import TamperSpring from './images/tamper-spring.svg';
 import TamperPressed from './images/tamper-spring-pressed.svg';
 import TamperStage from './images/tamper-stage.svg';
+import Basket from './images/basket.svg';
 
 
 import {DetectorNameEnum} from "../types/detectors";
@@ -78,6 +90,7 @@ export const DevicePng = {
 
   [DetectorNameEnum.SmokeHeat]: require(`./images/devices/smoke-heat.png`),
   [DetectorNameEnum.Sig750]: require(`./images/devices/sig-750.png`),
+
 };
 
 export const ImagePng = {
@@ -125,7 +138,6 @@ export const ImageSvg = {
   AddDevice,
   PhoneVerify,
   EthernetCable,
-  ExclamationMark,
   QuestionMark,
   HubQR,
   PressTamper,
@@ -133,10 +145,21 @@ export const ImageSvg = {
   TamperSpring,
   TamperPressed,
   TamperStage,
+  Basket,
   Signal,
   Signal2,
+  ExclamationMark,
+  Exclamation,
+  Reset,
+  YoutubeBlack,
+  TT,
+  Tag,
+  Moked,
+  Dial,
+  Push,
+  SMS,
+  Mail,
 }
-
 
 export enum IconName {
   Rooms = 'Rooms',
@@ -159,7 +182,18 @@ export enum IconName {
   AdvancedSettings = 'AdvancedSettings',
   Users = 'Users',
   Signal = 'Signal',
-  Signal2 = 'Signal2'
+  Signal2 = 'Signal2',
+  Basket = 'Basket',
+  Exclamation = 'Exclamation',
+  Reset = 'Reset',
+  YoutubeBlack = 'YoutubeBlack',
+  TT = 'TT',
+  Tag = 'Tag',
+  Moked = 'Moked',
+  Dial = 'Dial',
+  Push = 'Push',
+  SMS = 'SMS',
+  Mail = 'Mail'
 }
 
 
@@ -223,5 +257,15 @@ export const AppIcon = {
   [IconName.Settings]: Settings,
   [IconName.Users]: Users,
   [IconName.AdvancedSettings]: AdvancedSettings,
-
+  [IconName.Basket]: Basket,
+  [IconName.Exclamation]: Exclamation,
+  [IconName.Reset]: Reset,
+  [IconName.YoutubeBlack]: YoutubeBlack,
+  [IconName.TT]: TT,
+  [IconName.Tag]: Tag,
+  [IconName.Moked]: Moked,
+  [IconName.Dial]: Reset,
+  [IconName.Push]: Push,
+  [IconName.SMS]: SMS,
+  [IconName.Mail]: Mail,
 }

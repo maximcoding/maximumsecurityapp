@@ -14,7 +14,6 @@ export interface ScreenContainerProps {
 export const Screen: React.FC<ScreenContainerProps> = ({style, children, title, loaderText}: ScreenContainerProps) => {
 
   const {isLoading} = useStore();
-
   return (
     <SafeAreaView style={{flex: 1}}>
       <View pointerEvents={isLoading ? "none" : "box-none"} style={[style$, style]}>

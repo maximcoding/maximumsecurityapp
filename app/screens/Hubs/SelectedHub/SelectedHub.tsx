@@ -34,10 +34,9 @@ interface HeaderRightProps {
 
 export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
 
-  const {loadPartitions, loadZones, selectedHubId, hubs, setFcmTokens} = useStore();
+  const {loadPartitions, loadZones, selectedHubId, hubs, isLoading} = useStore();
 
   const {t} = useTranslation();
-  const {showToast} = useAndroidToast();
   const [shouldAddHub] = useState(selectedHubId);
   const [showScanDeviceQR, setShowScanHubQR] = useState(false);
   const hubName = useHubName();
@@ -61,17 +60,12 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
 
   useFocusEffect(
     useCallback(() => {
-      getMessagingPermissionsToken().then(res => {
-        const {status, newToken} = res;
-        showToast(`Token ${status}: ${newToken.substring(0, 5)} ...`);
-        setFcmTokens(newToken);
-      });
-    }, [])
-  );
+      setShowScanHubQR(!hubs?.length);
+      return () => {
 
-  useEffect(() => {
-    setShowScanHubQR(!hubs?.length);
-  }, [hubs]);
+      }
+    }, [hubs])
+  );
 
 
   useEffect(() => {

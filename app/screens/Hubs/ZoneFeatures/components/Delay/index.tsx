@@ -1,0 +1,258 @@
+import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {fontSize, palette, spacing} from "../../../../../theme";
+import {TextLabel} from "../shared/TextLabel";
+import {$borderRadius, $textSmallWhite, $textWhite} from "../../../../../shared/styles";
+import React, {forwardRef, Ref, useRef, useState} from "react";
+import {useTranslation} from "react-i18next";
+import {$inputHeight, $inputWidth, $zoneFeaturesInput, $zoneFeaturesRow} from "../shared/styles";
+import {ChevronIcon, ChevronIconDir} from "../../../../../components/Header/ChevronIcon";
+import {IconSize} from "../../../../../theme/sizing";
+import {TextInput} from "react-native";
+
+const max = 59
+const min = 0;
+
+
+const parseValue = (value) => {
+  let parsed = value;
+  if (value <= min) {
+    parsed = max - Math.abs(value);
+  }
+  if (parsed > max) {
+    parsed = min;
+  }
+  if (isNaN(Number(parsed))) {
+    parsed = min;
+  }
+  return parsed;
+}
+
+export interface EntryProps {
+  value: number;
+  onChange: (value) => void;
+}
+
+export interface EntryInputProps {
+  min: number;
+  sec: number;
+  onMinChange: (min: number) => void;
+  onSecChange: (sec: number) => void;
+}
+
+const EntryMinRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) => {
+
+  const {t} = useTranslation();
+  return <View style={styles.inputContainer}>
+    <TextInput
+      ref={ref}
+      style={styles.input}
+      value={value + ''}
+      keyboardType={'numeric'}
+      maxLength={2}
+      onChange={onChange}/>
+    <Text style={styles.underInputLabel}>{t('min')}</Text>
+  </View>
+});
+
+const EntrySecRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) => {
+
+  const {t} = useTranslation();
+
+  return (<View style={styles.inputContainer}>
+    <TextInput
+      ref={ref}
+      style={styles.input}
+      value={value + ''}
+      keyboardType={'numeric'}
+      maxLength={2}
+      onChange={onChange}/>
+    <Text style={styles.underInputLabel}>{t('sec')}</Text>
+  </View>)
+})
+
+const EntryDelay = ({onMinChange, onSecChange, min, sec}: EntryInputProps) => {
+
+  const entryMinRef = useRef(null);
+  const entrySecRef = useRef(null);
+
+  const isMinInFocus = () => entryMinRef.current && entryMinRef.current.isFocused();
+  const isSecInFocus = () => entrySecRef.current && entrySecRef.current.isFocused();
+
+  const handleMinChange = (value) => {
+    const parsed = parseValue(value);
+    onMinChange && onMinChange(parsed);
+  }
+  const handleSecChange = (value) => {
+    const parsed = parseValue(value);
+    onSecChange && onSecChange(parsed);
+  }
+
+  const scrollUp = () => {
+    if (isMinInFocus()) {
+      handleMinChange(min + 1);
+    } else {
+      handleSecChange(sec + 1);
+    }
+  }
+  const scrollDown = () => {
+    if (isMinInFocus()) {
+      handleMinChange(min - 1);
+    } else {
+      handleSecChange(sec - 1);
+    }
+  }
+
+  return (<View>
+    <View style={styles.container}>
+      <View style={styles.inputRow}>
+        <TextLabel text={'entryDelay'}/>
+        <View style={styles.minSecContainer}>
+          <EntryMinRef
+            ref={entryMinRef}
+            value={min}
+            onChange={handleMinChange}/>
+          <Text style={styles.semiColumn}>:</Text>
+          <EntrySecRef
+            ref={entrySecRef}
+            value={sec}
+            onChange={handleSecChange}/>
+        </View>
+      </View>
+      <DelayScroller value={11} onDown={scrollDown} onUp={scrollUp}/>
+    </View>
+  </View>)
+}
+const ExitDelay = ({onSecChange, onMinChange, sec, min}: EntryInputProps) => {
+
+  const entryMinRef = useRef(null);
+  const entrySecRef = useRef(null);
+
+  const isMinInFocus = () => entryMinRef.current && entryMinRef.current.isFocused();
+  const isSecInFocus = () => entrySecRef.current && entrySecRef.current.isFocused();
+
+  const handleMinChange = (value) => {
+    const parsed = parseValue(value);
+    onMinChange && onMinChange(parsed);
+  }
+  const handleSecChange = (value) => {
+    const parsed = parseValue(value);
+    onSecChange && onSecChange(parsed);
+  }
+  const scrollUp = () => {
+    if (isMinInFocus()) {
+      handleMinChange(min + 1);
+    } else {
+      handleSecChange(sec + 1);
+    }
+  }
+  const scrollDown = () => {
+    if (isMinInFocus()) {
+      handleMinChange(min - 1);
+    } else {
+      handleSecChange(sec - 1);
+    }
+  }
+
+  return (<View>
+    <View style={styles.container}>
+      <View style={styles.inputRow}>
+        <TextLabel text={'exitDelay'}/>
+        <View style={styles.minSecContainer}>
+          <EntryMinRef
+            ref={entryMinRef}
+            value={min}
+            onChange={onMinChange}/>
+          <Text style={styles.semiColumn}>:</Text>
+          <EntrySecRef
+            ref={entrySecRef}
+            value={sec}
+            onChange={onSecChange}/>
+        </View>
+      </View>
+      <DelayScroller value={11} onDown={scrollDown} onUp={scrollUp}/>
+    </View>
+  </View>)
+}
+
+const styles = StyleSheet.create({
+  container: {flexDirection: 'row', alignItems: 'center'},
+  inputContainer: {
+    paddingVertical: spacing.sm,
+    ...$inputWidth,
+  },
+  semiColumn: {
+    ...$textWhite,
+    bottom: 14,
+    padding: spacing.xxs,
+  },
+  inputRow: {
+    alignItems: 'flex-start',
+  },
+  minSecContainer: {flexDirection: 'row', alignItems: 'center'},
+  input: $zoneFeaturesInput,
+  underInputLabel: {
+    ...$textSmallWhite,
+    textAlign: 'center',
+    paddingTop: spacing.xxs
+  }
+})
+
+export interface DelayScrollerProps {
+  value: number;
+  onUp: (value: number) => any;
+  onDown: (value: number) => any;
+}
+
+const DelayScroller = (props: DelayScrollerProps) => {
+
+  const onPressUp = () => {
+    const {onUp, value} = props;
+    onUp && onUp(value);
+  }
+
+  const onPressDown = () => {
+    const {onDown, value} = props;
+    onDown && onDown(value);
+  }
+
+  return (<View style={{padding: spacing.xs}}>
+    <TouchableOpacity onPress={onPressUp}>
+      <ChevronIcon direction={ChevronIconDir.up} size={IconSize.Button}/>
+    </TouchableOpacity>
+    <TouchableOpacity onPress={onPressDown}>
+      <ChevronIcon direction={ChevronIconDir.down} size={IconSize.Button}/>
+    </TouchableOpacity>
+  </View>)
+}
+
+
+export const Delay = () => {
+
+  const [entryDelayMin, setEntryDelayMin] = useState<any>(0);
+  const [entryDelaySec, setEntryDelaySec] = useState<any>(0);
+
+  const [exitDelayMin, setExitDelayMin] = useState<any>(0);
+  const [exitDelaySec, setExitDelaySec] = useState<any>(0);
+
+  return (<View style={[$zoneFeaturesRow]}>
+
+    <View style={{flexDirection: 'row', alignItems: 'center', flex: 1}}>
+      <EntryDelay min={entryDelayMin}
+                  onMinChange={value => setEntryDelayMin(value)}
+                  sec={entryDelaySec}
+                  onSecChange={value => setEntryDelaySec(value)}/>
+
+    </View>
+
+    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+      <ExitDelay min={exitDelayMin}
+                 onMinChange={value => setExitDelayMin(value)}
+                 sec={exitDelaySec}
+                 onSecChange={value => setExitDelaySec(value)}/>
+
+    </View>
+
+  </View>)
+}
+
+

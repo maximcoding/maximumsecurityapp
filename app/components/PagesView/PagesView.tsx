@@ -1,11 +1,9 @@
-import React, {createRef, ReactNode, useEffect, useRef, useState} from 'react';
+import React, {ReactNode, useEffect, useRef, useState} from 'react';
 import {
   Animated,
   StyleSheet,
   View,
   useWindowDimensions,
-  Dimensions,
-  DeviceEventEmitter
 } from 'react-native';
 import {PageIndicator} from 'react-native-page-indicator';
 import {palette} from "../../theme";
@@ -128,16 +126,17 @@ const PagesView = (props: PagesViewProps) => {
     </ScreenX>);
 };
 
+export const $indicatorStyle = {
+  height: 80,
+  ...$background,
+};
 const styles = StyleSheet.create({
   page: $screenPadding,
   buttons: {
     ...$background,
     ...$screenPadding,
   },
-  indicator: {
-    height: 80,
-    ...$background,
-  },
+  indicator: $indicatorStyle,
 })
 
 export default PagesView;

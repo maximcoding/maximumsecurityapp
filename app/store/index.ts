@@ -39,40 +39,37 @@ export interface IStore extends AppState, AuthState, DevicesState, ThemeState, S
 export const useStore = create<IStore>()(
   immer(
     persist((set, get, api) => ({
-        isLoading: false,
-        setError: (err: any) => {
-          let error = err.error || err;
-          switch (err.code) {
-            case ErrorType.PermissionDenied:
-              error = 'Client doesn\'t have permission to access';
-              break;
-            case ErrorType.AlreadyExistValidation:
-            case ErrorType.IsEmptyValidation:
-            case ErrorType.DeviceLocked:
-            default:
-              error = err.code;
-              error = err.code;
-          }
-          set({error: error || ''});
-        },
-        setIsLoading: (isLoading: boolean) => set({isLoading}),
-        ...createAuthState(set, get, api),
-        ...createDevicesState(set, get, api),
-        ...createThemeState(set, get, api),
-        ...createSettingsState(set, get, api)
-      }), {
-        name: 'app-storage',
-        version: 1, // a migration will be triggered if the version in the storage mismatches this one
-        storage: createJSONStorage(() => AsyncStorage),
-        skipHydration: false,
-        onRehydrateStorage: () => (state) => {
-          state.hubs = null;
-          state.zones = null;
-          state.partitions = null;
-          return state;
+      isLoading: false,
+      setError: (err: any) => {
+        let error = err.error || err;
+        switch (err.code) {
+          case ErrorType.PermissionDenied:
+            error = 'Client doesn\'t have permission to access';
+            break;
+          case ErrorType.AlreadyExistValidation:
+          case ErrorType.IsEmptyValidation:
+          case ErrorType.DeviceLocked:
+          default:
+            error = err.code;
+            error = err.code;
         }
+        set({error: error || ''});
+      },
+      setIsLoading: (isLoading: boolean) => set({isLoading}),
+      ...createAuthState(set, get, api),
+      ...createDevicesState(set, get, api),
+      ...createThemeState(set, get, api),
+      ...createSettingsState(set, get, api)
+    }), {
+      name: 'app-storage',
+      version: 1, // a migration will be triggered if the version in the storage mismatches this one
+      storage: createJSONStorage(() => AsyncStorage),
+      skipHydration: false,
+      onRehydrateStorage: () => (state) => {
+        return state;
       }
-    ))
+    }
+  ))
 );
 
 export function useZustandStore() {

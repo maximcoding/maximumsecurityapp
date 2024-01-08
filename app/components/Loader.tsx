@@ -7,23 +7,25 @@ import {$columnCenter, $textSmallWhite} from "../shared/styles";
 
 interface LoaderProps {
   text?: string;
+  showText?: boolean;
+  size?: number;
   textStyle?: TextStyle;
   style?: ViewStyle;
 }
 
-export const Loader = ({text, textStyle, style, ...other}: LoaderProps) => {
+export const Loader = ({text, showText = true, size, textStyle, style, ...other}: LoaderProps) => {
   const {t} = useTranslation()
-  return (<View style={{
+  return (<View style={[{
     ...StyleSheet.absoluteFill as any,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'column',
-  }}>
+  }, style]}>
     <ActivityIndicator
       animating={true}
-      size={40}
+      size={size || 40}
       color={palette.green}/>
-    <Text style={$text}>{t(text || 'loading')}</Text>
+    {showText && <Text style={$text}>{t(text || 'loading')}</Text>}
   </View>)
 }
 const $text: TextStyle = {

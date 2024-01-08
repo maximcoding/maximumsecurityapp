@@ -35,13 +35,13 @@ type Actions = {
   login: ILogin;
   register: IRegister;
   logout: () => any;
-  clearStore: () => any;
   setUserUid: (uid: string) => void;
   setIsAuthenticated: (isAuthenticated: boolean) => void;
   setAuthError: (authError: any) => void;
   setPhoneError: (phoneError: any) => void;
   setEmailError: (emailError: string) => void;
   setPasswordError: (passwordError: string) => void;
+  reset: () => void;
 }
 
 export type AuthState = State & Actions;
@@ -92,15 +92,14 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     const {createUser, uploadUserImage, userProfile} = useStore.getState();
     try {
       const {user} = await createUserWithEmailAndPassword(email, password);
-      const uid = user.uid;
-      get().setUserUid(uid);
-      if (uid) {
-        await createUser(uid, {
+      if (user.uid) {
+        await createUser(user.uid, {
           ...userProfile, email,
           lastSignInTime: user['lastSignInTime'] || new Date().valueOf(),
           emailVerified: user.emailVerified,
           name: firstName, phone
         } as UserProfile);
+        get().setUserUid(user.uid);
       }
       if (imageData) {
         await uploadUserImage(user.uid, imageData);
@@ -115,7 +114,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     try {
       setIsLoading(true);
       auth().signOut();
-      set({isAuthenticated: false});
+      get().setIsAuthenticated(false);
     } catch (authError) {
       get().setAuthError(authError);
     } finally {
@@ -158,12 +157,13 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
   setPhoneError: (phoneError: string) => set({phoneError}),
   setEmailError: (emailError: string) => set({emailError}),
   setPasswordError: (passwordError: string) => set({passwordError}),
-  clearStore: async () => {
-    // set({setPhoneError: null})
-    // set({passwordError: null})
-    // set({setAuthError: null})
-    // set({emailError: null})
-    set({...InitialState});
+  reset: () => {
+    const state = useStore.getState();
+    state.resetDevices();
+    state.resetTheme();
+    state.resetSettings();
+    // AsyncStorage.clear();
+    return set(InitialState);
   },
 });
 

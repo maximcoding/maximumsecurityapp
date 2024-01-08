@@ -3,7 +3,6 @@ import * as React from "react";
 import {useState} from "react";
 import {ScanDeviceSN} from "./ScanDeviceSN";
 import {AddDeviceDetectorSuccess} from "./AddDeviceDetectorSuccess";
-import {AllProducts} from "./AllProducts";
 import {SystemParamPartition} from "../../../types/systemParams";
 import {Zone} from "../../../types/zone";
 
@@ -13,23 +12,18 @@ export const AddDeviceDetectorPages = (props: any) => {
   const [partition, setPartition] = useState<SystemParamPartition>(null);
   const [count, setCount] = useState(0);
 
-  const nextPage = (zone: Zone, partition: SystemParamPartition) => {
+  const onContinue = (zone: Zone, partition: SystemParamPartition, goForward?: number) => {
     setZone(zone);
     setPartition(partition);
     setCount(Math.random());
   }
 
   const pages = [{
-    component: <ScanDeviceSN {...props} onContinue={nextPage}/>
+    component: <ScanDeviceSN {...props} onContinue={onContinue}/>
   }, {
-    component: <AddDeviceDetectorSuccess {...props}
-                                         onContinue={nextPage}
-                                         zone={zone}
-                                         detector={partition}/>
-  },
-    {
-      component: <AllProducts {...props}/>
-    }];
+    component: <AddDeviceDetectorSuccess {...props} zone={zone}
+                                         partition={partition}/>
+  }, {component: null}];
 
   return (<PagesView
     goForward={count}

@@ -20,6 +20,7 @@ export const AddDevicesButton = () => {
                   onPress={handleOnPressAddDevices} title={t('addDevices')}/>)
 
 }
+
 export const AddDeviceState = () => {
 
   return (<Screen style={[$screenWithPadding]}>
@@ -29,11 +30,9 @@ export const AddDeviceState = () => {
     <View style={[$columnCenter, {flex: 1}]}>
       <AnimatedArrow style={[$animatedArrow]}/>
     </View>
-    <View style={[$columnCenter, {flex: 1}]}>
-      <AnimatedGlowingShadow style={$animatedButton}>
-        <AddDevicesButton/>
-      </AnimatedGlowingShadow>
-    </View>
+    <AnimatedGlowingShadow style={$animatedButton}>
+      <AddDevicesButton/>
+    </AnimatedGlowingShadow>
   </Screen>)
 }
 

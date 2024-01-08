@@ -60,13 +60,15 @@ export const HorizontalFlatList = ({data, renderItem}: HorizontalFlatListProps) 
 
   return (
     <View style={{
-      flex: 1, flexDirection: 'row',
+      flex: 1,
+      flexDirection: 'row',
       justifyContent: 'center'
     }}>
       <LeftChevron onPress={scrollLeft}/>
       <FlatList
         style={{
-          flex: 1, height: '100%',
+          flex: 1,
+          height: '100%',
           flexWrap: "wrap"
         }}
         contentContainerStyle={$container}

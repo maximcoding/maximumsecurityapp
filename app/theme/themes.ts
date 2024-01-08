@@ -9,6 +9,7 @@ export const palette = {
   black: '#1E1E1E',
   orange: '#FF6C2D',
   green: '#00EC9C',
+  green2: '#34C759',
   blue: '#007AFF',
   transparent: "transparent",
 }

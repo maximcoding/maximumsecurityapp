@@ -14,6 +14,7 @@ import {Loader} from "../components/Loader";
 import {Alert, Modal} from "react-native";
 import {useAndroidToast} from "../hooks/useAndroidToast";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {useApiService} from "../services/api.service";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -49,13 +50,11 @@ const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 export const AppStack = (props: AppStackProps) => {
 
-  const {isAuthenticated, theme, setFcmTokens} = useStore(state => state);
-
+  const {isAuthenticated, theme} = useStore();
   const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
-  const handleNavigationOnReady = () => {
-    BootSplash.hide({fade: true});
-  }
+
+  const onReady = () => BootSplash.hide({fade: true});
 
   if (!isRestored) {
     return <Loader/>;
@@ -67,7 +66,7 @@ export const AppStack = (props: AppStackProps) => {
         ref={navigationRef}
         initialState={initialState}
         onStateChange={onStateChange}
-        onReady={handleNavigationOnReady}
+        onReady={onReady}
         theme={theme}
         {...props}
       >

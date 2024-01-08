@@ -4,12 +4,9 @@ import {useEffect, useState} from "react";
 import {PressTamperScreen} from "./PressTamber/PressTamperScreen";
 import {AddBatteryInstructions} from "./AddBatteryInstructions";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {DeviceEventEmitter} from "react-native";
 import {Spinner} from "../../../components/Spinner";
-import {DeviceEventName} from "../../../hooks/useDeviceEmitter";
 import {Zone} from "../../../types/zone";
 import {SystemParamPartition} from "../../../types/systemParams";
-import {ScanDeviceSN} from "../AddDevice/ScanDeviceSN";
 import {AddDeviceDetectorSuccess} from "../AddDevice/AddDeviceDetectorSuccess";
 import {AllProducts} from "../AddDevice/AllProducts";
 
@@ -45,7 +42,7 @@ export const Instructions = (props: any) => {
                                              zone={zone}
                                              partition={partition}/>
       });
-      steps.push({component: <AllProducts {...props}/>});
+      steps.push({});
       setPages(steps);
     });
   }, []);

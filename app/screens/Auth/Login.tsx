@@ -17,11 +17,8 @@ import {ImageSvg} from "../../assets";
 import {CheckboxText} from "../../components/CheckboxText";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {useFocusEffect} from "@react-navigation/native";
-import {messaging} from "../../../firebase.config";
-import RNRestart from "react-native-restart";
 
 
 interface LoginScreenProps {
@@ -43,7 +40,8 @@ export const Login: FC<LoginScreenProps> = (props) => {
     setRememberLogin,
     setUserProfile,
     userSettings,
-    userProfile
+    userProfile,
+    reset,
   } = useStore(state => state);
   const {rememberLogin} = userSettings;
   const {handleSubmit} = useForm<Credentials>();
@@ -57,7 +55,7 @@ export const Login: FC<LoginScreenProps> = (props) => {
   useFocusEffect(
     useCallback(() => {
       showToast('Clearing data ..');
-      AsyncStorage.clear();
+      reset();
     }, [])
   );
 

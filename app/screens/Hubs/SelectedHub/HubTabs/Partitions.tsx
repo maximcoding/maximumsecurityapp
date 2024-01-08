@@ -1,21 +1,18 @@
 import {
-  ActivityIndicator, Modal,
-  SafeAreaView,
-  ScrollView, StyleSheet,
+  ScrollView,
   Text, TextStyle,
-  TouchableOpacity, TouchableWithoutFeedback,
+  TouchableOpacity,
   View,
 } from "react-native";
 import {
-  $borderRadius,
-  $rowCenter, $screenOverlayCenter,
-  $screenPadding, $text,
-  $textGray, $textSmall, $textSmallGray, $textSmallWhite,
+  $rowCenter,
+  $screenPadding,
+  $textGray, $textSmall,
   $textWhite
 } from "../../../../shared/styles";
-import {Button, IconSvg} from "../../../../components";
-import React, {ReactNode, useEffect, useState} from "react";
-import {fontSize, palette, spacing} from "../../../../theme";
+import {IconSvg} from "../../../../components";
+import React, {useEffect, useState} from "react";
+import {palette, spacing} from "../../../../theme";
 import {IconName} from "../../../../assets";
 import {IconSize} from "../../../../theme/sizing";
 import {RedButton} from "../../../../components/Buttons/RedButton";
@@ -30,6 +27,7 @@ import {Screen} from "../../../../components/Screen/Screen";
 import {ConfirmModal} from "../../../../components/Modal/ConfirmModal";
 import {navigate} from "../../../../navigators";
 import {SCREENS} from "../../../index";
+import {useZoneHelper} from "../../../../hooks/useZoneHelper";
 
 export const Partitions = () => {
 
@@ -57,9 +55,7 @@ export const Partitions = () => {
     }
     setIsLoading(true);
     addPartition(partitionToAdd)
-      .then(() => {
-        setIsLoading(false);
-      });
+      .then(() => setIsLoading(false));
   }
 
   const handlePress = (id: number) => {
@@ -67,7 +63,7 @@ export const Partitions = () => {
 
 
   const handleRemove = (partitionId) => {
-    const found = partitions.find(p => p.id === partitionId);
+    const found = partitions.find((p, index) => p.id === partitionId);
     setPartitionToRemove(found)
     setModalVisible(!!partitionId);
   }
@@ -94,14 +90,15 @@ export const Partitions = () => {
       <Text style={isLast ? $textGray : $textWhite}>{item?.name}</Text>
     </TouchableOpacity>);
 
-  const renderRight = (item?: SystemParamPartition, isLast?: boolean) => (
+  const renderRight = (item?: SystemParamPartition, isFirst?: boolean, isLast?: boolean) => (
     <View style={$rowCenter}>
-      {!isLast && <TouchableOpacity onPress={() => handleEdit(item?.id)} style={{paddingHorizontal: spacing.md}}>
+      {!isLast && <TouchableOpacity onPress={() => handleEdit(item?.id)} style={$pencil}>
         <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
       </TouchableOpacity>}
-      {item && !isLast && <RedButton title={t('remove')} onPress={() => handleRemove(item?.id)}/>}
-      {isLast && <GreenButton title={t('add')}
-                             onPress={handleAdd}/>}
+      {item && !isLast && <RedButton
+        disabled={isFirst}
+        title={t('remove')} onPress={() => handleRemove(item?.id)}/>}
+      {isLast && <GreenButton title={t('add')} onPress={handleAdd}/>}
     </View>)
 
   if (!selectedHubId) {
@@ -114,7 +111,7 @@ export const Partitions = () => {
       return (<View key={partitions?.length} style={[{flex: 1, paddingLeft: spacing.md}]}>
         <View style={[$rowCenter, {paddingVertical: spacing.sm}]}>
           {renderLeft(partitionToAdd, true)}
-          {renderRight(partitionToAdd, true)}
+          {renderRight(partitionToAdd, false, true)}
         </View>
       </View>)
     }
@@ -141,7 +138,7 @@ export const Partitions = () => {
           <View key={index} style={[{flex: 1, paddingLeft: spacing.md}]}>
             <View style={[$rowCenter, {paddingVertical: spacing.sm}]}>
               {renderLeft(item)}
-              {renderRight(item)}
+              {renderRight(item, index === 0, index === partitions.length)}
             </View>
           </View>
         )
@@ -151,6 +148,13 @@ export const Partitions = () => {
 
   </Screen>)
 }
+
+const $pencil: TextStyle = {
+  justifyContent: 'center',
+  alignItems: 'center',
+  height: 30,
+  width: 45,
+};
 
 const $removeItemStyle: TextStyle = {
   ...$textSmall,

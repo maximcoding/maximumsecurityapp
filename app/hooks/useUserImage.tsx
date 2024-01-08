@@ -1,14 +1,13 @@
 import {useApiService} from "../services/api.service";
 import {useEffect, useState} from "react";
 import {useStore} from "../store";
-import useFrontCamera from "./useFrontCamera";
-import {ca} from "date-fns/locale";
+import useCamera from "./useCamera";
 
 const useUserImage = () => {
 
   const {uid, uploadUserImage} = useStore();
 
-  const {openCamera} = useFrontCamera();
+  const {openCamera} = useCamera({cameraType: 'back', mediaType: 'photo'});
   const {downloadUserImage, getUser} = useApiService();
   const [uri, setUri] = useState('');
   const [isLoading, setIsLoading] = useState(true);
