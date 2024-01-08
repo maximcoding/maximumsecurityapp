@@ -18,6 +18,7 @@ import {IconName} from "../../assets";
 import {navigate} from "../navigationUtilities";
 import {PartitionModal} from "../../screens/Hubs/PartitionModal";
 import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
+import {$screenPadding} from "../../shared/styles";
 
 const Stack = createStackNavigator();
 

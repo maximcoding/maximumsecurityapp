@@ -1,7 +1,7 @@
 import {
   Image,
   StyleSheet,
-  TouchableOpacity,
+  TouchableOpacity, View,
 } from "react-native";
 import React from "react";
 import {BorderGradient} from "../BorderGradient";
@@ -19,13 +19,15 @@ export type AvatarProps = {
   showCircle?: boolean
 };
 
-const WIDTH = 75;
+const WIDTH = 70;
 export const Avatar = (props: AvatarProps) => {
 
   const {handleCameraShot, uri, isLoading} = useUserImage();
 
   if (isLoading && !uri) {
-    return <Spinner style={styles.loader}/>
+    return <View style={{width: WIDTH}}>
+      <Spinner style={styles.loader}/>
+    </View>
   }
 
   const handleOnPress = () => {

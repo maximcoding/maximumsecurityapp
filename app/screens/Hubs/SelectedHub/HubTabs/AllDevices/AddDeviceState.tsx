@@ -20,6 +20,7 @@ export const AddDevicesButton = () => {
                   onPress={handleOnPressAddDevices} title={t('addDevices')}/>)
 
 }
+
 export const AddDeviceState = () => {
 
   return (<Screen style={[$screenWithPadding]}>
