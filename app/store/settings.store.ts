@@ -15,7 +15,6 @@ type Actions = {
   setUserProfile: (user: UserProfile) => void;
   setUserProfileImage: (image: string) => void;
   setSettings: (userSettings: UserSettings) => void;
-  setFcmTokens: (token: string) => void;
   updateFcmTokens: () => void;
   setLanguage: (language: string) => void;
   setRememberLogin: () => void;
@@ -89,14 +88,6 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
       return state;
     })
   },
-  setFcmTokens: (newToken: string) => {
-    let fcmTokens = {['token1']: newToken};
-    set(state => {
-      state.userProfile.fcmTokens = fcmTokens;
-      return state;
-    });
-    get().updateFcmTokens();
-  },
   setUserProfileImage: (image: string) => {
     set(state => {
       state.userProfile.image = image;
@@ -104,10 +95,9 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
     })
   },
   updateFcmTokens: async () => {
-    const {setIsLoading, setError, uid, logout} = useStore.getState();
+    const {setIsLoading, setError, uid, logout, fcmTokens} = useStore.getState();
     try {
       setIsLoading(true);
-      const fcmTokens = get().userProfile.fcmTokens;
       const userProfile: UserProfile = await getUser(uid);
       if (userProfile) {
         const profile = {...userProfile, fcmTokens};

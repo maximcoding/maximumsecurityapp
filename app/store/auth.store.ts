@@ -4,7 +4,6 @@ import {useApiService} from "../services/api.service";
 import {useStore} from "./index";
 import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export interface Credentials {
   email: string,
@@ -12,6 +11,7 @@ export interface Credentials {
 }
 
 type State = {
+  fcmTokens: any;
   isAuthenticated?: boolean;
   uid?: string;
   accessToken?: string;
@@ -32,6 +32,7 @@ interface IRegister {
 }
 
 type Actions = {
+  setFcmTokens: (token: string) => void;
   login: ILogin;
   register: IRegister;
   logout: () => any;
@@ -47,6 +48,7 @@ type Actions = {
 export type AuthState = State & Actions;
 
 const InitialState: State = {
+  fcmTokens: [],
   isAuthenticated: false,
   accessToken: '',
   refreshToken: '',
@@ -67,6 +69,13 @@ const {
 
 export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
   ...InitialState,
+  setFcmTokens: (newToken: string) => {
+    let fcmTokens = {['token1']: newToken};
+    set(state => {
+      state.fcmTokens = fcmTokens;
+      return state;
+    });
+  },
   login: async (email: string, password: string) => {
     const {userProfile, setUserProfile} = useStore.getState();
     try {

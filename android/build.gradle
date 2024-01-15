@@ -2,6 +2,7 @@
 
 buildscript {
     ext {
+        kotlin_version = '1.7.20'
         buildToolsVersion = "33.0.0"
         minSdkVersion = 21
         compileSdkVersion = 33
@@ -11,12 +12,13 @@ buildscript {
         ndkVersion = "23.1.7779620"
     }
     repositories {
-        google()
+        google()  // Ensure you have the Google repository
         mavenCentral()
     }
     dependencies {
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("com.google.gms:google-services:4.3.15")
+        classpath("com.google.gms:google-services:4.4.0")
     }
 }
