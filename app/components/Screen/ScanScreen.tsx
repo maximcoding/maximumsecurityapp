@@ -1,19 +1,19 @@
 import {ScreenX} from "./ScreenX";
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {fontSize, palette, spacing} from "../../theme";
-import {Avatar} from "../Avatar/Avatar";
-import React, {ReactNode} from "react";
+import {ReactNode, useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {
   $headerHeight,
   $headerTitle,
   $subtitleStyle,
-  $textSmall,
   $textSmallWhite,
-  $textWhite
 } from "../../shared/styles";
 import {ImageSvg} from "../../assets";
 import {normalize} from "@rneui/themed";
+import {Avatar} from "../Avatar/Avatar";
+// import {Camera, useCameraDevice, useCameraPermission, useCodeScanner, CodeType} from "react-native-vision-camera";
+import {useAndroidToast} from "../../hooks/useAndroidToast";
 
 export type ScanScreenProps = {
   headerTitle?: string;
@@ -30,11 +30,32 @@ export const ScanScreen = (props: ScanScreenProps) => {
   const {showScanner, onScan, children, headerTitle, title, subtitle, hasPadding = true} = props;
 
   const {t} = useTranslation();
+  // const {showToast} = useAndroidToast();
+  // const device = useCameraDevice('back');
+  // const {hasPermission, requestPermission} = useCameraPermission();
 
-  const handleOnPressScanner = () => {
-    const someData = {scanning: 'true'};
-    onScan(someData);
-  };
+  // useEffect(() => {
+    // if (!hasPermission) {
+    //   requestPermission();
+    // }
+  // }, []);
+
+  // const codeScanner = useCodeScanner({
+  //   codeTypes: ['qr'],
+  //   onCodeScanned: (codes) => {
+  //     console.log(`Scanned: ${codes}`)
+  //   }
+  // });
+
+  const onScanPress = () => {
+    // if (device == null) {
+    //   showToast('no camera devices error');
+    //   return;
+    // }
+    // return <Camera device={device}
+    //                isActive={false}
+    //                codeScanner={codeScanner}/>
+  }
 
   const renderBasket = () => {
     return (<View style={{
@@ -58,6 +79,15 @@ export const ScanScreen = (props: ScanScreenProps) => {
     </View>)
   }
 
+  const ScanButton = () => {
+    return <TouchableOpacity onPress={onScanPress}
+                             style={styles.scanner}>
+      <View>
+        {!!props.counter && renderBasket()}
+        <ImageSvg.HubScan/>
+      </View>
+    </TouchableOpacity>
+  }
 
   return (<ScreenX preset={'scroll'}>
 
@@ -72,14 +102,7 @@ export const ScanScreen = (props: ScanScreenProps) => {
         {title && <Text style={styles.title}>{t(title)}</Text>}
         {subtitle && <Text style={styles.subTitle}>{subtitle}</Text>}
       </View>}
-      {showScanner && <TouchableOpacity
-        onPress={handleOnPressScanner}
-        style={styles.scanner}>
-        <View>
-          {!!props.counter && renderBasket()}
-          <ImageSvg.HubScan/>
-        </View>
-      </TouchableOpacity>}
+      {showScanner && ScanButton()}
       {children}
     </View>
 

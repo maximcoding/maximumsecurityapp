@@ -34,7 +34,7 @@ interface HeaderRightProps {
 
 export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
 
-  const {loadPartitions, loadZones, selectedHubId, hubs, isLoading} = useStore();
+  const {loadPartitions, loadZones, selectedHubId, hubs} = useStore();
 
   const {t} = useTranslation();
   const [shouldAddHub] = useState(selectedHubId);
@@ -62,7 +62,6 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
     useCallback(() => {
       setShowScanHubQR(!hubs?.length);
       return () => {
-
       }
     }, [hubs])
   );

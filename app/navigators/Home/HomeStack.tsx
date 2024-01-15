@@ -33,6 +33,23 @@ export type HomeTabsParamList = {
 const Tab = createBottomTabNavigator<HomeTabsParamList>();
 
 const HomeTabs = () => {
+
+  const {setFcmTokens, updateFcmTokens, fcmTokens, uid} = useStore();
+  const {showToast} = useAndroidToast();
+
+  useEffect(() => {
+    if (uid) {
+      getMessagingPermissionsToken()
+        .then(res => {
+          const {status, newToken} = res;
+          setFcmTokens(newToken);
+          showToast('updating fcm to user ' + JSON.stringify(Object.entries(fcmTokens)))
+          updateFcmTokens();
+        });
+    }
+  }, [uid]);
+
+
   return (
     <Tab.Navigator screenOptions={TabScreenOptions} initialRouteName={NAVIGATIONS.HubsStack}>
       <Tab.Screen name={NAVIGATIONS.RoomsStack} component={RoomsStack}/>
@@ -56,22 +73,6 @@ const Stack = createStackNavigator<HomeStackParamList>();
 
 
 export const HomeStack = (props) => {
-
-  const {setFcmTokens} = useStore();
-  const {showToast} = useAndroidToast();
-
-  useFocusEffect(
-    useCallback(() => {
-      getMessagingPermissionsToken()
-        .then(res => {
-          const {status, newToken} = res;
-          showToast(`Token ${status}: ${newToken.substring(0, 5)} ...`);
-          setFcmTokens(newToken);
-        })
-      return () => {
-      };
-    }, [])
-  );
 
   return <Stack.Navigator initialRouteName={NAVIGATIONS.HomeTabs} screenOptions={StackScreenOptions}>
     <Stack.Screen name={NAVIGATIONS.HomeTabs} component={HomeTabs}/>

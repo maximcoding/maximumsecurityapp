@@ -5,54 +5,52 @@ import {useApiService} from "./api.service";
 import {isIOS} from "../utils";
 import PushNotificationIOS from "@react-native-community/push-notification-ios";
 
-// PushNotification.configure({
-//   onRegister: function (token) {
-//     console.log('onRegister TOKEN:', token);
-//   },
-//   onNotification: function (notification) {
-//     console.log('onNotification:', notification);
-//     notification.finish(PushNotificationIOS.FetchResult.NoData);
-//   },
-//   // (optional) Called when Registered Action is pressed and invokeApp is false, if true onNotification will be called (Android)
-//   onAction: function (notification) {
-//     console.log("ACTION:", notification.action);
-//     console.log("NOTIFICATION:", notification);
-//     // process the action
-//   },
-//
-//   // (optional) Called when the user fails to register for remote notifications. Typically occurs when APNS is having issues, or the device is a simulator. (iOS)
-//   onRegistrationError: function (err) {
-//     console.error(err.message, err);
-//   },
-//
-//   // IOS ONLY (optional): default: all - Permissions to register.
-//   permissions: {
-//     alert: true,
-//     badge: true,
-//     sound: true,
-//   },
-//   // Should the initial notification be popped automatically
-//   // default: true
-//   popInitialNotification: true,
-//
-//   /**
-//    * (optional) default: true
-//    * - Specified if permissions (ios) and token (android and ios) will requested or not,
-//    * - if not, you must call PushNotificationsHandler.requestPermissions() later
-//    * - if you are not using remote notification or do not have Firebase installed, use this:
-//    *     requestPermissions: Platform.OS === 'ios'
-//    */
-//   requestPermissions: true,
-// });
+PushNotification.configure({
+  onRegister: function (token) {
+    console.log('onRegister TOKEN:', token);
+  },
+  onNotification: function (notification) {
+    console.log('onNotification:', notification);
+    notification.finish(PushNotificationIOS.FetchResult.NoData);
+  },
+  // (optional) Called when Registered Action is pressed and invokeApp is false, if true onNotification will be called (Android)
+  onAction: function (notification) {
+    console.log("ACTION:", notification.action);
+    console.log("NOTIFICATION:", notification);
+    // process the action
+  },
+
+  // (optional) Called when the user fails to register for remote notifications. Typically occurs when APNS is having issues, or the device is a simulator. (iOS)
+  onRegistrationError: function (err) {
+    console.error(err.message, err);
+  },
+
+  // IOS ONLY (optional): default: all - Permissions to register.
+  permissions: {
+    alert: true,
+    badge: true,
+    sound: true,
+  },
+  // Should the initial notification be popped automatically
+  popInitialNotification: true,
+
+  /**
+   * (optional) default: true
+   * - Specified if permissions (ios) and token (android and ios) will requested or not,
+   * - if not, you must call PushNotificationsHandler.requestPermissions() later
+   * - if you are not using remote notification or do not have Firebase installed, use this:
+   *     requestPermissions: Platform.OS === 'ios'
+   */
+  requestPermissions: true,
+});
+
 // messaging().subscribeToTopic('weather').then(() => console.log('Subscribed to topic!'));
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
 
-  console.log('setBackgroundMessageHandler', remoteMessage);
-
   PushNotification.createChannel({
-      channelId: "MyChannel", // (required)
-      channelName: "MaximumSecurity", // (required)
+      channelId: "channelmaximum", // (required)
+      channelName: "channelmaximum", // (required)
       channelDescription: "A channel for notifications..", // (optional) default: undefined.
       playSound: false, // (optional) default: true
       soundName: "default", // (optional) See `soundName` parameter of `localNotification` function
@@ -63,8 +61,8 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
   );
   /* Android Only Properties */
   PushNotification.localNotification({
-    channelId: 'maxsec-channel', // (required) channelId, if the channel doesn't exist, notification will not trigger.
-    title: 'MaxSec new event',
+    channelId: 'channelmaximum', // (required) channelId, if the channel doesn't exist, notification will not trigger.
+    title: 'Maximum Security Event',
     message: JSON.stringify(remoteMessage),
   });
 
@@ -76,13 +74,13 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
     })
   }
 
-  // await sendPushNotification(remoteMessage, 'hubId!!!');
+  await sendPushNotification(remoteMessage, 'hubId!!!');
 
 });
 
 export const listenDBAndNotify = async () => {
   await useApiService().listenReportedAlerts((alerts, hubId) => {
-    console.log('sendPushNotification', hubId);
+    console.log('listenDBAndNotify and sendPushNotification', hubId);
     sendPushNotification(alerts, hubId);
   });
 }
@@ -90,8 +88,7 @@ export const listenDBAndNotify = async () => {
 const sendPushNotification = async (alerts, hubId) => {
   PushNotification.localNotification({
     /* Android Only Properties */
-    channelId: "MyChannel", // (required) channelId, if the channel doesn't exist, notification will not trigger.
-    ticker: "My Notification Ticker", // (optional)
+    channelId: "channelmaximum", // (required) channelId, if the channel doesn't exist, notification will not trigger.
     showWhen: true, // (optional) default: true
     autoCancel: true, // (optional) default: true
     largeIcon: "ic_launcher", // (optional) default: "ic_launcher". Use "" for no large icon.
@@ -148,8 +145,8 @@ const sendPushNotification = async (alerts, hubId) => {
 };
 
 export const getMessagingToken = async () => {
-  await messaging().registerDeviceForRemoteMessages();
-  await messaging().deleteToken();
+  const res = await messaging().registerDeviceForRemoteMessages();
+  // await messaging().deleteToken();
   return await messaging().getToken();
 }
 // 1. When user press learn zone ->

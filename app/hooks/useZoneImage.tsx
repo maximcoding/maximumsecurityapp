@@ -2,7 +2,6 @@ import {useApiService} from "../services/api.service";
 import {useCallback, useEffect, useState} from "react";
 import {useStore} from "../store";
 import useCamera from "./useCamera";
-import {ca} from "date-fns/locale";
 import {Zone} from "../types/zone";
 
 const useZoneImage = (zone: Zone) => {
