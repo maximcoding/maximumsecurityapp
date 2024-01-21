@@ -69,6 +69,7 @@ export enum SCREENS {
   AddDetectorDeviceSuccess = 'addDetectorDeviceSuccess',
   AddDetectorDeviceAllProducts = 'addDetectorDeviceAllProducts',
   SelectDetectorDevice = "selectedDetectorDevice",
+  QRCamera = 'qrCamera',
   // no in use
   PinCode = "pinCode",
   SelectRole = 'selectRole',

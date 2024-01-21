@@ -5,6 +5,7 @@ import {UserRole} from "../types";
 import {Zone} from "../types/zone";
 import {defaultPartition, SystemParamPartition} from "../types/systemParams";
 import {ImageData} from "../types/imageData";
+import {Alert} from "react-native";
 
 export type HubUnit = {
   id?: string;
@@ -26,10 +27,11 @@ type State = {
   selectedHubName?: string;
   zones?: Zone[];
   scannedItems?: string[];
+  scannedQR: any;
 }
 
 type Actions = {
-  registerHubDevice: (hubDeviceId: string, hub: HubUnit, hubName?: string, onSuccess?: any) => any;
+  registerHubDevice: (hubDeviceId: string, hub: HubUnit, hubName?: string, onSuccess?: any) => Promise<any>;
   checkHubDeviceExist: (hubId: string) => any;
   removeHubDevice: (id: string) => any;
   removePartition: (id: number) => any;
@@ -48,11 +50,14 @@ type Actions = {
   resetDevices: () => void;
   setScannedItems: (scannedItems: string[]) => void;
   resetScannedProducts: () => void;
+  setScannedQR: (value: string) => void;
+
 }
 
 export type DevicesState = State & Actions;
 
 const InitialState: State = {
+  scannedQR: null,
   hubs: null,
   zones: [],
   partitions: [],
@@ -140,7 +145,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     const {setIsLoading, uid, setError, hubs} = useStore.getState();
     try {
       setIsLoading(true);
-      if (uid) {
+      if (uid && newHubId && hub) {
         const onResponse = (data: HubUnit, error?: any) => {
           let updatedHubs = hubs?.length ? [...hubs] : [];
           updatedHubs.push({id: newHubId, ...hub});
@@ -154,11 +159,14 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
           });
           get().selectHub(newHubId);
         };
-        await registerDevice(uid, newHubId, hub, hubName, onResponse);
-
+        try {
+          await registerDevice(uid, newHubId, hub, hubName, onResponse);
+        } catch (e) {
+          setError(e);
+          return;
+        }
         // create first default Partitions
         await get().addPartition();
-
         onSuccess();
       }
     } catch (error) {
@@ -296,6 +304,12 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
       state.scannedItems = scannedItems;
       return state;
     });
+  },
+  setScannedQR: (scannedQR) => {
+    set(state => {
+      state.scannedQR = scannedQR;
+      return state;
+    })
   },
   resetScannedProducts: () => {
     set(state => {

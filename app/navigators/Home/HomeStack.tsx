@@ -1,11 +1,10 @@
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {NAVIGATIONS, SCREENS} from "../../screens";
-import React, {useCallback, useEffect} from "react";
+import React, {useEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
   StackScreenOptions,
   StackScreenWithBackButtonHeaderTitleOptions,
-  StackScreenWithHeaderOptions
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
@@ -14,15 +13,12 @@ import {NotificationsStack} from "./NotificationsStack";
 import {AddHubStack} from "./AddHubStack";
 import {AddDeviceStack} from "./AddDeviceStack";
 import {YoutubeStack} from "./YoutubeStack";
-import {UserMenuStack} from "./UserMenuStack";
-import {useFocusEffect} from "@react-navigation/native";
 import {getMessagingPermissionsToken} from "../../utils/permissions";
 import {useStore} from "../../store";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
-import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
-import {BackButton} from "../../components/Buttons/BackButton";
-import {navigate} from "../navigationUtilities";
+import {QRCamera} from "../../components/Screen/QRCamera";
+import {UserMenuStack} from "./UserMenuStack";
 
 export type HomeTabsParamList = {
   [NAVIGATIONS.RoomsStack]: undefined
@@ -34,7 +30,7 @@ const Tab = createBottomTabNavigator<HomeTabsParamList>();
 
 const HomeTabs = () => {
 
-  const {setFcmTokens, updateFcmTokens, fcmTokens, uid} = useStore();
+  const {setFcmTokens, updateFcmTokens, uid} = useStore();
   const {showToast} = useAndroidToast();
 
   useEffect(() => {
@@ -43,7 +39,7 @@ const HomeTabs = () => {
         .then(res => {
           const {status, newToken} = res;
           setFcmTokens(newToken);
-          showToast('updating fcm to user ' + JSON.stringify(Object.entries(fcmTokens)))
+          showToast('FCM is ' + status)
           updateFcmTokens();
         });
     }
@@ -68,6 +64,7 @@ export type HomeStackParamList = {
   [NAVIGATIONS.AddDeviceStack]: undefined
   [NAVIGATIONS.UserMenuStack]: undefined
   [SCREENS.ZoneFeatures]: undefined
+  [SCREENS.QRCamera]: undefined
 }
 const Stack = createStackNavigator<HomeStackParamList>();
 
@@ -80,6 +77,7 @@ export const HomeStack = (props) => {
     <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}/>
     <Stack.Screen name={NAVIGATIONS.UserMenuStack} component={UserMenuStack}/>
     <Stack.Screen options={ZoneFeatureOptions} name={SCREENS.ZoneFeatures} component={ZoneFeatures}/>
+    <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
   </Stack.Navigator>
 }
 

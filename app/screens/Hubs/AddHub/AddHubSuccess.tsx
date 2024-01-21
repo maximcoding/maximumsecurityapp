@@ -23,7 +23,8 @@ export const AddHubSuccess = (props: HubAddedSuccessProps) => {
   const {t} = useTranslation();
   const navigation = useNavigation();
   const handleContinue = () => {
-    navigate(SCREENS.SelectedHub);
+    const pushAction = StackActions.push(NAVIGATIONS.HubsStack);
+    navigation.dispatch(pushAction);
   };
   const handleAddOtherDevices = () => {
     const pushAction = StackActions.push(NAVIGATIONS.AddDeviceStack);

@@ -27,18 +27,19 @@ import {Screen} from "../../../../components/Screen/Screen";
 import {ConfirmModal} from "../../../../components/Modal/ConfirmModal";
 import {navigate} from "../../../../navigators";
 import {SCREENS} from "../../../index";
-import {useZoneHelper} from "../../../../hooks/useZoneHelper";
+import {Loader} from "../../../../components/Loader";
 
 export const Partitions = () => {
 
   const {t} = useTranslation();
-  const {partitions, removePartition, addPartition, selectedHubId, setIsLoading} = useStore();
+  const {partitions, removePartition, addPartition, selectedHubId} = useStore();
 
   const [partitionToAdd, setPartitionToAdd] = useState<SystemParamPartition>()
   const [list, setList] = useState<any>([]);
 
   const [isModalVisible, setModalVisible] = useState(false);
   const [partitionToRemove, setPartitionToRemove] = useState<SystemParamPartition>();
+  const [isLoading, setIsLoading] = useState(true);
 
   const handleSearch = (value) => {
     const filtered = partitions.filter(p => p.name.includes(value?.trim()))
@@ -55,7 +56,9 @@ export const Partitions = () => {
     }
     setIsLoading(true);
     addPartition(partitionToAdd)
-      .then(() => setIsLoading(false));
+      .then(() => {
+        setIsLoading(false)
+      });
   }
 
   const handlePress = (id: number) => {
@@ -84,6 +87,10 @@ export const Partitions = () => {
     setPartitionToAdd(newPartition);
     setList(partitions);
   }, [partitions]);
+
+  if (isLoading) {
+    return <Loader/>
+  }
 
   const renderLeft = (item: SystemParamPartition, isLast?: boolean) => (
     <TouchableOpacity style={{flex: 1}} onPress={() => handlePress(item?.id)}>

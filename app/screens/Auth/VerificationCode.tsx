@@ -1,6 +1,7 @@
 import {Button, ScreenX} from "../../components";
 import {Text, TextInput, TextStyle, View, ViewStyle} from "react-native";
 import {
+  $bottomButton,
   $headerHeight,
   $screenWithPadding,
   $textCenter,
@@ -115,7 +116,7 @@ export const VerificationCode = () => {
     <View style={[alignSelfCenter$, {paddingTop: spacing.xl}]}>
       <ImageSvg.PhoneVerify/>
     </View>
-    <View style={[$bottomButton]}>
+    <View style={$bottomButton}>
       <Button
         disabled={isDisabled()}
 
@@ -143,8 +144,3 @@ const $input: TextStyle[] = [$textWhite, {
   textAlign: 'center',
 }];
 
-const $bottomButton: ViewStyle = {
-  flex: 1,
-  justifyContent: 'flex-end',
-  bottom: $headerHeight
-}

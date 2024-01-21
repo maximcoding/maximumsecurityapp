@@ -8,15 +8,15 @@ import {spacing} from "../../../../../theme";
 import {$screenPadding} from "../../../../../shared/styles";
 import {Spinner} from "../../../../../components/Spinner";
 import {useZoneHelper} from "../../../../../hooks/useZoneHelper";
+import {Loader} from "../../../../../components/Loader";
 
 export const AllDevices = () => {
 
-  const {t} = useTranslation();
   const {zones, selectedHubId, partitions} = useStore();
 
   const {zonesWithPartitions} = useZoneHelper();
+  const [showAddDevices, setShowAddDevices] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
-  const [showAddDevices, setShowAddDevices] = useState(false);
   const [allDevices, setAllDevices] = useState<any[]>([]);
 
   const handleOnPressDevice = (item: any) => {
@@ -35,8 +35,8 @@ export const AllDevices = () => {
       setIsLoading(false);
       return;
     }
-    setAllDevices(zonesWithPartitions);
     setIsLoading(false);
+    setAllDevices(zonesWithPartitions);
   }, [zones, selectedHubId, partitions]);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export const AllDevices = () => {
 
 
   if (isLoading) {
-    return <Spinner/>
+    return <Loader/>
   }
 
   if (showAddDevices) {
@@ -61,9 +61,10 @@ export const AllDevices = () => {
       renderItem={renderItem}
       keyExtractor={(item, index) => index.toString()}
     />
-    <View style={[$screenPadding, {height: 0}]}>
-      <AddDevicesButton/>
-    </View>
+    {selectedHubId &&
+      <View style={[$screenPadding, {height: 0}]}>
+        <AddDevicesButton/>
+      </View>}
   </SafeAreaView>)
 }
 

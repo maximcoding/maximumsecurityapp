@@ -50,11 +50,12 @@ export const readFirebase = async (path: string) => {
       return response.val();
     })
     .catch((err) => {
-      throw err;
+      return err;
     });
 
 };
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
+
   const dbRef = databaseRef(path);
 
   console.info(`[req][write] ${path}`);
@@ -66,8 +67,11 @@ export const writeFirebase = async (path: string, objValue: any, onResponse?: (d
       return () => dbRef.off(DBEventType.value, onValueAdd);
     });
   }
-  // update
-  await dbRef.set(objValue);
+  try {
+    await dbRef.set(objValue);
+  } catch (e) {
+    return e;
+  }
 }
 export const updateFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
   const dbRef = databaseRef(path);
@@ -81,8 +85,11 @@ export const updateFirebase = async (path: string, objValue: any, onResponse?: (
       return () => dbRef.off(DBEventType.childChanged, onChildAdd);
     });
   }
-  // update
-  await dbRef.update(objValue);
+  try {
+    await dbRef.update(objValue);
+  } catch (e) {
+    return e;
+  }
 }
 export const removeFirebase = async (path: string, onResponse?: (data: any) => any) => {
   const dbRef = databaseRef(path);
@@ -93,8 +100,11 @@ export const removeFirebase = async (path: string, onResponse?: (data: any) => a
       return () => dbRef.off(DBEventType.childRemoved, onChildAdd);
     });
   }
-  // remove
-  await dbRef.remove();
+  try {
+    await dbRef.remove();
+  } catch (e) {
+    return e;
+  }
 }
 
 interface IApiService {
@@ -148,13 +158,22 @@ class ApiService implements IApiService {
   }
 
   downloadUserImage = async (uid: string, imageName: string) => {
-    return storage().ref(`images/users/${uid}/${imageName}`).getDownloadURL();
+    try {
+      return await storage().ref(`images/users/${uid}/${imageName}`).getDownloadURL();
+    } catch (e) {
+      throw e;
+    }
   }
   uploadUserImage = async (uid: string, image) => {
     return storage().ref(`/images/users/${uid}/${image.fileName}`).putFile(image.uri);
   }
+
   downloadDeviceImage = async (uid: string, deviceId: string, zone: Zone) => {
-    return await storage().ref(`images/devices/${deviceId}/${zone.name}`).getDownloadURL();
+    try {
+      return await storage().ref(`images/devices/${deviceId}/${zone.name}`).getDownloadURL();
+    } catch (e) {
+      throw e;
+    }
   }
   uploadDeviceImage = async (uid: string, deviceId: string, zone: Zone, image) => {
     return storage().ref(`/images/devices/${deviceId}/${zone.name}`).putFile(image.uri);
@@ -197,12 +216,18 @@ class ApiService implements IApiService {
     try {
       return await auth().createUserWithEmailAndPassword(email, password);
     } catch (err) {
-      throw err
+      throw err;
     } finally {
     }
   }
 
-  getSounds = async () => await readFirebase(`/sounds`);
+  getSounds = async () => {
+    try {
+      await readFirebase(`/sounds`);
+    } catch (e) {
+      throw e;
+    }
+  }
 
   // USER PROFILE
   getUser = async (uid: string): Promise<UserProfile> => {
@@ -267,13 +292,12 @@ class ApiService implements IApiService {
       if (addUserToDevice) {
         await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
         if (name) {
-          return await this.setDeviceInfo(deviceId, name);
+          await this.setDeviceInfo(deviceId, name);
         }
       }
     } catch (err) {
       const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
-      console.log('registerDevice err', err);
-      throw err;
+      return err;
     } finally {
     }
   }
@@ -299,10 +323,18 @@ class ApiService implements IApiService {
     await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
   };
   setDeviceInfo = async (deviceId: string, hubName: string) => {
-    return await writeFirebase(`devices/${deviceId}/desired/info/name`, hubName);
+    try {
+      return await writeFirebase(`devices/${deviceId}/desired/info/name`, hubName);
+    } catch (e) {
+      return e;
+    }
   }
   getDeviceInfo = async (deviceId: string) => {
-    return await readFirebase(`devices/${deviceId}/desired/info/name`);
+    try {
+      return await readFirebase(`devices/${deviceId}/desired/info/name`);
+    } catch (e) {
+      return e;
+    }
   }
   updateHubDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, onResponse?: any) => {
     const {code, expirationTime} = hubDevice;
@@ -323,15 +355,12 @@ class ApiService implements IApiService {
     }
   }
   checkHubDeviceExist = async (uid: string, deviceId: string) => {
-    try {
-      const response = await readFirebase(`users/${uid}/acl/${deviceId}`)
+    const response = await readFirebase(`users/${uid}/acl/${deviceId}`).then(response => {
       const unitExists = response !== null;
-      console.log('user device exist already exist: ');
       return unitExists;
-    } catch (err) {
-      throw err
-    } finally {
-    }
+    }).catch(err => {
+      throw err;
+    })
   }
   getArmedData = async (deviceId: string) => {
     try {
@@ -344,7 +373,11 @@ class ApiService implements IApiService {
 
   /// DETECTORS
   addDetector = async (uid: string, deviceId: string, zoneId: number, detector: Detector) => {
-    await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}/detector`, detector)
+    try {
+      await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}/detector`, detector)
+    } catch (e) {
+      return e;
+    }
   }
 
   removeReportedDetectors = async (deviceId: string) => {
@@ -467,7 +500,7 @@ class ApiService implements IApiService {
         this.listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => onResponse(snapshot.val(), deviceId));
       });
     } catch (e) {
-      console.log('listen hub units error : ', e);
+      return e;
     }
   }
 }

@@ -2,7 +2,7 @@ import {useTranslation} from "react-i18next";
 import React, {useState} from "react";
 import {SceneMap, TabView} from "react-native-tab-view";
 import {Loader} from "../Loader";
-import {$background, $textSmallGray} from "../../shared/styles";
+import {$background, $borderRadius, $textSmallGray} from "../../shared/styles";
 import {createScene} from "../../utils/TabsUtils";
 import {TabButtons, TabButtonProps} from "../Buttons/TabButtons";
 import {TextStyle, useWindowDimensions, View, ViewStyle} from "react-native";
@@ -71,24 +71,22 @@ const $activeText: TextStyle = {
   color: palette.black
 };
 const $tabBarStyle: ViewStyle = {
-  marginTop: spacing.md,
   flexDirection: 'row',
   alignItems: 'center',
   justifyContent: 'center',
+  marginBottom: spacing.lg
 };
 const $buttonStyle: ViewStyle = {
   flex: 1,
   alignItems: 'center',
   marginHorizontal: spacing.md,
-  paddingVertical: spacing.xxxs,
-  minWidth: 73,
-  maxWidth: 90,
+  paddingVertical: spacing.xs,
+  minWidth: 80,
+  maxWidth: 100,
 };
 const $activeButtonStyle: TextStyle = {
   ...$buttonStyle,
   borderBottomWidth: 0,
-  paddingVertical: spacing.xxs + 2,
-  paddingHorizontal: spacing.sm,
-  borderRadius: 8,
+  borderRadius: $borderRadius,
   backgroundColor: palette.green,
 };

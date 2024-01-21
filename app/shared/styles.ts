@@ -8,8 +8,14 @@ export const $grayedOut: ViewStyle = {
   opacity: 0.4,
 }
 
-export const $headerHeight = 80;
+export const $headerHeight = 100;
 
+
+export const $bottomButton: ViewStyle = {
+  flex: 1,
+  justifyContent: 'flex-end',
+  bottom: 60
+}
 
 export const $textCenter: TextStyle = {
   textAlign: 'center'
@@ -17,7 +23,7 @@ export const $textCenter: TextStyle = {
 
 export const $headerTitle: TextStyle = {
   ...$textCenter,
-  fontSize: typography.fontSize.large,
+  fontSize: typography.fontSize.xlarge,
   fontWeight: '500',
   color: palette.white
 }
@@ -25,6 +31,7 @@ export const $headerTitle: TextStyle = {
 
 export const $pageTitle: TextStyle = {
   ...$headerTitle,
+  marginTop: -5,
   fontSize: typography.fontSize.xlarge,
 }
 

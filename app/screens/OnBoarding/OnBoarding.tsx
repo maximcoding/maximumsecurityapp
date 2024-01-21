@@ -102,6 +102,8 @@ const OnBoardingPages = (props) => {
   ];
   return (<PagesView
     goBack={count}
+    showScrollIndicator={false}
+    scrollEnabled={false}
     onLastPage={handleLastPage}
     showPrevious={false}
     pages={pages}/>)

@@ -13,6 +13,7 @@ import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
 import {navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index";
+import {Screen} from "../../components/Screen/Screen";
 
 interface UserMenuScreenProps {
 }
@@ -45,14 +46,18 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
   const handleLogout = async () => logout();
 
 
-  return (
-    <ScreenX preset={'auto'} style={$screenWithPadding}>
-
+  return (<Screen style={$screenWithPadding}>
       <View style={{alignItems: 'center'}}>
-        <Avatar
-          style={{height: 100, width: 100, alignSelf: 'center'}}
-          placeholderWidth={100}
-          placeholderHeight={100}/>
+        <View style={{minHeight: 108}}>
+          <Avatar
+            placeholderHeight={108}
+            placeholderWidth={108}
+            style={{
+              height: 92,
+              width: 92,
+              alignSelf: 'center'
+            }}/>
+        </View>
         <View style={{paddingVertical: spacing.xs}}>
           <UserName/>
         </View>
@@ -127,7 +132,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
         </TouchableOpacity>
       </View>
 
-    </ScreenX>
+    </Screen>
   );
 };
 
