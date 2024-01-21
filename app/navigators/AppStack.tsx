@@ -6,15 +6,13 @@ import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./n
 import {NAVIGATIONS} from "../screens";
 import {HomeStack} from "./Home/HomeStack";
 import {useStore} from "../store";
-import {getMessagingPermissionsToken} from "../utils/permissions";
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {AuthStack} from "./AuthStack";
 import BootSplash from 'react-native-bootsplash';
 import {Loader} from "../components/Loader";
-import {Alert, Modal} from "react-native";
-import {useAndroidToast} from "../hooks/useAndroidToast";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {useApiService} from "../services/api.service";
+import {StatusBar} from "react-native";
+import {useTranslation} from "react-i18next";
+import {palette} from "../theme";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -50,7 +48,8 @@ const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 export const AppStack = (props: AppStackProps) => {
 
-  const {isAuthenticated, theme} = useStore();
+  const {t} = useTranslation();
+  const {isAuthenticated, theme, error} = useStore();
   const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
   useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
@@ -60,8 +59,10 @@ export const AppStack = (props: AppStackProps) => {
     return <Loader/>;
   }
 
+
   return (
     <SafeAreaProvider>
+      <StatusBar barStyle="light-content" backgroundColor={palette.black}/>
       <NavigationContainer
         ref={navigationRef}
         initialState={initialState}

@@ -2,6 +2,7 @@ import {SCREENS} from "../../screens";
 import React from "react";
 import {createStackNavigator} from "@react-navigation/stack";
 import {
+  StackScreenOptions,
   StackScreenWithBackButtonOptions
 } from "../options/StackScreenOptions";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
@@ -31,7 +32,7 @@ const Stack = createStackNavigator<AddDeviceStackList>();
 export const AddDeviceStack = (props) => {
   return <Stack.Navigator initialRouteName={SCREENS.AddDetectorDevicePagesView}>
 
-    <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
+    <Stack.Group screenOptions={StackScreenOptions}>
       <Stack.Screen
         name={SCREENS.AddDetectorDevicePagesView}
         component={AddDeviceDetectorPages}/>

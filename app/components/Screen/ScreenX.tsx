@@ -1,14 +1,12 @@
 import {useScrollToTop} from "@react-navigation/native";
-import React, {useEffect, useRef, useState} from "react";
+import React, {useRef, useState} from "react";
 import {
-  Keyboard,
   KeyboardAvoidingView,
   KeyboardAvoidingViewProps,
   LayoutChangeEvent,
-  Platform,
   ScrollView,
   ScrollViewProps, StatusBar, StatusBarProps, StatusBarStyle,
-  StyleProp, TouchableWithoutFeedback,
+  StyleProp,
   View,
   ViewStyle
 } from "react-native";

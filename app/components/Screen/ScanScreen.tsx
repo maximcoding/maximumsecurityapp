@@ -1,7 +1,7 @@
 import {ScreenX} from "./ScreenX";
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {fontSize, palette, spacing} from "../../theme";
-import {ReactNode, useEffect} from "react";
+import React, {ReactNode, useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {
   $headerHeight,
@@ -12,8 +12,10 @@ import {
 import {ImageSvg} from "../../assets";
 import {normalize} from "@rneui/themed";
 import {Avatar} from "../Avatar/Avatar";
-// import {Camera, useCameraDevice, useCameraPermission, useCodeScanner, CodeType} from "react-native-vision-camera";
-import {useAndroidToast} from "../../hooks/useAndroidToast";
+import {navigate} from "../../navigators";
+import {SCREENS} from "../../screens";
+import {useStore} from "../../store";
+import {avatar$} from "../../screens/Devices/Instructions/PressTamber/PressTamperScreen";
 
 export type ScanScreenProps = {
   headerTitle?: string;
@@ -30,31 +32,17 @@ export const ScanScreen = (props: ScanScreenProps) => {
   const {showScanner, onScan, children, headerTitle, title, subtitle, hasPadding = true} = props;
 
   const {t} = useTranslation();
-  // const {showToast} = useAndroidToast();
-  // const device = useCameraDevice('back');
-  // const {hasPermission, requestPermission} = useCameraPermission();
+  const {scannedQR, setScannedQR} = useStore();
 
-  // useEffect(() => {
-    // if (!hasPermission) {
-    //   requestPermission();
-    // }
-  // }, []);
-
-  // const codeScanner = useCodeScanner({
-  //   codeTypes: ['qr'],
-  //   onCodeScanned: (codes) => {
-  //     console.log(`Scanned: ${codes}`)
-  //   }
-  // });
+  useEffect(() => {
+    if (onScan && scannedQR) {
+      onScan(scannedQR);
+      setScannedQR(null);
+    }
+  }, [scannedQR]);
 
   const onScanPress = () => {
-    // if (device == null) {
-    //   showToast('no camera devices error');
-    //   return;
-    // }
-    // return <Camera device={device}
-    //                isActive={false}
-    //                codeScanner={codeScanner}/>
+    navigate(SCREENS.QRCamera)
   }
 
   const renderBasket = () => {
@@ -62,6 +50,7 @@ export const ScanScreen = (props: ScanScreenProps) => {
       zIndex: 1,
       position: 'absolute',
       bottom: -3,
+      alignItems: 'center',
       right: 20
     }}>
       <ImageSvg.Basket/>
@@ -69,30 +58,29 @@ export const ScanScreen = (props: ScanScreenProps) => {
         textAlign: 'center',
         fontSize: fontSize.tiny,
         fontWeight: 'bold',
-        right: 2,
         bottom: 23,
       }]}>{props.counter}</Text>
       <Text style={[$textSmallWhite, {
         fontSize: fontSize.tiny,
-        bottom: 15,
+        bottom: 17,
+        right: 1
       }]}>{t('products')}</Text>
     </View>)
   }
 
   const ScanButton = () => {
-    return <TouchableOpacity onPress={onScanPress}
-                             style={styles.scanner}>
+    return (<TouchableOpacity onPress={onScanPress} style={styles.scanner}>
       <View>
         {!!props.counter && renderBasket()}
         <ImageSvg.HubScan/>
       </View>
-    </TouchableOpacity>
+    </TouchableOpacity>)
   }
 
   return (<ScreenX preset={'scroll'}>
 
     <View style={styles.avatarContainer}>
-      <Avatar style={styles.avatar}/>
+      <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
     </View>
     <View style={[styles.container, hasPadding && {paddingHorizontal: spacing.lg}]}>
       {headerTitle && <View style={styles.headerTitle}>

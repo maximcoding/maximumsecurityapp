@@ -23,7 +23,7 @@ const StackScreenWithHeaderOptions: any = (props: any) => ({
   headerShown: true, // mandatory
   headerStyle: {
     height: $headerHeight,
-    backgroundColor: palette.black,
+    backgroundColor: palette.transparent,
     borderBottomWidth: 0,
   },
 })
@@ -42,7 +42,8 @@ const StackScreenWithBackButtonOptions = (props: any) => {
       backgroundColor: palette.transparent,
       borderBottomWidth: 0
     },
-    headerTitle: () => {},
+    headerTitle: () => {
+    },
     headerBackImage: () => <BackButton showTitle={false} {...props}/>,
   }
 }

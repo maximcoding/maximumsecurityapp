@@ -1,20 +1,21 @@
 import React, {FC, useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
-import {$buttonStyle, Button, TextInput} from "../../components";
+import {$buttonStyle, Button} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
-import {$headerHeight, $screenWithPadding} from "../../shared/styles";
+import {$bottomButton, $screenWithPadding} from "../../shared/styles";
 import {Grid, Row} from "react-native-easy-grid";
-import {StyleSheet, View, ViewStyle} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {UploadImage} from "../../components/UploadImage";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {useStore} from "../../store";
-import {palette, spacing} from "../../theme";
+import {spacing} from "../../theme";
 import useCamera from "../../hooks/useCamera";
 import LinearGradient from "react-native-linear-gradient";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../index";
+import {Loader} from "../../components/Loader";
 
 interface SignupScreenProps {
 }
@@ -42,6 +43,7 @@ export const Signup: FC<SignupScreenProps> = () => {
   const [isAuthPasswordHidden, setIsAuthPasswordHidden] = useState(true);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [attemptsCount, setAttemptsCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
 
   const validateEmail = () => {
     if (email?.trim()?.length === 0) return "field can't be blank";
@@ -127,7 +129,13 @@ export const Signup: FC<SignupScreenProps> = () => {
       const onSuccess = () => {
         navigate(SCREENS.SignupSuccess);
       }
-      await register(email, phone, password, cameraShot, firstName, onSuccess);
+      try {
+        setIsLoading(true);
+        await register(email, phone, password, cameraShot, firstName, onSuccess);
+      } catch (e) {
+      } finally {
+        setIsLoading(false);
+      }
     }
   }
 
@@ -139,52 +147,47 @@ export const Signup: FC<SignupScreenProps> = () => {
                         style={styles.gradient}>
           <UploadImage uri={shotUri} onPress={openCamera}/>
         </LinearGradient>}
-      <Grid style={$screenWithPadding}>
-        <Row size={3} style={styles.fields}>
-          <EmailInput error={emailError} value={email} setValue={handleEmailChange}/>
-          <PasswordInput
-            placeholder={'password'}
-            value={password}
-            setValue={handlePasswordChange}
-            error={passwordError}/>
+      <View style={[$screenWithPadding, {paddingTop: isKeyboardOpen ? 0 : 30}]}>
+        <EmailInput error={emailError} value={email} setValue={handleEmailChange}/>
+        <PasswordInput
+          placeholder={'password'}
+          value={password}
+          setValue={handlePasswordChange}
+          error={passwordError}/>
 
-          <PasswordInput
-            placeholder={'confirmPassword'}
-            value={confirmPassword}
-            setValue={handleConfirmPasswordChange}
-            error={confirmPasswordError}/>
+        <PasswordInput
+          placeholder={'confirmPassword'}
+          value={confirmPassword}
+          setValue={handleConfirmPasswordChange}
+          error={confirmPasswordError}/>
 
+        <View style={{paddingBottom: 20}}>
           <PhoneInput error={phoneMobileError} value={phone} setValue={handlePhoneChange}/>
+        </View>
+        {/*TODO TDB */}
+        {/*<TextInput*/}
+        {/*  autoCapitalize='none'*/}
+        {/*  autoCorrect={false}*/}
+        {/*  style={$textInput}*/}
+        {/*  placeholder={'name'}*/}
+        {/*  placeholderTextColor={palette.gray0}*/}
+        {/*  value={firstName}*/}
+        {/*  onChangeText={handleNameChange}*/}
+        {/*/>*/}
 
-          {/*TODO TDB */}
-          {/*<TextInput*/}
-          {/*  autoCapitalize='none'*/}
-          {/*  autoCorrect={false}*/}
-          {/*  style={$textInput}*/}
-          {/*  placeholder={'name'}*/}
-          {/*  placeholderTextColor={palette.gray0}*/}
-          {/*  value={firstName}*/}
-          {/*  onChangeText={handleNameChange}*/}
-          {/*/>*/}
-
-        </Row>
-        <View style={$buttons}>
+        {isLoading && <Loader/>}
+        <View style={isKeyboardOpen ? {} : $bottomButton}>
           <Button
             disabled={!email || !password || !confirmPassword}
             style={$buttonStyle}
             title={'signUp'}
             onPress={handleSubmit(onSignup)}/>
         </View>
-      </Grid>
+      </View>
     </View>
   )
 }
 
-const $buttons: ViewStyle = {
-  flex: 1,
-  justifyContent: 'flex-end',
-  bottom: $headerHeight
-}
 
 const styles = StyleSheet.create({
   container: {flex: 1},

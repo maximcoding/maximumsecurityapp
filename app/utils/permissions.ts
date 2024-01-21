@@ -42,10 +42,8 @@ export const requestAndroidCameraPermission = async () => {
       },
     );
     if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-      console.log('You can use the camera');
       return true;
     } else {
-      console.log('Camera permission denied');
       return false;
     }
   } catch (err) {

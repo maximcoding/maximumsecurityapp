@@ -17,8 +17,7 @@ import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {navigate} from "../navigationUtilities";
 import {PartitionModal} from "../../screens/Hubs/PartitionModal";
-import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
-import {$screenPadding} from "../../shared/styles";
+import {UserMenuStack} from "./UserMenuStack";
 
 const Stack = createStackNavigator();
 
@@ -28,14 +27,14 @@ export type HubStackScreenList = {
   [SCREENS.AddHubSuccess]: undefined
   [SCREENS.HubsModal]: undefined
   [SCREENS.PinCode]: undefined
-  [NAVIGATIONS.SettingsStack]: undefined
   [SCREENS.AllDevices]: undefined
   [SCREENS.Partitions]: undefined
 }
 
 export const SandwichButton = () => <TouchableOpacity
+  style={[{justifyContent: 'center', padding: spacing.lg, paddingTop: 30}]}
   onPress={() => navigate(NAVIGATIONS.UserMenuStack)}
-  style={[{justifyContent: 'center', padding: spacing.lg}]}>
+>
   <IconSvg name={IconName.Sandwich}/>
 </TouchableOpacity>
 

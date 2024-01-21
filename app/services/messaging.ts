@@ -6,7 +6,8 @@ import {isIOS} from "../utils";
 import PushNotificationIOS from "@react-native-community/push-notification-ios";
 
 PushNotification.configure({
-  onRegister: function (token) {
+
+/*  onRegister: function (token) {
     console.log('onRegister TOKEN:', token);
   },
   onNotification: function (notification) {
@@ -23,7 +24,7 @@ PushNotification.configure({
   // (optional) Called when the user fails to register for remote notifications. Typically occurs when APNS is having issues, or the device is a simulator. (iOS)
   onRegistrationError: function (err) {
     console.error(err.message, err);
-  },
+  },*/
 
   // IOS ONLY (optional): default: all - Permissions to register.
   permissions: {
@@ -43,9 +44,6 @@ PushNotification.configure({
    */
   requestPermissions: true,
 });
-
-// messaging().subscribeToTopic('weather').then(() => console.log('Subscribed to topic!'));
-
 messaging().setBackgroundMessageHandler(async remoteMessage => {
 
   PushNotification.createChannel({
@@ -77,7 +75,6 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
   await sendPushNotification(remoteMessage, 'hubId!!!');
 
 });
-
 export const listenDBAndNotify = async () => {
   await useApiService().listenReportedAlerts((alerts, hubId) => {
     console.log('listenDBAndNotify and sendPushNotification', hubId);
@@ -149,10 +146,8 @@ export const getMessagingToken = async () => {
   // await messaging().deleteToken();
   return await messaging().getToken();
 }
-// 1. When user press learn zone ->
-// 2. send command to 'zone learn start | stop' /devices/864224060001287/desired/cmd
-// 3. open listener on // /devices/864224060001287/reported/detectors
-// 4. open confirm dialog -> to accept detector id to it zone config
+
+// messaging().subscribeToTopic('weather').then(() => console.log('Subscribed to topic!'));
 
 
 // Example of command to arm device

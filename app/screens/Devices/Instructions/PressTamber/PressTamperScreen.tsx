@@ -201,7 +201,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       contentContainerStyle={{flex: 1}}
       safeAreaEdges={["top", "bottom"]}>
 
-      <Avatar style={avatar$}/>
+      <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
       <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
       <PressTamperAnimation show={showPressTamper}/>
       {!showPressTamper && <Loader text={'loading'}/>}
@@ -217,11 +217,10 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   )
 }
 
-const avatar$ = {
+export const avatar$ = {
   height: 72,
   width: 72,
-  marginBottom:
-  spacing.sm
+  marginBottom: spacing.sm,
 };
 
 const $error: TextStyle = {

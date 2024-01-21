@@ -5,13 +5,13 @@ import {I18nManager, StyleSheet, View, ViewStyle} from "react-native";
 import {SearchItemList} from "../components/SearchItemList";
 import {currentLocale, i18n, LanguageKey} from "../i18n";
 import {PageTitle} from "../components/Titles/PageTitle";
-import {palette, spacing} from "../theme";
+import {spacing} from "../theme";
 import RNRestart from 'react-native-restart';
 import {Button, IconSvg, ScreenX} from "../components";
 import {FlagName, ImageName} from "../assets";
-import {$headerHeight, $screenWithPadding} from "../shared/styles";
+import {$bottomButton, $headerHeight, $screenWithPadding} from "../shared/styles";
 import {navigate} from "../navigators";
-import {NAVIGATIONS, SCREENS} from "./index";
+import {NAVIGATIONS} from "./index";
 
 
 export const Languages = () => {
@@ -78,7 +78,7 @@ export const Languages = () => {
                         data={languages}
                         placeholder={'findYourLanguage'}/>
       </View>
-      <View style={styles.continueContainer}>
+      <View style={$bottomButton}>
         <Button onPress={handleContinue} title={'continue'}/>
       </View>
     </ScreenX>)
@@ -90,11 +90,6 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: $headerHeight,
     ...$screenWithPadding
-  },
-  continueContainer: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    bottom: $headerHeight
   },
   image: {
     alignSelf: 'center',

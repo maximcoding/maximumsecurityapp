@@ -7,7 +7,6 @@ import {
   StackModalScreenOptions, StackScreenWithBackButtonOptions, StackTransparentScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {UseCameraScreen} from "../../screens/Hubs/AddHub/UseCameraScreen";
-import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {ScanHubQR} from "../../screens/Hubs/AddHub/ScanHubQR";
 
 export type AddHubPagesStackList = {
@@ -30,9 +29,7 @@ export const AddHubStack = (props) => {
     </Stack.Group>
 
     <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
-      <Stack.Screen
-        name={SCREENS.AddHubPagesView}
-        component={AddHub}/>
+      <Stack.Screen name={SCREENS.AddHubPagesView} component={AddHub}/>
       <Stack.Screen
         name={SCREENS.AddHubScanQR}
         component={ScanHubQR}/>

@@ -51,7 +51,7 @@ export const PinCodeScreen = (props?: any) => {
   const {hubId, mode, code}: PinCodeScreenParams = props?.route?.params;
   const {t} = useTranslation();
   const {
-    getHubDevices,
+    hubs,
     getHubDevice,
     updateHubDevice,
     setAttempts,
@@ -66,13 +66,13 @@ export const PinCodeScreen = (props?: any) => {
   const [pinCode, setPinCode] = useState<any>();
 
   const handleAttempt = async () => {
-    if (getHubDevices[hubId]) {
-      let attempts = getHubDevices[hubId].attempts;
+    if (hubs[hubId]) {
+      let attempts = hubs[hubId].attempts;
       if (attempts == null) {
         attempts = 0;
       }
       attempts = attempts + 1;
-      const userDevice = {...getHubDevices[hubId], attempts: attempts};
+      const userDevice = {...hubs[hubId], attempts: attempts};
       setUserDevice(userDevice);
       setAttempts(hubId, userDevice);
       if (attempts === MAX_ATTEMPTS) {
@@ -88,7 +88,7 @@ export const PinCodeScreen = (props?: any) => {
     }
   };
 
-  const validatePinCode = (code: string) => getHubDevices[hubId]?.code === parseInt(code);
+  const validatePinCode = (code: string) => hubs[hubId]?.code === parseInt(code);
 
   const handleOnClear = () => {
     setPinCode('');

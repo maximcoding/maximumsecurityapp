@@ -17,6 +17,7 @@ export type AvatarProps = {
   placeholderHeight?: number;
   placeholderWidth?: number;
   showCircle?: boolean
+
 };
 
 const WIDTH = 70;
@@ -24,7 +25,7 @@ export const Avatar = (props: AvatarProps) => {
 
   const {handleCameraShot, uri, isLoading} = useUserImage();
 
-  if (isLoading && !uri) {
+  if (isLoading && !uri && props.showCircle) {
     return <View style={{width: WIDTH}}>
       <Spinner style={styles.loader}/>
     </View>
@@ -40,7 +41,6 @@ export const Avatar = (props: AvatarProps) => {
   return (<TouchableOpacity
     style={styles.container}
     onPress={handleOnPress}>
-
     {uri && <BorderGradient style={[styles.gradientBorder, props.style]}>
       <Image style={styles.image} source={{uri}}/>
       {props.showCircle && <StatusCircle/>}
@@ -48,8 +48,8 @@ export const Avatar = (props: AvatarProps) => {
 
     {!uri && <ImageSvg.Photo
       style={styles.uploadAvatar}
-      height={props.placeholderHeight || WIDTH}
-      width={props.placeholderWidth || WIDTH}
+      height={props.placeholderHeight || 100}
+      width={props.placeholderWidth || 100}
     />}
 
   </TouchableOpacity>)
@@ -74,6 +74,7 @@ const styles = StyleSheet.create({
     borderRadius: 50, // <-- Outer Border Radius
   },
   loader: {
+    position: 'absolute',
     alignSelf: 'center',
     minWidth: WIDTH,
     minHeight: WIDTH

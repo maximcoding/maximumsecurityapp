@@ -4,6 +4,7 @@ import {useApiService} from "../services/api.service";
 import {useStore} from "./index";
 import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
+import {err} from "react-native-svg/lib/typescript/xml";
 
 export interface Credentials {
   email: string,
@@ -88,8 +89,9 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
       get().setUserUid(user.uid);
       get().setIsAuthenticated(true);
       return user.uid;
-    } catch (authError) {
-      get().setAuthError(authError);
+    } catch (err) {
+      get().setAuthError(err);
+      throw err;
     }
   },
   register: async (email: string,
@@ -114,8 +116,9 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
         await uploadUserImage(user.uid, imageData);
       }
       onSuccess();
-    } catch (authError: any) {
-      get().setAuthError(authError);
+    } catch (err: any) {
+      get().setAuthError(err);
+      throw err;
     }
   },
   logout: async () => {
@@ -137,27 +140,21 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     switch (error?.code) {
       case 'database/permission-denied':
         set({emailError: 'user does not exist.'});
-        setError(error);
         break;
       case 'auth/invalid-email':
         set({emailError: 'email is invalid.'});
-        setError(error);
         break;
       case 'auth/email-already-in-use':
         set({emailError: 'email is already in use.'});
-        setError(error);
         break;
       case 'auth/wrong-password':
         set({passwordError: 'wrong password.'});
-        setError(error);
         break;
       case 'auth/internal-error':
         set({passwordError: 'auth server error.'});
-        setError(error);
         break;
       case 'auth/user-not-found':
         set({emailError: 'user not found.'});
-        setError(error);
         break;
       default:
         setError(error);

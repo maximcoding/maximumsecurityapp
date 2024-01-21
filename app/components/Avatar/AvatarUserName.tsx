@@ -23,18 +23,20 @@ export const UserName = (props: UserNameProps) => {
 export const AvatarUserName = () => {
 
   return (<View style={styles.leftContent}>
-    <Avatar showCircle={true}/>
+    <Avatar showCircle={true} placeholderWidth={70} placeholderHeight={70}/>
     <UserName showWelcome={true}/>
   </View>)
 }
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
     alignItems: 'center',
   },
   leftContent: {
     paddingLeft: spacing.sm,
+    paddingTop: 10,
+    paddingBottom: 10,
+    paddingRight: 10,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',

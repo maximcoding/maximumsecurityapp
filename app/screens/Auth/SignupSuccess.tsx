@@ -2,6 +2,7 @@ import {useTranslation} from "react-i18next";
 import {Button, ScreenX} from "../../components";
 import {Image, ImageStyle, Text, View, ViewStyle} from "react-native";
 import {
+  $bottomButton,
   $headerHeight,
   $screenWithPadding,
   $textCenter,
@@ -79,11 +80,6 @@ export const SignupSuccess = () => {
   </ScreenX>
 }
 
-const $bottomButton: ViewStyle = {
-  flex: 1,
-  justifyContent: 'flex-end',
-  bottom: $headerHeight
-}
 
 const $confetyLeftUp: ImageStyle = {
   height: responsiveSize(20),

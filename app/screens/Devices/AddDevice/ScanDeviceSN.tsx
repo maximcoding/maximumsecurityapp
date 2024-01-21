@@ -1,5 +1,5 @@
-import React, {FC, useEffect, useState} from "react"
-import {SCREENS} from "../../index";
+import React, {FC, useState} from "react"
+import {NAVIGATIONS, SCREENS} from "../../index";
 import {Button, TextInput} from "../../../components";
 import {$textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
@@ -18,6 +18,7 @@ import {useDetectorValidator} from "../../../hooks/useDetectorValidator";
 import {Zone} from "../../../types/zone";
 import {SystemParamPartition} from "../../../types/systemParams";
 import {useStore} from "../../../store";
+import {Loader} from "../../../components/Loader";
 
 export interface ScanDeviceSNRouteParams {
   code?: string;
@@ -39,7 +40,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
   const {isKeyboardOpen} = useKeyboardListener();
   const [serialNumber, setSerialNumber] = useState<string>(null);
   const [isEditable] = useState(true);
-
+  const [showLoading, setShowLoading] = useState(false);
   const {
     maxLength,
     validateAndSave,
@@ -55,22 +56,47 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
     onContinue && onContinue(zone, partition);
   }
 
-  const tryToSave = async (value: string) => {
-    const isValid = await validate(value);
+  const saveEntered = async () => {
+    const isValid = await validate(serialNumber);
     if (isValid) {
-      const succeed = await validateAndSave(value);
+      const succeed = await validateAndSave(serialNumber);
       if (succeed) {
-        setScannedItems([...scannedItems, value]);
         onSuccess(succeed);
       } else {
-        Alert.alert('could not save ' + value)
+        Alert.alert('could not save ' + serialNumber)
       }
     }
   }
 
-  const handleScan = async (value: string) => {
-    setSerialNumber(value);
-    await tryToSave(value);
+  const saveScanned = async () => {
+    let response = null;
+    for (const item of scannedItems) {
+      const isValid = await validate(item);
+      if (isValid) {
+        response = await validateAndSave(item);
+      }
+    }
+    if (response) {
+      setShowLoading(true);
+      onSuccess(response);
+    } else {
+      Alert.alert('could not save scanned items')
+    }
+  };
+
+  const handleScan = (value: string) => {
+    setTimeout(() => {
+      handleSerialNumChange(value);
+    }, 200);
+    let products = scannedItems;
+    if (!products) {
+      products = [];
+    }
+    if (products?.includes(value)) {
+      Alert.alert(value, 'already scanned');
+      return;
+    }
+    setScannedItems(products?.length ? products.concat(value) : [value]);
   }
 
   const handleSerialNumChange = async (val: string) => {
@@ -84,7 +110,11 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
   const handleFinish = async () => {
     if (inputValid) {
       setIsLoading(true);
-      await tryToSave(serialNumber);
+      if (scannedItems?.length) {
+        await saveScanned();
+      } else {
+        await saveEntered();
+      }
       resetScannedProducts();
     }
     // navigate(SCREENS.AddDetectorDeviceAllProducts);
@@ -123,6 +153,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       </View>
       <Text style={$error}>{t(error)}</Text>
 
+      {showLoading && <Loader/>}
       <TouchableOpacity
         style={$otherOptionsStyle(isKeyboardOpen)}
         onPress={handleOtherOptionsPress}>
