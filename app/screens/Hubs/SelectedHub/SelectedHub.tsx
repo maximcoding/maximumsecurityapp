@@ -1,6 +1,6 @@
 import React, {FC, useCallback, useEffect, useState} from "react";
 import {HomeTabsParamList} from "../../../navigators/Home/HomeStack";
-import {Alert, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Alert, StyleSheet, Text, TextStyle, TouchableOpacity, View} from "react-native";
 import {useStore} from "../../../store";
 import {IconSvg, ScreenX} from "../../../components";
 import {
@@ -32,7 +32,7 @@ interface HeaderRightProps {
 
 export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
 
-  const {loadPartitions, loadZones, selectedHubId, hubs, setScannedItems, setScannedQR, setError} = useStore();
+  const {loadPartitions, loadZones, selectedHubId, hubs, setScannedItems, setScannedQR, error} = useStore();
 
   const {t} = useTranslation();
   const [shouldAddHub] = useState(selectedHubId);
@@ -58,7 +58,6 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
 
   useFocusEffect(
     useCallback(() => {
-      setError('');
       setScannedItems(null);
       setScannedQR(null);
       setShowScanHubQR(!hubs?.length || !selectedHubId);
@@ -102,7 +101,6 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
         </TouchableOpacity>
 
         {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
-
       </View>
       {showScanDeviceQR && <AddHubState/>}
       {!showScanDeviceQR && <HubTabs {...props}/>}

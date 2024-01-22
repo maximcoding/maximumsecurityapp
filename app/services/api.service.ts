@@ -50,7 +50,7 @@ export const readFirebase = async (path: string) => {
       return response.val();
     })
     .catch((err) => {
-      return err;
+      throw err
     });
 
 };
@@ -70,7 +70,7 @@ export const writeFirebase = async (path: string, objValue: any, onResponse?: (d
   try {
     await dbRef.set(objValue);
   } catch (e) {
-    return e;
+    throw e
   }
 }
 export const updateFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
@@ -88,7 +88,7 @@ export const updateFirebase = async (path: string, objValue: any, onResponse?: (
   try {
     await dbRef.update(objValue);
   } catch (e) {
-    return e;
+    throw e;
   }
 }
 export const removeFirebase = async (path: string, onResponse?: (data: any) => any) => {
@@ -103,7 +103,7 @@ export const removeFirebase = async (path: string, onResponse?: (data: any) => a
   try {
     await dbRef.remove();
   } catch (e) {
-    return e;
+    throw e;
   }
 }
 
@@ -297,7 +297,7 @@ class ApiService implements IApiService {
       }
     } catch (err) {
       const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
-      return err;
+      throw err;
     } finally {
     }
   }
@@ -326,14 +326,14 @@ class ApiService implements IApiService {
     try {
       return await writeFirebase(`devices/${deviceId}/desired/info/name`, hubName);
     } catch (e) {
-      return e;
+      throw e;
     }
   }
   getDeviceInfo = async (deviceId: string) => {
     try {
       return await readFirebase(`devices/${deviceId}/desired/info/name`);
     } catch (e) {
-      return e;
+      throw e;
     }
   }
   updateHubDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, onResponse?: any) => {
@@ -376,7 +376,7 @@ class ApiService implements IApiService {
     try {
       await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}/detector`, detector)
     } catch (e) {
-      return e;
+      throw e
     }
   }
 
@@ -500,7 +500,7 @@ class ApiService implements IApiService {
         this.listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => onResponse(snapshot.val(), deviceId));
       });
     } catch (e) {
-      return e;
+      throw e
     }
   }
 }

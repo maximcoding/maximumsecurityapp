@@ -1,5 +1,5 @@
 import {StateCreator} from "zustand";
-import {useStore} from "./index";
+import {ErrorType, useStore} from "./index";
 import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 import {Zone} from "../types/zone";
@@ -50,8 +50,7 @@ type Actions = {
   resetDevices: () => void;
   setScannedItems: (scannedItems: string[]) => void;
   resetScannedProducts: () => void;
-  setScannedQR: (value: string) => void;
-
+  setScannedQR: (value: string) => void
 }
 
 export type DevicesState = State & Actions;
@@ -133,13 +132,20 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     }
   },
   selectHub: async (hubId: string) => {
+    const {setError} = useStore.getState();
     const selectedHubId = hubId || get().hubs[0]?.id;
-    const selectedHubName = await getDeviceInfo(selectedHubId);
-    set(state => {
-      state.selectedHubName = selectedHubName;
-      state.selectedHubId = selectedHubId;
-      return state;
-    });
+    try {
+      const selectedHubName = await getDeviceInfo(selectedHubId);
+      set(state => {
+        state.selectedHubName = selectedHubName;
+        state.selectedHubId = selectedHubId;
+        return state;
+      });
+    } catch (error) {
+      if (error.code.includes(ErrorType.PermissionDenied)) {
+        setError({code: ErrorType.PermissionDenied, message: ''});
+      }
+    }
   },
   registerHubDevice: async (newHubId: string, hub: HubUnit, hubName: string, onSuccess: any) => {
     const {setIsLoading, uid, setError, hubs} = useStore.getState();
