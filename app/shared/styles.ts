@@ -8,7 +8,7 @@ export const $grayedOut: ViewStyle = {
   opacity: 0.4,
 }
 
-export const $headerHeight = 100;
+export const $headerHeight = 120;
 
 
 export const $bottomButton: ViewStyle = {
@@ -23,7 +23,7 @@ export const $textCenter: TextStyle = {
 
 export const $headerTitle: TextStyle = {
   ...$textCenter,
-  fontSize: typography.fontSize.xlarge,
+  fontSize: typography.fontSize.large,
   fontWeight: '500',
   color: palette.white
 }

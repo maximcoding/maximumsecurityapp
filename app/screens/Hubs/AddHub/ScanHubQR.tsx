@@ -2,7 +2,7 @@ import React, {FC, useState} from "react"
 import {SCREENS} from "../../index";
 import {HubStackScreenProps, HubStackScreenList} from "../../../navigators";
 import {Button, TextInput} from "../../../components";
-import {$textCenter, $textWhite} from "../../../shared/styles";
+import {$bottomButton, $textCenter, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Text, TextStyle, View, ViewStyle} from "react-native";
 import {palette} from "../../../theme";
@@ -159,37 +159,28 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
           onChange={handleIdChange}/>
         <Text style={$error}>{t(error)}</Text>
       </View>
-      <View style={$buttons}>
-        <Button
-          disabled={isLoading}
-          onPress={handleOnPressContinue} title={'continue'}/>
+      <View style={$scanButtons}>
+        <Button disabled={isLoading}
+                onPress={handleOnPressContinue} title={'continue'}/>
       </View>
       {isLoading && <Spinner/>}
     </ScanScreen>
   )
 }
-const $input: TextStyle = {color: palette.white};
+const $input: TextStyle = {
+  color: palette.white
+};
 
-const $buttons: ViewStyle = {
+const $scanButtons: ViewStyle = {
   flex: 1,
   justifyContent: 'flex-end',
-  paddingBottom: spacing.lg,
+  bottom: 20
 }
 
 const $inputs: ViewStyle = {
   justifyContent: "center",
   marginHorizontal: spacing.md,
-  paddingVertical: spacing.md,
 }
-
-export const $orText: TextStyle = {
-  ...$textWhite,
-  ...$textCenter,
-  fontWeight: 'bold',
-  paddingTop: spacing.md,
-  fontSize: normalize(14),
-}
-
 
 const $error: TextStyle = {
   flexDirection: 'row',

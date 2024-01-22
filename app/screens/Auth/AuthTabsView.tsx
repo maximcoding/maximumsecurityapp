@@ -1,7 +1,8 @@
-import React from "react";
+import React, {useState} from "react";
 import {Login, SCREENS, Signup} from "../index";
 import {TabsView} from "../../components/TabsView/TabsView";
 import {useTranslation} from "react-i18next";
+import {useStore} from "../../store";
 
 export const AuthTabsView = (props) => {
 
@@ -19,5 +20,7 @@ export const AuthTabsView = (props) => {
     },
   ];
 
-  return (<TabsView {...props} tabScreens={tabScreens}/>)
+
+  return (<TabsView {...props}
+                    tabScreens={tabScreens}/>)
 }

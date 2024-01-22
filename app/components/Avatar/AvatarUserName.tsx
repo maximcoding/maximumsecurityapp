@@ -51,6 +51,6 @@ const styles = StyleSheet.create({
   },
   name: {
     color: palette.white,
-    fontSize: fontSize.small
+    fontSize: fontSize.normal
   }
 })

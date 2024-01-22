@@ -100,10 +100,7 @@ export const useDetectorValidator = () => {
   }
 
 
-  const validateValue = (value: string) => {
-    const isValid = validatePattern(value, regexPattern);
-    setInputValid(isValid);
-  };
+  const validateValue = (value: string) => setInputValid(validatePattern(value, regexPattern));
 
   return {
     inputValid,

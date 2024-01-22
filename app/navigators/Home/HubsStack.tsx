@@ -2,7 +2,7 @@ import {NAVIGATIONS, SCREENS} from "../../screens"
 import {createStackNavigator} from '@react-navigation/stack';
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {
-  StackModalScreenOptions,
+  StackModalScreenOptions, StackScreenOptions,
   StackScreenWithBackButtonHeaderTitleOptions, StackScreenWithBackButtonOptions,
   StackScreenWithHeaderOptions
 } from "../options/StackScreenOptions";
@@ -18,6 +18,8 @@ import {IconName} from "../../assets";
 import {navigate} from "../navigationUtilities";
 import {PartitionModal} from "../../screens/Hubs/PartitionModal";
 import {UserMenuStack} from "./UserMenuStack";
+import {UserSettings} from "../../screens/Settings/UserSettings";
+import {AddHubStack} from "./AddHubStack";
 
 const Stack = createStackNavigator();
 
@@ -57,6 +59,7 @@ export const HubsStack = () => {
         <Stack.Screen name={SCREENS.PartitionModal} component={PartitionModal}/>
         {/*<Stack.Screen options={(props) => ({...StackScreenWithBackOptions(props), headerBackImage, headerTitle: t(props.route?.name)})} name={SCREENS.SelectRole} component={SelectRoleScreen as any}/>*/}
       </Stack.Group>
+
     </Stack.Navigator>
   )
 }
@@ -64,9 +67,6 @@ export const HubsStack = () => {
 export const HubsScreenOptions = (props: any) => {
   return {
     ...StackScreenWithHeaderOptions(props),
-    headerTitleContainerStyle: {
-      paddingVertical: 10,
-    },
     headerLeft: () => <AvatarUserName/>,
     headerRight: () => <SandwichButton/>,
   }

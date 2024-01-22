@@ -19,7 +19,7 @@ import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
 import {useStore} from "../store";
 import {ActivityIndicator, Text, View} from "react-native";
 import {Spinner} from "../components/Spinner";
-import {StackScreenWithBackButtonHeaderTitleOptions} from "./options/StackScreenOptions";
+import {StackScreenOptions, StackScreenWithBackButtonHeaderTitleOptions} from "./options/StackScreenOptions";
 import {err} from "react-native-svg/lib/typescript/xml";
 
 export type AuthTabsScreen = {
@@ -60,7 +60,7 @@ export const AuthStack = () => {
 }
 
 export const AuthStackOptions = (props: any, t, isFirstTimeOpen) => ({
-  ...StackScreenWithBackButtonHeaderTitleOptions(props),
+  ...StackScreenOptions(props),
   ...props,
   headerShown: true, // mandatory
   headerShadowVisible: false, // removed bottom border

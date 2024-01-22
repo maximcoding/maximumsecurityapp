@@ -53,8 +53,8 @@ const $imageContainer: ViewStyle = {
   justifyContent: 'center',
 }
 const $image: ImageStyle = {
-  height: responsiveSize(130),
-  width: responsiveSize(130),
+  height: responsiveSize(110),
+  width: responsiveSize(110),
 }
 
 const $buttons: ViewStyle = {

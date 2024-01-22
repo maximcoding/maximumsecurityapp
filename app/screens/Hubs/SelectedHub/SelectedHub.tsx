@@ -19,8 +19,6 @@ import {useHubName} from "../../../hooks/useHubName";
 import {Screen} from "../../../components/Screen/Screen";
 import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
 import {useFocusEffect} from "@react-navigation/native";
-import {getMessagingPermissionsToken} from "../../../utils/permissions";
-import {useAndroidToast} from "../../../hooks/useAndroidToast";
 
 interface HubScreenProps extends HomeTabsParamList {
   navigation: any;
@@ -42,7 +40,7 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
   const hubName = useHubName();
 
   const handleOnHubAdd = () => {
-    if (hubName) {
+    if (selectedHubId) {
       navigate(SCREENS.HubsModal);
     } else {
       navigate(NAVIGATIONS.AddHubStack);
@@ -83,7 +81,7 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
   return (
     <Screen style={$background}>
       <View style={styles.hubAndPlus}>
-        <Text style={styles.hubName}>{hubName || t('hubName')}</Text>
+        <Text style={styles.hubName}>{t(hubName)}</Text>
         <View style={styles.orangeIndicator}></View>
 
         <TouchableOpacity onPress={handleOnHubAdd}>

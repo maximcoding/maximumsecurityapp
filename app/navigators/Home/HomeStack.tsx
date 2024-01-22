@@ -4,7 +4,7 @@ import React, {useEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
   StackScreenOptions,
-  StackScreenWithBackButtonHeaderTitleOptions,
+  StackScreenWithBackButtonHeaderTitleOptions, StackScreenWithBackButtonOptions,
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
@@ -69,8 +69,7 @@ export type HomeStackParamList = {
 const Stack = createStackNavigator<HomeStackParamList>();
 
 
-export const HomeStack = (props) => {
-
+export const HomeStack = () => {
   return <Stack.Navigator initialRouteName={NAVIGATIONS.HomeTabs} screenOptions={StackScreenOptions}>
     <Stack.Screen name={NAVIGATIONS.HomeTabs} component={HomeTabs}/>
     <Stack.Screen name={NAVIGATIONS.AddHubStack} component={AddHubStack}/>

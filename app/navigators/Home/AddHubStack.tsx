@@ -30,12 +30,8 @@ export const AddHubStack = (props) => {
 
     <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
       <Stack.Screen name={SCREENS.AddHubPagesView} component={AddHub}/>
-      <Stack.Screen
-        name={SCREENS.AddHubScanQR}
-        component={ScanHubQR}/>
-      <Stack.Screen
-        name={SCREENS.AddHubSuccess}
-        component={AddHubSuccess}/>
+      <Stack.Screen name={SCREENS.AddHubScanQR} component={ScanHubQR}/>
+      <Stack.Screen name={SCREENS.AddHubSuccess} component={AddHubSuccess}/>
     </Stack.Group>
 
   </Stack.Navigator>

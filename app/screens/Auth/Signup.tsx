@@ -1,11 +1,10 @@
 import React, {FC, useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
-import {$buttonStyle, Button} from "../../components";
+import {$buttonStyle, Button, ScreenX} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
-import {$bottomButton, $screenWithPadding} from "../../shared/styles";
-import {Grid, Row} from "react-native-easy-grid";
+import {$bottomButton, $headerHeight, $screenWithPadding} from "../../shared/styles";
 import {StyleSheet, View} from "react-native";
 import {UploadImage} from "../../components/UploadImage";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
@@ -140,13 +139,12 @@ export const Signup: FC<SignupScreenProps> = () => {
   }
 
   return (
-    <View style={styles.container}>
-      {!isKeyboardOpen &&
-        <LinearGradient start={{x: 0, y: 2}} end={{x: 0, y: 0}}
-                        colors={['#a1a0a0', 'rgba(255, 255, 255, 0)']}
-                        style={styles.gradient}>
-          <UploadImage uri={shotUri} onPress={openCamera}/>
-        </LinearGradient>}
+    <ScreenX preset={'scroll'} style={styles.container}>
+      <LinearGradient start={{x: 0, y: 2}} end={{x: 0, y: 0}}
+                      colors={['#595959', 'rgba(255, 255, 255, 0)']}
+                      style={isKeyboardOpen ? {opacity: 0} : styles.gradient}>
+        {!isKeyboardOpen && <UploadImage uri={shotUri} onPress={openCamera}/>}
+      </LinearGradient>
       <View style={[$screenWithPadding, {paddingTop: isKeyboardOpen ? 0 : 30}]}>
         <EmailInput error={emailError} value={email} setValue={handleEmailChange}/>
         <PasswordInput
@@ -184,7 +182,7 @@ export const Signup: FC<SignupScreenProps> = () => {
             onPress={handleSubmit(onSignup)}/>
         </View>
       </View>
-    </View>
+    </ScreenX>
   )
 }
 
@@ -194,7 +192,7 @@ const styles = StyleSheet.create({
   gradient: {
     zIndex: 1,
     width: '100%',
-    height: 142,
+    height: 130,
     alignContent: 'center',
     justifyContent: 'center'
   },

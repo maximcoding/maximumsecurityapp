@@ -30,7 +30,7 @@ const StackScreenWithHeaderOptions: any = (props: any) => ({
 
 const StackScreenWithBackButtonOptions = (props: any) => {
   return {
-    ...props,
+    ...StackScreenOptions(props),
     headerShown: true, // mandatory
     headerShadowVisible: false, // removed bottom border
     headerBackTitleVisible: false,
@@ -38,13 +38,12 @@ const StackScreenWithBackButtonOptions = (props: any) => {
     headerTitleStyle: $headerTitle,
     headerTintColor: palette.white,
     headerStyle: {
-      height: $headerHeight,
       backgroundColor: palette.transparent,
       borderBottomWidth: 0
     },
     headerTitle: () => {
     },
-    headerBackImage: () => <BackButton showTitle={false} {...props}/>,
+    headerBackImage: () => <BackButton showTitle={false} {...props}/>
   }
 }
 
@@ -52,7 +51,8 @@ export const StackScreenWithBackButtonHeaderTitleOptions = (props) => {
   const title = props?.route?.name;
   return {
     ...StackScreenWithBackButtonOptions(props),
-    headerTitle: (props) => <HeaderTitle {...props} title={title}/>
+    headerTitle: (props) => <HeaderTitle {...props} title={title}/>,
+    headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
   }
 }
 

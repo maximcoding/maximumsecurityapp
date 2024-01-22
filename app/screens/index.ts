@@ -26,7 +26,6 @@ export enum NAVIGATIONS {
   ControlMenuTabs = "controlMenuTabsNavigation",
   ZonesStack = "zonesStackNavigation",
   ReportsStack = "reportsStackNavigation",
-  SettingsStack = "settingsNavigation",
   UsersStack = "usersNavigation",
   UserMenuStack = "menuNavigation",
   AccountStack = 'accountNavigation',
@@ -76,8 +75,7 @@ export enum SCREENS {
   Rooms = "rooms",
   UserMenu = "menu",
   Notifications = "notifications",
-  UserSettings = "userSettings",
-  Settings = "settings",
+  UserSettings = "settings",
   Reports = "reports",
   Zones = "zones",
   // Reports Views

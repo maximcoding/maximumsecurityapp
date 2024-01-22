@@ -80,9 +80,13 @@ export const ScanScreen = (props: ScanScreenProps) => {
   return (<ScreenX preset={'scroll'}>
 
     <View style={styles.avatarContainer}>
-      <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
+      <Avatar style={{
+        height: 80,
+        width: 80
+      }} placeholderHeight={90}
+              placeholderWidth={90}/>
     </View>
-    <View style={[styles.container, hasPadding && {paddingHorizontal: spacing.lg}]}>
+    <View style={[styles.container, hasPadding && {paddingHorizontal: spacing.md}]}>
       {headerTitle && <View style={styles.headerTitle}>
         <Text style={styles.headerTitle}>{t(headerTitle)}</Text>
       </View>}
@@ -123,7 +127,8 @@ const styles = StyleSheet.create({
     letterSpacing: 0.7,
     textAlign: 'center',
     color: palette.white,
-    paddingTop: spacing.sm,
+    paddingTop: 20,
+    paddingBottom: spacing.xxs
   },
   titleContainer: {
     flexDirection: 'column',

@@ -65,13 +65,13 @@ export const AppStack = (props: AppStackProps) => {
       <StatusBar barStyle="light-content" backgroundColor={palette.black}/>
       <NavigationContainer
         ref={navigationRef}
-        initialState={initialState}
+        // initialState={initialState}
         onStateChange={onStateChange}
         onReady={onReady}
         theme={theme}
         {...props}
       >
-        {isAuthenticated ? <HomeStack {...props}/> : <AuthStack/>}
+        {isAuthenticated ? <HomeStack/> : <AuthStack/>}
       </NavigationContainer>
     </SafeAreaProvider>
   );
