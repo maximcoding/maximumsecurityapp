@@ -18,7 +18,7 @@ export const useDetectorValidator = () => {
   ];
 
   const {getZones, addZone, addDetector} = useApiService();
-  const {setError, error, selectedHubId, uid, updatePartition, partitions} = useStore();
+  const {setError, error, selectedHubId, uid, updatePartition, partitions, setIsLoading} = useStore();
 
   const {validatePattern} = useRegexValidator();
 
@@ -31,11 +31,14 @@ export const useDetectorValidator = () => {
       const isValid = await validate(value);
       if (isValid) {
         const {hexType, hexId} = isValid;
-        return await saveData(hexType, hexId);
+        const {zone, partition} = await saveData(hexType, hexId);
+        return {zone, partition};
       }
       return isValid;
-    } catch (e) {
-      return e;
+    } catch (error) {
+      throw error
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -56,7 +59,7 @@ export const useDetectorValidator = () => {
         return {zone, partition}
       }
     } catch (e) {
-      return e;
+      throw e;
     }
   }
 

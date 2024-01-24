@@ -61,12 +61,14 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
   const saveEntered = async () => {
     const isValid = await validate(serialNumber);
     if (isValid) {
-      const succeed = await validateAndSave(serialNumber);
-      if (succeed) {
-        onSuccess(succeed);
-      } else {
+      validateAndSave(serialNumber)
+        .then(succeed => {
+          if (succeed) {
+            onSuccess(succeed);
+          }
+        }).catch(err => {
         Alert.alert('could not save ' + serialNumber)
-      }
+      });
     }
   }
 

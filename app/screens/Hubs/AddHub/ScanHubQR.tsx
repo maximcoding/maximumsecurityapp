@@ -38,7 +38,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
   const {t} = useTranslation();
   const {setIsKeyboardOpen, isKeyboardOpen} = useKeyboardListener();
   const {registerHubDevice, checkHubDeviceExist, error, setError} = useStore();
-  const hubIdRegex = /^\d{15,}\.?\d*$/;
+  const hubIdRegex = /^\d{15}/;
   const [hubName, setHubName] = useState<string>('');
   const [code, setCode] = useState<string>('');
   const [hubId, setHubId] = useState<string>('');
@@ -50,7 +50,6 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     if (value && error) {
       setError('')
     }
-    // setIsValid(hubIdRegex.test(hubId));
     setHubName(value);
   }
 
@@ -65,6 +64,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     if (value && error) {
       setError('')
     }
+    setIsValid(hubIdRegex.test(value));
     setHubId(value?.trim());
   }
 
@@ -81,7 +81,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
 
   const onScan = (value?: string) => {
     setTimeout(() => {
-      handleIdChange(value);
+      handleIdChange(value.slice(0, 15));
     }, 200);
   }
 
@@ -120,6 +120,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
   return (
     <ScanScreen headerTitle={'pleaseAddYourHub'}
                 showScanner={!isKeyboardOpen}
+                isHub={true}
                 onScan={value => onScan(value)}>
 
       <View style={$inputs}>

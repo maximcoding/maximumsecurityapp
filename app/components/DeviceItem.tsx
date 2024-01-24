@@ -44,6 +44,40 @@ export const DeviceItem = ({item}: DeviceItemProps) => {
   const partitionNames = item?.partitions?.map(p => p.name).join(',');
 
 
+  const renderBattery = (value: number) => {
+    // 3000 - 4300 = 100%
+    const high = value <= 4300 && value >= 3950;
+    const middle = value <= 3950 && value >= 3650;
+    const low = value <= 3650 && value >= 3000;
+    switch (true) {
+      case high:
+        return <IconSvg name={IconName.Battery100}/>
+      case middle:
+        return <IconSvg name={IconName.Battery50}/>
+      case low:
+        return <IconSvg name={IconName.Battery20}/>
+      default:
+        return <IconSvg name={IconName.Battery0}/>
+    }
+  }
+
+  const renderSignal = (value: number) => {
+    // -100 - -40 = 100%
+    const high = -100 <= value && value <= -80;
+    const middle = -80 <= value && value <= -60;
+    const low = -60 <= value && value <= -40;
+    switch (true) {
+      case high:
+        return <IconSvg name={IconName.Signal100}/>;
+      case middle:
+        return <IconSvg name={IconName.Signal50}/>;
+      case low:
+        return <IconSvg name={IconName.Signal20}/>;
+      default:
+        return <IconSvg name={IconName.Signal0}/>;
+    }
+  }
+
   return (<>
     <ListItem containerStyle={[$listItem]}>
       <Image source={detectorImage || ImagePng.HubBlack} style={styles.image}/>
@@ -52,10 +86,10 @@ export const DeviceItem = ({item}: DeviceItemProps) => {
         {partitionNames?.length && <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
         <View style={styles.icons}>
           <View style={styles.battery}>
-            <IconSvg name={IconName.Battery} color={palette.green}/>
+            {renderBattery(item.zone.bat)}
           </View>
           <View>
-            <IconSvg name={IconName.Signal}/>
+            {renderSignal(item.zone.rssi)}
           </View>
         </View>
       </ListItem.Content>

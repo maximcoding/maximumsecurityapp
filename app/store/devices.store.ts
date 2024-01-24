@@ -101,7 +101,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     }
   },
   loadHubs: async (uid: string) => {
-    const {setIsLoading, setError} = useStore.getState();
+    const {setIsLoading, setError, selectedHubId} = useStore.getState();
     try {
       setIsLoading(true);
       const hubs: HubUnit[] = await getDevices(uid);
@@ -109,7 +109,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         state.hubs = hubs;
         return state;
       });
-      get().selectHub(hubs[0].id);
+      get().selectHub(selectedHubId || hubs[0].id);
     } catch (error) {
       setError(error)
     } finally {

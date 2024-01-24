@@ -44,6 +44,7 @@ PushNotification.configure({
    */
   requestPermissions: true,
 });
+
 messaging().setBackgroundMessageHandler(async remoteMessage => {
 
   PushNotification.createChannel({
@@ -58,11 +59,11 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
     (created) => console.log(`createChannel '${created}'`) // (optional) callback returns whether the channel was created, false means it already existed.
   );
   /* Android Only Properties */
-  PushNotification.localNotification({
-    channelId: 'channelmaximum', // (required) channelId, if the channel doesn't exist, notification will not trigger.
-    title: 'Maximum Security Event',
-    message: JSON.stringify(remoteMessage),
-  });
+  // PushNotification.localNotification({
+  //   channelId: 'channelmaximum', // (required) channelId, if the channel doesn't exist, notification will not trigger.
+  //   title: 'Maximum Security Event',
+  //   message: JSON.stringify(remoteMessage),
+  // });
 
   if (isIOS) {
     PushNotificationIOS.addNotificationRequest({
@@ -75,6 +76,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
   await sendPushNotification(remoteMessage, 'hubId!!!');
 
 });
+
 export const listenDBAndNotify = async () => {
   await useApiService().listenReportedAlerts((alerts, hubId) => {
     console.log('listenDBAndNotify and sendPushNotification', hubId);

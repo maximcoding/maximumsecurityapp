@@ -287,7 +287,12 @@ class ApiService implements IApiService {
     const {role, code, expirationTime} = hubDevice;
     try {
       // hubDevice.role = UserRole.Technician;
-      await writeFirebase(`users/${uid}/acl/${deviceId}`, {...hubDevice, name}, onResponse);
+      await writeFirebase(`users/${uid}/acl/${deviceId}`, {
+        code: hubDevice.code,
+        role: hubDevice.role,
+        attempts: hubDevice.attempts,
+        isLocked: hubDevice.isLocked
+      }, onResponse);
       let addUserToDevice = hubDevice.role === UserRole.Technician;
       if (addUserToDevice) {
         await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
@@ -404,6 +409,16 @@ class ApiService implements IApiService {
     } finally {
     }
   }
+
+  getReportedZones = async (deviceId: string) => {
+    try {
+      return await readFirebase(`devices/${deviceId}/reported/zones`);
+    } catch (err) {
+      throw err
+    } finally {
+    }
+  }
+
   addZone = async (deviceId: string, zone: Zone) => {
     try {
       const zones = await this.getZones(deviceId);

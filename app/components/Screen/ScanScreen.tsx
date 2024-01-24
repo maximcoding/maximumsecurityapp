@@ -26,10 +26,11 @@ export type ScanScreenProps = {
   subtitle?: string;
   counter?: number;
   children: ReactNode;
+  isHub?: boolean;
 }
 export const ScanScreen = (props: ScanScreenProps) => {
 
-  const {showScanner, onScan, children, headerTitle, title, subtitle, hasPadding = true} = props;
+  const {showScanner, onScan, children, headerTitle, title, subtitle, hasPadding = true, isHub = false} = props;
 
   const {t} = useTranslation();
   const {scannedQR, setScannedQR} = useStore();
@@ -42,7 +43,7 @@ export const ScanScreen = (props: ScanScreenProps) => {
   }, [scannedQR]);
 
   const onScanPress = () => {
-    navigate(SCREENS.QRCamera)
+    navigate(SCREENS.QRCamera, {isHub})
   }
 
   const renderBasket = () => {

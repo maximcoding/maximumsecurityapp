@@ -36,9 +36,11 @@ const HomeTabs = () => {
   const {setFcmTokens, updateFcmTokens, uid, error} = useStore();
   const {showToast} = useAndroidToast();
 
-  useEffect(() => {
-    Alert.alert(error.code);
-  }, [error])
+  // useEffect(() => {
+  //   if (error) {
+  //     Alert.alert(error.code);
+  //   }
+  // }, [error])
 
   useEffect(() => {
     if (uid) {

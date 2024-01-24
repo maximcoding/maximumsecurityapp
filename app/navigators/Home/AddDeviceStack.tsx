@@ -42,7 +42,7 @@ export const AddDeviceStack = (props) => {
         component={ScanDeviceSN}/>
     </Stack.Group>
 
-    <Stack.Group screenOptions={StackScreenOptions}>
+    <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
       <Stack.Screen
         name={SCREENS.Instructions}
         component={Instructions}/>
