@@ -33,5 +33,6 @@ export const incrementId = (array: any[]) => {
     nextId = Math.max(...array.map((item) => Number(item.id)));
   }
   let counter = +nextId + 1;
-  return counter.toString().padStart(3, '0'); // Pad with leading zeros
+  return counter.toString().padStart(3, '0');
 }
+
