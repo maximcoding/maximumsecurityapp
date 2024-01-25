@@ -6,13 +6,13 @@ import {palette, spacing} from "../../theme";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {useStore} from "../../store";
 import {Avatar} from "../../components/Avatar/Avatar";
-import {$borderBottom, $listItemTitle, $screenPadding, $screenWithPadding} from "../../shared/styles";
+import {$borderBottom, $headerHeight, $listItemTitle, $screenPadding, $screenWithPadding} from "../../shared/styles";
 import {IconSvg, ScreenX} from "../../components";
 import {UserName} from "../../components/Avatar/AvatarUserName";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
 import {navigate} from "../../navigators";
-import {NAVIGATIONS} from "../index";
+import {NAVIGATIONS, SCREENS} from "../index";
 import {Screen} from "../../components/Screen/Screen";
 
 interface UserMenuScreenProps {
@@ -47,8 +47,8 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
 
 
   return (<Screen style={$screenWithPadding}>
-      <View style={{alignItems: 'center'}}>
-        <View style={{minHeight: 108}}>
+      <View style={{alignItems: 'center', paddingVertical: 40}}>
+        <View style={{minHeight: 110}}>
           <Avatar
             placeholderHeight={108}
             placeholderWidth={108}
@@ -58,9 +58,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
               alignSelf: 'center'
             }}/>
         </View>
-        <View style={{paddingVertical: spacing.xs}}>
-          <UserName/>
-        </View>
+        <UserName/>
       </View>
 
       {/*TODO SHARE BUTTON*/}
@@ -73,7 +71,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
       {/*</ListItem>*/}
 
       <ListItem
-        onPress={() => navigate(NAVIGATIONS.SettingsStack)}
+        onPress={() => navigate(SCREENS.UserSettings)}
         containerStyle={$listItem}>
         <IconSvg name={IconName.Settings} width={30} height={30}/>
         <ListItem.Content>

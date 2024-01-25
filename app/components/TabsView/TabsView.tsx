@@ -8,6 +8,7 @@ import {TabButtons, TabButtonProps} from "../Buttons/TabButtons";
 import {TextStyle, useWindowDimensions, View, ViewStyle} from "react-native";
 import {palette, spacing} from "../../theme";
 import {NavigationState} from "react-native-tab-view/lib/typescript/src/types";
+import useKeyboardListener from "../../hooks/useKeyboardListener";
 
 export type TabScreenProps = {
   key: any,
@@ -25,6 +26,7 @@ export const TabsView = ({
                            tabScreens,
                          }: TabsViewProps) => {
 
+  const {isKeyboardOpen} = useKeyboardListener();
   const [routes] = useState(tabScreens);
   const [index, setIndex] = useState(0);
 

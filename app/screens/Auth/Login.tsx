@@ -100,6 +100,9 @@ export const Login: FC<LoginScreenProps> = (props) => {
   const handleForgotPassword = () => {
   }
 
+  if (isLoading) {
+    return <Loader/>
+  }
 
   return (<Grid style={$screenWithPadding}>
     <Row size={2} style={styles.login}>
@@ -134,7 +137,6 @@ export const Login: FC<LoginScreenProps> = (props) => {
         <ImageSvg.Facebook height={70} width={70}></ImageSvg.Facebook>
       </TouchableOpacity>
     </Row>
-    {isLoading && <Loader/>}
     <View style={[$bottomButton, isKeyboardOpen && {bottom: 40}]}>
       <Button disabled={!email || !password} style={$buttonStyle} title={'signUp'} onPress={handleSubmit(onLogin)}/>
     </View>

@@ -25,6 +25,7 @@ export const useZoneHelper = () => {
 
 
   const createZonesWithPartitions = useCallback((zones: Zone[], partitions: SystemParamPartition[]) => {
+    setZonesWithPartitions([]);
     if (!partitions?.length || !zones?.length) {
       return;
     }
@@ -44,10 +45,10 @@ export const useZoneHelper = () => {
 
     const result = zones.map((zone: Zone) => {
       const item: IDeviceItem = {
-        partitions: partitionMap[zone.id],
+        partitions: !!partitionMap ? partitionMap[zone.id]: [],
         zone: zone,
-        rssi: 'a',
-        battery: 'a',
+        rssi: zone.rssi,
+        battery: zone.bat,
       }
       return item;
     });

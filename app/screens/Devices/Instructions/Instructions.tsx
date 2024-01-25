@@ -18,34 +18,31 @@ export const Instructions = (props: any) => {
   const [zone, setZone] = useState<Zone>(null);
   const [partition, setPartition] = useState<SystemParamPartition>(null);
 
-  const nextPage = (zone: Zone, partition: SystemParamPartition) => {
+  const onContinue = (zone: Zone, partition: SystemParamPartition, goForward?: number) => {
     setZone(zone);
     setPartition(partition);
     setCount(Math.random());
   }
 
-  useEffect(() => {
-    AsyncStorage.getItem('showInstructions').then(res => {
-      let steps = [];
-      if (!res) {
-        const firstPage = {
-          component: <AddBatteryInstructions/>
-        }
-        steps.push(firstPage)
+  AsyncStorage.getItem('showInstructions').then(res => {
+    let steps = [];
+    if (!res) {
+      const firstPage = {
+        component: <AddBatteryInstructions/>
       }
-      steps.push({
-        component: <PressTamperScreen {...props} onContinue={nextPage}/>,
-      });
-      steps.push({
-        component: <AddDeviceDetectorSuccess {...props}
-                                             onContinue={nextPage}
-                                             zone={zone}
-                                             partition={partition}/>
-      });
-      steps.push({});
-      setPages(steps);
+      steps.push(firstPage)
+    }
+    steps.push({
+      component: <PressTamperScreen {...props} onContinue={onContinue}/>,
     });
-  }, []);
+    steps.push({
+      component: <AddDeviceDetectorSuccess {...props}
+                                           zone={zone}
+                                           partition={partition}/>
+    });
+    steps.push({});
+    setPages(steps);
+  });
 
 
   if (!pages.length) {

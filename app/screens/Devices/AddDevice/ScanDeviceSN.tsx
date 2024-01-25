@@ -1,5 +1,5 @@
 import React, {FC, useState} from "react"
-import {NAVIGATIONS, SCREENS} from "../../index";
+import {SCREENS} from "../../index";
 import {Button, TextInput} from "../../../components";
 import {$textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
@@ -35,12 +35,14 @@ interface ScanDeviceSNScreenProps extends AddDeviceStackScreenProps<SCREENS.AddD
 }
 
 export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNScreenProps) => {
+
   const {t} = useTranslation();
-  const {scannedItems, setScannedItems, resetScannedProducts, setIsLoading} = useStore();
+
+  const {scannedItems, setScannedItems, resetScannedProducts} = useStore();
   const {isKeyboardOpen} = useKeyboardListener();
   const [serialNumber, setSerialNumber] = useState<string>(null);
   const [isEditable] = useState(true);
-  const [showLoading, setShowLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const {
     maxLength,
     validateAndSave,
@@ -59,12 +61,14 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
   const saveEntered = async () => {
     const isValid = await validate(serialNumber);
     if (isValid) {
-      const succeed = await validateAndSave(serialNumber);
-      if (succeed) {
-        onSuccess(succeed);
-      } else {
+      validateAndSave(serialNumber)
+        .then(succeed => {
+          if (succeed) {
+            onSuccess(succeed);
+          }
+        }).catch(err => {
         Alert.alert('could not save ' + serialNumber)
-      }
+      });
     }
   }
 
@@ -77,7 +81,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       }
     }
     if (response) {
-      setShowLoading(true);
+      setIsLoading(true);
       onSuccess(response);
     } else {
       Alert.alert('could not save scanned items')
@@ -108,16 +112,16 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
   const handleOtherOptionsPress = () => navigate(SCREENS.Instructions);
 
   const handleFinish = async () => {
-    if (inputValid) {
-      setIsLoading(true);
-      if (scannedItems?.length) {
+    setIsLoading(true);
+    if (scannedItems?.length) {
+      if (inputValid) {
         await saveScanned();
-      } else {
-        await saveEntered();
       }
-      resetScannedProducts();
+    } else {
+      await saveEntered();
     }
-    // navigate(SCREENS.AddDetectorDeviceAllProducts);
+    resetScannedProducts();
+    setIsLoading(false);
   };
 
   const handleContinue = async () => {
@@ -153,7 +157,6 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       </View>
       <Text style={$error}>{t(error)}</Text>
 
-      {showLoading && <Loader/>}
       <TouchableOpacity
         style={$otherOptionsStyle(isKeyboardOpen)}
         onPress={handleOtherOptionsPress}>
@@ -161,14 +164,16 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
         <ChevronIcon size={24} styles={$otherOptionsBackIcon} direction={ChevronIconDir.right}/>
       </TouchableOpacity>
 
-      <View style={$buttons}>
+      <View style={$scanButtons}>
         <Button
+          disabled={isLoading}
           style={$finish} onPress={handleFinish} title={'finish'}/>
         <Button
           disabled={!serialNumber}
           textStyle={$textWhite}
           style={$continue} onPress={handleContinue} title={'continue'}/>
       </View>
+      {isLoading && <Loader showText={false} text={'saving'}/>}
     </ScanScreen>
   )
 }
@@ -205,15 +210,14 @@ const $otherOptionsBackIcon: ViewStyle = {
   flex: 1,
 };
 
-const $buttons: ViewStyle = {
+const $scanButtons: ViewStyle = {
   flex: 1,
   justifyContent: 'flex-end',
-  paddingBottom: spacing.lg,
+  bottom: 20
 }
 
 const $inputs: ViewStyle = {
   justifyContent: "center",
-  paddingVertical: spacing.xs,
 }
 
 export const $orText: TextStyle = {

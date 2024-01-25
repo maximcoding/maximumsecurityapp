@@ -1,7 +1,7 @@
-import {Text, TextStyle, View} from "react-native";
+import {Alert, Text, TextStyle, View} from "react-native";
 import {Avatar} from "../../../../components/Avatar/Avatar";
 import {fontSize, palette, spacing} from "../../../../theme";
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {$columnCenter, $screenWithPadding, $textWhite} from "../../../../shared/styles";
 import {SCREENS} from "../../../index";
 import {databaseRef, DBEventType, useApiService, writeFirebase} from "../../../../services/api.service";
@@ -16,14 +16,9 @@ import {SystemParamPartition} from "../../../../types/systemParams";
 import {useAndroidToast} from "../../../../hooks/useAndroidToast";
 import {decimalTypeToHex} from "../../../../utils/DetectorUtils";
 import {PressTamperAnimation} from "./PressTamperAnimation";
-import {RNAlert} from "../../../../components/RNAlert";
-import {DetectorIdNameMap} from "../../../../types/detectors";
 import {Loader} from "../../../../components/Loader";
-import {Screen} from "../../../../components/Screen/Screen";
-import {$indicatorStyle} from "../../../../components/PagesView/PagesView";
-import {PageIndicator} from "react-native-page-indicator";
 import {ScreenX} from "../../../../components";
-import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
+import {useFocusEffect} from "@react-navigation/native";
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
   navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
@@ -46,10 +41,6 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
 
   const [showPressTamper, setShowPressTamper] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
-
-  const [zone, setZone] = useState<Zone>();
-  const [partition, setPartition] = useState<SystemParamPartition>();
   const [serialNumber, setSerialNumber] = useState<string>();
   const [detectorListener, setDetectorListener] = useState();
   const [commandListener, setCommandListener] = useState();
@@ -57,34 +48,36 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   const [reportedCmdRef, setReportedCmdRef] = useState<any>();
   const [commandTime, setCommandTime] = useState<string>();
 
-  const handleContinue = () => {
-    const {onContinue} = props;
-    onContinue && onContinue(zone, partition);
-  };
-
   const saveData = async (serialNumber: string) => {
     validateAndSave(serialNumber)
       .then(succeed => {
         if (succeed) {
-          onSuccess(succeed);
+          // @ts-ignore
+          const {zone, partition} = succeed;
+          const {onContinue} = props;
+          onContinue && onContinue(zone, partition);
+          unListenReportedDetector();
+          unListenReportedCommand();
         }
-      });
-    const onSuccess = ({zone, partition}) => {
-      setZone(zone);
-      setPartition(partition);
-      handleContinue();
-    }
+      }).catch(e => {
+      Alert.alert('could not add ' + serialNumber, e);
+    });
   }
 
   const parseReportedDetector = (res) => {
     const keys = Object.keys(res);
-    const serial = keys?.length ? keys[0] : '';
+    let serial = null;
+    if (keys?.length) {
+      serial = keys.find(key => !key.includes('active'));
+    }
     const hexType = Number(res[serial]?.type) || null;
     if (!!serial && hexType) {
-      const serialNumber = decimalTypeToHex(hexType)?.concat('-')?.concat(serial?.trim());
-      // {"CD55CA": {"type": 3, "updated": "2024-01-02 14:40:35"}}
-      validateValue(serialNumber);
-      setSerialNumber(serialNumber);
+      const sn = decimalTypeToHex(hexType)?.concat('-')?.concat(serial?.trim());
+      if (!serialNumber) {
+        // {"CD55CA": {"type": 3, "updated": "2024-01-02 14:40:35"}, "active": 1}
+        validateValue(sn);
+        setSerialNumber(sn);
+      }
     }
   }
 
@@ -98,6 +91,12 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     }
   }
 
+  useEffect(() => {
+    if (error) {
+      Alert.alert(t(error), serialNumber);
+    }
+  }, [error])
+
   const listenReportedCommand = () => {
     if (commandListener) {
       return;
@@ -105,7 +104,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     try {
       let listener = reportedCmdRef.on(DBEventType.value, snapshot => {
         const res = snapshot?.val();
-        retryZoneCommand(res);
+        // retryZoneCommand(res);
       });
       setCommandListener(listener);
     } catch (e) {
@@ -183,17 +182,12 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   }, [selectedHubId, reportedDetectorRef]);
 
   useEffect(() => {
-    if (inputValid && serialNumber) {
+    if (inputValid && !!serialNumber) {
       setShowPressTamper(false);
-      setShowSuccess(true);
-      RNAlert(`Device recognized`, serialNumber);
       // unlisten all
-      unListenReportedDetector();
-      unListenReportedCommand();
       saveData(serialNumber);
     }
   }, [inputValid, serialNumber]);
-
 
   return (<ScreenX
       style={$screenWithPadding}
@@ -202,17 +196,15 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       safeAreaEdges={["top", "bottom"]}>
 
       <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
+
       <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
+
       <PressTamperAnimation show={showPressTamper}/>
+
       {!showPressTamper && <Loader text={'loading'}/>}
+
       {error && <Text style={$error}>{t(error)}</Text>}
-      {showSuccess && <View style={$columnCenter}>
-        <Text style={$success}>{t('success')}</Text>
-        <Text style={[$textWhite, {fontWeight: 'bold'}]}>
-          {DetectorIdNameMap[decimalTypeToHex(zone?.detector?.type)]}
-          <Text style={$textWhite}> {'has been added'}</Text>
-        </Text>
-      </View>}
+
     </ScreenX>
   )
 }

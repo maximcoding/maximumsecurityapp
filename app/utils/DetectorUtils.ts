@@ -22,6 +22,17 @@ export const getDetectorName = (zone: Zone) => {
 }
 
 
-export const incrementId = (res: any[]) => {
-  return +res[res?.length - 1]?.id + 1 || 1;
+export const incrementId = (array: any[]) => {
+  let spaces = []
+  array.forEach(el => spaces[+el.id - 1] = el.id);
+  const firstMissing = spaces.findIndex(el => el === undefined);
+  let nextId = 0;
+  if (firstMissing > -1) {
+    nextId = firstMissing;
+  } else {
+    nextId = Math.max(...array.map((item) => Number(item.id)));
+  }
+  let counter = +nextId + 1;
+  return counter.toString().padStart(3, '0');
 }
+

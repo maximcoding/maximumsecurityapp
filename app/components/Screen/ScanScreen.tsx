@@ -26,10 +26,11 @@ export type ScanScreenProps = {
   subtitle?: string;
   counter?: number;
   children: ReactNode;
+  isHub?: boolean;
 }
 export const ScanScreen = (props: ScanScreenProps) => {
 
-  const {showScanner, onScan, children, headerTitle, title, subtitle, hasPadding = true} = props;
+  const {showScanner, onScan, children, headerTitle, title, subtitle, hasPadding = true, isHub = false} = props;
 
   const {t} = useTranslation();
   const {scannedQR, setScannedQR} = useStore();
@@ -42,7 +43,7 @@ export const ScanScreen = (props: ScanScreenProps) => {
   }, [scannedQR]);
 
   const onScanPress = () => {
-    navigate(SCREENS.QRCamera)
+    navigate(SCREENS.QRCamera, {isHub})
   }
 
   const renderBasket = () => {
@@ -80,9 +81,13 @@ export const ScanScreen = (props: ScanScreenProps) => {
   return (<ScreenX preset={'scroll'}>
 
     <View style={styles.avatarContainer}>
-      <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
+      <Avatar style={{
+        height: 80,
+        width: 80
+      }} placeholderHeight={90}
+              placeholderWidth={90}/>
     </View>
-    <View style={[styles.container, hasPadding && {paddingHorizontal: spacing.lg}]}>
+    <View style={[styles.container, hasPadding && {paddingHorizontal: spacing.md}]}>
       {headerTitle && <View style={styles.headerTitle}>
         <Text style={styles.headerTitle}>{t(headerTitle)}</Text>
       </View>}
@@ -123,7 +128,8 @@ const styles = StyleSheet.create({
     letterSpacing: 0.7,
     textAlign: 'center',
     color: palette.white,
-    paddingTop: spacing.sm,
+    paddingTop: 20,
+    paddingBottom: spacing.xxs
   },
   titleContainer: {
     flexDirection: 'column',

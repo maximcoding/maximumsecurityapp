@@ -30,9 +30,10 @@ export type AddDeviceStackScreenProps<T extends keyof AddDeviceStackList> = Nati
 const Stack = createStackNavigator<AddDeviceStackList>();
 
 export const AddDeviceStack = (props) => {
+
   return <Stack.Navigator initialRouteName={SCREENS.AddDetectorDevicePagesView}>
 
-    <Stack.Group screenOptions={StackScreenOptions}>
+    <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
       <Stack.Screen
         name={SCREENS.AddDetectorDevicePagesView}
         component={AddDeviceDetectorPages}/>
@@ -54,7 +55,7 @@ export const AddDeviceStack = (props) => {
     </Stack.Group>
 
     <Stack.Screen
-      options={StackScreenWithBackButtonOptions}
+      options={StackScreenOptions}
       name={SCREENS.AddDetectorDeviceSuccess}
       component={AddDeviceDetectorSuccess}/>
 

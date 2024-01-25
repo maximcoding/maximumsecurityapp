@@ -4,7 +4,7 @@ import React, {useEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
   StackScreenOptions,
-  StackScreenWithBackButtonHeaderTitleOptions,
+  StackScreenWithBackButtonHeaderTitleOptions, StackScreenWithBackButtonOptions,
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
@@ -19,6 +19,9 @@ import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
 import {QRCamera} from "../../components/Screen/QRCamera";
 import {UserMenuStack} from "./UserMenuStack";
+import {Alert, Text, TextStyle} from "react-native";
+import {useTranslation} from "react-i18next";
+import {palette} from "../../theme";
 
 export type HomeTabsParamList = {
   [NAVIGATIONS.RoomsStack]: undefined
@@ -30,8 +33,14 @@ const Tab = createBottomTabNavigator<HomeTabsParamList>();
 
 const HomeTabs = () => {
 
-  const {setFcmTokens, updateFcmTokens, uid} = useStore();
+  const {setFcmTokens, updateFcmTokens, uid, error} = useStore();
   const {showToast} = useAndroidToast();
+
+  // useEffect(() => {
+  //   if (error) {
+  //     Alert.alert(error.code);
+  //   }
+  // }, [error])
 
   useEffect(() => {
     if (uid) {
@@ -69,7 +78,7 @@ export type HomeStackParamList = {
 const Stack = createStackNavigator<HomeStackParamList>();
 
 
-export const HomeStack = (props) => {
+export const HomeStack = () => {
 
   return <Stack.Navigator initialRouteName={NAVIGATIONS.HomeTabs} screenOptions={StackScreenOptions}>
     <Stack.Screen name={NAVIGATIONS.HomeTabs} component={HomeTabs}/>
@@ -90,4 +99,12 @@ export const ZoneFeatureOptions = (props: any) => {
     },
     headerRight: () => <SandwichButton/>,
   }
+}
+
+const $error: TextStyle = {
+  flexDirection: 'row',
+  textAlign: 'center',
+  justifyContent: 'center',
+  minHeight: 45,
+  color: palette.orange,
 }

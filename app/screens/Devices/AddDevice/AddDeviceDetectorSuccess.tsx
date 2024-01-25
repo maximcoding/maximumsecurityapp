@@ -44,7 +44,6 @@ export const AddDeviceDetectorSuccess = (props: AddDeviceDetectorSuccessProps) =
   const handlePartitionPress = () => {
   }
 
-
   const subTitle = t('theDeviceHasBeenAddedTo') + ' ' + selectedHubId;
 
   return (<ScanScreen title={'success'}

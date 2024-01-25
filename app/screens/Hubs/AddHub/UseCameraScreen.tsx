@@ -6,14 +6,14 @@ import {Button} from "../../../components";
 import React from "react";
 import {Screen} from "../../../components/Screen/Screen";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {navigate} from "../../../navigators";
+import {goBack, navigate} from "../../../navigators";
 import {NAVIGATIONS, SCREENS} from "../../index";
 
 export const UseCameraScreen = (props) => {
 
   const handleOk = () => {
     AsyncStorage.setItem('hideUseCamera', 'true');
-    navigate(NAVIGATIONS.AddDeviceStack);
+    goBack();
   }
 
   return (<Screen style={{paddingBottom: 100, ...$screenWithPadding}}>

@@ -2,7 +2,17 @@
 import Selected from "./icons/selected.svg";
 import Rooms from "./icons/rooms.svg";
 import Bell from './icons/bell.svg';
-import Battery from './icons/battery.svg';
+
+import Battery0 from './icons/battery-0.svg';
+import Battery20 from './icons/battery-20.svg';
+import Battery50 from './icons/battery-50.svg';
+import Battery100 from './icons/battery-100.svg';
+
+import Signal0 from './icons/signal-0.svg';
+import Signal20 from './icons/signal-20.svg';
+import Signal50 from './icons/signal-50.svg';
+import Signal100 from './icons/signal-100.svg';
+
 import Youtube from './icons/youtube.svg';
 import YoutubeBlack from './icons/youtube-black.svg';
 import Eye from './icons/eye.svg';
@@ -32,7 +42,7 @@ import AdvancedSettings from './icons/advanced-settings.svg';
 import Account from './icons/account.svg';
 import Users from './icons/users.svg';
 //
-import Signal from './icons/signal.svg';
+import Signal from './icons/signal-100.svg';
 import Signal2 from './icons/signal-2.svg';
 
 
@@ -111,7 +121,6 @@ export const ImageSvg = {
   Bell,
   Selected,
   Youtube,
-  Battery,
   Eye,
   EyeClose,
   Plus,
@@ -159,7 +168,16 @@ export const ImageSvg = {
   Push,
   SMS,
   Mail,
+  Battery0,
+  Battery20,
+  Battery50,
+  Battery100,
+  Signal0,
+  Signal20,
+  Signal50,
+  Signal100
 }
+
 
 export enum IconName {
   Rooms = 'Rooms',
@@ -193,7 +211,15 @@ export enum IconName {
   Dial = 'Dial',
   Push = 'Push',
   SMS = 'SMS',
-  Mail = 'Mail'
+  Mail = 'Mail',
+  Battery0 = 'Battery0',
+  Battery20 = 'Battery20',
+  Battery50 = 'Battery50',
+  Battery100 = 'Battery100',
+  Signal0 = 'Signal0',
+  Signal20 = 'Signal20',
+  Signal50 = 'Signal50',
+  Signal100 = 'Signal100'
 }
 
 
@@ -230,7 +256,6 @@ export const AppIcon = {
   [IconName.Bell]: Bell,
   [IconName.Selected]: Selected,
   [IconName.Youtube]: Youtube,
-  [IconName.Battery]: Battery,
   [IconName.Eye]: Eye,
   [IconName.EyeClose]: EyeClose,
   [ImageName.Logo]: Logo,
@@ -267,5 +292,12 @@ export const AppIcon = {
   [IconName.Dial]: Reset,
   [IconName.Push]: Push,
   [IconName.SMS]: SMS,
-  [IconName.Mail]: Mail,
+  [IconName.Battery0]: Battery0,
+  [IconName.Battery20]: Battery20,
+  [IconName.Battery50]: Battery50,
+  [IconName.Battery100]: Battery100,
+  [IconName.Signal0]: Signal0,
+  [IconName.Signal20]: Signal20,
+  [IconName.Signal50]: Signal50,
+  [IconName.Signal100]: Signal100,
 }

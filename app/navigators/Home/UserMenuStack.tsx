@@ -1,25 +1,23 @@
-import React, {useMemo} from "react"
+import React from "react"
 import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack"
 import {SCREENS, UserMenuScreen} from "../../screens"
 import {
-  StackModalScreenOptions,
-  StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
+  StackModalScreenOptions, StackScreenOptions,
+  StackScreenWithBackButtonHeaderTitleOptions,
+  StackScreenWithBackButtonOptions,
 } from "../options/StackScreenOptions";
-import {HubStackScreenList, SandwichButton} from "./HubsStack";
-import {AuthStackOptions} from "../AuthStack";
-import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
-import {BackButton} from "../../components/Buttons/BackButton";
-import {navigate} from "../navigationUtilities";
+import {HubStackScreenList} from "./HubsStack";
 import {$headerHeight, $headerTitle} from "../../shared/styles";
 import {palette} from "../../theme";
-import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {useTranslation} from "react-i18next";
-import {useStore} from "../../store";
 import {useHubName} from "../../hooks/useHubName";
-import {View} from "react-native";
+import {HeaderTitle} from "../../components/Titles/HeaderTitle";
+import {UserSettings} from "../../screens/Settings/UserSettings";
+import {BackButton} from "../../components/Buttons/BackButton";
 
 export type MenuNavigatorParamList = {
   [SCREENS.UserMenu]: undefined
+  [SCREENS.UserSettings]: undefined
 }
 
 const Stack = createNativeStackNavigator<MenuNavigatorParamList>()
@@ -28,31 +26,22 @@ export type UserMenuNavigatorProps<T extends keyof HubStackScreenList> = NativeS
 
 export const UserMenuStack = (props) => {
 
-
-  // navigate(NAVIGATIONS.HubsStack);
-
-  return (<Stack.Navigator initialRouteName={SCREENS.UserMenu} screenOptions={HubsScreenOptions}>
-      <Stack.Screen name={SCREENS.UserMenu} component={UserMenuScreen}/>
+  return (
+    <Stack.Navigator initialRouteName={SCREENS.UserMenu} screenOptions={StackScreenWithBackButtonOptions}>
+      <Stack.Screen name={SCREENS.UserMenu} component={UserMenuScreen} options={ScreenOptions}/>
+      <Stack.Screen name={SCREENS.UserSettings} component={UserSettings}
+                    options={StackScreenWithBackButtonOptions}/>
     </Stack.Navigator>
   )
 }
 
 
-export const HubsScreenOptions = (props: any) => {
-
+const ScreenOptions = (props: any) => {
   const hubName = useHubName();
   const {t} = useTranslation();
 
-  const headerTitle = useMemo(() => `${hubName} | ${t('menu')}`, [hubName]);
-
-  const handleBackButton = () => {
-    navigate(SCREENS.SelectedHub);
-  }
   return {
-    ...StackScreenWithHeaderOptions(props),
-    headerTitleContainerStyle: {
-      paddingVertical: 10,
-    },
+    ...StackScreenWithBackButtonOptions(props),
     headerShown: true, // mandatory
     headerShadowVisible: false, // removed bottom border
     headerBackTitleVisible: false,
@@ -63,14 +52,9 @@ export const HubsScreenOptions = (props: any) => {
       borderBottomWidth: 0,
       backgroundColor: palette.transparent
     },
-    headerTitle: (props) => <View style={{
-      height: $headerHeight,
-      alignItems: 'center',
-      justifyContent: 'center'
-    }}>
-      <HeaderTitle title={headerTitle}/>
-    </View>,
-    headerLeft: () => <BackButton onPress={handleBackButton}/>,
+    headerTitle: (p) => <HeaderTitle title={t(hubName) + ' | ' + t('menu')}/>,
+    headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
+    headerBackImage: () => null,
   }
 }
 

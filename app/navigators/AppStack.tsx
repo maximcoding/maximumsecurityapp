@@ -71,7 +71,7 @@ export const AppStack = (props: AppStackProps) => {
         theme={theme}
         {...props}
       >
-        {isAuthenticated ? <HomeStack {...props}/> : <AuthStack/>}
+        {isAuthenticated ? <HomeStack/> : <AuthStack/>}
       </NavigationContainer>
     </SafeAreaProvider>
   );

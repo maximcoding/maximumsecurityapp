@@ -10,8 +10,9 @@ import {Gesture, GestureDetector} from "react-native-gesture-handler";
 import {runOnJS} from "react-native-reanimated";
 
 
-export const QRCamera = ({navigation}) => {
+export const QRCamera = ({navigation, route}) => {
 
+  const {isHub} = route.params;
   const camera = useRef<Camera>(null)
 
   const setScannedQR = useStore(state => state.setScannedQR);
@@ -22,11 +23,17 @@ export const QRCamera = ({navigation}) => {
   const device = useCameraDevice('back');
   const [scannedValue, setScannerValue] = useState('');
   const {validateValue, inputValid} = useDetectorValidator();
+  const [isValid, setIsValid] = useState(false);
   const codeScanner = useCodeScanner({
     codeTypes: ['qr'],
     onCodeScanned: (codes) => {
       const value = codes[0]?.value;
-      validateValue(value);
+      if (isHub) {
+        const val = /^\d{15}/.test(value);
+        setIsValid(val)
+      } else {
+        validateValue(value);
+      }
       setScannerValue(value);
     },
   });
@@ -41,20 +48,6 @@ export const QRCamera = ({navigation}) => {
     .onEnd(({x, y}) => {
       runOnJS(focus)({x, y})
     })
-
-  useEffect(() => {
-    if (!inputValid && scannedValue) {
-      Alert.alert('QR code is not supported', scannedValue);
-      return;
-    }
-    if (inputValid && scannedValue) {
-      camera.current.takePhoto()
-        .then(photo => {
-          setScannedQR(scannedValue);
-          navigation.goBack();
-        })
-    }
-  }, [inputValid, scannedValue])
 
   useEffect(() => {
     if (isIOS) {
@@ -73,6 +66,25 @@ export const QRCamera = ({navigation}) => {
       clearTimeout(timeout);
     };
   }, [isCameraInitialized]);
+
+
+  useEffect(() => {
+    setIsValid(inputValid);
+  }, [inputValid]);
+
+  useEffect(() => {
+    if (!isValid && scannedValue) {
+      Alert.alert('QR code is not supported', scannedValue);
+      return;
+    }
+    if (isValid && scannedValue) {
+      camera.current.takePhoto()
+        .then(photo => {
+          setScannedQR(scannedValue);
+          navigation.goBack();
+        })
+    }
+  }, [isValid, scannedValue])
 
   const onInitialized = useCallback(() => {
     setIsCameraInitialized(true);

@@ -1,6 +1,6 @@
 import React, {FC, useCallback, useEffect, useState} from "react";
 import {HomeTabsParamList} from "../../../navigators/Home/HomeStack";
-import {Alert, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Alert, StyleSheet, Text, TextStyle, TouchableOpacity, View} from "react-native";
 import {useStore} from "../../../store";
 import {IconSvg, ScreenX} from "../../../components";
 import {
@@ -19,8 +19,6 @@ import {useHubName} from "../../../hooks/useHubName";
 import {Screen} from "../../../components/Screen/Screen";
 import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
 import {useFocusEffect} from "@react-navigation/native";
-import {getMessagingPermissionsToken} from "../../../utils/permissions";
-import {useAndroidToast} from "../../../hooks/useAndroidToast";
 
 interface HubScreenProps extends HomeTabsParamList {
   navigation: any;
@@ -34,7 +32,7 @@ interface HeaderRightProps {
 
 export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
 
-  const {loadPartitions, loadZones, selectedHubId, hubs, setScannedItems, setScannedQR, setError} = useStore();
+  const {loadPartitions, loadZones, selectedHubId, hubs, setScannedItems, setScannedQR, partitions} = useStore();
 
   const {t} = useTranslation();
   const [shouldAddHub] = useState(selectedHubId);
@@ -42,7 +40,7 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
   const hubName = useHubName();
 
   const handleOnHubAdd = () => {
-    if (hubName) {
+    if (selectedHubId) {
       navigate(SCREENS.HubsModal);
     } else {
       navigate(NAVIGATIONS.AddHubStack);
@@ -60,7 +58,6 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
 
   useFocusEffect(
     useCallback(() => {
-      setError('');
       setScannedItems(null);
       setScannedQR(null);
       setShowScanHubQR(!hubs?.length || !selectedHubId);
@@ -83,7 +80,7 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
   return (
     <Screen style={$background}>
       <View style={styles.hubAndPlus}>
-        <Text style={styles.hubName}>{hubName || t('hubName')}</Text>
+        <Text style={styles.hubName}>{t(hubName)}</Text>
         <View style={styles.orangeIndicator}></View>
 
         <TouchableOpacity onPress={handleOnHubAdd}>
@@ -104,7 +101,6 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
         </TouchableOpacity>
 
         {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
-
       </View>
       {showScanDeviceQR && <AddHubState/>}
       {!showScanDeviceQR && <HubTabs {...props}/>}

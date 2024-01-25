@@ -41,21 +41,19 @@ export const useStore = create<IStore>()(
   immer(
     persist((set, get, api) => ({
         isLoading: false,
-        setError: (err: any) => {
-          let error = err.error || err;
+        setError: (err: { code: ErrorType, message: string }) => {
+          let message = '';
           switch (err.code) {
             case ErrorType.PermissionDenied:
-              error = 'Client doesn\'t have permission to access';
+              message = 'Client doesn\'t have permission to access';
               break;
             case ErrorType.AlreadyExistValidation:
             case ErrorType.IsEmptyValidation:
             case ErrorType.DeviceLocked:
             case ErrorType.NetworkRequestFailed:
             default:
-              error = err.code;
-              error = err.code;
           }
-          set({error: error || ''});
+          set({error: err.code || message});
         },
         setIsLoading: (isLoading: boolean) => set({isLoading}),
         ...createAuthState(set, get, api),

@@ -5,13 +5,6 @@ import {ScanDeviceSN} from "./ScanDeviceSN";
 import {AddDeviceDetectorSuccess} from "./AddDeviceDetectorSuccess";
 import {SystemParamPartition} from "../../../types/systemParams";
 import {Zone} from "../../../types/zone";
-import Header from "../../../components/Header/Header";
-import {BackButton} from "../../../components/Buttons/BackButton";
-import {PageTitle} from "../../../components/Titles/PageTitle";
-import {handlePageBack} from "../../OnBoarding/OnBoarding";
-import {navigate} from "../../../navigators";
-import {NAVIGATIONS, SCREENS} from "../../index";
-import {StackActions, useNavigation} from "@react-navigation/native";
 
 export const AddDeviceDetectorPages = (props: any) => {
 
@@ -25,14 +18,8 @@ export const AddDeviceDetectorPages = (props: any) => {
     setCount(Math.random());
   }
 
-  const goBack = () => {
-    navigate(NAVIGATIONS.HubsStack);
-  }
 
   const pages = [{
-    header: <Header
-      leftComponent={<BackButton onPress={goBack}/>}
-    />,
     component: <ScanDeviceSN {...props} onContinue={onContinue}/>
   }, {
     component: <AddDeviceDetectorSuccess {...props} zone={zone}
