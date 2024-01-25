@@ -28,10 +28,9 @@ export const UserMenuStack = (props) => {
 
   return (
     <Stack.Navigator initialRouteName={SCREENS.UserMenu} screenOptions={StackScreenWithBackButtonOptions}>
-      <Stack.Screen name={SCREENS.UserMenu} component={UserMenuScreen}
-                    options={ScreenOptions}/>
+      <Stack.Screen name={SCREENS.UserMenu} component={UserMenuScreen} options={ScreenOptions}/>
       <Stack.Screen name={SCREENS.UserSettings} component={UserSettings}
-                    options={props => StackScreenWithBackButtonOptions(props)}/>
+                    options={StackScreenWithBackButtonOptions}/>
     </Stack.Navigator>
   )
 }

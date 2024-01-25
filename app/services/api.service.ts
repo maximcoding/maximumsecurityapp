@@ -140,7 +140,7 @@ interface IApiService {
   getPartitions: (deviceId: string) => any;
   addPartition: (deviceId: string, partition: SystemParamPartition) => Promise<SystemParamPartition>;
   updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
-  deletePartition: (deviceId: string, partitionId: number) => any;
+  deletePartition: (deviceId: string, partitionId: string) => any;
 
   // upload & download images
   downloadUserImage: (uid: string, url: string) => any;
@@ -465,7 +465,7 @@ class ApiService implements IApiService {
     try {
       const partitions = await this.getPartitions(deviceId);
       const id = incrementId(partitions);
-      const partition = part || defaultPartition(id || 1);
+      const partition = part || defaultPartition(id || '1');
       await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${id}`, partition);
       return {...partition, id};
     } catch (err) {
@@ -483,7 +483,7 @@ class ApiService implements IApiService {
     }
   };
 
-  deletePartition = async (deviceId: string, partitionId: number) => {
+  deletePartition = async (deviceId: string, partitionId: string) => {
     try {
       await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partitionId}`, null);
     } catch (err) {

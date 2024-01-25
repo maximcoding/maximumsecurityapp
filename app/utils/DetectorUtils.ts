@@ -22,6 +22,8 @@ export const getDetectorName = (zone: Zone) => {
 }
 
 
-export const incrementId = (res: any[]) => {
-  return +res[res?.length - 1]?.id + 1 || 1;
+export const incrementId = (array: any[]) => {
+  const maxId = Math.max(...array.map((item) => Number(item.id))); // More concise approach
+  let counter = +maxId + 1;
+  return counter.toString().padStart(3, '0'); // Pad with leading zeros
 }

@@ -8,7 +8,7 @@ export enum FailResponse {
 }
 
 export type Zone = {
-  id?: number;
+  id?: string;
   bat: number;
   rssi: number;
   name: string; // Leaving Room

@@ -34,7 +34,7 @@ type Actions = {
   registerHubDevice: (hubDeviceId: string, hub: HubUnit, hubName?: string, onSuccess?: any) => Promise<any>;
   checkHubDeviceExist: (hubId: string) => any;
   removeHubDevice: (id: string) => any;
-  removePartition: (id: number) => any;
+  removePartition: (id: string) => any;
   addPartition: (partition?: SystemParamPartition) => any;
   // uploadDeviceImage: (zone: Zone, imageData: ImageData) => any;
   updatePartition: (partition?: SystemParamPartition) => any;
@@ -261,7 +261,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
       setIsLoading(false);
     }
   },
-  removePartition: async (partitionId: number) => {
+  removePartition: async (partitionId: string) => {
     const {setError, selectedHubId, partitions, setIsLoading} = useStore.getState();
     try {
       setIsLoading(true)

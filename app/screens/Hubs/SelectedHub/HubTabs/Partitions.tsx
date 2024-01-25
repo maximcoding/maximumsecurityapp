@@ -46,7 +46,7 @@ export const Partitions = () => {
     setList(filtered);
   }
 
-  const handleEdit = (partitionId: number) => {
+  const handleEdit = (partitionId: string) => {
     navigate(SCREENS.PartitionModal, {partitionId})
   }
 
@@ -61,7 +61,7 @@ export const Partitions = () => {
       });
   }
 
-  const handlePress = (id: number) => {
+  const handlePress = (id: string) => {
   }
 
 
@@ -83,7 +83,7 @@ export const Partitions = () => {
 
   useEffect(() => {
     setIsLoading(!partitions);
-    const newPartition = defaultPartition(incrementId(partitions));
+    const newPartition = defaultPartition(incrementId(partitions.length));
     setPartitionToAdd(newPartition);
     setList(partitions);
   }, [partitions]);

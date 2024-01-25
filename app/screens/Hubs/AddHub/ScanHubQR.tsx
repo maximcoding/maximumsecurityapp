@@ -64,7 +64,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     if (value && error) {
       setError('')
     }
-    setIsValid(hubIdRegex.test(value));
+    setIsValid(true); //TODO add in production hubIdRegex.test(value)
     setHubId(value?.trim());
   }
 
