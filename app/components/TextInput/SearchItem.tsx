@@ -1,7 +1,7 @@
 import {fontSize, palette} from "../../theme";
 import {TextInput} from "./TextInput";
 import {StyleSheet, TextStyle, View, ViewStyle} from "react-native";
-import React from "react";
+import React, {useState} from "react";
 import {$buttonStyle} from "../Buttons/Button";
 import {spacing} from "../../theme";
 import {IconName} from "../../assets";
@@ -22,6 +22,14 @@ export const SearchItem = (props: SearchItemProps) => {
 
   const {placeholder, placeholderColor, inputStyle, iconStyle, containerStyle, onChange} = props;
 
+  const [searchText, setSearchItem] = useState('');
+
+  const handleOnChange = (value: string) => {
+    let searchText = value?.trim();
+    setSearchItem(searchText);
+    onChange && onChange(searchText);
+  }
+
   return (<View style={[styles.container, containerStyle]}>
     <View style={styles.icon}>
       <IconSvg name={IconName.SearchSmall}
@@ -29,8 +37,9 @@ export const SearchItem = (props: SearchItemProps) => {
                color={palette.gray4}/>
     </View>
     <TextInput
-      onChange={(item: any) => onChange(item)}
+      onChange={handleOnChange}
       style={styles.input}
+      value={searchText}
       placeholderTextColor={placeholderColor || palette.gray2}
       placeholder={placeholder || 'search'}/>
   </View>)

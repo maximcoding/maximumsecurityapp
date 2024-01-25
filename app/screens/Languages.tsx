@@ -1,6 +1,6 @@
 import * as React from "react";
 import {useEffect, useState} from "react";
-import {useStore} from "../store";
+import {useStore} from "../store/app.store";
 import {I18nManager, StyleSheet, View, ViewStyle} from "react-native";
 import {SearchItemList} from "../components/SearchItemList";
 import {currentLocale, i18n, LanguageKey} from "../i18n";

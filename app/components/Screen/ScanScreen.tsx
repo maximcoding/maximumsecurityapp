@@ -14,7 +14,7 @@ import {normalize} from "@rneui/themed";
 import {Avatar} from "../Avatar/Avatar";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../../screens";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {avatar$} from "../../screens/Devices/Instructions/PressTamber/PressTamperScreen";
 
 export type ScanScreenProps = {
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: 'column',
     justifyContent: 'center',
-    height: $headerHeight * 2,
+    height: $headerHeight,
   },
   title: {
     ...$headerTitle,

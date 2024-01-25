@@ -1,7 +1,7 @@
 import DeviceItem from "../../../../../components/DeviceItem";
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {AddDevicesButton, AddDeviceState} from "./AddDeviceState";
-import {useStore} from "../../../../../store";
+import {useStore} from "../../../../../store/app.store";
 import {Alert, FlatList, SafeAreaView, View} from "react-native";
 import {spacing} from "../../../../../theme";
 import {$screenPadding} from "../../../../../shared/styles";

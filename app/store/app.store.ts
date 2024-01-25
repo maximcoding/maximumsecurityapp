@@ -6,27 +6,16 @@ import {create} from "zustand";
 import {createSettingsState, SettingsState} from "./settings.store";
 import {immer} from "zustand/middleware/immer";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {ServerErrorCode, Error} from "../types/error";
+
 
 interface State {
   isLoading: boolean;
   error: any;
 }
 
-export enum ErrorType {
-  NotAllowed = 'NotAllowed',
-  PermissionDenied = 'database/permission-denied',
-  IsEmptyValidation = 'validation.cannotBeEmpty',
-  NetworkRequestFailed = 'auth/network-request-failed',
-  AlreadyExistValidation = 'validation.alreadyExist',
-  DeviceLocked = 'client/deviceLocked',
-  InvalidSerialNumber = 'client/invalidSerialNumber',
-  DeviceAlreadyExist = 'client/deviceAlreadyExist',
-  UnrecognizedDeviceType = 'client/unrecognizedDeviceType',
-  RetryZoneLearn = 'client/retryZoneLearn'
-}
-
 type Actions = {
-  setError: (error: any, errorType?: ErrorType) => void;
+  setError: (error?: Error) => void;
   setIsLoading: (isLoading: boolean) => void;
 }
 
@@ -37,23 +26,24 @@ export interface IStore extends AppState, AuthState, DevicesState, ThemeState, S
 
 }
 
+
 export const useStore = create<IStore>()(
-  immer(
-    persist((set, get, api) => ({
+  immer(persist((set, get, api) => ({
         isLoading: false,
-        setError: (err: { code: ErrorType, message: string }) => {
+        error: null,
+        setError: (err: Error) => {
           let message = '';
           switch (err.code) {
-            case ErrorType.PermissionDenied:
+            case ServerErrorCode.databasePermissionDenied:
               message = 'Client doesn\'t have permission to access';
               break;
-            case ErrorType.AlreadyExistValidation:
-            case ErrorType.IsEmptyValidation:
-            case ErrorType.DeviceLocked:
-            case ErrorType.NetworkRequestFailed:
+            case ServerErrorCode.authNetworkRequestFailed:
             default:
           }
-          set({error: err.code || message});
+          set(state => {
+            state.error = err
+            return state;
+          });
         },
         setIsLoading: (isLoading: boolean) => set({isLoading}),
         ...createAuthState(set, get, api),

@@ -2,7 +2,7 @@ import {Avatar} from "./Avatar";
 import {StyleSheet, Text, View} from "react-native";
 import React from "react";
 import {fontSize, palette, spacing} from "../../theme";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {useTranslation} from "react-i18next";
 
 export type UserNameProps = {

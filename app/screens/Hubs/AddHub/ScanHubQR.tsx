@@ -2,22 +2,21 @@ import React, {FC, useState} from "react"
 import {SCREENS} from "../../index";
 import {HubStackScreenProps, HubStackScreenList} from "../../../navigators";
 import {Button, TextInput} from "../../../components";
-import {$bottomButton, $textCenter, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Text, TextStyle, View, ViewStyle} from "react-native";
 import {palette} from "../../../theme";
 import {spacing} from "../../../theme";
-import {ErrorType, useStore} from "../../../store";
+import {useStore} from "../../../store/app.store";
 import {RouteProp} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {createExpirationTime} from "../../../utils/expirationTime";
 import {HubUnit} from "../../../store/devices.store";
 import {UserRole} from "../../../types";
-import {normalize} from "@rneui/themed";
 import useKeyboardListener from "../../../hooks/useKeyboardListener";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {Spinner} from "../../../components/Spinner";
+import {ValidationMessage} from "../../../types/error";
 
 export interface ScanHubQRRouteParams {
   code?: string;
@@ -48,21 +47,21 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
 
   const handleHubNameChange = (value: string) => {
     if (value && error) {
-      setError('')
+      setError(null)
     }
     setHubName(value);
   }
 
   const handlePasscodeChange = (value: string) => {
     if (value && error) {
-      setError('')
+      setError(null)
     }
     setCode(value?.trim())
   }
 
   const handleIdChange = (value: string) => {
     if (value && error) {
-      setError('')
+      setError(null)
     }
     setIsValid(true); //TODO add in production hubIdRegex.test(value)
     setHubId(value?.trim());
@@ -72,7 +71,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     setHubId('');
     setCode('');
     setHubName('');
-    setError('')
+    setError(null)
   }
 
   onNavigationLeave(() => {
@@ -86,9 +85,9 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
   }
 
   const handleOnPressContinue = async () => {
-    setError('');
+    setError(null);
     if (!isValid) {
-      setError({code: ErrorType.InvalidSerialNumber})
+      setError({message: ValidationMessage.invalidSerialNumber})
       return;
     }
     setIsLoading(true);
@@ -103,7 +102,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     try {
       const exist = await checkHubDeviceExist(deviceId);
       if (exist) {
-        setError({code: ErrorType.AlreadyExistValidation});
+        setError({message: ValidationMessage.deviceAlreadyExist});
         return;
       }
     } catch (e) {

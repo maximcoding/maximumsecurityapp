@@ -12,13 +12,14 @@ import {
 } from "../../../../shared/styles";
 import {HubStackScreenList, HubStackScreenProps, navigate} from "../../../../navigators";
 import {NAVIGATIONS, SCREENS} from "../../../index";
-import {ErrorType, useStore} from "../../../../store";
+import {useStore} from "../../../../store/app.store";
 import {HubUnit} from "../../../../store/devices.store";
 import {ListItemTitle} from "../../../../components/ListItem/ListItemTitle";
 import {spacing} from "../../../../theme";
 import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
 import {RouteProp} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {ValidationMessage} from "../../../../types/error";
 
 
 export enum PicCodeMode {
@@ -80,7 +81,7 @@ export const PinCodeScreen = (props?: any) => {
           userDevice.isLocked = true;
           delete userDevice.attempts;
           await lockHubDevice(hubId, userDevice);
-          setError({code: ErrorType.DeviceLocked});
+          setError({message: ValidationMessage.deviceLocked});
           setIsValid(false);
           setIsSubmitted(true);
         }
@@ -153,7 +154,7 @@ export const PinCodeScreen = (props?: any) => {
         .then((device: HubUnit) => {
           setUserDevice(device)
           if (device.isLocked) {
-            setError({code: ErrorType.DeviceLocked});
+            setError({message: ValidationMessage.deviceLocked});
           }
         });
     }

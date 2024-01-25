@@ -103,6 +103,10 @@ export const $textTinyWhite: TextStyle = {
   ...$textTiny, color: palette.white,
 }
 
+export const $textBold: TextStyle = {
+  fontWeight: 'bold'
+}
+
 export const $buttonText: TextStyle = {
   ...$text,
   textAlign: 'center',
@@ -255,6 +259,10 @@ export const $scrollScreen: ViewStyle = {
 
 export const $screenPadding: ViewStyle = {
   paddingHorizontal: spacing.md,
+}
+
+export const $modalPadding: ViewStyle = {
+  paddingHorizontal: spacing.lg,
 }
 
 export const $screen: ViewStyle = {

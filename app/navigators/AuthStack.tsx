@@ -16,7 +16,7 @@ import {HeaderTitle} from "../components/Titles/HeaderTitle";
 import {PageTitle} from "../components/Titles/PageTitle";
 import {useIsFirstTimeOpen} from "../hooks/useIsFirstTimeOpen";
 import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding";
-import {useStore} from "../store";
+import {useStore} from "../store/app.store";
 import {ActivityIndicator, Text, View} from "react-native";
 import {Spinner} from "../components/Spinner";
 import {StackScreenOptions, StackScreenWithBackButtonHeaderTitleOptions} from "./options/StackScreenOptions";

@@ -1,44 +1,43 @@
 import {useApiService} from "../services/api.service";
 import {useCallback, useEffect, useState} from "react";
-import {useStore} from "../store";
 import useCamera from "./useCamera";
-import {Zone} from "../types/zone";
 
-const useZoneImage = (zone: Zone) => {
+const useCameraImage = (path: string) => {
 
-  const {uid, selectedHubId} = useStore();
+  const {downloadImage, uploadImage} = useApiService();
+
   const {openCamera} = useCamera({cameraType: 'front', mediaType: 'photo'});
-  const {downloadDeviceImage, uploadDeviceImage} = useApiService();
+
   const [uri, setUri] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
-  const getImage = useCallback(async () => {
-    if (!zone || !selectedHubId || !uid) {
+  const getImage = useCallback(async (path) => {
+    setIsLoading(true);
+    if (typeof path !== "string") {
       return;
     }
     try {
-      setIsLoading(true);
-      const uri = await downloadDeviceImage(uid, selectedHubId, zone);
+      const uri = await downloadImage(path);
       setUri(uri);
-    } catch (e) {
+    } catch (error) {
     } finally {
       setIsLoading(false);
     }
-  }, [zone, selectedHubId]);
+  }, [path]);
 
-  const handleCameraShot = async () => {
-    const cameraShot = await openCamera();
+  const shotAndUpload = useCallback(async (path: string) => {
+    const {uri} = await openCamera();
     setIsLoading(true);
-    const res = await uploadDeviceImage(uid, selectedHubId, zone, cameraShot);
-    await getImage();
+    const res = await uploadImage(path, uri);
+    await getImage(path);
     setIsLoading(false);
-  }
+  }, [path, uri]);
 
   useEffect(() => {
-    if (!uri) {
-      getImage();
+    if (!uri && path) {
+      getImage(path);
     }
-  }, [zone, selectedHubId]);
+  }, [uri, path]);
 
   // Sometimes we want to run side-effects when a screen is focused.
   // A side effect may involve things like adding an event listener,
@@ -56,7 +55,7 @@ const useZoneImage = (zone: Zone) => {
     uri,
     isLoading,
     getImage,
-    handleCameraShot
+    shotAndUpload
   }
 }
-export default useZoneImage;
+export default useCameraImage;

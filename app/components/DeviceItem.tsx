@@ -15,7 +15,7 @@ import {DividerGradient} from "./DividerGradient";
 import {ListItemSubtitle} from "./ListItem/ListItemSubTitle";
 import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
 import {SystemParamPartition} from "../types/systemParams";
-import {getDetectorImage} from "../utils/DetectorUtils";
+import {getDetectorImage} from "../utils/detector-utils";
 import {Divider} from "./Divider";
 
 export interface DeviceItemProps {

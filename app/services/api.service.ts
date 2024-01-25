@@ -10,7 +10,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
-import {incrementId} from "../utils/DetectorUtils";
+import {incrementId} from "../utils/detector-utils";
 
 export enum DBEventType {
   value = "value",
@@ -143,10 +143,8 @@ interface IApiService {
   deletePartition: (deviceId: string, partitionId: string) => any;
 
   // upload & download images
-  downloadUserImage: (uid: string, url: string) => any;
-  uploadUserImage: (uid: string, url: string, image: ImageData) => any;
-  downloadDeviceImage: (uid: string, deviceId: string, zone: Zone) => any;
-  uploadDeviceImage: (url: string, deviceId: string, zone: Zone, image: ImageData) => any;
+  downloadImage: (uid: string, deviceId: string, zone: Zone) => any;
+  uploadImage: (url: string, deviceId: string, zone: Zone, image: ImageData) => any;
 }
 
 
@@ -157,26 +155,16 @@ class ApiService implements IApiService {
   constructor() {
   }
 
-  downloadUserImage = async (uid: string, imageName: string) => {
+  downloadImage = async (downloadPath: string) => {
     try {
-      return await storage().ref(`images/users/${uid}/${imageName}`).getDownloadURL();
+      return await storage().ref(downloadPath).getDownloadURL();
     } catch (e) {
       throw e;
     }
-  }
-  uploadUserImage = async (uid: string, image) => {
-    return storage().ref(`/images/users/${uid}/${image.fileName}`).putFile(image.uri);
   }
 
-  downloadDeviceImage = async (uid: string, deviceId: string, zone: Zone) => {
-    try {
-      return await storage().ref(`images/devices/${deviceId}/${zone.name}`).getDownloadURL();
-    } catch (e) {
-      throw e;
-    }
-  }
-  uploadDeviceImage = async (uid: string, deviceId: string, zone: Zone, image) => {
-    return storage().ref(`/images/devices/${deviceId}/${zone.name}`).putFile(image.uri);
+  uploadImage = async (uploadPath: string, fileUri: any) => {
+    return storage().ref(uploadPath).putFile(fileUri);
   };
 
 

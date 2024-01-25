@@ -1,7 +1,7 @@
 import React, {FC, useCallback, useEffect, useState} from "react";
 import {HomeTabsParamList} from "../../../navigators/Home/HomeStack";
 import {Alert, StyleSheet, Text, TextStyle, TouchableOpacity, View} from "react-native";
-import {useStore} from "../../../store";
+import {useStore} from "../../../store/app.store";
 import {IconSvg, ScreenX} from "../../../components";
 import {
   $background, $rowCenter,
@@ -32,7 +32,7 @@ interface HeaderRightProps {
 
 export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
 
-  const {loadPartitions, loadZones, selectedHubId, hubs, setScannedItems, setScannedQR, partitions} = useStore();
+  const {loadPartitions, loadZones, selectedHubId, hubs, setScannedItems, setScannedQR, partitions, error} = useStore();
 
   const {t} = useTranslation();
   const [shouldAddHub] = useState(selectedHubId);
@@ -63,7 +63,7 @@ export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: Hub
       setShowScanHubQR(!hubs?.length || !selectedHubId);
       return () => {
       }
-    }, [hubs])
+    }, [hubs, selectedHubId])
   );
 
 

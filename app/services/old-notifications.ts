@@ -82,7 +82,7 @@ const getAlertArray = async (userUid) => {
 
   const rr = allowedHubs.map((unit) => ({
     ...unit,
-    ...armedHubs.find((item) => item?.value?.id === unit.id)?.value,
+    // ...armedHubs.find((item) => item?.value?.id === unit.id)?.value,
     ...newArray.find((item) => item.id === unit.id),
   }));
   console.log('🟪 rr: ', rr);

@@ -4,7 +4,10 @@ import {createStackNavigator} from "@react-navigation/stack";
 import {AddHubSuccess} from "../../screens/Hubs/AddHub/AddHubSuccess";
 import {AddHub} from "../../screens/Hubs/AddHub/AddHub";
 import {
-  StackModalScreenOptions, StackScreenWithBackButtonOptions, StackTransparentScreenWithHeaderOptions,
+  StackModalScreenOptions,
+  StackScreenOptions,
+  StackScreenWithBackButtonOptions,
+  StackTransparentScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {UseCameraScreen} from "../../screens/Hubs/AddHub/UseCameraScreen";
 import {ScanHubQR} from "../../screens/Hubs/AddHub/ScanHubQR";
@@ -28,10 +31,10 @@ export const AddHubStack = (props) => {
                     component={UseCameraScreen}/>
     </Stack.Group>
 
-    <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
+    <Stack.Group screenOptions={StackScreenOptions}>
       <Stack.Screen name={SCREENS.AddHubPagesView} component={AddHub}/>
       <Stack.Screen name={SCREENS.AddHubScanQR} component={ScanHubQR}/>
-      <Stack.Screen name={SCREENS.AddHubSuccess} component={AddHubSuccess}/>
+      <Stack.Screen name={SCREENS.AddHubSuccess} component={AddHubSuccess} options={StackScreenOptions}/>
     </Stack.Group>
 
   </Stack.Navigator>

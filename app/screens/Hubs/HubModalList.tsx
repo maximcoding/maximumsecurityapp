@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import React, {useEffect, useState} from "react";
 import {ScreenModal} from "../../components/Screen/ScreenModal";
-import {IconSvg, ScreenX} from "../../components";
+import {IconSvg} from "../../components";
 import {IconName, ImagePng} from "../../assets";
 import {responsiveSize} from "../../utils/responsive";
 import {fontSize, palette} from "../../theme";
@@ -18,25 +18,38 @@ import {normalize} from "@rneui/themed";
 import {useTranslation} from "react-i18next";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconSize} from "../../theme/sizing";
-import {$rowCenter, $screenPadding, $textWhite} from "../../shared/styles";
-import {useStore} from "../../store";
+import {$rowCenter, $screenPadding, $textBold, $textSmallWhite, $textWhite} from "../../shared/styles";
+import {useStore} from "../../store/app.store";
 import {navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index";
 import {Spinner} from "../../components/Spinner";
 import {RedButton} from "../../components/Buttons/RedButton";
 import {SearchItem} from "../../components/TextInput/SearchItem";
+import {CameraImage} from "../../components/CameraImage";
+import {useHubName} from "../../hooks/useHubName";
 
 export const HubModalList = ({navigation}) => {
 
   const {t} = useTranslation();
-  const {height} = useWindowDimensions();
-  const {hubs, removeHubDevice, selectHub} = useStore();
+  const hubName = useHubName();
+  const {hubs, removeHubDevice, selectHub, selectedHubId} = useStore();
+  const [downloadUrl, setDownloadUrl] = useState('');
   const [list, setList] = useState<any>([]);
 
+  useEffect(() => {
+    if (!hubName) {
+      return;
+    }
+    setDownloadUrl(`images/devices/${selectedHubId}/${selectedHubId}`);
+  }, [hubName]);
+
   const handleSearch = (value: string) => {
+    if (!value) {
+      return setList(hubs);
+    }
     const trimmed = value?.trim();
-    const filtered = hubs.filter(hub => {
-      hub.name.includes(trimmed) ||
+    const filtered = hubs?.filter(hub => {
+      hub?.name?.includes(trimmed) ||
       hub.id?.includes(trimmed)
     })
     setList(filtered);
@@ -59,50 +72,48 @@ export const HubModalList = ({navigation}) => {
 
   const handleRemoveHub = async (hubId: string) => removeHubDevice(hubId);
 
-  return (<ScreenX>
-    <ScreenModal style={{...$screenPadding, height}}>
-      <View style={{...$rowCenter, paddingRight: spacing.md}}>
-        <View style={{paddingTop: spacing.md, paddingBottom: spacing.md, paddingRight: spacing.md}}>
-          <Image source={ImagePng.HubBlack} style={$image}/>
-        </View>
-        <View style={{flex: 1}}>
-          <View style={$rowCenter}>
-            <Text style={[$textWhite, {fontSize: fontSize.small, flex: 1}]}>'Work Rami'</Text>
-            <TouchableOpacity
-              onPress={handleOnPressNewHub}
-              style={$rowCenter}>
-              <Text style={$newHubText}>{t('newHub')}</Text>
-              <IconSvg name={IconName.PlusSmall} color={palette.green}/>
-            </TouchableOpacity>
-          </View>
-          <SearchItem iconStyle={{display: 'none'}}
-                      placeholderColor={palette.gray0}
-                      onChange={handleSearch}/>
-        </View>
+  return (<ScreenModal>
+    <View style={[$rowCenter, {paddingTop: spacing.md}]}>
+      <View style={{paddingTop: spacing.xl, paddingBottom: spacing.md, paddingRight: spacing.md}}>
+        <CameraImage downloadUrl={downloadUrl}/>
       </View>
-      <DividerGradient/>
-      <ScrollView style={{flex: 1}}>
-        {list.map((obj, index) => (
-          <View key={index} style={[$screenPadding, {flex: 1}]}>
-            <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
-              <TouchableOpacity
-                style={{flex: 1}}
-                onPress={() => handleOnPressHub(obj.id)}>
-                <Text style={[$textWhite]}>{obj?.name || obj.id}</Text>
-              </TouchableOpacity>
-              <View style={$rowCenter}>
-                <View style={{paddingHorizontal: spacing.xs}}>
-                  <IconSvg name={IconName.File} size={IconSize.Button}/>
-                </View>
-                <RedButton title={t('remove')} onPress={() => handleRemoveHub(obj.id)}/>
-              </View>
+      <View style={{flex: 1}}>
+        <View style={$rowCenter}>
+          <Text style={[$textWhite, {fontSize: fontSize.small, flex: 1}]}>{hubName}</Text>
+          <TouchableOpacity
+            onPress={handleOnPressNewHub}
+            style={$rowCenter}>
+            <Text style={$newHubText}>{t('newHub')}</Text>
+            <IconSvg name={IconName.PlusSmall} color={palette.green}/>
+          </TouchableOpacity>
+        </View>
+        <SearchItem iconStyle={{display: 'none'}}
+                    placeholderColor={palette.gray0}
+                    onChange={handleSearch}/>
+      </View>
+    </View>
+    <DividerGradient/>
+    <ScrollView style={{flex: 1}}>
+      {list.map((obj, index) => (
+        <View key={index} style={[{flex: 1}]}>
+          <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
+            <View style={[$rowCenter, {flexDirection: 'row', flex: 1}]}>
+              <Image source={ImagePng.HubBlack} style={$image}/>
+              <Text style={[$textSmallWhite, {paddingHorizontal: spacing.xs}, $textBold]}>
+                {obj?.name || obj.id}
+              </Text>
             </View>
-            <DividerGradient/>
-          </View>)
-        )}
-      </ScrollView>
-    </ScreenModal>
-  </ScreenX>)
+            <View style={$rowCenter}>
+              <View style={{paddingHorizontal: spacing.xs}}>
+                <IconSvg name={IconName.File} size={IconSize.Button}/>
+              </View>
+              <RedButton title={t('remove')} onPress={() => handleRemoveHub(obj.id)}/>
+            </View>
+          </View>
+        </View>)
+      )}
+    </ScrollView>
+  </ScreenModal>)
 }
 
 const $newHubText: TextStyle = {
@@ -119,6 +130,6 @@ const $searchInput: ViewStyle = {
 };
 
 const $image: ImageStyle = {
-  height: responsiveSize(60),
-  width: responsiveSize(60),
+  height: responsiveSize(30),
+  width: responsiveSize(30),
 }

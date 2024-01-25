@@ -14,7 +14,7 @@ import {AddHubStack} from "./AddHubStack";
 import {AddDeviceStack} from "./AddDeviceStack";
 import {YoutubeStack} from "./YoutubeStack";
 import {getMessagingPermissionsToken} from "../../utils/permissions";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
 import {QRCamera} from "../../components/Screen/QRCamera";

@@ -4,7 +4,7 @@ import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
 import {palette, spacing} from "../../theme";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {Avatar} from "../../components/Avatar/Avatar";
 import {$borderBottom, $headerHeight, $listItemTitle, $screenPadding, $screenWithPadding} from "../../shared/styles";
 import {IconSvg, ScreenX} from "../../components";

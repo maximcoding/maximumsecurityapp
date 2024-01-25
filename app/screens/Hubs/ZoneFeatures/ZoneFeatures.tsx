@@ -15,14 +15,11 @@ import {useTranslation} from "react-i18next";
 import {HomeStatus} from "./components/HomeStatus";
 import {palette, spacing} from "../../../theme";
 import {CheckboxText} from "../../../components/CheckboxText";
-import {useStore} from "../../../store";
+import {useStore} from "../../../store/app.store";
 import {Zone} from "../../../types/zone";
-import {HeaderTitle} from "../../../components/Titles/HeaderTitle";
-import {ImageSvg} from "../../../assets";
-import {ZonePicture} from "../../../components/ZonePicture";
+import {CameraImage} from "../../../components/CameraImage";
 import {responsiveSize} from "../../../utils/responsive";
 import {Loader} from "../../../components/Loader";
-import {useApiService} from "../../../services/api.service";
 
 
 export interface ZoneFeaturesPropsParams {
@@ -41,14 +38,19 @@ export interface ZoneFeaturesProps {
 export const ZoneFeatures = ({route}: ZoneFeaturesProps) => {
 
   const {zones, selectedHubId, uid} = useStore();
-  const {downloadDeviceImage} = useApiService();
   const {zoneId} = route.params;
   const {t} = useTranslation();
   const [zoneEnable, setZoneEnable] = useState<boolean>(false);
   const [selectedZone, setSelectedZone] = useState<Zone>();
+  const [downloadUrl, setDownloadUrl] = useState('');
 
   useEffect(() => {
-  }, []);
+    if (!selectedHubId || !selectedZone) {
+      return;
+    }
+    setDownloadUrl(`images/devices/${selectedHubId}/${selectedZone.name}`);
+  }, [selectedHubId, selectedZone]);
+
 
   useEffect(() => {
     const zone = zones.find(zone => zone.id === zoneId);
@@ -57,6 +59,7 @@ export const ZoneFeatures = ({route}: ZoneFeaturesProps) => {
     }
   }, [zoneId, zones]);
 
+
   if (!selectedZone) {
     return <Loader/>
   }
@@ -64,7 +67,7 @@ export const ZoneFeatures = ({route}: ZoneFeaturesProps) => {
   return (
     <ScreenX style={{}} preset={'auto'} safeAreaEdges={["top", "bottom"]}>
       <View>
-        <ZonePicture
+        <CameraImage
           style={{
             width: responsiveSize(200),
             height: responsiveSize(70),
@@ -76,7 +79,8 @@ export const ZoneFeatures = ({route}: ZoneFeaturesProps) => {
             height: responsiveSize(100),
           }}
           showCamera={true}
-          zone={selectedZone}/>
+          downloadUrl={downloadUrl}
+        />
 
         {/*<View style={[$zoneFeaturesRow, {position: 'absolute', bottom: 0, left: 10}]}>*/}
         {/*  <TextLabelBold text={selectedZone?.name}/>*/}

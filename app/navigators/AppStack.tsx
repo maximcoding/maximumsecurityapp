@@ -5,7 +5,7 @@ import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
 import {NAVIGATIONS} from "../screens";
 import {HomeStack} from "./Home/HomeStack";
-import {useStore} from "../store";
+import {useStore} from "../store/app.store";
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {AuthStack} from "./AuthStack";
 import BootSplash from 'react-native-bootsplash';

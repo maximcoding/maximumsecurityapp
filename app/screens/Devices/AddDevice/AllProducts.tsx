@@ -11,10 +11,10 @@ import {navigate} from "../../../navigators";
 import {ImagePng} from "../../../assets";
 import {responsiveSize} from "../../../utils/responsive";
 import {$screenPadding, $screenWithPadding, $textSmallWhite} from "../../../shared/styles";
-import {useStore} from "../../../store";
+import {useStore} from "../../../store/app.store";
 import {Zone} from "../../../types/zone";
 import {HorizontalFlatList} from "../../../components/HorizontalFlatList";
-import {getDetectorImage} from "../../../utils/DetectorUtils";
+import {getDetectorImage} from "../../../utils/detector-utils";
 import {PageIndicator} from "react-native-page-indicator";
 import {$indicatorStyle} from "../../../components/PagesView/PagesView";
 

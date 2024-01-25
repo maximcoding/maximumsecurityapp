@@ -1,39 +1,42 @@
 import {useApiService} from "../services/api.service";
-import {useEffect, useState} from "react";
-import {useStore} from "../store";
+import {useCallback, useEffect, useState} from "react";
+import {useStore} from "../store/app.store";
 import useCamera from "./useCamera";
 
-const useUserImage = () => {
+const useCameraForUser = () => {
 
   const {uid, uploadUserImage} = useStore();
 
   const {openCamera} = useCamera({cameraType: 'back', mediaType: 'photo'});
-  const {downloadUserImage, getUser} = useApiService();
+  const {downloadImage, getUser} = useApiService();
   const [uri, setUri] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
-  const getUserImage = async () => {
+  const getUserImage = useCallback(async (uid) => {
     try {
       setIsLoading(true);
       const user = await getUser(uid);
-      const uri = await downloadUserImage(uid, user.image);
+      const uri = await downloadImage(`images/users/${uid}/${user.image}`);
       setUri(uri);
     } catch (e) {
     } finally {
       setIsLoading(false);
     }
-  }
+  }, [uid]);
 
   const handleCameraShot = async () => {
     const cameraShot = await openCamera();
     const {fileName, uri} = cameraShot;
     const res = await uploadUserImage(uid, {fileName, uri});
-    await getUserImage();
-  }
+    await getUserImage(uid);
+  };
 
   useEffect(() => {
-    getUserImage();
-  }, []);
+    if (!uid) {
+      return;
+    }
+    getUserImage(uid);
+  }, [uid]);
 
   // Sometimes we want to run side-effects when a screen is focused.
   // A side effect may involve things like adding an event listener,
@@ -54,4 +57,4 @@ const useUserImage = () => {
     handleCameraShot
   }
 }
-export default useUserImage;
+export default useCameraForUser;

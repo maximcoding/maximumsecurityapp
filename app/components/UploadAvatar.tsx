@@ -3,14 +3,14 @@ import React from "react";
 import {ImageSvg} from "../assets";
 
 
-export type UploadImageProps = {
+export type UploadAvatarProps = {
   uri: string;
   onPress: any;
-  width: any;
-  height: any;
+  width?: any;
+  height?: any;
 }
 
-export const UploadImage = ({uri, onPress}) => {
+export const UploadAvatar = ({uri, onPress}: UploadAvatarProps) => {
 
   return (
     <TouchableOpacity style={styles.imageButton} onPress={onPress}>

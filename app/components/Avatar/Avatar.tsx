@@ -6,7 +6,7 @@ import {
 import React from "react";
 import {BorderGradient} from "../BorderGradient";
 import {ImageSvg} from "../../assets";
-import useUserImage from "../../hooks/useUserImage";
+import useCameraForUser from "../../hooks/useCameraForUser";
 import {Spinner} from "../Spinner";
 import {StatusCircle} from "./StatusCircle";
 
@@ -23,7 +23,7 @@ export type AvatarProps = {
 const WIDTH = 70;
 export const Avatar = (props: AvatarProps) => {
 
-  const {handleCameraShot, uri, isLoading} = useUserImage();
+  const {handleCameraShot, uri, isLoading} = useCameraForUser();
 
   if (isLoading && !uri && props.showCircle) {
     return <View style={{width: WIDTH}}>

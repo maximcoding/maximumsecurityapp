@@ -15,8 +15,8 @@ import {palette} from "../../theme";
 import {spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {$rowCenter, $screenPadding, $screenWithPadding, $textSmallWhite, $textWhite} from "../../shared/styles";
-import {useStore} from "../../store";
-import {ZonePicture} from "../../components/ZonePicture";
+import {useStore} from "../../store/app.store";
+import {CameraImage} from "../../components/CameraImage";
 import {HubStackScreenList} from "../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {IconName} from "../../assets";
@@ -47,12 +47,14 @@ export const PartitionModal = (props: PartitionModalProps) => {
   const params = props.route.params;
   const {t} = useTranslation();
   const {height} = useWindowDimensions();
-  const {updatePartition, isLoading} = useStore();
+  const {updatePartition, isLoading, selectedHubId} = useStore();
   const {partitions} = useStore();
   const {zonesWithPartitions} = useZoneHelper();
 
   const [zoneList, setZoneList] = useState<any>([]);
   const [selectedPartition, setSelectedPartition] = useState<any>([]);
+
+  const downloadUrl = (deviceId: string, zone) => `images/devices/${deviceId}/${zone.name}`
 
   useEffect(() => {
     if (partitions) {
@@ -106,7 +108,9 @@ export const PartitionModal = (props: PartitionModalProps) => {
       <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
         <View style={[$content]}>
           <View style={[$imageContainer]}>
-            <ZonePicture style={opacityForLinked(zone)} zone={zone}/>
+            <CameraImage
+              downloadUrl={downloadUrl(selectedHubId, zone)}
+              style={opacityForLinked(zone)}/>
           </View>
           <View style={[$contentText, opacityForLinked(zone)]}>
             <View style={{flex: 1}}>

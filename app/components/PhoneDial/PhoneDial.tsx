@@ -4,7 +4,7 @@ import {spacing} from "../../theme";
 import React, {useCallback, useEffect, useState} from "react";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {useTranslation} from "react-i18next";
 import {responsiveSize} from "../../utils/responsive";
 import {$borderRadius} from "../../shared/styles";

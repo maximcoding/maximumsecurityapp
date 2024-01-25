@@ -1,4 +1,4 @@
-import React, {FC, useState} from "react"
+import React, {FC, useCallback, useState} from "react"
 import {SCREENS} from "../../index";
 import {Button, TextInput} from "../../../components";
 import {$textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
@@ -17,8 +17,9 @@ import {navigate} from "../../../navigators";
 import {useDetectorValidator} from "../../../hooks/useDetectorValidator";
 import {Zone} from "../../../types/zone";
 import {SystemParamPartition} from "../../../types/systemParams";
-import {useStore} from "../../../store";
+import {useStore} from "../../../store/app.store";
 import {Loader} from "../../../components/Loader";
+import {ErrorMessage} from "../../../types/error";
 
 export interface ScanDeviceSNRouteParams {
   code?: string;
@@ -53,24 +54,27 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
     error,
   } = useDetectorValidator();
 
-  const onSuccess = ({zone, partition}) => {
+  const onSuccess = (zone, partition) => {
     const {onContinue} = props;
     onContinue && onContinue(zone, partition);
   }
 
-  const saveEntered = async () => {
+  const saveEntered = useCallback(async () => {
     const isValid = await validate(serialNumber);
     if (isValid) {
       validateAndSave(serialNumber)
         .then(succeed => {
           if (succeed) {
-            onSuccess(succeed);
+            // @ts-ignore
+            const {zone, partition} = succeed;
+            const {onContinue} = props;
+            onContinue && onContinue(zone, partition);
           }
         }).catch(err => {
-        Alert.alert('could not save ' + serialNumber)
+        setError({code: err.code, message: t(ErrorMessage.CouldNotSaveSN, {serialNumber})});
       });
     }
-  }
+  }, []);
 
   const saveScanned = async () => {
     let response = null;
@@ -82,9 +86,9 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
     }
     if (response) {
       setIsLoading(true);
-      onSuccess(response);
+      onSuccess(response.zone, response.partition);
     } else {
-      Alert.alert('could not save scanned items')
+      setError({message: t(ErrorMessage.CouldNotSaveScannedSN)});
     }
   };
 
@@ -97,7 +101,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       products = [];
     }
     if (products?.includes(value)) {
-      Alert.alert(value, 'already scanned');
+      setError({message: 'already scanned'});
       return;
     }
     setScannedItems(products?.length ? products.concat(value) : [value]);
@@ -130,7 +134,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
 
   const reset = () => {
     setSerialNumber('');
-    setError('')
+    setError(null)
   }
 
   onNavigationLeave(() => reset());

@@ -4,6 +4,7 @@ import {palette, spacing} from "../../theme";
 import LinearGradient from "react-native-linear-gradient";
 import React from "react";
 import {Screen} from "./Screen";
+import {$modalPadding, $screenPadding} from "../../shared/styles";
 
 type ScreenModalProps = {
   children: any;
@@ -22,6 +23,8 @@ export const ScreenModal = ({children, style}: ScreenModalProps) => {
       borderTopStartRadius: 40,
       ...style,
       flex: 1,
+      // height: 586,
+      ...$modalPadding,
     }}>
       {children}
     </View>

@@ -35,10 +35,10 @@ export const AddHub = (props: any) => {
   }, []);
 
   const pages = [{
+    header: <Header leftComponent={<BackButton onPress={handlePageBack}/>}/>,
     component: <ScanHubQR
       {...props} onSuccess={onSuccess}/>
   }, {
-    header: <Header leftComponent={<BackButton onPress={handlePageBack}/>}/>,
     component: <AddHubSuccess {...props} hubName={hubName} hubId={hubId}/>,
   }];
 

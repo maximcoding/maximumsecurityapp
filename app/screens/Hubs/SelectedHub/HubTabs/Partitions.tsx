@@ -17,12 +17,12 @@ import {IconName} from "../../../../assets";
 import {IconSize} from "../../../../theme/sizing";
 import {RedButton} from "../../../../components/Buttons/RedButton";
 import {useTranslation} from "react-i18next";
-import {useStore} from "../../../../store";
+import {useStore} from "../../../../store/app.store";
 import {SearchItem} from "../../../../components/TextInput/SearchItem";
 import {GreenButton} from "../../../../components/Buttons/GreenButton";
 import {defaultPartition, SystemParamPartition} from "../../../../types/systemParams";
 import {AddHubState} from "./AllDevices/AddHubState";
-import {incrementId} from "../../../../utils/DetectorUtils";
+import {incrementId} from "../../../../utils/detector-utils";
 import {Screen} from "../../../../components/Screen/Screen";
 import {ConfirmModal} from "../../../../components/Modal/ConfirmModal";
 import {navigate} from "../../../../navigators";
@@ -83,7 +83,7 @@ export const Partitions = () => {
 
   useEffect(() => {
     setIsLoading(!partitions);
-    const newPartition = defaultPartition(incrementId(partitions.length));
+    const newPartition = defaultPartition(incrementId(partitions));
     setPartitionToAdd(newPartition);
     setList(partitions);
   }, [partitions]);

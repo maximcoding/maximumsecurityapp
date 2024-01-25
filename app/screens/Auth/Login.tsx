@@ -5,7 +5,7 @@ import {$buttonStyle, Button} from "../../components";
 import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {
   $bottomButton,
   $screenWithPadding,

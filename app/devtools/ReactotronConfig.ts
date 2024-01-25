@@ -11,7 +11,7 @@ import { Reactotron } from "./ReactotronClient";
 import { clear } from "../utils/storage";
 import { ArgType } from "reactotron-core-client";
 import {goBack, navigate, resetRoot} from "../navigators";
-import {useStore} from "../store";
+import {useStore} from "../store/app.store";
 
 Reactotron.configure({
   name: require("../../package.json").name,

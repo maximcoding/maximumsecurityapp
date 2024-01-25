@@ -10,7 +10,7 @@ import {palette} from "../../../theme";
 import {ListItemValue} from "../../../components/ListItem/ListItemValue";
 import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
-import {useStore} from "../../../store";
+import {useStore} from "../../../store/app.store";
 import {IconSize} from "../../../theme/sizing";
 import {HubUnit} from "../../../store/devices.store";
 import {createExpirationTime} from "../../../utils/expirationTime";

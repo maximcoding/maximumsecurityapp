@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {useStore} from "../store";
+import {useStore} from "../store/app.store";
 
 export const useIsFirstTimeOpen = () => {
 

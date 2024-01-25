@@ -1,7 +1,7 @@
 import {StateCreator} from "zustand/esm";
 import {UserProfile} from "../types/userProfile";
 import {useApiService} from "../services/api.service";
-import {useStore} from "./index";
+import {useStore} from "./app.store";
 import {UserSettings} from "../types/userSettings";
 import {ImageData} from "../types/imageData";
 import {LanguageKey} from "../i18n";
@@ -50,7 +50,7 @@ const {
   updateUser,
   createUser,
   getUser,
-  uploadUserImage,
+  uploadImage,
 } = useApiService();
 
 export const createSettingsState: StateCreator<SettingsState> = (set, get, api) => ({
@@ -64,7 +64,8 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
   },
   uploadUserImage: async (uid: string, imageData: ImageData) => {
     if (imageData) {
-      const {metadata} = await uploadUserImage(uid, imageData);
+      const path = `/images/users/${uid}`;
+      const {metadata} = await uploadImage(path, imageData);
       let user = {...get().userProfile, image: metadata?.name};
       await updateUser(uid, user);
       get().setUserProfile(user);
@@ -105,7 +106,6 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
         get().setUserProfile(profile);
       }
     } catch (e) {
-      console.log('ERRRROR', e);
       setError(e);
       logout();
     } finally {

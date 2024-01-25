@@ -1,11 +1,10 @@
 import {StateCreator} from "zustand";
-import {ErrorType, useStore} from "./index";
+import {useStore} from "./app.store";
 import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 import {Zone} from "../types/zone";
-import {defaultPartition, SystemParamPartition} from "../types/systemParams";
-import {ImageData} from "../types/imageData";
-import {Alert} from "react-native";
+import {SystemParamPartition} from "../types/systemParams";
+import {ErrorMessage} from "../types/error";
 
 export type HubUnit = {
   id?: string;
@@ -79,7 +78,6 @@ const {
   addPartition,
   updatePartition,
   getDeviceInfo,
-  uploadDeviceImage
 } = useApiService();
 
 export const createDevicesState: StateCreator<DevicesState> = (set, get, api) => ({
@@ -142,9 +140,11 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         return state;
       });
     } catch (error) {
-      if (error.code.includes(ErrorType.PermissionDenied)) {
-        setError({code: ErrorType.PermissionDenied, message: ''});
-      }
+      setError({
+        code: error.code,
+        message: ErrorMessage.DeviceError,
+        params: {device: selectedHubId}
+      });
     }
   },
   registerHubDevice: async (newHubId: string, hub: HubUnit, hubName: string, onSuccess: any) => {
@@ -167,8 +167,8 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         };
         try {
           await registerDevice(uid, newHubId, hub, hubName, onResponse);
-        } catch (e) {
-          setError(e);
+        } catch (error) {
+          setError(error);
           return;
         }
         // create first default Partitions

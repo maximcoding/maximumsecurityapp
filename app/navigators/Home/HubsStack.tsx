@@ -11,7 +11,7 @@ import {HubModalList} from "../../screens/Hubs/HubModalList";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
 import {TouchableOpacity} from "react-native";
 import {spacing} from "../../theme";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import React, {useEffect} from "react";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
@@ -20,6 +20,7 @@ import {PartitionModal} from "../../screens/Hubs/PartitionModal";
 import {UserMenuStack} from "./UserMenuStack";
 import {UserSettings} from "../../screens/Settings/UserSettings";
 import {AddHubStack} from "./AddHubStack";
+import {useErrorMessage} from "../../hooks/useErrorMessage";
 
 const Stack = createStackNavigator();
 
@@ -45,11 +46,14 @@ export type HubStackScreenProps<T extends keyof HubStackScreenList> = NativeStac
 
 export const HubsStack = () => {
 
+  const errorMessage = useErrorMessage();
+
   const {loadHubs, uid} = useStore();
 
   useEffect(() => {
     loadHubs(uid);
   }, [uid]);
+
 
   return (
     <Stack.Navigator initialRouteName={SCREENS.SelectedHub} screenOptions={HubsScreenOptions}>
