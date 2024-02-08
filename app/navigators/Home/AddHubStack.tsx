@@ -1,13 +1,13 @@
 import {SCREENS} from "../../screens";
 import React from "react";
 import {createStackNavigator} from "@react-navigation/stack";
-import {AddHubSuccess} from "../../screens/Hubs/AddHub/AddHubSuccess";
-import {AddHub} from "../../screens/Hubs/AddHub/AddHub";
+import {AddHubPages} from "../../screens/Hubs/AddHub/AddHubPages";
 import {
-  StackModalScreenOptions, StackScreenWithBackButtonOptions, StackTransparentScreenWithHeaderOptions,
+  StackModalScreenOptions,
+  StackScreenWithBackButtonOptions,
+  StackTransparentScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {UseCameraScreen} from "../../screens/Hubs/AddHub/UseCameraScreen";
-import {ScanHubQR} from "../../screens/Hubs/AddHub/ScanHubQR";
 
 export type AddHubPagesStackList = {
   [SCREENS.AddHubUseCamera]: undefined
@@ -29,9 +29,7 @@ export const AddHubStack = (props) => {
     </Stack.Group>
 
     <Stack.Group screenOptions={StackScreenWithBackButtonOptions}>
-      <Stack.Screen name={SCREENS.AddHubPagesView} component={AddHub}/>
-      <Stack.Screen name={SCREENS.AddHubScanQR} component={ScanHubQR}/>
-      <Stack.Screen name={SCREENS.AddHubSuccess} component={AddHubSuccess}/>
+      <Stack.Screen name={SCREENS.AddHubPagesView} component={AddHubPages}/>
     </Stack.Group>
 
   </Stack.Navigator>

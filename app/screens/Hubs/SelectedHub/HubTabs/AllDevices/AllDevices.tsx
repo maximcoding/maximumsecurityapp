@@ -1,7 +1,7 @@
 import DeviceItem from "../../../../../components/DeviceItem";
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {AddDevicesButton, AddDeviceState} from "./AddDeviceState";
-import {useStore} from "../../../../../store";
+import {useStore} from "../../../../../store/app.store";
 import {Alert, FlatList, SafeAreaView, View} from "react-native";
 import {spacing} from "../../../../../theme";
 import {$screenPadding} from "../../../../../shared/styles";
@@ -26,8 +26,7 @@ export const AllDevices = () => {
 
   const initialized = useRef(false);
 
-
-  const setReportedZones = useCallback(async () => {
+  const setBatteryAndSignal = useCallback(async () => {
     const res = await getReportedZones(selectedHubId);
     if (res) {
       allDevices.map(obj => {
@@ -39,13 +38,13 @@ export const AllDevices = () => {
         }
       })
     }
-  }, []);
+  }, [allDevices, selectedHubId]);
 
   useEffect(() => {
-    if (!selectedHubId || allDevices) {
+    if (!selectedHubId || allDevices?.length) {
       return;
     }
-    setReportedZones();
+    setBatteryAndSignal();
   }, [selectedHubId, allDevices]);
 
   useEffect(() => {
@@ -97,7 +96,7 @@ export const AllDevices = () => {
 
   const renderItem = ({item}: any) => <DeviceItem item={item} onPress={handleOnPressDevice}/>;
 
-  return (<SafeAreaView style={{flex: 1, paddingVertical: spacing.xxl}}>
+  return (<SafeAreaView style={{flex: 1, paddingBottom: spacing.xxl, paddingTop: spacing.md}}>
     <FlatList
       data={allDevices}
       showsVerticalScrollIndicator={true}

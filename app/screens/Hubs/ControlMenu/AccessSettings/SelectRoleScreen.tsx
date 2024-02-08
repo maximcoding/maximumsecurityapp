@@ -1,7 +1,7 @@
 import {StyleSheet, Text, TextStyle, View} from 'react-native';
 import React, {FC, useEffect} from "react";
 import {Screen} from "../../../../components/Screen/Screen";
-import {useStore} from "../../../../store";
+import {useStore} from "../../../../store/app.store";
 import {UserRole} from "../../../../types";
 import {useTranslation} from "react-i18next";
 import {Button} from "../../../../components";

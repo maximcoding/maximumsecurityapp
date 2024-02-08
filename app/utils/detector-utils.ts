@@ -1,4 +1,4 @@
-import {DetectorIdNameMap, DetectorType} from "../types/detectors";
+import {DetectorIdNameMap, DetectorNameEnum, DetectorType} from "../types/detectors";
 import {DevicePng} from "../assets";
 import {Zone} from "../types/zone";
 
@@ -13,7 +13,8 @@ export const hexTypeToDecimal = (hexType: DetectorType) => {
 }
 
 export const getDetectorImage = (zone: Zone) => {
-  const detectorName = DetectorIdNameMap[decimalTypeToHex(zone.detector.type)];
+  const hexId = decimalTypeToHex(zone.detector.type);
+  const detectorName = DetectorIdNameMap[hexId];
   return DevicePng[detectorName];
 }
 
@@ -23,16 +24,21 @@ export const getDetectorName = (zone: Zone) => {
 
 
 export const incrementId = (array: any[]) => {
-  let spaces = []
-  array.forEach(el => spaces[+el.id - 1] = el.id);
-  const firstMissing = spaces.findIndex(el => el === undefined);
-  let nextId = 0;
-  if (firstMissing > -1) {
-    nextId = firstMissing;
-  } else {
-    nextId = Math.max(...array.map((item) => Number(item.id)));
+  let spaces = [];
+  let counter = 1;
+  if (array?.length) {
+    let nextId = Math.max(...array.map((item) => Number(item.id)));
+    array.forEach(el => spaces[+el.id - 1] = el.id);
+    const missing = spaces.findIndex(el => el === undefined);
+    if (missing > -1) {
+      nextId = missing;
+    }
+    counter = +nextId + 1;
   }
-  let counter = +nextId + 1;
-  return counter.toString().padStart(3, '0');
+  return ID(counter);
+}
+
+export const ID = (index: number) => {
+  return index?.toString().padStart(3, '0');
 }
 

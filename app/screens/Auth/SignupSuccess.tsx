@@ -9,7 +9,7 @@ import {
   $textSmallWhite,
 } from "../../shared/styles";
 import React from "react";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {ImagePng, ImageSvg} from "../../assets";
 import {Avatar} from "../../components/Avatar/Avatar";
 import {spacing} from "../../theme";

@@ -1,44 +1,45 @@
 import {useApiService} from "../services/api.service";
 import {useCallback, useEffect, useState} from "react";
-import {useStore} from "../store";
+import {useStore} from "../store/app.store";
 import useCamera from "./useCamera";
-import {Zone} from "../types/zone";
 
-const useZoneImage = (zone: Zone) => {
+const useCameraForUser = () => {
 
-  const {uid, selectedHubId} = useStore();
-  const {openCamera} = useCamera({cameraType: 'front', mediaType: 'photo'});
-  const {downloadDeviceImage, uploadDeviceImage} = useApiService();
+  const {uid, uploadUserImage} = useStore();
+
+  const {openCamera} = useCamera({cameraType: 'back', mediaType: 'photo'});
+  const {downloadImage, getUser} = useApiService();
+
+  const [isLoading, setIsLoading] = useState(false);
   const [uri, setUri] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
 
-  const getImage = useCallback(async () => {
-    if (!zone || !selectedHubId || !uid) {
-      return;
-    }
+  const getUserImage = async (uid) => {
     try {
       setIsLoading(true);
-      const uri = await downloadDeviceImage(uid, selectedHubId, zone);
-      setUri(uri);
+      const user = await getUser(uid);
+      if (user && uid) {
+        const uri = await downloadImage(`images/users/${uid}`);
+        setUri(uri);
+      }
     } catch (e) {
     } finally {
       setIsLoading(false);
     }
-  }, [zone, selectedHubId]);
+  };
 
   const handleCameraShot = async () => {
     const cameraShot = await openCamera();
-    setIsLoading(true);
-    const res = await uploadDeviceImage(uid, selectedHubId, zone, cameraShot);
-    await getImage();
-    setIsLoading(false);
-  }
+    const {fileName, uri} = cameraShot;
+    const res = await uploadUserImage(uid, {fileName, uri});
+    await getUserImage(uid);
+  };
 
   useEffect(() => {
-    if (!uri) {
-      getImage();
+    if (!uid) {
+      return;
     }
-  }, [zone, selectedHubId]);
+    getUserImage(uid);
+  }, [uri, uid]);
 
   // Sometimes we want to run side-effects when a screen is focused.
   // A side effect may involve things like adding an event listener,
@@ -55,8 +56,8 @@ const useZoneImage = (zone: Zone) => {
   return {
     uri,
     isLoading,
-    getImage,
+    getUserImage,
     handleCameraShot
   }
 }
-export default useZoneImage;
+export default useCameraForUser;

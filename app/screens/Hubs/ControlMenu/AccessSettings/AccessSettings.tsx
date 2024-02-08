@@ -14,7 +14,7 @@ import DatePicker from "react-native-date-picker";
 import {minimumDate} from "../../../../utils/minimumDate";
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {useStore} from "../../../../store";
+import {useStore} from "../../../../store/app.store";
 import {HubUnit} from "../../../../store/devices.store";
 import {useErrorMessage} from "../../../../hooks/useErrorMessage";
 import {PicCodeMode, PinCodeScreenParams} from "./PinCodeScreen";

@@ -16,7 +16,7 @@ const Stack = createNativeStackNavigator<RoomsNavigatorParamList>()
 export const RoomsStack = () => {
 
   return (
-    <Stack.Navigator screenOptions={StackScreenOptions} initialRouteName={SCREENS.Rooms}>
+    <Stack.Navigator initialRouteName={SCREENS.Rooms} screenOptions={StackScreenOptions} >
       <Stack.Screen name={SCREENS.Rooms} component={RoomsScreen}/>
     </Stack.Navigator>
   )

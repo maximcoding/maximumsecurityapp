@@ -9,7 +9,6 @@ const Header = (props: HeaderProps) => {
     containerStyle={[{
       paddingVertical: 0,
       alignContent: 'center',
-      height: $headerHeight,
       borderBottomWidth: 0
     }, props.containerStyle]
     }
@@ -20,10 +19,9 @@ const Header = (props: HeaderProps) => {
     rightContainerStyle={props.rightContainerStyle}
     leftComponent={props.leftComponent}
     centerContainerStyle={[{
-      height: $headerHeight,
       alignContent: 'center',
     }, props.centerContainerStyle]}
-    leftContainerStyle={[{height: $headerHeight}, props.leftContainerStyle]}
+    leftContainerStyle={[props.leftContainerStyle]}
     centerComponent={props.centerComponent}
     placement={props.placement}
     {...props}

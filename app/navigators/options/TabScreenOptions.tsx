@@ -5,6 +5,10 @@ import {useTranslation} from "react-i18next";
 import {$backButtonStyle, $pageTitle, $tabBarLabelStyle} from "../../shared/styles";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
+import {StackScreenWithHeaderOptions} from "./StackScreenOptions";
+import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
+import React from "react";
+import {SandwichButton} from "../Home/HubsStack";
 
 const BottomTabIcon = (route: any, focused: boolean, defaultColor: string, size: number) => {
   let iconName = null;
@@ -53,7 +57,8 @@ export const TabBarStyle = (route: any) => {
     borderColor: palette.gray2
   };
 }
-export const TabScreenOptions: any = ({descriptors, route}: any) => {
+export const TabScreenOptions: any = (props: any) => {
+  const {descriptors, route} = props;
   const {t} = useTranslation();
 
   // const {options} = descriptors[route.key];
@@ -73,7 +78,8 @@ export const TabScreenOptions: any = ({descriptors, route}: any) => {
     tabBarLabel: TabTitle(route, t),
     // tabBarLabelPosition: 'below-icon', // 'beside-icon'
     tabBarLabelStyle: $tabBarLabelStyle,
-    tabBarOnPress: () => {},
+    tabBarOnPress: () => {
+    },
     tabBarHideOnKeyboard: true,
     tabBarStyle: TabBarStyle(route),
     headerStyle: {

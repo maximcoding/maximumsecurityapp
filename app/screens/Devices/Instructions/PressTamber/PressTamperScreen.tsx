@@ -1,11 +1,11 @@
-import {Alert, Text, TextStyle, View} from "react-native";
+import {Alert, Text, TextStyle} from "react-native";
 import {Avatar} from "../../../../components/Avatar/Avatar";
 import {fontSize, palette, spacing} from "../../../../theme";
-import React, {useCallback, useEffect, useState} from "react";
-import {$columnCenter, $screenWithPadding, $textWhite} from "../../../../shared/styles";
+import React, {useEffect, useState} from "react";
+import {$screenWithPadding} from "../../../../shared/styles";
 import {SCREENS} from "../../../index";
 import {databaseRef, DBEventType, useApiService, writeFirebase} from "../../../../services/api.service";
-import {ErrorType, useStore} from "../../../../store";
+import {useStore} from "../../../../store/app.store";
 import {PageTitle} from "../../../../components/Titles/PageTitle";
 import {useDetectorValidator} from "../../../../hooks/useDetectorValidator";
 import {useTranslation} from "react-i18next";
@@ -14,11 +14,11 @@ import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {Zone} from "../../../../types/zone";
 import {SystemParamPartition} from "../../../../types/systemParams";
 import {useAndroidToast} from "../../../../hooks/useAndroidToast";
-import {decimalTypeToHex} from "../../../../utils/DetectorUtils";
+import {decimalTypeToHex} from "../../../../utils/detector-utils";
 import {PressTamperAnimation} from "./PressTamperAnimation";
 import {Loader} from "../../../../components/Loader";
 import {ScreenX} from "../../../../components";
-import {useFocusEffect} from "@react-navigation/native";
+import {InfoMessage} from "../../../../types/error";
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
   navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
@@ -37,7 +37,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   } = useApiService();
 
   const {showToast} = useAndroidToast();
-  const {validateValue, validateAndSave, error, setError, inputValid} = useDetectorValidator();
+  const {validateValue, validateAndSave, error, inputValid} = useDetectorValidator();
 
 
   const [showPressTamper, setShowPressTamper] = useState(false);
@@ -47,7 +47,6 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   const [reportedDetectorRef, setReportedDetectorRef] = useState<any>();
   const [reportedCmdRef, setReportedCmdRef] = useState<any>();
   const [commandTime, setCommandTime] = useState<string>();
-
   const saveData = async (serialNumber: string) => {
     validateAndSave(serialNumber)
       .then(succeed => {
@@ -84,8 +83,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   const retryZoneCommand = (res) => {
     if (res && commandTime) {
       if (!res?.includes('OK') && !res?.includes(commandTime)) {
-        setError({code: ErrorType.RetryZoneLearn});
-        showToast(`retry zone learn ..`);
+        showToast(t(InfoMessage.retryZoneLearn));
         zoneCommand();
       }
     }
@@ -108,7 +106,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       });
       setCommandListener(listener);
     } catch (e) {
-      setError(e);
+      Alert.alert(e);
     }
   }
   const listenReportedDetector = () => {
@@ -125,7 +123,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       });
       setDetectorListener(listener);
     } catch (e) {
-      setError(e);
+      Alert.alert(e);
     }
   }
   const unListenReportedDetector = () => reportedDetectorRef.off(DBEventType.value, detectorListener);
@@ -138,12 +136,11 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       }
       showToast(res);
     } catch (e) {
-      setError(e);
+      Alert.alert(e);
     }
   }
 
   const zoneCommand = async () => {
-    setError('');
     await removeReportedDetectors(selectedHubId);
     const time = new Date().getTime().toString();
     setCommandTime(time);

@@ -4,11 +4,11 @@ import {$buttonStyle, Button, ScreenX} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
-import {$bottomButton, $headerHeight, $screenWithPadding} from "../../shared/styles";
+import {$bottomButton, $screenWithPadding} from "../../shared/styles";
 import {StyleSheet, View} from "react-native";
-import {UploadImage} from "../../components/UploadImage";
+import {UploadAvatar} from "../../components/UploadAvatar";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {spacing} from "../../theme";
 import useCamera from "../../hooks/useCamera";
 import LinearGradient from "react-native-linear-gradient";
@@ -27,6 +27,7 @@ export const Signup: FC<SignupScreenProps> = () => {
     passwordError,
     setEmailError,
     setPasswordError,
+    setError
   } = useStore(state => state);
 
   const {cameraShot, shotUri, openCamera} = useCamera({cameraType: 'front', mediaType: 'photo'});
@@ -131,7 +132,8 @@ export const Signup: FC<SignupScreenProps> = () => {
       try {
         setIsLoading(true);
         await register(email, phone, password, cameraShot, firstName, onSuccess);
-      } catch (e) {
+      } catch (error) {
+        setError(error);
       } finally {
         setIsLoading(false);
       }
@@ -143,7 +145,7 @@ export const Signup: FC<SignupScreenProps> = () => {
       <LinearGradient start={{x: 0, y: 2}} end={{x: 0, y: 0}}
                       colors={['#595959', 'rgba(255, 255, 255, 0)']}
                       style={isKeyboardOpen ? {opacity: 0} : styles.gradient}>
-        {!isKeyboardOpen && <UploadImage uri={shotUri} onPress={openCamera}/>}
+        {!isKeyboardOpen && <UploadAvatar uri={shotUri} onPress={openCamera}/>}
       </LinearGradient>
       <View style={[$screenWithPadding, {paddingTop: isKeyboardOpen ? 0 : 30}]}>
         <EmailInput error={emailError} value={email} setValue={handleEmailChange}/>

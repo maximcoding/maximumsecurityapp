@@ -3,8 +3,7 @@ import {NAVIGATIONS, SCREENS} from "../../screens";
 import React, {useEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
-  StackScreenOptions,
-  StackScreenWithBackButtonHeaderTitleOptions, StackScreenWithBackButtonOptions,
+  StackScreenOptions, StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
@@ -14,14 +13,16 @@ import {AddHubStack} from "./AddHubStack";
 import {AddDeviceStack} from "./AddDeviceStack";
 import {YoutubeStack} from "./YoutubeStack";
 import {getMessagingPermissionsToken} from "../../utils/permissions";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
 import {QRCamera} from "../../components/Screen/QRCamera";
 import {UserMenuStack} from "./UserMenuStack";
-import {Alert, Text, TextStyle} from "react-native";
-import {useTranslation} from "react-i18next";
+import {TextStyle} from "react-native";
 import {palette} from "../../theme";
+import {$headerHeight} from "../../shared/styles";
+import {HeaderTitle} from "../../components/Titles/HeaderTitle";
+import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
 
 export type HomeTabsParamList = {
   [NAVIGATIONS.RoomsStack]: undefined
@@ -33,7 +34,7 @@ const Tab = createBottomTabNavigator<HomeTabsParamList>();
 
 const HomeTabs = () => {
 
-  const {setFcmTokens, updateFcmTokens, uid, error} = useStore();
+  const {setFcmTokens, updateFcmTokens, uid, error, setError} = useStore();
   const {showToast} = useAndroidToast();
 
   // useEffect(() => {
@@ -50,13 +51,15 @@ const HomeTabs = () => {
           setFcmTokens(newToken);
           showToast('FCM is ' + status)
           updateFcmTokens();
-        });
+        }).catch(e => {
+        setError(e);
+      });
     }
   }, [uid]);
 
 
   return (
-    <Tab.Navigator screenOptions={TabScreenOptions} initialRouteName={NAVIGATIONS.HubsStack}>
+    <Tab.Navigator screenOptions={HomeScreenOptions} initialRouteName={NAVIGATIONS.HubsStack}>
       <Tab.Screen name={NAVIGATIONS.RoomsStack} component={RoomsStack}/>
       <Tab.Screen name={NAVIGATIONS.HubsStack} component={HubsStack}/>
       <Tab.Screen name={NAVIGATIONS.NotificationStack} component={NotificationsStack}/>
@@ -64,6 +67,16 @@ const HomeTabs = () => {
     </Tab.Navigator>
   );
 };
+
+const HomeScreenOptions = (props) => {
+
+  return {
+    ...TabScreenOptions(props),
+    ...StackScreenWithHeaderOptions(props),
+    headerLeft: () => <AvatarUserName/>,
+    headerRight: () => <SandwichButton/>,
+  }
+}
 
 export type HomeStackParamList = {
   [SCREENS.Languages]: undefined,
@@ -85,26 +98,25 @@ export const HomeStack = () => {
     <Stack.Screen name={NAVIGATIONS.AddHubStack} component={AddHubStack}/>
     <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}/>
     <Stack.Screen name={NAVIGATIONS.UserMenuStack} component={UserMenuStack}/>
-    <Stack.Screen options={ZoneFeatureOptions} name={SCREENS.ZoneFeatures} component={ZoneFeatures}/>
+    <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={ZoneFeatureOptions}/>
     <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
   </Stack.Navigator>
 }
 
-
 export const ZoneFeatureOptions = (props: any) => {
   return {
-    ...StackScreenWithBackButtonHeaderTitleOptions(props),
+    ...StackScreenWithBackButtonOptions(props),
     headerTitleContainerStyle: {
       paddingVertical: 10,
     },
+    headerStyle: {
+      height: $headerHeight,
+      backgroundColor: palette.transparent,
+      borderBottomWidth: 0
+    },
+    headerTitle: (props) => {
+      return <HeaderTitle {...props} title={SCREENS.ZoneFeatures}/>
+    },
     headerRight: () => <SandwichButton/>,
   }
-}
-
-const $error: TextStyle = {
-  flexDirection: 'row',
-  textAlign: 'center',
-  justifyContent: 'center',
-  minHeight: 45,
-  color: palette.orange,
 }

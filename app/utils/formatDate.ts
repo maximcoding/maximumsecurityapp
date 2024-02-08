@@ -23,3 +23,20 @@ export const formatDate = (date: string, dateFormat?: string, options?: Options)
   // };
   return format(parseISO(date), dateFormat ?? "MMM dd, yyyy,hh:mm");
 };
+
+
+export const secondsToMinutesAndSeconds = (seconds) => {
+  // Calculate minutes (floor division)
+  const minutes = Math.floor(seconds / 60);
+  // Get remaining seconds (modulo)
+  const remainingSeconds = seconds % 60;
+
+  return {minutes, seconds: remainingSeconds};
+}
+
+export const minutesAndSecondsToSeconds = (minutes, seconds) => {
+  // Calculate total seconds from minutes
+  const secondsFromMinutes = minutes * 60;
+  // Add the individual seconds
+  return secondsFromMinutes + seconds;
+}

@@ -22,8 +22,7 @@ export const AddDeviceDetectorPages = (props: any) => {
   const pages = [{
     component: <ScanDeviceSN {...props} onContinue={onContinue}/>
   }, {
-    component: <AddDeviceDetectorSuccess {...props} zone={zone}
-                                         partition={partition}/>
+    component: <AddDeviceDetectorSuccess {...props} zone={zone} partition={partition}/>
   }, {component: null}];
 
   return (<PagesView

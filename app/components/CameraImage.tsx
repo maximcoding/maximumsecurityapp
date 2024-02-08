@@ -3,42 +3,60 @@ import {
   StyleSheet,
   TouchableOpacity, View, ViewStyle,
 } from "react-native";
-import React, {useEffect, useState} from "react";
+import React from "react";
 import {Spinner} from "./Spinner";
-import {IconName, ImageSvg} from "../assets";
-import {$borderRadius, $shadowBlack} from "../shared/styles";
+import {IconName} from "../assets";
+import {$borderRadius} from "../shared/styles";
 import {IconSvg} from "./IconSvg";
 import {IconSize} from "../theme/sizing";
 import {palette, spacing} from "../theme";
-import {Zone} from "../types/zone";
-import useZoneImage from "../hooks/useZoneImage";
+import useCameraImage from "../hooks/useCameraImage";
 import {responsiveSize} from "../utils/responsive";
-import {ca} from "date-fns/locale";
 
 
-export type ZonePictureProps = {
+export type ObjectPictureProps = {
+  downloadUrl: string;
   style?: ImageStyle;
   placeholderStyle?: ViewStyle;
   disableUpload?: boolean;
   placeholderHeight?: number;
   placeholderWidth?: number;
   showCircle?: boolean;
-  zone: Zone;
   showCamera?: boolean;
 };
 
 const WIDTH = 80;
 
-export const ZonePicture = (props: ZonePictureProps) => {
+export const CameraImage = (props: ObjectPictureProps) => {
 
-  const {zone} = props;
-  const {handleCameraShot, uri, isLoading} = useZoneImage(zone);
+  const {disableUpload, downloadUrl} = props;
+
+  const {shotAndUpload, uri, isLoading} = useCameraImage(downloadUrl);
 
   const handleOnPress = () => {
-    if (props.disableUpload) {
-      return;
+    if (!disableUpload) {
+      downloadUrl && shotAndUpload && shotAndUpload(downloadUrl);
     }
-    handleCameraShot();
+  }
+
+  const showPlaceHolder = () => {
+    if (!uri) {
+      return <View style={[styles.placeholder,
+        props.placeholderStyle,
+        isLoading ? {backgroundColor: palette.transparent} : {}]}>
+        {isLoading && <Spinner/>}
+        {!isLoading && cameraIcon(props.showCamera ? $topLeft : {})}
+      </View>;
+    }
+  }
+
+  const renderImage = () => {
+    if (uri) {
+      return <View style={[styles.imageShadow]}>
+        <Image style={[$image, props.style]} source={{uri}}/>
+        {props.showCamera && cameraIcon($topLeft)}
+      </View>;
+    }
   }
 
   const cameraIcon = (styles?: any) => {
@@ -52,23 +70,17 @@ export const ZonePicture = (props: ZonePictureProps) => {
     style={styles.container}
     onPress={handleOnPress}>
 
-    {uri && <View style={[styles.imageShadow]}>
-      <Image style={[$image, props.style]} source={{uri}}/>
-      {props.showCamera && cameraIcon($topLeft)}
-    </View>}
+    {renderImage()}
 
-    {!uri &&
-      <View style={[styles.placeholder,
-        props.placeholderStyle,
-        isLoading ? {backgroundColor: palette.transparent} : {}]}>
-        {isLoading && <Spinner/>}
-        {!isLoading && cameraIcon(props.showCamera ? $topLeft: {})}
-      </View>}
+    {showPlaceHolder()}
 
   </TouchableOpacity>)
 }
 
-const $topLeft = {position: 'absolute', top: spacing.sm, left: spacing.sm};
+const $topLeft = {
+  position: 'absolute',
+  top: spacing.sm, left: spacing.sm
+};
 
 const $image = {
   borderRadius: $borderRadius,

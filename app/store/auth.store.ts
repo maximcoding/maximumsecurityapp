@@ -1,10 +1,11 @@
 import auth from "@react-native-firebase/auth";
 import {StateCreator} from 'zustand';
 import {useApiService} from "../services/api.service";
-import {useStore} from "./index";
+import {useStore} from "./app.store";
 import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
 import {err} from "react-native-svg/lib/typescript/xml";
+import {FirebaseErrorCode} from "../types/error";
 
 export interface Credentials {
   email: string,
@@ -111,6 +112,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
           name: firstName, phone
         } as UserProfile);
         get().setUserUid(user.uid);
+        get().setIsAuthenticated(true);
       }
       if (imageData) {
         await uploadUserImage(user.uid, imageData);
@@ -138,24 +140,19 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
   setAuthError: (error: any) => {
     const {setError} = useStore.getState();
     switch (error?.code) {
-      case 'database/permission-denied':
-        set({emailError: 'user does not exist.'});
+      case FirebaseErrorCode.AuthInvalidEmail:
+      case FirebaseErrorCode.AuthEmailAlreadyInUse:
+        get().setEmailError(error);
         break;
-      case 'auth/invalid-email':
-        set({emailError: 'email is invalid.'});
+      case FirebaseErrorCode.AuthWrongPassword:
+        get().setPasswordError(error);
         break;
-      case 'auth/email-already-in-use':
-        set({emailError: 'email is already in use.'});
-        break;
-      case 'auth/wrong-password':
-        set({passwordError: 'wrong password.'});
-        break;
-      case 'auth/internal-error':
-        set({passwordError: 'auth server error.'});
-        break;
-      case 'auth/user-not-found':
-        set({emailError: 'user not found.'});
-        break;
+      case FirebaseErrorCode.DatabasePermissionDenied:
+      case FirebaseErrorCode.AuthNetworkRequestFailed:
+      case FirebaseErrorCode.AuthInternalError:
+      case FirebaseErrorCode.AuthUserNotFound:
+      case FirebaseErrorCode.StoreObjectNotFound:
+      case FirebaseErrorCode.MessagingError:
       default:
         setError(error);
     }
@@ -168,7 +165,6 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     state.resetDevices();
     state.resetTheme();
     state.resetSettings();
-    // AsyncStorage.clear();
     return set(InitialState);
   },
 });

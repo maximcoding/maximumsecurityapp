@@ -4,7 +4,7 @@ import {Camera, Point, useCameraDevice, useCodeScanner} from "react-native-visio
 import {useIsFocused} from "@react-navigation/native";
 import {useIsForeground} from "../../hooks/useIsForeground";
 import {Alert, StyleSheet} from "react-native";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {useDetectorValidator} from "../../hooks/useDetectorValidator";
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
 import {runOnJS} from "react-native-reanimated";

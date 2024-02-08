@@ -5,7 +5,7 @@ import {$buttonStyle, Button} from "../../components";
 import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {
   $bottomButton,
   $screenWithPadding,
@@ -13,7 +13,7 @@ import {
   $textSmallGray
 } from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
-import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Alert, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {spacing, typography} from "../../theme";
 import {palette} from "../../theme";
 import {$textInput} from "../../components/TextInput/styles";
@@ -82,6 +82,7 @@ export const Login: FC<LoginScreenProps> = (props) => {
         setIsLoading(true);
         await login(email, password);
       } catch (e) {
+        Alert.alert(JSON.stringify(e));
         setIsLoading(false);
       } finally {
         setIsLoading(false);

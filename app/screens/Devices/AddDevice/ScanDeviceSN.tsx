@@ -1,9 +1,9 @@
-import React, {FC, useState} from "react"
+import React, {FC, useCallback, useState} from "react"
 import {SCREENS} from "../../index";
 import {Button, TextInput} from "../../../components";
 import {$textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
-import {Alert, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {fontSize, palette, spacing} from "../../../theme";
 import {RouteProp} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
@@ -17,8 +17,9 @@ import {navigate} from "../../../navigators";
 import {useDetectorValidator} from "../../../hooks/useDetectorValidator";
 import {Zone} from "../../../types/zone";
 import {SystemParamPartition} from "../../../types/systemParams";
-import {useStore} from "../../../store";
+import {useStore} from "../../../store/app.store";
 import {Loader} from "../../../components/Loader";
+import {ErrorMessage, ValidationMessage} from "../../../types/error";
 
 export interface ScanDeviceSNRouteParams {
   code?: string;
@@ -53,7 +54,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
     error,
   } = useDetectorValidator();
 
-  const onSuccess = ({zone, partition}) => {
+  const onSuccess = (zone, partition) => {
     const {onContinue} = props;
     onContinue && onContinue(zone, partition);
   }
@@ -64,13 +65,16 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       validateAndSave(serialNumber)
         .then(succeed => {
           if (succeed) {
-            onSuccess(succeed);
+            // @ts-ignore
+            const {zone, partition} = succeed;
+            const {onContinue} = props;
+            onContinue && onContinue(zone, partition);
           }
         }).catch(err => {
-        Alert.alert('could not save ' + serialNumber)
+        setError(ErrorMessage.CouldNotSaveSN, serialNumber);
       });
     }
-  }
+  };
 
   const saveScanned = async () => {
     let response = null;
@@ -82,9 +86,9 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
     }
     if (response) {
       setIsLoading(true);
-      onSuccess(response);
+      onSuccess(response.zone, response.partition);
     } else {
-      Alert.alert('could not save scanned items')
+      setError(ErrorMessage.CouldNotSaveScannedSN, serialNumber);
     }
   };
 
@@ -97,7 +101,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       products = [];
     }
     if (products?.includes(value)) {
-      Alert.alert(value, 'already scanned');
+      setError(ValidationMessage.SerialNumberAlreadyScanned);
       return;
     }
     setScannedItems(products?.length ? products.concat(value) : [value]);
@@ -121,7 +125,6 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       await saveEntered();
     }
     resetScannedProducts();
-    setIsLoading(false);
   };
 
   const handleContinue = async () => {
@@ -130,7 +133,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
 
   const reset = () => {
     setSerialNumber('');
-    setError('')
+    setError(null)
   }
 
   onNavigationLeave(() => reset());
@@ -192,6 +195,7 @@ const $continue: TextStyle = {
 const $otherOptionsStyle = (isKeyboardOpen: boolean) => {
   return {
     flexDirection: 'row',
+    paddingTop: spacing.xxs,
     paddingBottom: isKeyboardOpen ? spacing.xl : 0
   } as ViewStyle
 };
@@ -203,7 +207,6 @@ const $otherOptionsText: TextStyle = {
   color: palette.green,
   paddingHorizontal: spacing.xxs,
   textDecorationLine: 'underline',
-  paddingBottom: 4
 }
 
 const $otherOptionsBackIcon: ViewStyle = {

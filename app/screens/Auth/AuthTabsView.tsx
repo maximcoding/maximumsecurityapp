@@ -2,7 +2,7 @@ import React, {useState} from "react";
 import {Login, SCREENS, Signup} from "../index";
 import {TabsView} from "../../components/TabsView/TabsView";
 import {useTranslation} from "react-i18next";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 
 export const AuthTabsView = (props) => {
 

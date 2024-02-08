@@ -16,14 +16,18 @@ export const requestAndroidMessagingPermissions = async () => {
 
 
 export const getMessagingPermissionsToken = async () => {
-  let status = null;
-  if (isIOS) {
-    status = await requestIOSMessagingPermissions();
-  } else {
-    status = await requestAndroidMessagingPermissions();
+  try {
+    let status = null;
+    if (isIOS) {
+      status = await requestIOSMessagingPermissions();
+    } else {
+      status = await requestAndroidMessagingPermissions();
+    }
+    const newToken = await getMessagingToken();
+    return {status, newToken};
+  } catch (e) {
+    throw e
   }
-  const newToken = await getMessagingToken();
-  return {status, newToken};
 }
 
 

@@ -2,15 +2,13 @@ import PagesView from "../../../components/PagesView/PagesView";
 import * as React from "react";
 import {AddHubSuccess} from "./AddHubSuccess";
 import {useEffect, useState} from "react";
-import {BackButton} from "../../../components/Buttons/BackButton";
-import {handlePageBack} from "../../OnBoarding/OnBoarding";
-import Header from "../../../components/Header/Header";
 import {ScanHubQR} from "./ScanHubQR";
 import {navigate} from "../../../navigators";
 import {SCREENS} from "../../index";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import Header from "../../../components/Header/Header";
 
-export const AddHub = (props: any) => {
+export const AddHubPages = (props: any) => {
 
   const [hubId, setHubId] = useState<string>('');
   const [hubName, setHubName] = useState<string>('');
@@ -38,7 +36,7 @@ export const AddHub = (props: any) => {
     component: <ScanHubQR
       {...props} onSuccess={onSuccess}/>
   }, {
-    header: <Header leftComponent={<BackButton onPress={handlePageBack}/>}/>,
+    header: <Header/>,
     component: <AddHubSuccess {...props} hubName={hubName} hubId={hubId}/>,
   }];
 

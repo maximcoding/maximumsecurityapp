@@ -14,8 +14,7 @@ import {normalize} from "@rneui/themed";
 import {Avatar} from "../Avatar/Avatar";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../../screens";
-import {useStore} from "../../store";
-import {avatar$} from "../../screens/Devices/Instructions/PressTamber/PressTamperScreen";
+import {useStore} from "../../store/app.store";
 
 export type ScanScreenProps = {
   headerTitle?: string;
@@ -81,11 +80,10 @@ export const ScanScreen = (props: ScanScreenProps) => {
   return (<ScreenX preset={'scroll'}>
 
     <View style={styles.avatarContainer}>
-      <Avatar style={{
-        height: 80,
-        width: 80
-      }} placeholderHeight={90}
-              placeholderWidth={90}/>
+      <Avatar style={{height: 76, width: 76}}
+              placeholderTop={-16}
+              placeholderHeight={102}
+              placeholderWidth={102}/>
     </View>
     <View style={[styles.container, hasPadding && {paddingHorizontal: spacing.md}]}>
       {headerTitle && <View style={styles.headerTitle}>
@@ -110,7 +108,7 @@ const styles = StyleSheet.create({
   },
   avatarContainer: {
     zIndex: 1,
-    height: 55,
+    height: 42,
   },
   avatar: {
     // marginVertical: spacing.sm,
@@ -128,13 +126,13 @@ const styles = StyleSheet.create({
     letterSpacing: 0.7,
     textAlign: 'center',
     color: palette.white,
-    paddingTop: 20,
-    paddingBottom: spacing.xxs
+    paddingTop: 22,
   },
   titleContainer: {
     flexDirection: 'column',
     justifyContent: 'center',
-    height: $headerHeight * 2,
+    height: $headerHeight,
+    paddingTop: spacing.xl
   },
   title: {
     ...$headerTitle,

@@ -2,7 +2,7 @@ import {Avatar} from "./Avatar";
 import {StyleSheet, Text, View} from "react-native";
 import React from "react";
 import {fontSize, palette, spacing} from "../../theme";
-import {useStore} from "../../store";
+import {useStore} from "../../store/app.store";
 import {useTranslation} from "react-i18next";
 
 export type UserNameProps = {
@@ -23,7 +23,10 @@ export const UserName = (props: UserNameProps) => {
 export const AvatarUserName = () => {
 
   return (<View style={styles.leftContent}>
-    <Avatar showCircle={true} placeholderWidth={70} placeholderHeight={70}/>
+    <Avatar showCircle={true}
+            placeholderWidth={74}
+            placeholderHeight={74}
+            placeholderTop={-12}/>
     <UserName showWelcome={true}/>
   </View>)
 }
@@ -51,6 +54,6 @@ const styles = StyleSheet.create({
   },
   name: {
     color: palette.white,
-    fontSize: fontSize.normal
+    fontSize: fontSize.small
   }
 })

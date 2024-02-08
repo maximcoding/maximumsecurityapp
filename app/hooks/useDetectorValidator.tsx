@@ -1,24 +1,29 @@
-import {ErrorType, useStore} from "../store";
+import {useStore} from "../store/app.store";
 import {useApiService} from "../services/api.service";
 import {useState} from "react";
 import {Detector, DetectorIdNameMap, DetectorType, DetectorTypeId} from "../types/detectors";
 import {defaultZone, Zone} from "../types/zone";
 import {useRegexValidator} from "./useRegexValidator";
-import {hexTypeToDecimal} from "../utils/DetectorUtils";
-import {SystemParamPartition} from "../types/systemParams";
+import {hexTypeToDecimal} from "../utils/detector-utils";
+import {ErrorMessage, ValidationMessage} from "../types/error";
+import {useTranslation} from "react-i18next";
 
 export const useDetectorValidator = () => {
 
   const maxLength = 9;
 
+  const {t} = useTranslation();
   const regexPattern = [
     '^[0-9A-Fa-f]{2}-', // '2 hex value and '-',
     '[0-9A-Fa-f]{6}', // 6 hex value
     `^.{${maxLength},}$`, // exactly 9 chars
   ];
 
-  const {getZones, addZone, addDetector} = useApiService();
-  const {setError, error, selectedHubId, uid, updatePartition, partitions, setIsLoading} = useStore();
+  const {getZones, addZone, updateZone} = useApiService();
+  const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
+  const [error, setErrorState] = useState<string>();
+
+  const setError = (errorMessage: ValidationMessage | ErrorMessage, params?: any) => setErrorState(t(errorMessage, {params}))
 
   const {validatePattern} = useRegexValidator();
 
@@ -86,22 +91,21 @@ export const useDetectorValidator = () => {
 
   const _validateType = (hexType: DetectorType) => {
     const unknownName = !DetectorIdNameMap[hexType];
-    setError(unknownName ? {code: ErrorType.UnrecognizedDeviceType} : {});
+    setError(unknownName ? ValidationMessage.UnrecognizedDeviceType : null);
     return !unknownName;
   }
 
   const _alreadyExist = async (hexId: string) => {
     const zones = await getZones(selectedHubId);
     const alreadyExist = zones?.some(zone => zone.detector.id === hexId);
-    setError(alreadyExist ? {code: ErrorType.DeviceAlreadyExist} : {});
+    setError(alreadyExist ? ValidationMessage.DeviceAlreadyExist : null);
     return alreadyExist;
   }
 
   const _validateSN = () => {
-    setError(inputValid ? '' : {code: ErrorType.InvalidSerialNumber});
+    setError(inputValid ? null : ValidationMessage.InvalidSerialNumber);
     return inputValid;
   }
-
 
   const validateValue = (value: string) => setInputValid(validatePattern(value, regexPattern));
 
