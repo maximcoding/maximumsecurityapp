@@ -36,7 +36,7 @@ export interface IDeviceItem extends IZoneWithPartitions {
 
 export const DeviceItem = ({item}: DeviceItemProps) => {
 
-  const handleZoneFeatures = (zoneId: number) => {
+  const handleZoneFeatures = (zoneId: string) => {
     navigate(SCREENS.ZoneFeatures, {zoneId});
   }
 

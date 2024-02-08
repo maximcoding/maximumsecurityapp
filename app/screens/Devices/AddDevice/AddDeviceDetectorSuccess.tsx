@@ -1,6 +1,6 @@
 import React from "react"
 import {NAVIGATIONS, SCREENS} from "../../index";
-import {$headerTitle, $shadowBlack, $subtitleStyle, $textSmallWhite} from "../../../shared/styles";
+import {$headerTitle, $subtitleStyle, $textSmallWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Image, ImageStyle, Text, TextStyle, View, ViewStyle} from "react-native";
 import {normalize} from "@rneui/themed";
@@ -91,30 +91,48 @@ const $name: ViewStyle[] = [$textSmallWhite, {
   borderBottomColor: palette.white,
   paddingVertical: spacing.xxs,
 }];
-const $grid = {paddingVertical: spacing.sm};
+const $grid = {
+  paddingVertical: spacing.sm,
+};
 const $label = [$textSmallWhite, {flex: 1}]
-const $row: ViewStyle = {flexDirection: "row", paddingVertical: spacing.sm, alignItems: 'center'};
 
-const $buttonTitle: TextStyle = {fontSize: fontSize.small, fontWeight: '400'};
+const $row: ViewStyle = {
+  flexDirection: "row",
+  paddingVertical: spacing.sm,
+  alignItems: 'center'
+};
 
-const $whiteButton: ViewStyle = {width: 90, height: 32, backgroundColor: palette.white};
-const $greenButton: ViewStyle = {width: 90, height: 32, backgroundColor: palette.green};
+const $buttonTitle: TextStyle = {
+  fontSize: fontSize.small,
+  fontWeight: '400'
+};
+
+const $whiteButton: ViewStyle = {
+  width: 100,
+  height: 32,
+  backgroundColor: palette.white
+};
+const $greenButton: ViewStyle = {
+  width: 100,
+  height: 32,
+  backgroundColor: palette.green
+};
 
 const $imageContainer: ViewStyle = {
   flexDirection: 'column',
   alignItems: "center",
   justifyContent: 'center',
-  flex: 1,
-  maxHeight: 180
+  height: responsiveSize(120)
 }
 const $done = {color: palette.white};
 
 const $image: ImageStyle = {
-  height: responsiveSize(100),
-  width: responsiveSize(100),
+  height: responsiveSize(150),
+  width: responsiveSize(150),
 }
 
 const $buttons: ViewStyle = {
+  flex: 1,
   justifyContent: 'flex-end',
 }
 

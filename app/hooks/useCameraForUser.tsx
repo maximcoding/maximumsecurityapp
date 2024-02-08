@@ -9,20 +9,23 @@ const useCameraForUser = () => {
 
   const {openCamera} = useCamera({cameraType: 'back', mediaType: 'photo'});
   const {downloadImage, getUser} = useApiService();
-  const [uri, setUri] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
 
-  const getUserImage = useCallback(async (uid) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [uri, setUri] = useState('');
+
+  const getUserImage = async (uid) => {
     try {
       setIsLoading(true);
       const user = await getUser(uid);
-      const uri = await downloadImage(`images/users/${uid}/${user.image}`);
-      setUri(uri);
+      if (user && uid) {
+        const uri = await downloadImage(`images/users/${uid}`);
+        setUri(uri);
+      }
     } catch (e) {
     } finally {
       setIsLoading(false);
     }
-  }, [uid]);
+  };
 
   const handleCameraShot = async () => {
     const cameraShot = await openCamera();
@@ -36,7 +39,7 @@ const useCameraForUser = () => {
       return;
     }
     getUserImage(uid);
-  }, [uid]);
+  }, [uri, uid]);
 
   // Sometimes we want to run side-effects when a screen is focused.
   // A side effect may involve things like adding an event listener,

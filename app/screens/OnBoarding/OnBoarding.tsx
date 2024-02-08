@@ -70,8 +70,7 @@ const OnBoardingPages = (props) => {
       centerComponent={<PageTitle title={'quick'}/>}/>,
     component: <Quick/>,
   }, {
-    header: <Header
-      leftComponent={<BackButton onPress={handlePageBack}/>}
+    header: <Header leftComponent={<BackButton onPress={handlePageBack}/>}
       centerComponent={<PageTitle title={'convenient'}/>}/>,
     component: <Convenient/>,
   },

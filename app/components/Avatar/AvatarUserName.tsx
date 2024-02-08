@@ -23,7 +23,10 @@ export const UserName = (props: UserNameProps) => {
 export const AvatarUserName = () => {
 
   return (<View style={styles.leftContent}>
-    <Avatar showCircle={true} placeholderWidth={70} placeholderHeight={70}/>
+    <Avatar showCircle={true}
+            placeholderWidth={74}
+            placeholderHeight={74}
+            placeholderTop={-12}/>
     <UserName showWelcome={true}/>
   </View>)
 }
@@ -51,6 +54,6 @@ const styles = StyleSheet.create({
   },
   name: {
     color: palette.white,
-    fontSize: fontSize.normal
+    fontSize: fontSize.small
   }
 })

@@ -3,7 +3,7 @@ import {SCREENS} from "../../index";
 import {Button, TextInput} from "../../../components";
 import {$textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
-import {Alert, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {fontSize, palette, spacing} from "../../../theme";
 import {RouteProp} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
@@ -19,7 +19,7 @@ import {Zone} from "../../../types/zone";
 import {SystemParamPartition} from "../../../types/systemParams";
 import {useStore} from "../../../store/app.store";
 import {Loader} from "../../../components/Loader";
-import {ErrorMessage} from "../../../types/error";
+import {ErrorMessage, ValidationMessage} from "../../../types/error";
 
 export interface ScanDeviceSNRouteParams {
   code?: string;
@@ -59,7 +59,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
     onContinue && onContinue(zone, partition);
   }
 
-  const saveEntered = useCallback(async () => {
+  const saveEntered = async () => {
     const isValid = await validate(serialNumber);
     if (isValid) {
       validateAndSave(serialNumber)
@@ -71,10 +71,10 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
             onContinue && onContinue(zone, partition);
           }
         }).catch(err => {
-        setError({code: err.code, message: t(ErrorMessage.CouldNotSaveSN, {serialNumber})});
+        setError(ErrorMessage.CouldNotSaveSN, serialNumber);
       });
     }
-  }, []);
+  };
 
   const saveScanned = async () => {
     let response = null;
@@ -88,7 +88,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       setIsLoading(true);
       onSuccess(response.zone, response.partition);
     } else {
-      setError({message: t(ErrorMessage.CouldNotSaveScannedSN)});
+      setError(ErrorMessage.CouldNotSaveScannedSN, serialNumber);
     }
   };
 
@@ -101,7 +101,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       products = [];
     }
     if (products?.includes(value)) {
-      setError({message: 'already scanned'});
+      setError(ValidationMessage.SerialNumberAlreadyScanned);
       return;
     }
     setScannedItems(products?.length ? products.concat(value) : [value]);
@@ -125,7 +125,6 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
       await saveEntered();
     }
     resetScannedProducts();
-    setIsLoading(false);
   };
 
   const handleContinue = async () => {
@@ -196,6 +195,7 @@ const $continue: TextStyle = {
 const $otherOptionsStyle = (isKeyboardOpen: boolean) => {
   return {
     flexDirection: 'row',
+    paddingTop: spacing.xxs,
     paddingBottom: isKeyboardOpen ? spacing.xl : 0
   } as ViewStyle
 };
@@ -207,7 +207,6 @@ const $otherOptionsText: TextStyle = {
   color: palette.green,
   paddingHorizontal: spacing.xxs,
   textDecorationLine: 'underline',
-  paddingBottom: 4
 }
 
 const $otherOptionsBackIcon: ViewStyle = {

@@ -14,9 +14,8 @@ export type  YoutubeNavigatorParamList = {
 const Stack = createNativeStackNavigator<YoutubeNavigatorParamList>()
 
 export const YoutubeStack = () => {
-
   return (
-    <Stack.Navigator screenOptions={StackScreenOptions} initialRouteName={SCREENS.Youtube}>
+    <Stack.Navigator initialRouteName={SCREENS.Youtube} screenOptions={StackScreenOptions}>
       <Stack.Screen name={SCREENS.Youtube} component={YoutubeScreen}/>
     </Stack.Navigator>
   )

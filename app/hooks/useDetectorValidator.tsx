@@ -6,19 +6,24 @@ import {defaultZone, Zone} from "../types/zone";
 import {useRegexValidator} from "./useRegexValidator";
 import {hexTypeToDecimal} from "../utils/detector-utils";
 import {ErrorMessage, ValidationMessage} from "../types/error";
+import {useTranslation} from "react-i18next";
 
 export const useDetectorValidator = () => {
 
   const maxLength = 9;
 
+  const {t} = useTranslation();
   const regexPattern = [
     '^[0-9A-Fa-f]{2}-', // '2 hex value and '-',
     '[0-9A-Fa-f]{6}', // 6 hex value
     `^.{${maxLength},}$`, // exactly 9 chars
   ];
 
-  const {getZones, addZone} = useApiService();
-  const {setError, error, selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
+  const {getZones, addZone, updateZone} = useApiService();
+  const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
+  const [error, setErrorState] = useState<string>();
+
+  const setError = (errorMessage: ValidationMessage | ErrorMessage, params?: any) => setErrorState(t(errorMessage, {params}))
 
   const {validatePattern} = useRegexValidator();
 
@@ -86,19 +91,19 @@ export const useDetectorValidator = () => {
 
   const _validateType = (hexType: DetectorType) => {
     const unknownName = !DetectorIdNameMap[hexType];
-    setError(unknownName ? {message: ValidationMessage.unrecognizedDeviceType} : null);
+    setError(unknownName ? ValidationMessage.UnrecognizedDeviceType : null);
     return !unknownName;
   }
 
   const _alreadyExist = async (hexId: string) => {
     const zones = await getZones(selectedHubId);
     const alreadyExist = zones?.some(zone => zone.detector.id === hexId);
-    setError(alreadyExist ? {message: ValidationMessage.deviceAlreadyExist} : null);
+    setError(alreadyExist ? ValidationMessage.DeviceAlreadyExist : null);
     return alreadyExist;
   }
 
   const _validateSN = () => {
-    setError(inputValid ? null : {message: ValidationMessage.invalidSerialNumber});
+    setError(inputValid ? null : ValidationMessage.InvalidSerialNumber);
     return inputValid;
   }
 

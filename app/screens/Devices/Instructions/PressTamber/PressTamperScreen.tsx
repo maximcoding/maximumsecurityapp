@@ -37,7 +37,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   } = useApiService();
 
   const {showToast} = useAndroidToast();
-  const {validateValue, validateAndSave, error, setError, inputValid} = useDetectorValidator();
+  const {validateValue, validateAndSave, error, inputValid} = useDetectorValidator();
 
 
   const [showPressTamper, setShowPressTamper] = useState(false);
@@ -47,7 +47,6 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   const [reportedDetectorRef, setReportedDetectorRef] = useState<any>();
   const [reportedCmdRef, setReportedCmdRef] = useState<any>();
   const [commandTime, setCommandTime] = useState<string>();
-
   const saveData = async (serialNumber: string) => {
     validateAndSave(serialNumber)
       .then(succeed => {
@@ -84,8 +83,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
   const retryZoneCommand = (res) => {
     if (res && commandTime) {
       if (!res?.includes('OK') && !res?.includes(commandTime)) {
-        setError({message: InfoMessage.retryZoneLearn});
-        showToast(`retry zone learn ..`);
+        showToast(t(InfoMessage.retryZoneLearn));
         zoneCommand();
       }
     }
@@ -108,7 +106,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       });
       setCommandListener(listener);
     } catch (e) {
-      setError(e);
+      Alert.alert(e);
     }
   }
   const listenReportedDetector = () => {
@@ -125,7 +123,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       });
       setDetectorListener(listener);
     } catch (e) {
-      setError(e);
+      Alert.alert(e);
     }
   }
   const unListenReportedDetector = () => reportedDetectorRef.off(DBEventType.value, detectorListener);
@@ -138,12 +136,11 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
       }
       showToast(res);
     } catch (e) {
-      setError(e);
+      Alert.alert(e);
     }
   }
 
   const zoneCommand = async () => {
-    setError(null);
     await removeReportedDetectors(selectedHubId);
     const time = new Date().getTime().toString();
     setCommandTime(time);

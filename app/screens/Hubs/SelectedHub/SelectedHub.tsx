@@ -1,10 +1,10 @@
 import React, {FC, useCallback, useEffect, useState} from "react";
 import {HomeTabsParamList} from "../../../navigators/Home/HomeStack";
-import {Alert, StyleSheet, Text, TextStyle, TouchableOpacity, View} from "react-native";
+import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {useStore} from "../../../store/app.store";
-import {IconSvg, ScreenX} from "../../../components";
+import {IconSvg} from "../../../components";
 import {
-  $background, $rowCenter,
+  $background,
   $textWhite
 } from "../../../shared/styles";
 import {fontSize, palette, spacing} from "../../../theme";
@@ -20,17 +20,12 @@ import {Screen} from "../../../components/Screen/Screen";
 import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
 import {useFocusEffect} from "@react-navigation/native";
 
-interface HubScreenProps extends HomeTabsParamList {
+interface SelectedHubScreenProps extends HomeTabsParamList {
   navigation: any;
   route?: any;
 }
 
-interface HeaderRightProps {
-  title: string;
-  onPress: any;
-}
-
-export const SelectedHub: FC<HubScreenProps> = function DevicesScreen(props: HubScreenProps) {
+export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScreen(props: SelectedHubScreenProps) {
 
   const {loadPartitions, loadZones, selectedHubId, hubs, setScannedItems, setScannedQR, partitions, error} = useStore();
 
@@ -119,17 +114,17 @@ const styles = StyleSheet.create({
     borderRadius: 50
   },
   hubAndPlus: {
-    paddingVertical: spacing.xs,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingBottom: spacing.sm,
   },
   plusButton: {
-    margin: spacing.xs,
-    paddingHorizontal: spacing.sm
+    marginLeft: spacing.xs,
   },
   hubName: {
     ...$textWhite,
+    marginRight: spacing.xs,
     fontSize: fontSize.large,
     fontWeight: '400'
   }

@@ -42,7 +42,7 @@ export const Partitions = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const handleSearch = (value) => {
-    const filtered = partitions.filter(p => p.name.includes(value?.trim()))
+    const filtered = partitions.filter(p => p.name.includes(value))
     setList(filtered);
   }
 
@@ -131,7 +131,7 @@ export const Partitions = () => {
                   onDismiss={hideModal}>
 
       <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToRemove')}
-        <Text style={$removeItemStyle}> '{partitionToRemove?.name}'<Text> ? </Text></Text>
+        <Text style={$removeItemStyle}> {partitionToRemove?.name}<Text> ? </Text></Text>
       </Text>
 
     </ConfirmModal>
@@ -167,6 +167,7 @@ const $removeItemStyle: TextStyle = {
   ...$textSmall,
   fontWeight: 'bold',
 };
+
 const $areYouSureTextStyle: TextStyle = {
   ...$textSmall,
   flex: 1,

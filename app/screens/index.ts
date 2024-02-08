@@ -76,6 +76,8 @@ export enum SCREENS {
   UserMenu = "menu",
   Notifications = "notifications",
   UserSettings = "settings",
+  Users = "users",
+  UserDetails = 'userDetails',
   Reports = "reports",
   Zones = "zones",
   // Reports Views

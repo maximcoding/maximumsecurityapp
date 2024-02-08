@@ -3,24 +3,21 @@ import {createStackNavigator} from '@react-navigation/stack';
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {
   StackModalScreenOptions, StackScreenOptions,
-  StackScreenWithBackButtonHeaderTitleOptions, StackScreenWithBackButtonOptions,
   StackScreenWithHeaderOptions
 } from "../options/StackScreenOptions";
 import {SelectedHub} from "../../screens/Hubs/SelectedHub/SelectedHub";
 import {HubModalList} from "../../screens/Hubs/HubModalList";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
 import {TouchableOpacity} from "react-native";
-import {spacing} from "../../theme";
+import {palette, spacing} from "../../theme";
 import {useStore} from "../../store/app.store";
 import React, {useEffect} from "react";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {navigate} from "../navigationUtilities";
-import {PartitionModal} from "../../screens/Hubs/PartitionModal";
-import {UserMenuStack} from "./UserMenuStack";
-import {UserSettings} from "../../screens/Settings/UserSettings";
-import {AddHubStack} from "./AddHubStack";
+import {PartitionLinkModal} from "../../screens/Hubs/PartitionLinkModal";
 import {useErrorMessage} from "../../hooks/useErrorMessage";
+import {$headerHeight} from "../../shared/styles";
 
 const Stack = createStackNavigator();
 
@@ -56,24 +53,16 @@ export const HubsStack = () => {
 
 
   return (
-    <Stack.Navigator initialRouteName={SCREENS.SelectedHub} screenOptions={HubsScreenOptions}>
+    <Stack.Navigator initialRouteName={SCREENS.SelectedHub} screenOptions={StackScreenOptions}>
       <Stack.Screen name={SCREENS.SelectedHub} component={SelectedHub}/>
       <Stack.Group screenOptions={StackModalScreenOptions}>
         <Stack.Screen name={SCREENS.HubsModal} component={HubModalList}/>
-        <Stack.Screen name={SCREENS.PartitionModal} component={PartitionModal}/>
+        <Stack.Screen name={SCREENS.PartitionModal} component={PartitionLinkModal}/>
         {/*<Stack.Screen options={(props) => ({...StackScreenWithBackOptions(props), headerBackImage, headerTitle: t(props.route?.name)})} name={SCREENS.SelectRole} component={SelectRoleScreen as any}/>*/}
       </Stack.Group>
 
     </Stack.Navigator>
   )
-}
-
-export const HubsScreenOptions = (props: any) => {
-  return {
-    ...StackScreenWithHeaderOptions(props),
-    headerLeft: () => <AvatarUserName/>,
-    headerRight: () => <SandwichButton/>,
-  }
 }
 
 

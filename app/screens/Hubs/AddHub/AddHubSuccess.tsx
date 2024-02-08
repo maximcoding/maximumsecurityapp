@@ -23,8 +23,9 @@ export const AddHubSuccess = (props: HubAddedSuccessProps) => {
   const {t} = useTranslation();
   const navigation = useNavigation();
   const handleContinue = () => {
-    const pushAction = StackActions.push(NAVIGATIONS.HubsStack);
-    navigation.dispatch(pushAction);
+    navigate(NAVIGATIONS.HubsStack);
+    // const pushAction = StackActions.push(NAVIGATIONS.HubsStack);
+    // navigation.dispatch(pushAction);
   };
   const handleAddOtherDevices = () => {
     const pushAction = StackActions.push(NAVIGATIONS.AddDeviceStack);
@@ -49,8 +50,10 @@ export const AddHubSuccess = (props: HubAddedSuccessProps) => {
 }
 
 const $imageContainer: ViewStyle = {
+  flexDirection: 'column',
   alignItems: "center",
   justifyContent: 'center',
+  flex: 1,
 }
 const $image: ImageStyle = {
   height: responsiveSize(110),

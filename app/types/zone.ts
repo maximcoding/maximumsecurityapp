@@ -12,14 +12,14 @@ export type Zone = {
   bat: number;
   rssi: number;
   name: string; // Leaving Room
-  '24H': number; //
+  '24H': number; // 0 or 1
   bell: number; // 0 or 1
-  disable: number; // 0
+  disabled: number; // 0
   silent: number; // 0
   userCanDisable: number; // 1
   userDisabled: number;  // 0
   enterDelay: number; // 10
-  existDelay: number; // 20
+  exitDelay: number; // 20
   counterEventNum: number; // 5
   failResponse: FailResponse;
   keepAlive: number; // delay in seconds 3600 ( min 1 hour , max 24hours )
@@ -36,7 +36,7 @@ export const defaultZone = (zone?: Zone) => {
     detector: {},
     '24H': 0,
     bell: 0,
-    disable: 0,
+    disabled: 0,
     silent: 0,
     userCanDisable: 1,
     userDisabled: 0,

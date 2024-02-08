@@ -17,6 +17,7 @@ import useKeyboardListener from "../../../hooks/useKeyboardListener";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {Spinner} from "../../../components/Spinner";
 import {ValidationMessage} from "../../../types/error";
+import {Loader} from "../../../components/Loader";
 
 export interface ScanHubQRRouteParams {
   code?: string;
@@ -36,7 +37,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
 
   const {t} = useTranslation();
   const {setIsKeyboardOpen, isKeyboardOpen} = useKeyboardListener();
-  const {registerHubDevice, checkHubDeviceExist, error, setError} = useStore();
+  const {registerHubDevice, checkHubDeviceExist} = useStore();
   const hubIdRegex = /^\d{15}/;
   const [hubName, setHubName] = useState<string>('');
   const [code, setCode] = useState<string>('');
@@ -44,25 +45,30 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
   const [isEditable] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [isValid, setIsValid] = useState(true);
+  const [error, setError] = useState<ValidationMessage | string>();
+
+
+  const checkDeviceExit = async (deviceId) => {
+    try {
+      const exist = await checkHubDeviceExist(deviceId);
+      setError(t(ValidationMessage.DeviceAlreadyExist));
+      setIsLoading(false);
+      return exist;
+    } catch (e) {
+      setIsLoading(false);
+      console.log('checkHubDeviceExist error', e);
+    }
+  };
 
   const handleHubNameChange = (value: string) => {
-    if (value && error) {
-      setError(null)
-    }
     setHubName(value);
   }
 
   const handlePasscodeChange = (value: string) => {
-    if (value && error) {
-      setError(null)
-    }
     setCode(value?.trim())
   }
 
   const handleIdChange = (value: string) => {
-    if (value && error) {
-      setError(null)
-    }
     setIsValid(true); //TODO add in production hubIdRegex.test(value)
     setHubId(value?.trim());
   }
@@ -71,7 +77,6 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     setHubId('');
     setCode('');
     setHubName('');
-    setError(null)
   }
 
   onNavigationLeave(() => {
@@ -80,39 +85,33 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
 
   const onScan = (value?: string) => {
     setTimeout(() => {
-      handleIdChange(value.slice(0, 15));
+      handleIdChange(value?.slice(0, 15));
     }, 200);
   }
 
   const handleOnPressContinue = async () => {
-    setError(null);
     if (!isValid) {
-      setError({message: ValidationMessage.invalidSerialNumber})
+      setError(t(ValidationMessage.InvalidSerialNumber))
       return;
     }
-    setIsLoading(true);
     setIsKeyboardOpen(false);
-    const userHub: HubUnit = {
-      code: parseInt(code),
-      expirationTime: createExpirationTime(),
-      role: UserRole.Technician,
-    }
     const deviceId = hubId;
-    const deviceName = hubName;
-    try {
-      const exist = await checkHubDeviceExist(deviceId);
-      if (exist) {
-        setError({message: ValidationMessage.deviceAlreadyExist});
-        return;
+    const exist = await checkDeviceExit(deviceId);
+    if (!exist) {
+      setIsLoading(true);
+      const userHub: HubUnit = {
+        code: parseInt(code),
+        expirationTime: createExpirationTime(),
+        role: UserRole.Technician,
       }
-    } catch (e) {
-      console.log('checkHubDeviceExist error', e);
+      const deviceName = hubName;
+      registerHubDevice(deviceId, userHub, deviceName, () => onSuccess(deviceId, deviceName))
+        .then(res => {
+          setIsLoading(false);
+        }).catch(e => {
+        console.log('registerHubDevice error', e);
+      });
     }
-    registerHubDevice(deviceId, userHub, deviceName, () => onSuccess(deviceId, deviceName)).then(res => {
-    }).catch(e => {
-      console.log('registerHubDevice error', e);
-    });
-    setIsLoading(false);
   };
 
 
@@ -123,7 +122,6 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
                 onScan={value => onScan(value)}>
 
       <View style={$inputs}>
-        {/*<Text style={$orText}>{t('or')}</Text>*/}
         <TextInput
           clearButtonMode={"always"}
           letterSpacing={1}
@@ -157,13 +155,13 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
           placeholderTextColor={palette.white}
           placeholder={'enterID'}
           onChange={handleIdChange}/>
-        <Text style={$error}>{t(error)}</Text>
+        <Text style={$error}>{error}</Text>
       </View>
       <View style={$scanButtons}>
         <Button disabled={isLoading}
                 onPress={handleOnPressContinue} title={'continue'}/>
       </View>
-      {isLoading && <Spinner/>}
+      {isLoading && <Loader/>}
     </ScanScreen>
   )
 }

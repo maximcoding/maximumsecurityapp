@@ -81,7 +81,7 @@ export const PinCodeScreen = (props?: any) => {
           userDevice.isLocked = true;
           delete userDevice.attempts;
           await lockHubDevice(hubId, userDevice);
-          setError({message: ValidationMessage.deviceLocked});
+          setError({message: ValidationMessage.DeviceLocked});
           setIsValid(false);
           setIsSubmitted(true);
         }
@@ -154,7 +154,7 @@ export const PinCodeScreen = (props?: any) => {
         .then((device: HubUnit) => {
           setUserDevice(device)
           if (device.isLocked) {
-            setError({message: ValidationMessage.deviceLocked});
+            setError({message: ValidationMessage.DeviceLocked});
           }
         });
     }

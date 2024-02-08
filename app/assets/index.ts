@@ -41,6 +41,7 @@ import Settings from './icons/settings.svg';
 import AdvancedSettings from './icons/advanced-settings.svg';
 import Account from './icons/account.svg';
 import Users from './icons/users.svg';
+import User from './icons/user.svg';
 //
 import Signal from './icons/signal-100.svg';
 import Signal2 from './icons/signal-2.svg';
@@ -199,6 +200,7 @@ export enum IconName {
   Account = 'Account',
   AdvancedSettings = 'AdvancedSettings',
   Users = 'Users',
+  User = 'User',
   Signal = 'Signal',
   Signal2 = 'Signal2',
   Basket = 'Basket',
@@ -281,6 +283,7 @@ export const AppIcon = {
   [IconName.Account]: Account,
   [IconName.Settings]: Settings,
   [IconName.Users]: Users,
+  [IconName.User]: User,
   [IconName.AdvancedSettings]: AdvancedSettings,
   [IconName.Basket]: Basket,
   [IconName.Exclamation]: Exclamation,

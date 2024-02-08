@@ -2,7 +2,6 @@ import {SafeAreaView, View, ViewStyle} from "react-native";
 import React from "react";
 import {Loader} from "../Loader";
 import {useStore} from "../../store/app.store";
-import {$screenPadding} from "../../shared/styles";
 
 export interface ScreenContainerProps {
   style?: ViewStyle | ViewStyle[];

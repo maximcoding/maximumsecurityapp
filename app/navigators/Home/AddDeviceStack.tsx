@@ -2,8 +2,9 @@ import {SCREENS} from "../../screens";
 import React from "react";
 import {createStackNavigator} from "@react-navigation/stack";
 import {
-  StackScreenOptions,
-  StackScreenWithBackButtonOptions
+  StackModalScreenOptions,
+  StackScreenOptions, StackScreenWithBackButtonHeaderTitleOptions,
+  StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions, StackTransparentScreenWithHeaderOptions
 } from "../options/StackScreenOptions";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {ScanDeviceSN} from "../../screens/Devices/AddDevice/ScanDeviceSN";
@@ -55,12 +56,10 @@ export const AddDeviceStack = (props) => {
     </Stack.Group>
 
     <Stack.Screen
-      options={StackScreenOptions}
       name={SCREENS.AddDetectorDeviceSuccess}
       component={AddDeviceDetectorSuccess}/>
 
-    <Stack.Screen
-      options={StackScreenWithBackButtonOptions}
+    <Stack.Screen options={StackScreenWithHeaderOptions}
       name={SCREENS.AddDetectorDeviceAllProducts}
       component={AllProducts}/>
 

@@ -6,8 +6,15 @@ import {palette, spacing} from "../../theme";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {useStore} from "../../store/app.store";
 import {Avatar} from "../../components/Avatar/Avatar";
-import {$borderBottom, $headerHeight, $listItemTitle, $screenPadding, $screenWithPadding} from "../../shared/styles";
-import {IconSvg, ScreenX} from "../../components";
+import {
+  $borderBottom,
+  $bottomButton,
+  $headerHeight,
+  $listItemTitle,
+  $screenPadding,
+  $screenWithPadding
+} from "../../shared/styles";
+import {Button, IconSvg, ScreenX} from "../../components";
 import {UserName} from "../../components/Avatar/AvatarUserName";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
@@ -81,7 +88,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
       <DividerGradient/>
 
       <ListItem
-        onPress={() => navigate(NAVIGATIONS.UsersStack)}
+        onPress={() => navigate(SCREENS.Users)}
         containerStyle={$listItem}>
         <IconSvg name={IconName.Users} width={30} height={30}/>
         <ListItem.Content>
@@ -121,13 +128,8 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
       <DividerGradient/>
 
 
-      <View style={[{
-        alignSelf: 'flex-start',
-        paddingVertical: spacing.xl
-      }, $screenPadding]}>
-        <TouchableOpacity onPress={handleLogout}>
-          <Text style={$logout}>{t('logout')}</Text>
-        </TouchableOpacity>
+      <View style={$bottomButton}>
+        <Button onPress={handleLogout} title={'logout'}/>
       </View>
 
     </Screen>

@@ -4,8 +4,7 @@ import {
   Text,
   View,
   TouchableOpacity,
-  ScrollView,
-  useWindowDimensions, ViewStyle, TextStyle
+  ScrollView, ViewStyle, TextStyle
 } from "react-native";
 import React, {useEffect, useState} from "react";
 import {ScreenModal} from "../../components/Screen/ScreenModal";
@@ -18,7 +17,7 @@ import {normalize} from "@rneui/themed";
 import {useTranslation} from "react-i18next";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconSize} from "../../theme/sizing";
-import {$rowCenter, $screenPadding, $textBold, $textSmallWhite, $textWhite} from "../../shared/styles";
+import {$rowCenter, $textBold, $textSmall, $textSmallWhite, $textWhite} from "../../shared/styles";
 import {useStore} from "../../store/app.store";
 import {navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index";
@@ -27,30 +26,36 @@ import {RedButton} from "../../components/Buttons/RedButton";
 import {SearchItem} from "../../components/TextInput/SearchItem";
 import {CameraImage} from "../../components/CameraImage";
 import {useHubName} from "../../hooks/useHubName";
+import {ConfirmModal} from "../../components/Modal/ConfirmModal";
+import {HubUnit} from "../../store/devices.store";
+import {useApiService} from "../../services/api.service";
 
 export const HubModalList = ({navigation}) => {
 
   const {t} = useTranslation();
   const hubName = useHubName();
+  const {getDeviceInfo} = useApiService();
   const {hubs, removeHubDevice, selectHub, selectedHubId} = useStore();
   const [downloadUrl, setDownloadUrl] = useState('');
   const [list, setList] = useState<any>([]);
 
-  useEffect(() => {
-    if (!hubName) {
-      return;
-    }
-    setDownloadUrl(`images/devices/${selectedHubId}/${selectedHubId}`);
-  }, [hubName]);
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [itemToRemove, setItemToRemove] = useState<HubUnit>();
+
+  const hideConfirmModal = () => setModalVisible(false);
+
+  const confirmRemove = async () => {
+    removeHubDevice(itemToRemove.id);
+    hideConfirmModal();
+  }
 
   const handleSearch = (value: string) => {
     if (!value) {
       return setList(hubs);
     }
     const trimmed = value?.trim();
-    const filtered = hubs?.filter(hub => {
-      hub?.name?.includes(trimmed) ||
-      hub.id?.includes(trimmed)
+    const filtered = hubs?.filter((hub) => {
+      hub?.name?.includes(trimmed) || hub.id?.includes(trimmed)
     })
     setList(filtered);
   }
@@ -62,17 +67,38 @@ export const HubModalList = ({navigation}) => {
     navigation.goBack();
   }
 
+  const handleRemoveHub = (hub: HubUnit) => {
+    setModalVisible(true);
+    setItemToRemove(hub);
+  }
+
   if (!hubs.length) {
     return <Spinner/>
   }
 
   useEffect(() => {
+    if (!hubName) {
+      return;
+    }
+    setDownloadUrl(`images/devices/${selectedHubId}/${selectedHubId}`);
+  }, [hubName]);
+
+  useEffect(() => {
     setList(hubs);
   }, [hubs]);
 
-  const handleRemoveHub = async (hubId: string) => removeHubDevice(hubId);
-
   return (<ScreenModal>
+
+    <ConfirmModal isVisible={isModalVisible} title={'hubDeviceRemoval'}
+                  onConfirm={confirmRemove}
+                  onDismiss={hideConfirmModal}>
+
+      <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToRemove')}
+        <Text style={$removeItemStyle}> {itemToRemove?.id}<Text> ? </Text></Text>
+      </Text>
+
+    </ConfirmModal>
+
     <View style={[$rowCenter, {paddingTop: spacing.md}]}>
       <View style={{paddingTop: spacing.xl, paddingBottom: spacing.md, paddingRight: spacing.md}}>
         <CameraImage downloadUrl={downloadUrl}/>
@@ -97,17 +123,19 @@ export const HubModalList = ({navigation}) => {
       {list.map((obj, index) => (
         <View key={index} style={[{flex: 1}]}>
           <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
-            <View style={[$rowCenter, {flexDirection: 'row', flex: 1}]}>
+            <TouchableOpacity
+              onPress={() => handleOnPressHub(obj.id)}
+              style={[$rowCenter, {flexDirection: 'row', flex: 1}]}>
               <Image source={ImagePng.HubBlack} style={$image}/>
               <Text style={[$textSmallWhite, {paddingHorizontal: spacing.xs}, $textBold]}>
                 {obj?.name || obj.id}
               </Text>
-            </View>
+            </TouchableOpacity>
             <View style={$rowCenter}>
               <View style={{paddingHorizontal: spacing.xs}}>
                 <IconSvg name={IconName.File} size={IconSize.Button}/>
               </View>
-              <RedButton title={t('remove')} onPress={() => handleRemoveHub(obj.id)}/>
+              <RedButton title={t('remove')} onPress={() => handleRemoveHub(obj)}/>
             </View>
           </View>
         </View>)
@@ -132,4 +160,18 @@ const $searchInput: ViewStyle = {
 const $image: ImageStyle = {
   height: responsiveSize(30),
   width: responsiveSize(30),
+}
+
+const $removeItemStyle: TextStyle = {
+  ...$textSmall,
+  fontWeight: 'bold',
+};
+
+const $areYouSureTextStyle: TextStyle = {
+  ...$textSmall,
+  flex: 1,
+  lineHeight: 20,
+  justifyContent: 'center',
+  paddingTop: spacing.xs,
+  fontWeight: '500'
 }

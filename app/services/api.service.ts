@@ -10,7 +10,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
-import {incrementId} from "../utils/detector-utils";
+import {ID, incrementId} from "../utils/detector-utils";
+import {ca} from "date-fns/locale";
+import {Alert} from "react-native";
 
 export enum DBEventType {
   value = "value",
@@ -38,7 +40,6 @@ export const devices_id_acl = (hubDeviceId: string) => `devices/${hubDeviceId}/a
 export const users_uid = (uid: any) => `users/${uid}`;
 export const users_uid_acl = (uid: any) => `users/${uid}/acl`;
 export const users_uid_acl_devices_id = (uid: any, hubDeviceId: string) => users_uid_acl(uid) + '/' + devices_id(hubDeviceId)
-
 // One-time read
 // https://rnfirebase.io/database/usage
 export const readFirebase = async (path: string) => {
@@ -57,7 +58,6 @@ export const readFirebase = async (path: string) => {
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
 
   const dbRef = databaseRef(path);
-
   console.info(`[req][write] ${path}`);
   if (onResponse) {
     const onValueAdd = dbRef.on(DBEventType.value, snapshot => {
@@ -117,7 +117,9 @@ interface IApiService {
   checkHubDeviceExist: (uid: string, hubDeviceId: string) => Promise<any>;
   getArmedData: (hubDeviceId: string) => Promise<any>;
 
+  // CRUD device owners / users
   // register owner by technician
+  getDeviceUsers: (deviceId: string) => Promise<any>;
   registerOwner: (hubDeviceId: string, ownerUid: string) => Promise<any>;
 
   // CRUD user hubs
@@ -127,6 +129,7 @@ interface IApiService {
   registerDevice: (uid: string, deviceId: string, userHub: HubUnit, hubName: string, onResponse?: any) => Promise<any>;
   updateHubDevice: (uid: string, deviceId: string, userHub: HubUnit) => Promise<any>;
   removeHubDevice: (uid: string, deviceId: string) => Promise<any>;
+
 
   // CRUD zones
   // devices/${deviceId}/desired/configs/zones/
@@ -145,6 +148,8 @@ interface IApiService {
   // upload & download images
   downloadImage: (uid: string, deviceId: string, zone: Zone) => any;
   uploadImage: (url: string, deviceId: string, zone: Zone, image: ImageData) => any;
+  logDevice: (deviceId: string, userName: string) => void;
+
 }
 
 
@@ -153,6 +158,14 @@ class ApiService implements IApiService {
   listeners: any = {} as any;
 
   constructor() {
+  }
+
+  logDevice = async (devide_id: string, userName: string) => {
+    try {
+      await writeFirebase(`devices/${devide_id}/desired/_logged`, userName);
+    } catch (e) {
+      console.log('_logged:', e);
+    }
   }
 
   downloadImage = async (downloadPath: string) => {
@@ -194,8 +207,10 @@ class ApiService implements IApiService {
   }
   signInWithEmailAndPassword = async (email: string, password: string) => {
     try {
-      return await auth().signInWithEmailAndPassword(email, password);
+      const res = await auth().signInWithEmailAndPassword(email, password);
+      return res;
     } catch (err) {
+      Alert.alert(JSON.stringify(err));
       throw err;
     } finally {
     }
@@ -294,6 +309,14 @@ class ApiService implements IApiService {
     } finally {
     }
   }
+  getDeviceUsers = async (deviceId: string): Promise<any> => {
+    try {
+      return await readFirebase(`devices/${deviceId}/acl/`);
+    } catch (err) {
+      throw err;
+    } finally {
+    }
+  }
   registerOwner = async (deviceId: string, ownerUid: string) => {
     try {
       const object = {
@@ -307,6 +330,7 @@ class ApiService implements IApiService {
     } finally {
     }
   };
+
   registerOwnerDevice = async (deviceId, ownerUid: string) => {
     const object = {
       role: UserRole.Owner,
@@ -315,6 +339,7 @@ class ApiService implements IApiService {
     }
     await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
   };
+
   setDeviceInfo = async (deviceId: string, hubName: string) => {
     try {
       return await writeFirebase(`devices/${deviceId}/desired/info/name`, hubName);
@@ -336,7 +361,6 @@ class ApiService implements IApiService {
       await updateFirebase(`users/${uid}/acl/${deviceId}`, hubDevice, onResponse);
     } catch (err) {
       throw err;
-    } finally {
     }
   }
   removeHubDevice = async (uid: string, deviceId: string, onEvent?: any) => {
@@ -344,7 +368,6 @@ class ApiService implements IApiService {
       await writeFirebase(`users/${uid}/acl/${deviceId}`, null, onEvent);
     } catch (err) {
       throw err;
-    } finally {
     }
   }
   checkHubDeviceExist = async (uid: string, deviceId: string) => {
@@ -421,7 +444,7 @@ class ApiService implements IApiService {
   }
   updateZone = async (deviceId: string, zone: Zone) => {
     try {
-      return await updateFirebase(`devices/${deviceId}/desired/configs/zones/`, zone);
+      await updateFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zone.id)}`, zone);
     } catch (err) {
       throw err
     } finally {

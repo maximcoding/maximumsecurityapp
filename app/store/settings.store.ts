@@ -63,10 +63,10 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
     }
   },
   uploadUserImage: async (uid: string, imageData: ImageData) => {
-    if (imageData) {
-      const path = `/images/users/${uid}`;
-      const {metadata} = await uploadImage(path, imageData);
-      let user = {...get().userProfile, image: metadata?.name};
+    if (imageData && uid) {
+      const path = `images/users/${uid}`;
+      const {metadata} = await uploadImage(path, imageData.uri);
+      let user = {...get().userProfile};
       await updateUser(uid, user);
       get().setUserProfile(user);
       return metadata;

@@ -1,6 +1,6 @@
 export interface Error {
-  code?: ServerErrorCode;
-  message: ErrorMessage | ValidationMessage | InfoMessage | string;
+  code?: FirebaseErrorCode;
+  message?: ErrorMessage | ValidationMessage | InfoMessage | string;
   params?: {
     user?: string;
     device?: string;
@@ -10,9 +10,16 @@ export interface Error {
   };
 }
 
-export enum ServerErrorCode {
-  databasePermissionDenied = 'database/permission-denied',
-  authNetworkRequestFailed = 'auth/network-request-failed'
+export enum FirebaseErrorCode {
+  DatabasePermissionDenied = 'database/permission-denied',
+  AuthNetworkRequestFailed = 'auth/network-request-failed',
+  AuthInvalidEmail = 'auth/invalid-email',
+  AuthEmailAlreadyInUse = 'auth/email-already-in-use',
+  AuthWrongPassword = 'auth/wrong-password',
+  AuthInternalError = 'auth/internal-error',
+  AuthUserNotFound = 'auth/user-not-found',
+  StoreObjectNotFound = 'storage/object-not-found',
+  MessagingError = 'messaging/unknown'
 }
 
 export enum ErrorMessage {
@@ -22,12 +29,13 @@ export enum ErrorMessage {
 }
 
 export enum ValidationMessage {
-  deviceLocked = 'validation.messages.deviceLocked',
-  userAlreadyExist = 'validation.messages.userAlreadyExist',
-  cannotBeEmpty = 'validation.messages.cannotBeEmpty',
-  unrecognizedDeviceType = 'validation.messages.unrecognizedDeviceType',
-  deviceAlreadyExist = 'validation.messages.deviceAlreadyExist',
-  invalidSerialNumber = 'validation.messages.invalidSerialNumber'
+  DeviceLocked = 'messages.validation.deviceLocked',
+  UserAlreadyExist = 'messages.validation.userAlreadyExist',
+  CannotBeEmpty = 'messages.validation.cannotBeEmpty',
+  UnrecognizedDeviceType = 'messages.validation.unrecognizedDeviceType',
+  DeviceAlreadyExist = 'messages.validation.deviceAlreadyExist',
+  InvalidSerialNumber = 'messages.validation.invalidSerialNumber',
+  SerialNumberAlreadyScanned = 'messages.validation.serialNumberAlreadyScanned'
 }
 
 export enum InfoMessage {

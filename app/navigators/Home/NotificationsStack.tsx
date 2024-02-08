@@ -9,16 +9,12 @@ export type NotificationsStackParamList = {
 }
 
 const Stack = createNativeStackNavigator<NotificationsStackParamList>()
+
 export const NotificationsStack = () => {
   return (
-    <Stack.Navigator screenOptions={StackScreenOptions}
-                     initialRouteName={SCREENS.Notifications}>
+    <Stack.Navigator initialRouteName={SCREENS.Notifications} screenOptions={StackScreenOptions}>
       <Stack.Screen name={SCREENS.Notifications} component={NotificationsScreen}/>
-
     </Stack.Navigator>
   )
 }
-
-
-
 

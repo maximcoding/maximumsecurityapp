@@ -1,4 +1,4 @@
-import {DetectorIdNameMap, DetectorType} from "../types/detectors";
+import {DetectorIdNameMap, DetectorNameEnum, DetectorType} from "../types/detectors";
 import {DevicePng} from "../assets";
 import {Zone} from "../types/zone";
 
@@ -13,7 +13,8 @@ export const hexTypeToDecimal = (hexType: DetectorType) => {
 }
 
 export const getDetectorImage = (zone: Zone) => {
-  const detectorName = DetectorIdNameMap[decimalTypeToHex(zone.detector.type)];
+  const hexId = decimalTypeToHex(zone.detector.type);
+  const detectorName = DetectorIdNameMap[hexId];
   return DevicePng[detectorName];
 }
 
@@ -34,6 +35,10 @@ export const incrementId = (array: any[]) => {
     }
     counter = +nextId + 1;
   }
-  return counter.toString().padStart(3, '0');
+  return ID(counter);
+}
+
+export const ID = (index: number) => {
+  return index?.toString().padStart(3, '0');
 }
 

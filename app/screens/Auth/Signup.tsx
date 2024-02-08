@@ -27,6 +27,7 @@ export const Signup: FC<SignupScreenProps> = () => {
     passwordError,
     setEmailError,
     setPasswordError,
+    setError
   } = useStore(state => state);
 
   const {cameraShot, shotUri, openCamera} = useCamera({cameraType: 'front', mediaType: 'photo'});
@@ -131,7 +132,8 @@ export const Signup: FC<SignupScreenProps> = () => {
       try {
         setIsLoading(true);
         await register(email, phone, password, cameraShot, firstName, onSuccess);
-      } catch (e) {
+      } catch (error) {
+        setError(error);
       } finally {
         setIsLoading(false);
       }

@@ -5,10 +5,13 @@ import {
 } from "react-native";
 import React from "react";
 import {BorderGradient} from "../BorderGradient";
-import {ImageSvg} from "../../assets";
+import {IconName, ImageSvg} from "../../assets";
 import useCameraForUser from "../../hooks/useCameraForUser";
 import {Spinner} from "../Spinner";
 import {StatusCircle} from "./StatusCircle";
+import {IconSvg} from "../IconSvg";
+import {IconSize} from "../../theme/sizing";
+import {palette} from "../../theme";
 
 
 export type AvatarProps = {
@@ -16,20 +19,16 @@ export type AvatarProps = {
   disableUpload?: boolean;
   placeholderHeight?: number;
   placeholderWidth?: number;
-  showCircle?: boolean
+  placeholderTop?: number;
+  showCircle?: boolean;
 
 };
 
 const WIDTH = 70;
+
 export const Avatar = (props: AvatarProps) => {
 
   const {handleCameraShot, uri, isLoading} = useCameraForUser();
-
-  if (isLoading && !uri && props.showCircle) {
-    return <View style={{width: WIDTH}}>
-      <Spinner style={styles.loader}/>
-    </View>
-  }
 
   const handleOnPress = () => {
     if (props.disableUpload) {
@@ -41,16 +40,16 @@ export const Avatar = (props: AvatarProps) => {
   return (<TouchableOpacity
     style={styles.container}
     onPress={handleOnPress}>
-    {uri && <BorderGradient style={[styles.gradientBorder, props.style]}>
-      <Image style={styles.image} source={{uri}}/>
-      {props.showCircle && <StatusCircle/>}
-    </BorderGradient>}
-
-    {!uri && <ImageSvg.Photo
-      style={styles.uploadAvatar}
-      height={props.placeholderHeight || 100}
-      width={props.placeholderWidth || 100}
-    />}
+    <BorderGradient style={[styles.gradientBorder, props.style]}>
+      {uri && <Image style={styles.image} source={{uri}}/>}
+      {props.showCircle && uri && <StatusCircle/>}
+      {!uri && !isLoading && <ImageSvg.Photo
+        style={[styles.uploadAvatar, props.placeholderTop && {top: props.placeholderTop}]}
+        height={props.placeholderHeight || 100}
+        width={props.placeholderWidth || 100}
+      />}
+    </BorderGradient>
+    {isLoading && <Spinner/>}
 
   </TouchableOpacity>)
 }
@@ -64,7 +63,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row'
   },
   uploadAvatar: {
-    flexDirection: 'row',
+    position: 'absolute',
+    top: -10,
     alignContent: 'center',
     alignSelf: 'center',
   },
