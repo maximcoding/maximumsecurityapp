@@ -9,15 +9,17 @@ import {navigate} from "../../navigators";
 import {SCREENS} from "../index";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
+import {useAuthService} from "../../services/auth.service";
 
 export const UserDetailsScreen = () => {
 
   const {selectedHubId} = useStore();
   const {getDeviceUsers} = useApiService();
+  const {a} = useAuthService();
 
   useEffect(() => {
     getDeviceUsers(selectedHubId).then(res => {
-      console.log('res', res);
+      console.log('Object keys', Object.keys(res));
     });
   }, []);
 

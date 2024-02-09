@@ -7,21 +7,32 @@ import {Button, IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {DividerGradient} from "../../components/DividerGradient";
-import React, {useEffect} from "react";
+import React, {useEffect, useState} from "react";
 import {useApiService} from "../../services/api.service";
 import {useStore} from "../../store/app.store";
 import {View} from "react-native";
+import {useTranslation} from "react-i18next";
+import {UserRole} from "../../types";
+
+interface DeviceUser {
+  code: number;
+  expirationTime: string;
+  role: UserRole;
+}
 
 export const UsersScreen = () => {
 
   const {selectedHubId} = useStore();
   const {getDeviceUsers} = useApiService();
+  const [users, setUsers] = useState<DeviceUser[]>([]);
+  const {t} = useTranslation();
 
   useEffect(() => {
-    getDeviceUsers(selectedHubId).then(res => {
-      console.log('res', res);
+    getDeviceUsers(selectedHubId).then((res: DeviceUser[]) => {
+      const data = Object.values(res).filter(obj => !!obj['role']);
+      setUsers(data);
     });
-  }, []);
+  }, [selectedHubId]);
 
   const handleAddUser = () => {
 
@@ -38,16 +49,22 @@ export const UsersScreen = () => {
       </ListItem.Content>
     </ListItem>
 
-    <ListItem onPress={() => navigate(SCREENS.UserDetails)} containerStyle={$listItem}>
-      <IconSvg name={IconName.User} width={30} height={30}/>
-      <ListItem.Content>
-        <ListItem.Title><ListItemTitle title={'user1'}/></ListItem.Title>
-      </ListItem.Content>
-      <ListItem.Content>
-        <ListItem.Title><ListItemTitle title={'user1'}/></ListItem.Title>
-      </ListItem.Content>
-      <ListItem.Chevron size={30}/>
-    </ListItem>
+    {users?.map((user: DeviceUser, index) => {
+      return <View>
+        <ListItem onPress={() => navigate(SCREENS.UserDetails)} containerStyle={$listItem}>
+          <IconSvg name={IconName.User} width={30} height={30}/>
+          <ListItem.Content>
+            <ListItem.Title><ListItemTitle title={t('user') + ' ' + (index + 1)}/></ListItem.Title>
+          </ListItem.Content>
+          <ListItem.Content>
+            <ListItem.Title><ListItemTitle title={user.role}/></ListItem.Title>
+          </ListItem.Content>
+          <ListItem.Chevron size={30}/>
+        </ListItem>
+        <DividerGradient/>
+      </View>
+    })
+    }
 
     <View style={$bottomButton}>
       <Button onPress={handleAddUser} title={'addUserPlus'}/>
