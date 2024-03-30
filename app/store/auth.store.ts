@@ -120,18 +120,20 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
             const credential = await createUserWithEmailAndPassword(email, password);
             const {user} = credential;
             setAuthUser(user);
-            if (user.uid) {
-                createUser(user.uid, {
-                    ...userProfile, email,
+            const uid = user?.uid;
+            if (uid) {
+                createUser(uid, {
+                    ...userProfile,
+                    email,
                     lastSignInTime: user['lastSignInTime'] || new Date().valueOf(),
                     emailVerified: user.emailVerified,
                     name: firstName,
                     phone: phone,
                 } as UserProfile);
-                get().setUserUid(user.uid);
+                get().setUserUid(uid);
             }
             if (imageData) {
-                await uploadUserImage(user.uid, imageData);
+                await uploadUserImage(uid, imageData);
             }
             onSuccess(email, phone);
         } catch (err: any) {
