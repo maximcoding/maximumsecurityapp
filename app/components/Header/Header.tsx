@@ -7,7 +7,7 @@ const Header = (props: HeaderProps) => {
   return (<RnElementsHeader
     barStyle={'default'}
     containerStyle={[{
-      paddingVertical: 0,
+      paddingVertical: 20,
       alignContent: 'center',
       borderBottomWidth: 0
     }, props.containerStyle]

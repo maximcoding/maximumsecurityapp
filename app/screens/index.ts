@@ -1,4 +1,5 @@
 import {UserMenuNavigatorProps} from "../navigators/Home/UserMenuStack";
+import {VerificationEmail} from "./Auth/VerificationEmail";
 
 export * from "./Auth/Login"
 export * from "./Auth/Signup"
@@ -39,6 +40,8 @@ export enum SCREENS {
   Signup = "signUp",
   SignupSuccess = "signUpSuccess",
   VerificationCode = 'verificationCode',
+  VerificationEmail = 'verificationEmail',
+  ForgotPassword = 'resetPassword',
   // Onboarding pages
   OnBoardingPages = 'onBoarding',
   Languages = 'languages',
