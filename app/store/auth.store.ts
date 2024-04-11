@@ -3,11 +3,12 @@ import {useApiService} from "../services/api.service";
 import {useStore} from "./app.store";
 import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
-import {FirebaseErrorCode} from "../types/error";
+import {FirebaseErrorCode, VerificationMessage} from "../types/error";
 import {useAuthService} from "../services/auth.service";
 import {FirebaseAuthTypes} from "@react-native-firebase/auth";
 import firebase from "firebase/compat";
 import UserCredential = firebase.auth.UserCredential;
+import {Alert} from "react-native";
 
 export interface Credentials {
     email: string,
@@ -73,6 +74,7 @@ const {
 } = useApiService();
 
 const {
+    sendEmailVerification,
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
     signOut
@@ -118,20 +120,19 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
         const {createUser, uploadUserImage, userProfile, setAuthUser} = useStore.getState();
         try {
             const credential = await createUserWithEmailAndPassword(email, password);
-            const {user} = credential;
-            setAuthUser(user);
-            const uid = user?.uid;
+            await sendEmailVerification(email);
+            const uid = credential.user?.uid;
             if (uid) {
                 createUser(uid, {
                     ...userProfile,
-                    email,
-                    lastSignInTime: user['lastSignInTime'] || new Date().valueOf(),
-                    emailVerified: user.emailVerified,
-                    name: firstName,
+                    email: email,
                     phone: phone,
+                    emailVerified: credential?.user?.emailVerified,
+                    name: firstName,
                 } as UserProfile);
                 get().setUserUid(uid);
             }
+            setAuthUser(credential?.user);
             if (imageData) {
                 await uploadUserImage(uid, imageData);
             }

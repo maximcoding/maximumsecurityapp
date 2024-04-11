@@ -16,25 +16,23 @@ import {
 import {spacing} from "../../theme";
 import {ImageSvg} from "../../assets";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
-import {navigate} from "../../navigators";
+import {goBack, navigate} from "../../navigators";
 import {SCREENS} from "../index";
+import {useStore} from "../../store/app.store";
 
 
 const ForgotPassword = () => {
     const [email, setEmail] = useState('');
     const {t} = useTranslation();
+    const {emailError} = useStore();
     const {isKeyboardOpen} = useKeyboardListener();
     const handleResetPassword = () => {
         if (email) {
             auth()
                 .sendPasswordResetEmail(email)
                 .then(() => {
-                    Alert.alert('Password Reset Email Sent',
-                        'Check your email inbox to reset your password.', [{
-                            text: 'Cancel',
-                            onPress: () => console.log('Cancel Pressed'),
-                            style: 'cancel',
-                        }, {text: 'OK', onPress: () => navigate(SCREENS.Login)}]);
+                    Alert.alert(t('resetPasswordSent'),
+                        t('checkYouEmail'), [{}, {text: 'OK', onPress: () => goBack()}]);
                 })
                 .catch((error) => {
                     Alert.alert('Password Reset Failed', error.message);
@@ -43,9 +41,6 @@ const ForgotPassword = () => {
             Alert.alert('Email Required', 'Please enter your email address.');
         }
     };
-    // applyActionCode
-    // checkActionCode
-    // confirmPasswordReset
 
     return (
         <Screen style={$screenWithPadding}>
@@ -54,7 +49,7 @@ const ForgotPassword = () => {
                 <ImageSvg.ExclamationMark/>
             </View>}
             <View style={[$screenWithPadding]}>
-                <EmailInput error={''} value={email} setValue={setEmail}/>
+                <EmailInput error={emailError} value={email} setValue={setEmail}/>
             </View>
             {!isKeyboardOpen && <View style={[$bottomButton, {flex: 1}]}>
                 <Button disabled={!email}

@@ -21,6 +21,7 @@ import {Spinner} from "../components/Spinner";
 import {StackScreenOptions} from "./options/StackScreenOptions";
 import {VerificationEmail} from "../screens/Auth/VerificationEmail";
 import ForgotPassword from "../screens/Auth/ForgotPassword";
+import PhoneVerification from "../screens/Auth/PhoneVerification";
 
 export type AuthTabsScreen = {
     [SCREENS.Languages]: undefined
@@ -34,21 +35,22 @@ const Stack = createStackNavigator<any>();
 
 export const AuthStack = () => {
 
-    const [showLanguages, setShowLanguages] = useState(false);
-    const {userProfile, error} = useStore();
+    const {userProfile} = useStore();
     const {t} = useTranslation();
-    const {isFirstTimeOpen} = useIsFirstTimeOpen();
+    const {isFirstTimeOpen, isLoading} = useIsFirstTimeOpen();
+    const [initialRoute, setInitialRoute] = useState<any>(null);
 
     useEffect(() => {
-        setShowLanguages(userProfile.language === null);
-    }, [userProfile]);
+        setInitialRoute(isFirstTimeOpen ? SCREENS.Languages : NAVIGATIONS.AuthTabsView);
+    }, [isFirstTimeOpen]);
 
-    if (!userProfile) {
+
+    if (!userProfile || isLoading || !initialRoute) {
         return <Spinner/>
     }
 
     return (<Stack.Navigator screenOptions={props => AuthStackOptions(props, t, isFirstTimeOpen)}
-                             initialRouteName={showLanguages ? SCREENS.Languages : NAVIGATIONS.AuthTabsView}>
+                             initialRouteName={initialRoute}>
         <Stack.Screen name={NAVIGATIONS.AuthTabsView} component={AuthTabsView}/>
         <Stack.Screen options={{headerShown: false}} name={SCREENS.Languages} component={Languages}/>
         <Stack.Screen options={{headerShown: false}} name={NAVIGATIONS.OnBoarding} component={OnBoardingStack}/>

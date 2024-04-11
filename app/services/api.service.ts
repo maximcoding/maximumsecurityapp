@@ -11,10 +11,7 @@ import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
 import {ID, incrementId} from "../utils/detector-utils";
-import {ca} from "date-fns/locale";
-import {Alert} from "react-native";
 import firebase from "firebase/compat";
-import UserCredential = firebase.auth.UserCredential;
 
 export enum DBEventType {
     value = "value",
@@ -177,6 +174,7 @@ class ApiService implements IApiService {
     }
 
     uploadImage = async (uploadPath: string, fileUri: any) => {
+        console.log('uploadPath',uploadPath);
         return storage().ref(uploadPath).putFile(fileUri);
     };
 
@@ -352,12 +350,12 @@ class ApiService implements IApiService {
         }
     }
     checkHubDeviceExist = async (uid: string, deviceId: string) => {
-        const response = await readFirebase(`users/${uid}/acl/${deviceId}`).then(response => {
-            const unitExists = response !== null;
-            return unitExists;
-        }).catch(err => {
+        try {
+            const response = await readFirebase(`users/${uid}/acl/${deviceId}`);
+            return response !== null;
+        } catch (err) {
             throw err;
-        })
+        }
     }
     getArmedData = async (deviceId: string) => {
         try {

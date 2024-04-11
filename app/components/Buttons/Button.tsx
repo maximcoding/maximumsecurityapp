@@ -49,7 +49,7 @@ export const $buttonStyle: ViewStyle = {
   borderRadius: $borderRadius,
   backgroundColor: palette.white,
   borderColor: 'transparent',
-  height: 42,
+  height: 50,
   justifyContent: 'center',
   width: '100%',
 };

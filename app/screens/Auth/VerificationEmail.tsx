@@ -1,5 +1,6 @@
 import {Alert, Dimensions, Text, TextStyle, View, ViewStyle} from "react-native";
 import {
+    $bottomButton,
     $screenWithPadding,
     $textCenter,
     $textSmallWhite,
@@ -7,16 +8,18 @@ import {
 } from "../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {spacing} from "../../theme";
-import React, {useEffect} from "react";
+import React, {useEffect, useState} from "react";
 import {ImageSvg} from "../../assets";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../index";
 import {useStore} from "../../store/app.store";
-import {UserProfile} from "../../types/userProfile";
 import {useAuthService} from "../../services/auth.service";
 import {VerificationMessage} from "../../types/error";
 import {Screen} from "../../components/Screen/Screen";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
+import {auth} from "../../../firebase.config";
+import CountdownTimer from "../../components/Countdown/Countdown";
+import {Button} from "../../components";
 
 
 export const VerificationEmail = () => {
@@ -28,80 +31,96 @@ export const VerificationEmail = () => {
         checkEmailVerification,
     } = useAuthService();
     const {
-        createUser, uid, userProfile, authUser,
-        setIsLoading,
+        uid,
+        userProfile,
+        setAuthUser,
+        authUser,
         setIsAuthenticated,
-    } = useStore(state => state);
+        updateUser,
+    } = useStore();
 
 
     const onSuccess = () => {
-        createUser(uid, {...userProfile, emailVerified: true} as UserProfile);
-        const {phone, phoneVerified} = userProfile
-        if (!phoneVerified) {
+        const profile = {
+            ...userProfile,
+            emailVerified: authUser.emailVerified,
+            email: authUser.email
+        };
+        updateUser(uid, profile);
+        const {phone, phoneVerified} = profile;
+        if (phone && !phoneVerified) {
             navigate(SCREENS.VerificationCode, {phone});
         } else if (isFirstTimeOpen) {
             navigate(SCREENS.SignupSuccess);
         } else {
             setIsAuthenticated(true);
         }
-
     }
 
     const checkEmail = () => {
-        const timeout = setInterval(async () => {
-            const verified = await checkEmailVerification();
-            if (verified) {
-                setIsLoading(false);
-                clearInterval(timeout);
-                onSuccess();
-            }
-        }, 2000);
-    }
-
-    const sendEmail = async (authUser) => {
         try {
-            const res = await sendEmailVerification(authUser);
-            console.log('sendEmailVerification result', res);
-            Alert.alert(t(VerificationMessage.EmailSent), authUser.email);
-        } catch (error) {
-            Alert.alert(t(VerificationMessage.EmailSentFailed), error.message);
+            let intervalId = null
+            intervalId = setInterval(() => {
+                const verified = checkEmailVerification();
+                setAuthUser(auth().currentUser);
+                if (verified) {
+                    clearInterval(intervalId);
+                }
+            }, 5000);
+            return () => clearInterval(intervalId);
+        } catch (e) {
         }
     }
+
 
     useEffect(() => {
-        if (authUser?.emailVerified) {
-            setIsLoading(false);
-            return;
-        }
-        if (authUser) {
-            sendEmail(authUser);
-            checkEmail();
-        }
+        checkEmail();
     }, [authUser]);
 
 
     useEffect(() => {
-        setIsLoading(true);
-    }, []);
+        if (authUser?.emailVerified && userProfile && !userProfile?.emailVerified) {
+            onSuccess();
+        }
+    }, [authUser, userProfile]);
 
-    return <Screen loaderText={t('processing')} style={$screenWithPadding}>
+
+    const [showResend, setShowResend] = useState(false);
+    const onTimeout = () => {
+        if (authUser?.emailVerified) {
+            onSuccess();
+        }
+        setShowResend(true);
+    }
+
+    const onRetryPress = () => {
+        if (userProfile) {
+            setShowResend(false);
+            sendEmailVerification(userProfile.email);
+        }
+    }
+
+    return <Screen style={$screenWithPadding}>
         <Text style={[$subTitle]}>{t(VerificationMessage.PleaseVerifyEmail, {email: userProfile.email})}</Text>
         <View style={[alignSelfCenter$, {paddingTop: spacing.xl}]}>
-            <ImageSvg.PhoneVerify/>
+            <ImageSvg.ExclamationMark/>
+        </View>
+        <Text style={[$subTitle]}>{t('checkYouEmail')}</Text>
+        <View style={[$bottomButton, {flex: 1}]}>
+            {!showResend && <CountdownTimer initialSeconds={90} onTimeout={onTimeout}/>}
+            {showResend && <Button onPress={onRetryPress} title={t('retry')}></Button>}
         </View>
     </Screen>
 }
 
-const $subTitle: TextStyle[] = [$textSmallWhite, $textCenter, {
-    alignSelf: 'center',
-    width: 230,
-    letterSpacing: 0.5,
-    paddingVertical: spacing.lg
-}];
-const $code: ViewStyle = {
-    ...alignSelfCenter$,
-    flexDirection: 'row',
-};
+const $subTitle: TextStyle[] = [
+    $textWhite,
+    $textCenter, {
+        alignSelf: 'center',
+        width: 230,
+        letterSpacing: 0.5,
+        paddingVertical: spacing.lg
+    }];
 
 const $input: TextStyle[] = [$textWhite, {
     borderBottomWidth: 2,

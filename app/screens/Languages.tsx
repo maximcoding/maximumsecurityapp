@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   },
   title: {
     alignSelf: 'center',
-    paddingTop: spacing.xs
+    paddingTop: spacing.xs,
   },
   dropdown: {
     flexDirection: 'column',

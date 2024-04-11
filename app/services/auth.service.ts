@@ -60,24 +60,20 @@ class AuthService implements IAuthService {
 
     // Send Email Verification to user;
     sendEmailVerification = async (authUser: any) => {
-        // const config = {
-        //     handleCodeInApp: true,
-        //     android: {
-        //         installApp: true,
-        //         packageName: 'com.maximumsecurityapp',
-        //     },
-        //     url: 'https://rfn-test.firebaseapp.com',
-        // };
-        // auth().settings.forceRecaptchaFlowForTesting = true;
         return await auth().currentUser.sendEmailVerification()
     }
 
     // Checks if user email is verified
-    checkEmailVerification = () => {
-        const user = auth().currentUser;
-        if (user) {
-            user.reload(); // Ensure the latest user state is fetched
-            return user.emailVerified;
+    checkEmailVerification = async () => {
+        try {
+            const user = auth().currentUser;
+            await user?.reload(); // Ensure the latest user state is fetched
+            if (user) {
+                return user?.emailVerified;
+            }
+            return false;
+        } catch (e) {
+            throw e;
         }
     }
 

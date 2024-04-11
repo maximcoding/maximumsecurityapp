@@ -54,9 +54,9 @@ export const SignupSuccess = () => {
                     <Image source={ImagePng.Confety2} style={$confetyLeftDown}/>
                 </View>
                 <Avatar
-                    style={{height: 96, width: 96}}
-                    placeholderHeight={120}
-                    placeholderWidth={120}/>
+                    style={{height: 90, width: 90}}
+                    placeholderHeight={104}
+                    placeholderWidth={104}/>
                 <View style={{justifyContent: 'center', width: 100}}>
                     <Image source={ImagePng.ConfetyCub2} style={$cubRight}/>
                     <Image source={ImagePng.Confety3} style={$confetyRight}/>

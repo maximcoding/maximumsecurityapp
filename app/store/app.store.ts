@@ -10,13 +10,13 @@ import {FirebaseErrorCode, Error, ErrorMessage} from "../types/error";
 
 
 interface State {
-  isLoading: boolean;
-  error: any;
+    isLoading: boolean;
+    error: any;
 }
 
 type Actions = {
-  setError: (error?: Error) => void;
-  setIsLoading: (isLoading: boolean) => void;
+    setError: (error?: Error) => void;
+    setIsLoading: (isLoading: boolean) => void;
 }
 
 export type AppState = State & Actions;
@@ -28,42 +28,42 @@ export interface IStore extends AppState, AuthState, DevicesState, ThemeState, S
 
 
 export const useStore = create<IStore>()(
-  immer(persist((set, get, api) => ({
-      isLoading: false,
-      error: null,
-      setError: (err: Error) => {
-        switch (err?.code) {
-          case FirebaseErrorCode.DatabasePermissionDenied:
-            err.message = ErrorMessage.DeviceError;
-            break;
-          case FirebaseErrorCode.AuthNetworkRequestFailed:
-            err.message = FirebaseErrorCode.AuthNetworkRequestFailed;
-            break;
-          default:
+    immer(persist((set, get, api) => ({
+            isLoading: false,
+            error: null,
+            setError: (err: Error) => {
+                switch (err?.code) {
+                    case FirebaseErrorCode.DatabasePermissionDenied:
+                        err.message = ErrorMessage.DeviceError;
+                        break;
+                    case FirebaseErrorCode.AuthNetworkRequestFailed:
+                        err.message = FirebaseErrorCode.AuthNetworkRequestFailed;
+                        break;
+                    default:
+                }
+                set(state => {
+                    state.error = err || null;
+                    return state;
+                });
+            },
+            setIsLoading: (isLoading: boolean) => set({isLoading}),
+            ...createAuthState(set, get, api),
+            ...createDevicesState(set, get, api),
+            ...createThemeState(set, get, api),
+            ...createSettingsState(set, get, api)
+        }), {
+            name: 'app-storage',
+            version: 1, // a migration will be triggered if the version in the storage mismatches this one
+            storage: createJSONStorage(() => AsyncStorage),
+            skipHydration: false,
+            onRehydrateStorage: () => (state) => {
+                state.error = null;
+                return state;
+            }
         }
-        set(state => {
-          state.error = err || null;
-          return state;
-        });
-      },
-      setIsLoading: (isLoading: boolean) => set({isLoading}),
-      ...createAuthState(set, get, api),
-      ...createDevicesState(set, get, api),
-      ...createThemeState(set, get, api),
-      ...createSettingsState(set, get, api)
-    }), {
-      name: 'app-storage',
-      version: 1, // a migration will be triggered if the version in the storage mismatches this one
-      storage: createJSONStorage(() => AsyncStorage),
-      skipHydration: false,
-      onRehydrateStorage: () => (state) => {
-        state.error = null;
-        return state;
-      }
-    }
-  ))
+    ))
 );
 
 export function useZustandStore() {
-  return useStore();
+    return useStore();
 }

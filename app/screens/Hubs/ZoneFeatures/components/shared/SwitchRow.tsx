@@ -1,5 +1,5 @@
 import {palette, spacing} from "../../../../../theme";
-import {StyleSheet, Switch, View} from "react-native";
+import {StyleProp, StyleSheet, Switch, View} from "react-native";
 import {ImageSvg} from "../../../../../assets";
 import React from "react";
 import {useTranslation} from "react-i18next";
@@ -7,6 +7,7 @@ import {TextLabel} from "./TextLabel";
 import {$inputHeight, $zoneFeaturesRow} from "./styles";
 
 export interface SwitchRowProps {
+  styles?: StyleProp<any>[];
   labelText: string;
   showExclamation: boolean;
   isEnabled: boolean;
@@ -24,7 +25,7 @@ export const SwitchRow = (props: SwitchRowProps) => {
   }
 
 
-  return (<View style={$zoneFeaturesRow}>
+  return (<View style={[$zoneFeaturesRow, props.styles]}>
 
     {labelText && <TextLabel text={t(labelText)} style={{flex: 1}}/>}
 

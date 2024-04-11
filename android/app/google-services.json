@@ -40,10 +40,10 @@
               "client_type": 3
             },
             {
-              "client_id": "529526722396-o4j63ebakbiho03ch6kia3arhmv9obgp.apps.googleusercontent.com",
+              "client_id": "529526722396-n3puaaevahniumf4m5fu709vhod2ksg1.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.maximumsecurity.app",
+                "bundle_id": "com.maximumsecurityapp",
                 "app_store_id": "123456789"
               }
             }

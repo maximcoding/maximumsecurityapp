@@ -20,10 +20,8 @@ import {responsiveSize} from "../../../utils/responsive";
 import {Loader} from "../../../components/Loader";
 import {useApiService} from "../../../services/api.service";
 import {ImageSvg} from "../../../assets";
-import {SearchItemList} from "../../../components/SearchItemList";
 import {ItemList} from "../../../components/ItemList";
 import {ListItem} from "@rneui/base";
-import {Picker} from "@react-native-picker/picker";
 
 
 export interface ZoneFeaturesPropsParams {

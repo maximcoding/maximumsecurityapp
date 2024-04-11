@@ -1,6 +1,7 @@
 import React, {FC, useCallback, useEffect, useLayoutEffect, useState} from "react";
 import {useForm} from "react-hook-form";
 import {useTranslation} from "react-i18next";
+
 import {$buttonStyle, Button} from "../../components";
 import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
@@ -26,15 +27,15 @@ import {Loader} from "../../components/Loader";
 import {navigate} from "../../navigators";
 import {NAVIGATIONS, SCREENS} from "../index";
 import {UserProfile} from "../../types/userProfile";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
-import {useAuthService} from "../../services/auth.service";
+//
+import {auth} from "../../../firebase.config";
+import {LoginManager, AccessToken} from 'react-native-fbsdk-next';
+import {firebase} from '@react-native-firebase/auth';
+import formatPhoneNumberWithCountryCode from "../../utils/formatPhoneNumber";
 
 
-interface LoginScreenProps {
-}
-
-export const Login: FC<LoginScreenProps> = (props) => {
+export const Login: FC<any> = (props) => {
 
     const {isKeyboardOpen} = useKeyboardListener();
     const {showToast} = useAndroidToast();
@@ -50,6 +51,7 @@ export const Login: FC<LoginScreenProps> = (props) => {
         userSettings,
         userProfile,
         reset,
+        register,
         authError,
         setIsAuthenticated,
     } = useStore();
@@ -86,25 +88,19 @@ export const Login: FC<LoginScreenProps> = (props) => {
             navigate(SCREENS.VerificationEmail, {email: userProfile.email});
             return;
         }
-        if (userProfile?.phone && !userProfile.phoneVerified) {
-            navigate(SCREENS.VerificationCode);
-            return;
-        }
-        if (authUser?.emailVerified) {
-            if (isFirstTimeOpen) {
-                navigate(NAVIGATIONS.OnBoarding);
-            } else {
-                setIsAuthenticated(true);
-            }
-            return;
+        // if (userProfile?.phone && !userProfile.phoneVerified) {
+        //     navigate(SCREENS.VerificationCode);
+        //     return;
+        // }
+        if (isFirstTimeOpen) {
+            navigate(NAVIGATIONS.OnBoarding);
+        } else {
+            setIsAuthenticated(true);
         }
     }
 
     const onLogin = async () => {
         let withEmail = {...userProfile, email};
-        if (rememberLogin) {
-            withEmail = {...userProfile, email, password};
-        }
         setUserProfile(withEmail);
         if (email && password) {
             try {
@@ -112,7 +108,6 @@ export const Login: FC<LoginScreenProps> = (props) => {
                 login(email, password, onSuccess);
             } catch (e) {
                 Alert.alert(JSON.stringify(e));
-                setIsLoading(false);
             } finally {
                 setIsLoading(false);
             }
@@ -122,7 +117,25 @@ export const Login: FC<LoginScreenProps> = (props) => {
     const handleGoogle = () => {
     }
 
-    const handleFacebook = () => {
+    const handleFacebook = async () => {
+        // Attempt login with permissions
+        const result = await LoginManager.logInWithPermissions(['public_profile', 'email', 'phone']);
+        if (result.isCancelled) {
+            throw 'User cancelled the login process';
+        }
+        // Once signed in, get the users AccessToken
+        const data = await AccessToken.getCurrentAccessToken();
+        if (!data) {
+            throw 'Something went wrong obtaining access token';
+        }
+        // Create a Firebase credential with the AccessToken
+        const facebookCredential = auth.FacebookAuthProvider.credential(data.accessToken);
+        // Sign-in the user with the credential
+        const res = await auth().signInWithCredential(facebookCredential);
+        // const formattedPhone = formatPhoneNumberWithCountryCode(phone, '972');
+        // register(email, formattedPhone, password, cameraShot, firstName, onSuccess);
+        console.log(res);
+        return res;
     }
 
     const handleEmail = (value: string) => {
