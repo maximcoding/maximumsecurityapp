@@ -8,106 +8,68 @@ import {$screenPadding} from "../../../../../shared/styles";
 import {useZoneHelper} from "../../../../../hooks/useZoneHelper";
 import {Loader} from "../../../../../components/Loader";
 import {useApiService} from "../../../../../services/api.service";
+import {ID} from "../../../../../utils/detector-utils";
 
 export const AllDevices = () => {
 
-  const {zones, selectedHubId, partitions} = useStore();
-  const {getReportedZones} = useApiService();
-  const {zonesWithPartitions} = useZoneHelper();
-  const [showAddDevices, setShowAddDevices] = useState(true);
-  const [isLoading, setIsLoading] = useState(true);
-  const [allDevices, setAllDevices] = useState<any[]>([]);
+    const {zones, selectedHubId, partitions} = useStore();
+    const {getReportedZones} = useApiService();
+    const {zonesWithPartitions} = useZoneHelper();
+    const [showAddDevices, setShowAddDevices] = useState(true);
+    const [isLoading, setIsLoading] = useState(!selectedHubId || !zones?.length || !partitions?.length);
+    const [allDevices, setAllDevices] = useState<any[]>([]);
+    const [reportedZones, setReportedZones] = useState(null);
+    const handleOnPressDevice = (item: any) => {
+        // const mode = PicCodeMode.enter;
+        // const pinCodeParamFs: PinCodeScreenParams = {hubId, mode};
+        // navigate(SCREENS.PinCode, pinCodeParamFs);
+    }
 
-  const handleOnPressDevice = (item: any) => {
-    // const mode = PicCodeMode.enter;
-    // const pinCodeParamFs: PinCodeScreenParams = {hubId, mode};
-    // navigate(SCREENS.PinCode, pinCodeParamFs);
-  }
+    const initialized = useRef(false);
 
-  const initialized = useRef(false);
-
-  const setBatteryAndSignal = useCallback(async () => {
-    const res = await getReportedZones(selectedHubId);
-    if (res) {
-      allDevices.map(obj => {
-        const reportedZone = res[obj.zone.id];
-        if (reportedZone) {
-          obj.zone.battery = reportedZone.battery;
-          obj.zone.rssi = reportedZone.rssi;
-          return obj;
+    useEffect(() => {
+        if (!initialized.current) {
+            initialized.current = true
         }
-      })
-    }
-  }, [allDevices, selectedHubId]);
+        setIsLoading(false);
+        setAllDevices(zonesWithPartitions);
+    }, [zones, selectedHubId, partitions, zonesWithPartitions]);
 
-  useEffect(() => {
-    if (!selectedHubId || allDevices?.length) {
-      return;
-    }
-    setBatteryAndSignal();
-  }, [selectedHubId, allDevices]);
+    useEffect(() => {
+        setShowAddDevices(selectedHubId && !allDevices?.length);
+    }, [selectedHubId, allDevices]);
 
-  useEffect(() => {
-    if (!initialized.current) {
-      initialized.current = true
-    }
-    if (!selectedHubId || !zones?.length || !partitions?.length) {
-      setIsLoading(false);
-      return;
-    }
-    setIsLoading(false);
-    setAllDevices(zonesWithPartitions);
-  }, [zones, selectedHubId, partitions, zonesWithPartitions]);
 
-  useEffect(() => {
-    setShowAddDevices(selectedHubId && !allDevices?.length);
-  }, [selectedHubId, allDevices]);
-
-  useEffect(() => {
-    if (!allDevices || !selectedHubId) {
-      return;
-    }
-    try {
-      getReportedZones(selectedHubId).then(res => {
-        if (res) {
-          allDevices.map(obj => {
-            const reportedZone = res[obj.zone.id];
-            if (reportedZone) {
-              obj.zone.battery = reportedZone.battery;
-              obj.zone.rssi = reportedZone.rssi;
-              return obj;
-            }
-          })
+    useEffect(() => {
+        if (selectedHubId) {
+            getReportedZones(selectedHubId).then(res => setReportedZones(res))
         }
-      });
-    } catch (e) {
-      Alert.alert(e);
+    }, [selectedHubId]);
+
+    if (isLoading) {
+        return <Loader/>
     }
-  }, [selectedHubId, allDevices]);
 
+    if (showAddDevices) {
+        return <AddDeviceState/>
+    }
 
-  if (isLoading) {
-    return <Loader/>
-  }
+    const renderItem = ({item}: any) => <DeviceItem
+        reportedZones={reportedZones}
+        item={item} onPress={handleOnPressDevice}/>;
 
-  if (showAddDevices) {
-    return <AddDeviceState/>
-  }
-
-  const renderItem = ({item}: any) => <DeviceItem item={item} onPress={handleOnPressDevice}/>;
-
-  return (<SafeAreaView style={{flex: 1, paddingBottom: spacing.xxl, paddingTop: spacing.md}}>
-    <FlatList
-      data={allDevices}
-      showsVerticalScrollIndicator={true}
-      renderItem={renderItem}
-      keyExtractor={(item, index) => index.toString()}
-    />
-    {selectedHubId &&
-      <View style={[$screenPadding, {height: 0}]}>
-        <AddDevicesButton/>
-      </View>}
-  </SafeAreaView>)
+    return (<SafeAreaView style={{flex: 1, paddingBottom: spacing.xxl, paddingTop: spacing.md}}>
+        <FlatList
+            data={allDevices}
+            showsVerticalScrollIndicator={true}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => index.toString()}
+        />
+        {selectedHubId &&
+            <View style={[$screenPadding, {height: 0}]}>
+                <AddDevicesButton/>
+            </View>}
+    </SafeAreaView>)
 }
 
 

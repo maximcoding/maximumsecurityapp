@@ -30,7 +30,8 @@
     "watchman:shutdown": "watchman shutdown-server",
     "watchman:delete": "watchman watch-del-all",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
-    "test": "jest"
+    "test": "jest",
+    "link": "npx react-native-asset"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.19.3",

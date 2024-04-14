@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   gradientBorder: {
     height: 55,
     width: 55,
-    borderRadius: 50, // <-- Outer Border Radius
+    borderRadius: 100
   },
   loader: {
     position: 'absolute',
@@ -82,6 +82,6 @@ const styles = StyleSheet.create({
   image: {
     height: '100%',
     width: '100%',
-    borderRadius: 50, // <-- Outer Border Radius
+    borderRadius: 100,
   }
 });

@@ -8,7 +8,6 @@ import {Spinner} from "../../../components/Spinner";
 import {Zone} from "../../../types/zone";
 import {SystemParamPartition} from "../../../types/systemParams";
 import {AddDeviceDetectorSuccess} from "../AddDevice/AddDeviceDetectorSuccess";
-import {AllProducts} from "../AddDevice/AllProducts";
 
 
 export const Instructions = (props: any) => {

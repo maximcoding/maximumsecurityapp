@@ -10,7 +10,7 @@ import {useStore} from "../../store/app.store";
 import {
     $bottomButton,
     $screenWithPadding,
-    $shadowBlack,
+    $shadowBlack, $textGray,
     $textSmallGray
 } from "../../shared/styles";
 import {Row, Grid} from "react-native-easy-grid";
@@ -214,9 +214,8 @@ const styles = StyleSheet.create({
     },
     orContainer: {alignItems: 'center', justifyContent: 'center', flexDirection: 'row', width: '100%'},
     orText: {
-        ...$textSmallGray,
-        fontSize: typography.fontSize.normal,
-        paddingBottom: spacing.md,
+        ...$textGray,
+        paddingBottom: spacing.xxs,
         textAlign: 'center',
         width: 50,
         borderBottomWidth: 1,

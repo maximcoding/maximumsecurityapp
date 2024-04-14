@@ -1,0 +1,13 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#clip0_19_1644)">
+        <path d="M16 5.33333C16 5.68696 16.1405 6.02609 16.3905 6.27614C16.6406 6.52619 16.9797 6.66667 17.3333 6.66667C17.687 6.66667 18.0261 6.52619 18.2761 6.27614C18.5262 6.02609 18.6667 5.68696 18.6667 5.33333C18.6667 4.97971 18.5262 4.64057 18.2761 4.39052C18.0261 4.14048 17.687 4 17.3333 4C16.9797 4 16.6406 4.14048 16.3905 4.39052C16.1405 4.64057 16 4.97971 16 5.33333Z" stroke="white" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5.33301 22.6667L11.9997 24L12.9997 22" stroke="white" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20.0003 28V22.6666L14.667 18.6666L16.0003 10.6666" stroke="white" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.33301 16V12L15.9997 10.6666L19.9997 14.6666L23.9997 16" stroke="white" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <defs>
+        <clipPath id="clip0_19_1644">
+            <rect width="32" height="32" fill="white"/>
+        </clipPath>
+    </defs>
+</svg>

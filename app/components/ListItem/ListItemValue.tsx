@@ -8,7 +8,7 @@ export interface ItemValueElement {
 
 
 export const ListItemValue = ({value, style}: ItemValueElement) => {
-  return (<Text style={[$listItemValue, style]}>{value ? value : <Text style={$listItemValue}>0</Text>}</Text>)
+  return (<Text style={[$listItemValue, style]}>{value ? value : <Text style={$listItemValue}></Text>}</Text>)
 }
 
 

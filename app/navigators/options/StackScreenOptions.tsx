@@ -51,6 +51,10 @@ export const StackScreenWithBackButtonHeaderTitleOptions = (props) => {
   const title = props?.route?.name;
   return {
     ...StackScreenWithBackButtonOptions(props),
+    headerStyle: {
+      backgroundColor: palette.transparent,
+      borderBottomWidth: 0
+    },
     headerTitle: (props) => <HeaderTitle {...props} title={title}/>,
     headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
   }

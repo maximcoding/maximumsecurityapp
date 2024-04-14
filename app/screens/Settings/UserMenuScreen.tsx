@@ -2,13 +2,13 @@ import React, {FC} from "react";
 import {Alert, Share, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
-import {palette, spacing} from "../../theme";
+import {fontSize, palette, spacing} from "../../theme";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {useStore} from "../../store/app.store";
 import {Avatar} from "../../components/Avatar/Avatar";
 import {
     $borderBottom,
-    $bottomButton,
+    $bottomButton, $disabled, $headerHeight,
     $listItemTitle,
     $screenWithPadding
 } from "../../shared/styles";
@@ -17,10 +17,21 @@ import {UserName} from "../../components/Avatar/AvatarUserName";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
 import {navigate} from "../../navigators";
-import {NAVIGATIONS, SCREENS} from "../index";
 import {Screen} from "../../components/Screen/Screen";
 
 interface UserMenuScreenProps {
+}
+
+
+export enum USER_MENU_SCREENS {
+    UserMenu = 'userMenu',
+    UserDetails = 'userDetails',
+    Settings = "settings",
+    Users = 'users',
+    AddAccount = 'addAccount',
+    AddNewHub = 'addNewHub',
+    AdvancedSettings = 'advancedSettings',
+    JoinToSystem = 'joinToSystem'
 }
 
 export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
@@ -52,14 +63,20 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
 
 
     return (<Screen style={$screenWithPadding}>
-            <View style={{alignItems: 'center', paddingVertical: 40}}>
-                <View style={{minHeight: 120}}>
+
+            <View style={{alignItems: 'center'}}>
+                <View style={{paddingVertical: spacing.md}}>
                     <Avatar
-                        placeholderHeight={108}
-                        placeholderWidth={108}
-                        style={{height: 92, width: 90, alignSelf: 'center'}}/>
+                        placeholderTop={-15}
+                        placeholderHeight={124}
+                        placeholderWidth={124}
+                        style={{
+                            height: 100,
+                            width: 100,
+                            alignSelf: 'center'
+                        }}/>
                 </View>
-                <UserName/>
+                <UserName style={{fontSize: fontSize.normal}}/>
             </View>
 
             {/*TODO SHARE BUTTON*/}
@@ -72,54 +89,67 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
             {/*</ListItem>*/}
 
             <ListItem
-                onPress={() => navigate(SCREENS.UserSettings)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.Settings} width={30} height={30}/>
+                containerStyle={$listItem}
+                onPress={() => navigate(USER_MENU_SCREENS.Settings)}>
+                <IconSvg
+                    color={palette.white}
+                    name={IconName.Settings} width={30} height={30}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={'settings'}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Settings}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>
 
             <ListItem
-                onPress={() => navigate(SCREENS.Users)}
-                containerStyle={$listItem}>
+                containerStyle={$listItem}
+                onPress={() => navigate(USER_MENU_SCREENS.Users)}>
                 <IconSvg name={IconName.Users} width={30} height={30}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={'users'}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Users}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>
 
-            <ListItem
-                onPress={() => navigate(NAVIGATIONS.AccountStack)}
-                containerStyle={$listItem}>
+            <ListItem style={$disabled}
+                      containerStyle={$listItem}
+                      onPress={() => navigate(USER_MENU_SCREENS.AddAccount)}>
                 <IconSvg name={IconName.Account} width={30} height={30}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={'addAccount'}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddAccount}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>
 
-            <ListItem
-                onPress={() => navigate(NAVIGATIONS.AddHubStack)}
-                containerStyle={$listItem}>
+            <ListItem style={$disabled}
+                      onPress={() => navigate(USER_MENU_SCREENS.AddNewHub)}
+                      containerStyle={$listItem}>
                 <IconSvg name={IconName.PlusSmall} width={30} height={30}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={'addNewHub'}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddNewHub}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>
 
             <ListItem
-                onPress={() => navigate(NAVIGATIONS.AdvancedSettingsStack)}
+                onPress={() => navigate(USER_MENU_SCREENS.AdvancedSettings)}
                 containerStyle={$listItem}>
                 <IconSvg name={IconName.AdvancedSettings} width={30} height={30}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={'advancedSettings'}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AdvancedSettings}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>
+
+            <ListItem style={$disabled}
+                      onPress={() => navigate(USER_MENU_SCREENS.JoinToSystem)}
+                      containerStyle={$listItem}>
+                <IconSvg name={IconName.JoinSystem} width={30} height={30}/>
+                <ListItem.Content>
+                    <ListItem.Title>
+                        <ListItemTitle title={USER_MENU_SCREENS.JoinToSystem}/>
+                    </ListItem.Title>
+                </ListItem.Content>
+            </ListItem>
 
 
             <View style={$bottomButton}>

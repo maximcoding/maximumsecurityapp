@@ -1,12 +1,12 @@
 import React, {FC, useEffect, useState} from "react";
-import {Animated, Dimensions, FlatList, Text, TouchableOpacity, View, ViewStyle} from 'react-native';
+import {Animated, Dimensions, FlatList, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
 import {IconSvg} from "../../components";
 import {
-    $borderRadius,
+    $borderRadius, $flex1,
     $headerTitle, $rowCenter,
     $screenWithPadding,
     $textBold,
-    $textCenter,
+    $textCenter, $textSemiBold,
     $textSmallWhite,
     $textWhite
 } from "../../shared/styles";
@@ -15,13 +15,16 @@ import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon";
 import {useStore} from "../../store/app.store";
 import {RoomImage} from "./RoomImage";
 import {Screen} from "../../components/Screen/Screen";
-import {fontSize, palette, spacing} from "../../theme";
+import {fontSize, palette, spacing, typography} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
+import {IconSize} from "../../theme/sizing";
+import {responsiveSize} from "../../utils/responsive";
 
 interface RoomsScreenProps {
 }
 
+const WIDTH = 34;
 export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const {selectedHubId, partitions, isLoading} = useStore();
@@ -63,10 +66,10 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         marginBottom: 10,
     };
 
-    const $labelStyle: ViewStyle = {
+    const $labelStyle: TextStyle = {
         opacity: Number(isColumn),
         ...$textSmallWhite,
-        ...$textBold,
+        ...$textSemiBold,
     }
 
     const onSwitch = (arm: number) => {
@@ -130,8 +133,8 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const animatedStyle = {
         opacity: animation.interpolate({
-            inputRange: [0, 1],
-            outputRange: [1, 0.5] // Fade to 0.5 opacity during switch
+            inputRange: [0.5, 1.5],
+            outputRange: [1, 1] // Fade to 0.5 opacity during switch
         }),
         transform: [{scale: animatedScale}]
     };
@@ -146,62 +149,79 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         loaderText={loadingText}
         style={$screenWithPadding}>
         <View style={$container}>
-            {/*<View style={[]}>*/}
-            {isColumn && <Text style={[$hubName, $showWhenColumn]}>{t(hubName)}</Text>}
-            {/*<TouchableOpacity*/}
-            {/*    style={{paddingHorizontal: spacing.sm}}*/}
-            {/*    onPress={() => {*/}
-            {/*    }}>*/}
-            {/*    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>*/}
-            {/*</TouchableOpacity>*/}
-            {/*</View>*/}
+            {isColumn && <View style={$rowContainer}>
+                <Text style={[$hubName, $showWhenColumn]}>{t(hubName)}</Text>
+                <TouchableOpacity style={{paddingHorizontal: spacing.sm}} onPress={() => {
+                }}>
+                    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
+                </TouchableOpacity>
+            </View>}
             <Animated.View style={[isColumn ? $gridContainer : $rowContainer, animatedStyle]}>
                 <TouchableOpacity onPress={handleArm}
                                   style={$iconStyle}>
-                    <IconSvg name={IconName.Arm}
-                             color={armed ? palette.green : palette.disabled}/>
+                    <View style={{
+                        width: responsiveSize(WIDTH),
+                        height: responsiveSize(WIDTH)
+                    }}>
+                        <IconSvg name={IconName.Arm}
+                                 color={armed ? palette.green : palette.disabled}/>
+                    </View>
                     <Text style={$labelStyle}>{t('arm')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={handleDisarm}
                                   style={$iconStyle}>
-                    <IconSvg name={IconName.Disarm}
-                             color={disarmed ? palette.green : palette.disabled}/>
+                    <View style={{
+                        width: responsiveSize(WIDTH),
+                        height: responsiveSize(WIDTH)
+                    }}>
+                        <IconSvg name={IconName.Disarm}
+                                 color={disarmed ? palette.green : palette.disabled}/>
+                    </View>
                     <Text style={$labelStyle}>{t('disarm')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={handlePartial}
                                   style={$iconStyle}>
-                    <IconSvg name={IconName.Partial}
-                             color={partial ? palette.green : palette.disabled}/>
+                    <View style={{
+                        width: responsiveSize(WIDTH),
+                        height: responsiveSize(WIDTH)
+                    }}>
+                        <IconSvg name={IconName.Partial}
+                                 color={partial ? palette.green : palette.disabled}/>
+                    </View>
                     <Text style={$labelStyle}>{t('partial')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={handleNight}
                                   style={$iconStyle}>
-                    <IconSvg name={IconName.Night}/>
+                    <View style={{
+                        width: responsiveSize(WIDTH),
+                        height: responsiveSize(WIDTH)
+                    }}>
+                        <IconSvg name={IconName.Night}/>
+                    </View>
                     <Text style={$labelStyle}>{t('night')}</Text>
                 </TouchableOpacity>
             </Animated.View>
         </View>
-
-        {isColumn && <View style={$widget}>
-            <View style={$rowCenter}>
-                <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>
-                <Text style={[$textSmallWhite, {fontSize: fontSize.normal}]}>23</Text>
-            </View>
-            <View style={$rowCenter}>
-                <IconSvg name={IconName.Humidity} fillColor={palette.transparent}/>
-                <Text style={[$textSmallWhite, {fontSize: fontSize.normal}]}>28%</Text>
-            </View>
-            <View style={$rowCenter}>
-                <IconSvg name={IconName.Battery}
-                         fillColor={palette.transparent}/>
-                <Text style={[$textSmallWhite, {
-                    paddingHorizontal: spacing.xxs,
-                    fontSize: fontSize.normal
-                }]}>100%</Text>
-            </View>
-        </View>}
-
         <View style={$chevronContainer}>
+            {isColumn && <View style={{...$flex1, marginTop: spacing.md}}>
+                <View style={$widget}>
+                    <View style={$rowCenter}>
+                        <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>
+                        <Text style={[$textSmallWhite]}>23</Text>
+                    </View>
+                    <View style={$rowCenter}>
+                        <IconSvg name={IconName.Humidity} fillColor={palette.transparent}/>
+                        <Text style={[$textSmallWhite]}>28%</Text>
+                    </View>
+                    <View style={$rowCenter}>
+                        <IconSvg name={IconName.Battery}
+                                 fillColor={palette.transparent}/>
+                        <Text style={[$textSmallWhite, {
+                            paddingHorizontal: spacing.xxs,
+                        }]}>100%</Text>
+                    </View>
+                </View>
+            </View>}
             <TouchableOpacity
                 style={$chevron}
                 onPress={onPressChevron}>
@@ -234,8 +254,8 @@ const $gridContainer: ViewStyle = {
     alignContent: 'center',
     flexWrap: 'wrap',
     alignSelf: 'center',
+    marginVertical: spacing.md,
     width: 360,
-    height: 360,
 }
 
 const $scroll: ViewStyle = {
@@ -245,16 +265,19 @@ const $scroll: ViewStyle = {
     flexWrap: "wrap"
 };
 
-const $hubName: ViewStyle[] = [$textWhite, $textCenter, $textBold, $headerTitle];
+const $hubName: TextStyle[] = [
+    {paddingVertical: spacing.sm},
+    $textWhite,
+    $textCenter,
+    $textSemiBold];
 
 const $widget: ViewStyle = {
-    height: 50,
-    marginTop: spacing.md,
-    marginBottom: spacing.lg,
+    zIndex: 1,
+    paddingVertical: spacing.xs,
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     backgroundColor: palette.gray3,
     borderRadius: $borderRadius,
     alignSelf: 'center',
-    width: Dimensions.get('window').width / 1.6,
+    width: Dimensions.get('window').width / 1.5,
 }

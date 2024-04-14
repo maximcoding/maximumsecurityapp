@@ -174,7 +174,7 @@ class ApiService implements IApiService {
     }
 
     uploadImage = async (uploadPath: string, fileUri: any) => {
-        console.log('uploadPath',uploadPath);
+        console.log('uploadPath', uploadPath);
         return storage().ref(uploadPath).putFile(fileUri);
     };
 
@@ -455,7 +455,7 @@ class ApiService implements IApiService {
         try {
             const partitions = await this.getPartitions(deviceId);
             const id = incrementId(partitions);
-            const partition = part || defaultPartition(id || '1');
+            const partition = part || defaultPartition(id || '001');
             await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${id}`, partition);
             return {...partition, id};
         } catch (err) {
@@ -465,7 +465,7 @@ class ApiService implements IApiService {
     };
     updatePartition = async (deviceId: string, partition: SystemParamPartition) => {
         try {
-            await updateFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partition.id}`, partition);
+            await updateFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${ID(+partition.id)}`, partition);
             return partition;
         } catch (err) {
             throw err

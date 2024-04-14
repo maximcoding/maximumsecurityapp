@@ -6,6 +6,7 @@ import {$borderRadius} from "../../shared/styles";
 import {isRTL} from "../../i18n";
 import {spacing} from "../../theme";
 import {useRegexValidator} from "../../hooks/useRegexValidator";
+import {$textInput} from "./styles";
 
 
 export type TextInputProps = {
@@ -77,6 +78,7 @@ export const TextInput = (props: TextInputProps) => {
 
 const $style: TextStyle = {
     opacity: 0.8,
+    ...$textInput,
     paddingTop: spacing.md,
     paddingBottom: spacing.xxs,
     color: palette.black,

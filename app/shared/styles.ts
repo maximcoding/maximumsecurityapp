@@ -1,80 +1,31 @@
 import {TextStyle, ViewStyle} from "react-native";
 import {fontSize, spacing, typography} from "../theme";
 import {palette} from "../theme";
+import {responsiveSize} from "../utils/responsive";
 
 
 export const $flex1 = {flex: 1};
 export const $borderRadius = 8;
 
-export const $grayedOut: ViewStyle = {
-    opacity: 0.4,
-}
+export const $grayedOut: ViewStyle = {opacity: 0.2}
 
-export const $headerHeight = 120;
+export const $disabled: ViewStyle = {opacity: 0.5};
 
 
-export const $bottomButton: ViewStyle = {
-    flex: 1,
-    justifyContent: 'flex-end',
-    bottom: 60
-}
+export const $headerHeight =  responsiveSize(60);
 
-export const $textCenter: TextStyle = {
-    textAlign: 'center'
-};
-
-export const $headerTitle: TextStyle = {
-    ...$textCenter,
-    fontSize: typography.fontSize.large,
-    fontWeight: '500',
-    color: palette.white
-}
-
-
-export const $pageTitle: TextStyle = {
-    ...$headerTitle,
-    marginTop: -5,
-    fontSize: typography.fontSize.xlarge,
-}
-
-export const $backButtonStyle: TextStyle = {
-    ...$textCenter,
-    fontSize: typography.fontSize.small,
-    fontWeight: '500',
-    color: palette.white
-}
-
-export const $buttonToTheBottom: ViewStyle = {
-    flex: 1,
-    width: '100%',
-    flexDirection: 'column',
-    justifyContent: 'flex-end'
-};
-
-export const $titleStyle: TextStyle = {
-    ...$textCenter,
-    fontSize: typography.fontSize.medium,
-    fontWeight: '600',
-    color: palette.green,
-    padding: spacing.md,
-}
-
-export const $subtitleStyle: TextStyle = {
-    fontSize: typography.fontSize.small,
-    fontWeight: '400',
-    color: palette.gray0
-}
-
-export const $sectionStyle: TextStyle = {
-    fontSize: typography.fontSize.small,
-    fontWeight: '500',
-    color: palette.gray1
-}
 
 export const $text: TextStyle = {
-    fontWeight: '400',
     fontSize: typography.fontSize.normal,
+    fontFamily: typography.fontFamily.proRoundedRegular,
     color: palette.blackLight,
+}
+
+export const $textSemiBold: TextStyle = {
+    fontFamily: typography.fontFamily.proRoundedSemibold
+}
+export const $textBold: TextStyle = {
+    fontFamily: typography.fontFamily.proRoundedBold
 }
 
 export const $textWhite: TextStyle = {
@@ -88,10 +39,12 @@ export const $textGray: TextStyle = {
 }
 
 export const $textSmall: TextStyle = {
-    ...$text, fontSize: typography.fontSize.small,
+    ...$text,
+    fontSize: typography.fontSize.small,
 }
 export const $textSmallWhite: TextStyle = {
-    ...$textSmall, color: palette.white,
+    ...$textSmall,
+    color: palette.white,
 }
 export const $textSmallGray: TextStyle = {
     ...$textSmall, color: palette.gray1,
@@ -102,17 +55,73 @@ export const $textTiny: TextStyle = {
 }
 
 export const $textTinyWhite: TextStyle = {
-    ...$textTiny, color: palette.white,
+    ...$textTiny,
+    color: palette.white,
 }
 
-export const $textBold: TextStyle = {
-    fontWeight: 'bold'
+
+export const $bottomButton: ViewStyle = {
+    flex: 1,
+    justifyContent: 'flex-end',
+    bottom: 60
+}
+
+export const $textCenter: TextStyle = {
+    textAlign: 'center'
+};
+
+export const $headerTitle: TextStyle = {
+    ...$text,
+    ...$textCenter,
+    fontSize: typography.fontSize.medium,
+    fontFamily: typography.fontFamily.proRoundedSemibold,
+    color: palette.white,
+}
+
+
+export const $pageTitle: TextStyle = {
+    ...$text,
+    ...$textCenter,
+    color: palette.white,
+    fontSize: typography.fontSize.large,
+    fontFamily: typography.fontFamily.proRoundedSemibold,
+    width: '100%',
+}
+
+export const $backButtonStyle: TextStyle = {
+    ...$textCenter,
+    fontSize: typography.fontSize.small,
+    color: palette.white
+}
+
+export const $buttonToTheBottom: ViewStyle = {
+    flex: 1,
+    width: '100%',
+    flexDirection: 'column',
+    justifyContent: 'flex-end'
+};
+
+export const $titleStyle: TextStyle = {
+    ...$textCenter,
+    fontSize: typography.fontSize.medium,
+    color: palette.green,
+    padding: spacing.md,
+}
+
+export const $subtitleStyle: TextStyle = {
+    ...$textSmallWhite,
+    color: palette.gray0
+}
+
+export const $sectionStyle: TextStyle = {
+    fontSize: typography.fontSize.small,
+    color: palette.gray1
 }
 
 export const $buttonText: TextStyle = {
     ...$text,
     textAlign: 'center',
-    fontWeight: '500',
+    fontFamily: typography.fontFamily.proDisplaySemibold,
     fontSize: fontSize.medium,
 }
 
@@ -132,7 +141,6 @@ export const $listItem: ViewStyle = {
 
 export const $accordionTitle: TextStyle = {
     fontSize: typography.fontSize.mini,
-    fontWeight: '500',
     color: palette.white
 }
 
@@ -154,7 +162,6 @@ export const $listItemSubtitleDisabled: TextStyle = {
 }
 export const $listItemValue: TextStyle = {
     fontSize: typography.fontSize.small,
-    fontWeight: '600',
     color: palette.gray0
 }
 export const $listItemValueDisabled: TextStyle = {
@@ -169,7 +176,6 @@ export const $tabBarLabelStyle: TextStyle = {
     // borderWidth: 1,
     fontSize: typography.fontSize.small,
     // borderColor: palette.disabled,
-    fontWeight: 'bold',
 }
 
 export const $inputLabel: ViewStyle = {

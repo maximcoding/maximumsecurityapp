@@ -1,9 +1,9 @@
 import {ActivityIndicator, StyleSheet, Text, TextStyle, View, ViewStyle} from "react-native";
-import {palette} from "../theme";
+import {fontSize, palette} from "../theme";
 import {useTranslation} from "react-i18next";
 import {spacing} from "../theme";
 import {normalize} from "@rneui/themed";
-import {$columnCenter, $textSmallWhite} from "../shared/styles";
+import {$columnCenter, $textBold, $textSmallWhite} from "../shared/styles";
 
 interface LoaderProps {
   text?: string;
@@ -18,6 +18,7 @@ export const Loader = ({text, showText = true, size, textStyle, style, ...other}
   return (<View style={[{
     ...StyleSheet.absoluteFill as any,
     justifyContent: 'center',
+    zIndex: 1111,
     alignItems: 'center',
     flexDirection: 'column',
   }, style]}>
@@ -30,6 +31,7 @@ export const Loader = ({text, showText = true, size, textStyle, style, ...other}
 }
 const $text: TextStyle = {
   ...$textSmallWhite,
+  letterSpacing: 1.2,
   padding: spacing.md,
   textAlign: 'center'
 }

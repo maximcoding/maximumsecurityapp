@@ -3,27 +3,27 @@ import Selected from "./icons/selected.svg";
 import Rooms from "./icons/rooms.svg";
 import Bell from './icons/bell.svg';
 
-import Battery0 from './icons/battery-0.svg';
+import Battery0 from './icons/battery_0.svg';
 import Battery2 from './icons/battery2.svg';
-import Battery20 from './icons/battery-20.svg';
-import Battery50 from './icons/battery-50.svg';
-import Battery100 from './icons/battery-100.svg';
+import Battery20 from './icons/battery_20.svg';
+import Battery50 from './icons/battery_50.svg';
+import Battery100 from './icons/battery_100.svg';
 
-import Signal0 from './icons/signal-0.svg';
-import Signal20 from './icons/signal-20.svg';
-import Signal50 from './icons/signal-50.svg';
-import Signal100 from './icons/signal-100.svg';
+import Signal0 from './icons/signal_0.svg';
+import Signal20 from './icons/signal_20.svg';
+import Signal50 from './icons/signal_50.svg';
+import Signal100 from './icons/signal_100.svg';
 
 import Youtube from './icons/youtube.svg';
-import YoutubeBlack from './icons/youtube-black.svg';
+import YoutubeBlack from './icons/youtube_black.svg';
 import Eye from './icons/eye.svg';
-import EyeClose from './icons/eye-close.svg';
+import EyeClose from './icons/eye_close.svg';
 import Plus from './icons/plus.svg';
-import PlusSmall from './icons/plug-small.svg';
+import PlusSmall from './icons/plug_small.svg';
 import File from './icons/file.svg';
 import Sandwich from './icons/sandwich.svg';
 import Search from './icons/search.svg';
-import SearchSmall from './icons/search-small.svg';
+import SearchSmall from './icons/search_small.svg';
 import Pencil from './icons/pencil.svg';
 import Camera from './icons/camera.svg';
 import Exclamation from './icons/exclamation.svg';
@@ -39,13 +39,13 @@ import Mail from './icons/mail.svg';
 
 
 import Settings from './icons/settings.svg';
-import AdvancedSettings from './icons/advanced-settings.svg';
+import AdvancedSettings from './icons/advanced_settings.svg';
 import Account from './icons/account.svg';
 import Users from './icons/users.svg';
 import User from './icons/user.svg';
 //
-import Signal from './icons/signal-100.svg';
-import Signal2 from './icons/signal-2.svg';
+import Signal from './icons/signal_100.svg';
+import Signal2 from './icons/signal_2.svg';
 import Arm from './icons/arm.svg';
 import Disarm from './icons/disarm.svg';
 import Night from './icons/night.svg';
@@ -54,40 +54,61 @@ import Partial from './icons/partial.svg';
 import Temperature from './icons/temperature.svg';
 import Humidity from './icons/humidity.svg';
 
+import Wifi from './icons/wifi.svg';
+import Cameras from './icons/cameras.svg';
+import HubPassword from './icons/hub_password.svg';
+import Location from './icons/location.svg';
+import Network from './icons/network.svg';
+import Partition from './icons/partition.svg';
+import Lan from './icons/lan.svg';
+import Gsm from './icons/gsm.svg';
+import Keyboard from './icons/keyboard.svg';
+import Pgm from './icons/pgm.svg';
+import Report from './icons/report.svg';
+import Scheduler from './icons/scheduler.svg';
+import Updates from './icons/updates.svg';
+import Candles from './icons/candles.svg';
+import Offline from './icons/offline.svg';
+import Online from './icons/online.svg';
+import Motion from './icons/motion.svg';
+import Clock from './icons/clock.svg';
+import Ring from './icons/ring.svg';
+import DeleteCross from './icons/delete_cross.svg';
+import JoinSystem from './icons/join_system.svg';
+
 import Usa from "./flags/usa.svg";
 import Israel from "./flags/israel.svg";
 import Spain from "./flags/spain.svg";
 
 import Logo from "./images/logo.svg"
 import Brand from './images/brand.svg';
-import Wifi from "./images/wifi.svg";
-import HubScan from './images/hub-scan.svg';
+import HubScan from './images/hub_scan.svg';
 import Photo from './images/photo.svg';
 import Google from './images/google.svg';
 import Facebook from './images/facebook.svg';
 import Quick from './images/quick.svg';
-import QuickRight from './images/quick-right.svg';
+import QuickRight from './images/quick_right.svg';
 import Convenient from './images/convenient.svg';
-import ConvenientLeft from './images/convenient-left.svg';
-import RealTime from './images/real-time.svg';
-import RealTimeTop from './images/real-time-top.svg';
-import ModalButton from './images/modal-button.svg';
+import ConvenientLeft from './images/convenient_left.svg';
+import RealTime from './images/real_time.svg';
+import RealTimeTop from './images/real_time_top.svg';
+import ModalButton from './images/modal_button.svg';
 import Arrow from './images/arrow.svg';
 import Welcome from './images/welcome.svg';
-import AddBattery from './images/add-battery.svg';
-import AddBatteryStep1 from './images/add-battery-step.svg';
-import AddBatteryStep2 from './images/add-baterry-step2.svg';
-import AddDevice from './images/add-device.svg';
-import PhoneVerify from './images/phone-verify.svg';
-import EthernetCable from './images/ethernet-cable.svg';
-import ExclamationMark from './images/exclamation-mark.svg';
-import QuestionMark from './images/question-mark.svg';
-import HubQR from './images/hub-qr.svg';
-import PressTamper from './images/press-tamper.svg';
-import PressHand from './images/press-hand.svg';
-import TamperSpring from './images/tamper-spring.svg';
-import TamperPressed from './images/tamper-spring-pressed.svg';
-import TamperStage from './images/tamper-stage.svg';
+import AddBattery from './images/add_battery.svg';
+import AddBatteryStep1 from './images/add_battery_step.svg';
+import AddBatteryStep2 from './images/add_baterry_step2.svg';
+import AddDevice from './images/add_device.svg';
+import PhoneVerify from './images/phone_verify.svg';
+import EthernetCable from './images/ethernet_cable.svg';
+import ExclamationMark from './images/exclamation_mark.svg';
+import QuestionMark from './images/question_mark.svg';
+import HubQR from './images/hub_qr.svg';
+import PressTamper from './images/press_tamper.svg';
+import PressHand from './images/press_hand.svg';
+import TamperSpring from './images/tamper_spring.svg';
+import TamperPressed from './images/tamper_spring_pressed.svg';
+import TamperStage from './images/tamper_stage.svg';
 import Basket from './images/basket.svg';
 
 
@@ -95,30 +116,32 @@ import {DetectorNameEnum} from "../types/detectors";
 
 
 export const DevicePng = {
-    [DetectorNameEnum.CurtainWirelessMini]: require(`./images/devices/curtain-mini-wireless.png`),
-    [DetectorNameEnum.CurtainProWireless]: require(`./images/devices/curtain-pro-wireless.png`),
-    [DetectorNameEnum.CurtainSlimWireless]: require(`./images/devices/curtain-slim-wireless.png`),
+    [DetectorNameEnum.CurtainWirelessMini]: require(`./images/devices/curtain_mini_wireless.png`),
+    [DetectorNameEnum.CurtainProWireless]: require(`./images/devices/curtain_pro_wireless.png`),
+    [DetectorNameEnum.CurtainSlimWireless]: require(`./images/devices/curtain_slim_wireless.png`),
 
-    [DetectorNameEnum.GuardWireless]: require(`./images/devices/guard-wireless.png`),
-    [DetectorNameEnum.CornerWireless]: require(`./images/devices/corner-wireless.png`),
-    [DetectorNameEnum.MAGNETWireless]: require(`./images/devices/magnet-wireless.png`),
-    [DetectorNameEnum.WirelessSiren]: require(`./images/devices/wireless-siren.png`),
-    [DetectorNameEnum.SmokeWireless]: require(`./images/devices/smoke-wireless.png`),
-    [DetectorNameEnum.FloodWireless]: require(`./images/devices/flood-wireless.png`),
+    [DetectorNameEnum.GuardWireless]: require(`./images/devices/guard_wireless.png`),
+    [DetectorNameEnum.CornerWireless]: require(`./images/devices/corner_wireless.png`),
+    [DetectorNameEnum.MAGNETWireless]: require(`./images/devices/magnet_wireless.png`),
+    [DetectorNameEnum.WirelessSiren]: require(`./images/devices/wireless_siren.png`),
+    [DetectorNameEnum.SmokeWireless]: require(`./images/devices/smoke_wireless.png`),
+    [DetectorNameEnum.FloodWireless]: require(`./images/devices/flood_wireless.png`),
 
-    [DetectorNameEnum.SmokeHeat]: require(`./images/devices/smoke-heat.png`),
-    [DetectorNameEnum.Sig750]: require(`./images/devices/sig-750.png`),
+    [DetectorNameEnum.SmokeHeat]: require(`./images/devices/smoke_heat.png`),
+    [DetectorNameEnum.Sig750]: require(`./images/devices/sig_750.png`),
 
 };
 
 export const ImagePng = {
-    HubBlack: require('./images/hub-black.png'),
-    HubWhite: require('./images/hub-white.png'),
+    HubBlack: require('./images/hub_black.png'),
+    HubWhite: require('./images/hub_white.png'),
     Confety: require('./images/confety.png'),
     Confety2: require('./images/confety2.png'),
     Confety3: require('./images/confety3.png'),
-    ConfetyCub1: require('./images/confety-cub1.png'),
-    ConfetyCub2: require('./images/confety-cub2.png'),
+    ConfetyCub1: require('./images/confety_cub1.png'),
+    ConfetyCub2: require('./images/confety_cub2.png'),
+    ArmedHub: require('./icons/armed_hub.png'),
+    DisarmedHub: require('./icons/disarmed_hub.png'),
 }
 
 export const ImageSvg = {
@@ -235,9 +258,28 @@ export enum IconName {
     Signal0 = 'Signal0',
     Signal20 = 'Signal20',
     Signal50 = 'Signal50',
-    Signal100 = 'Signal100'
+    Signal100 = 'Signal100',
+    Cameras = 'Cameras',
+    HubPassword = 'HubPassword',
+    Location = 'Location',
+    Network = 'Network',
+    Partition = 'Partition',
+    Lan = 'Lan',
+    Gsm = 'Gsm',
+    Keyboard = 'Keyboard',
+    Pgm = 'Pgm',
+    Report = 'Report',
+    Scheduler = 'Scheduler',
+    Updates = 'Updates',
+    Candles = 'Candles',
+    Offline = 'Offline',
+    Online = 'Online',
+    Motion = 'Motion',
+    Clock = 'Clock',
+    Ring = 'Ring',
+    DeleteCross = 'DeleteCross',
+    JoinSystem = 'JoinSystem'
 }
-
 
 export enum FlagName {
     Usa = 'Usa',
@@ -324,4 +366,26 @@ export const AppIcon = {
     [IconName.Humidity]: Humidity,
     [IconName.Temperature]: Temperature,
     [IconName.Battery]: Battery2,
+
+    [IconName.Cameras]: Cameras,
+    [IconName.HubPassword]: HubPassword,
+    [IconName.Location]: Location,
+    [IconName.Network]: Network,
+    [IconName.Partition]: Partition,
+    [IconName.Lan]: Lan,
+    [IconName.Gsm]: Gsm,
+    [IconName.Pgm]: Pgm,
+    [IconName.Keyboard]: Keyboard,
+    [IconName.Report]: Report,
+    [IconName.Scheduler]: Scheduler,
+    [IconName.Updates]: Updates,
+    [IconName.Candles]: Candles,
+    [IconName.Offline]: Offline,
+    [IconName.Online]: Online,
+    [IconName.Motion]: Motion,
+    [IconName.Clock]: Clock,
+    [IconName.DeleteCross]: DeleteCross,
+    [IconName.JoinSystem]: JoinSystem,
+    [IconName.Ring]: Ring
+
 }

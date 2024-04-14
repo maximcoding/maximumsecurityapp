@@ -5,7 +5,7 @@ import {
 } from "react-native";
 import React, {useState} from "react";
 import {palette, spacing} from "../../theme";
-import {$borderRadius, $textBold, $textSmall, $textSmallWhite, $textWhite} from "../../shared/styles";
+import {$borderRadius, $textBold, $textSemiBold, $textSmall, $textSmallWhite, $textWhite} from "../../shared/styles";
 import useCameraImage from "../../hooks/useCameraImage";
 import {Spinner} from "../../components/Spinner";
 import {IconSvg} from "../../components";
@@ -30,7 +30,7 @@ export type ObjectPictureProps = {
     showCamera?: boolean;
 };
 
-const WIDTH = 138;
+const WIDTH = 130;
 
 export const RoomImage = (props: ObjectPictureProps) => {
 
@@ -87,7 +87,7 @@ export const RoomImage = (props: ObjectPictureProps) => {
     const $image = {
         height: isColumn ? WIDTH - 10 : WIDTH + 10,
         width: isColumn ? WIDTH - 10 : WIDTH + 10,
-        borderRadius: $borderRadius,
+        borderRadius: $borderRadius + 10,
         borderColor: partition.arm ? palette.orange : palette.green,
         borderWidth: 1,
     } as ImageStyle;
@@ -97,7 +97,7 @@ export const RoomImage = (props: ObjectPictureProps) => {
         width: isColumn ? WIDTH - 10 : WIDTH + 10,
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: $borderRadius,
+        borderRadius: $borderRadius + 10,
         backgroundColor: palette.transparent,
         borderWidth: 1,
         borderColor: partition.arm ? palette.orange : palette.green
@@ -136,9 +136,9 @@ export const RoomImage = (props: ObjectPictureProps) => {
 
 const $title: ViewStyle = {
     ...$textSmallWhite,
-    ...$textBold,
-    width: WIDTH - 15,
-    paddingBottom: 10
+    ...$textSemiBold,
+    paddingVertical: spacing.xxs,
+    // width: WIDTH - 10,
 }
 
 
@@ -158,7 +158,6 @@ const styles = StyleSheet.create({
         minWidth: WIDTH,
         paddingHorizontal: spacing.xs,
         justifyContent: 'center',
-        alignItems: 'center',
         flexDirection: 'column'
     },
     imageShadow: {

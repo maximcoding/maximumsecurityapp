@@ -41,7 +41,7 @@ export const defaultZone = (zone?: Zone) => {
     userCanDisable: 1,
     userDisabled: 0,
     enterDelay: 10,
-    existDelay: 20,
+    exitDelay: 20,
     counterEventNum: 5,
     failResponse: FailResponse.Tamper,
     keepAlive: 3600,

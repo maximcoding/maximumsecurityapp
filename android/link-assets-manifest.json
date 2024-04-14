@@ -1,4 +1,637 @@
 {
   "migIndex": 1,
-  "data": []
+  "data": [
+    {
+      "path": "app/assets/flags/israel.svg",
+      "sha1": "e6fc0d58df2cf4b9abb2db10578ea5038f5ec000"
+    },
+    {
+      "path": "app/assets/flags/spain.svg",
+      "sha1": "e1c104fe7f50883ef2bd3ca16fe0777dce2b7193"
+    },
+    {
+      "path": "app/assets/flags/usa.svg",
+      "sha1": "e24f401cdb892d773e09523a808951b1d10e122c"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-Black.otf",
+      "sha1": "89d9387a7ba9407ee3384f0b1e1ce312c4190f25"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-BlackItalic.otf",
+      "sha1": "500dcb8d3050d3a70b995d2f05b1ef0bb7e9def7"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-Bold.otf",
+      "sha1": "20817650465bd09f9ed0bf339531b13b78489052"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-BoldItalic.otf",
+      "sha1": "52b3cb587f1b5066015b5fa614d8aff0240c5235"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-Heavy.otf",
+      "sha1": "8ef2033fa8ab551c1382d0b786757aa6cd49e6bf"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-HeavyItalic.otf",
+      "sha1": "f7ec25e602253fcfeb9c8286f6ee854c041bff53"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-Light.otf",
+      "sha1": "a93f771b7a0a406304b321fd7c7bc79922d70ffd"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-Medium.otf",
+      "sha1": "0ab3d1e22bf8781b2d4ca110319306363c21cd94"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-Regular.otf",
+      "sha1": "c29dda2311e19f638f32c2dffc3c04c7b2ec5bcc"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-Semibold.otf",
+      "sha1": "dabd35822f74a2b233596527300b789de4406c5e"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Display-Thin.otf",
+      "sha1": "710f40ee65fed9028b457b02766979dac7e605e4"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Italic.ttf",
+      "sha1": "7b0d645e093e4532eafdbd969e9ffae762c409a8"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Black.otf",
+      "sha1": "2da10fa4ae334947087917844e0316cbce730e69"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Bold.otf",
+      "sha1": "745fb5fc263ee7e4d86211f1680bd928c327040a"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Heavy.otf",
+      "sha1": "85e8f7b4b33e7f5b6065947ae4a7e885cdcc8d75"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Light.otf",
+      "sha1": "910cab7f17ab0b65ce8a0a09fddc152dc2b4f5bb"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Medium.otf",
+      "sha1": "889faa176363f8b8e629aeaacdf85c07d1312d8d"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Regular.otf",
+      "sha1": "ab2491a7db1d0a1792e50aefd4eea4bc46215742"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Semibold.otf",
+      "sha1": "00fd8c58ca31cc2794b221405884a1601f50558f"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Thin.otf",
+      "sha1": "ec84d72ada4a56604edc41df8a229aca16ff613b"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Rounded-Ultralight.otf",
+      "sha1": "f0375b7b4fff814ce30c9e43ddee6d3a5d4bd607"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Text-Black.otf",
+      "sha1": "f263c4a1bf2800d9bb2e338a9c7b3b16e93a4c1e"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Text-Bold.otf",
+      "sha1": "c362d820e32046e6d01f239671633e5e1a6d84c3"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Text-Heavy.otf",
+      "sha1": "46936b2c28d338d0bb78f505d37810392e8f8ee0"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Text-Light.otf",
+      "sha1": "4352e0750018eabc1469ced09dc2e036cdb0ec6c"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Text-Medium.otf",
+      "sha1": "d946c1944cfb638cfd428224de781034788a7ed7"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Text-Regular.otf",
+      "sha1": "6c1b0c91a307ea7f5cde60b16faaab9165385585"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Text-Semibold.otf",
+      "sha1": "087203e93cc00eeca8a6b11bc26461da94c66565"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro-Text-Thin.otf",
+      "sha1": "21501ea20eb2460a981cf1c30263db351512e847"
+    },
+    {
+      "path": "app/assets/fonts/SF-Pro.ttf",
+      "sha1": "4535cc06bec417ffb7de0f594433206566b1245a"
+    },
+    {
+      "path": "app/assets/icons/account.svg",
+      "sha1": "4aa5346865cad4b2b0ba7763abd6442a049fd4bf"
+    },
+    {
+      "path": "app/assets/icons/advanced_settings.svg",
+      "sha1": "5798831d7c51e9762803c7a58fceeed96c946237"
+    },
+    {
+      "path": "app/assets/icons/alarm.svg",
+      "sha1": "20d2486ad9e100a153c817f7b636f87366d38c1c"
+    },
+    {
+      "path": "app/assets/icons/arm.svg",
+      "sha1": "5b906e2d1421115ff1a761d7f98004f3d220460e"
+    },
+    {
+      "path": "app/assets/icons/armed.svg",
+      "sha1": "acebd0e5f121e8be6a0f5ed4b7fffd1666074869"
+    },
+    {
+      "path": "app/assets/icons/armed_hub.png",
+      "sha1": "bd61b0001ab0c1f14c4f2ed61abb591b308ebdc4"
+    },
+    {
+      "path": "app/assets/icons/battery2.svg",
+      "sha1": "14c5d18610caacaba229b8feae6f4bc21b177826"
+    },
+    {
+      "path": "app/assets/icons/battery_0.svg",
+      "sha1": "58dfa81591a13ead3bb128a43328532a23c5c197"
+    },
+    {
+      "path": "app/assets/icons/battery_100.svg",
+      "sha1": "5e5fb032845035384fde63d433ba4233eb2bff69"
+    },
+    {
+      "path": "app/assets/icons/battery_20.svg",
+      "sha1": "e53f4b99e18c18e4e9801bfc393ef117cce72847"
+    },
+    {
+      "path": "app/assets/icons/battery_50.svg",
+      "sha1": "c6d4bfe1266c83ce1bb38e28f5241efb4455e1f1"
+    },
+    {
+      "path": "app/assets/icons/bell.svg",
+      "sha1": "1909160533230e6c7e17d1901f9d925463636560"
+    },
+    {
+      "path": "app/assets/icons/camera.svg",
+      "sha1": "b64db984c86e4e1377d352758e56b3b50398e8d3"
+    },
+    {
+      "path": "app/assets/icons/cameras.svg",
+      "sha1": "ddba690b378132ff344482ed34794ed9aee4a3a0"
+    },
+    {
+      "path": "app/assets/icons/candles.svg",
+      "sha1": "89d0d7e87edc6b9e37d7b7d9f52836d397186095"
+    },
+    {
+      "path": "app/assets/icons/clock.svg",
+      "sha1": "9d4b488f79ec2c12e5e59b29d3025e98ec856f4d"
+    },
+    {
+      "path": "app/assets/icons/delete_cross.svg",
+      "sha1": "8ca4a5667544acfa555cb9febcccfde6a9dd6ea7"
+    },
+    {
+      "path": "app/assets/icons/dial.svg",
+      "sha1": "ae3cc42e69acc32ca745ef0ca55b7570ca69fed6"
+    },
+    {
+      "path": "app/assets/icons/disarm.svg",
+      "sha1": "51f0f729fa9eb4a9550e3a6678bec30345dbb1b5"
+    },
+    {
+      "path": "app/assets/icons/disarmed.svg",
+      "sha1": "233cd5faf62a0e1f90e93084479f8edbaccccd61"
+    },
+    {
+      "path": "app/assets/icons/disarmed_hub.png",
+      "sha1": "25dba555dccb4d36770d4713273551db14a89762"
+    },
+    {
+      "path": "app/assets/icons/exclamation.svg",
+      "sha1": "f5fd665bfb4d924c3a41e6358eed11bc9834b07c"
+    },
+    {
+      "path": "app/assets/icons/eye.svg",
+      "sha1": "14687f5933675a08986a83024bec9574da0db994"
+    },
+    {
+      "path": "app/assets/icons/eye_close.svg",
+      "sha1": "7bb163930f0ae1bee993262f23b85dafdd095aa2"
+    },
+    {
+      "path": "app/assets/icons/file.svg",
+      "sha1": "bb47f1643d41c0c14e6db470805bb9796090c101"
+    },
+    {
+      "path": "app/assets/icons/gsm.svg",
+      "sha1": "efb91b700717f209e94cd488493257f73ebebeab"
+    },
+    {
+      "path": "app/assets/icons/hub_password.svg",
+      "sha1": "0696f587f80a07b52c984dcf782a82eb79ec0ca7"
+    },
+    {
+      "path": "app/assets/icons/humidity.svg",
+      "sha1": "04f0e6cd9072499fe10d61987f06c3ccb47d3cb7"
+    },
+    {
+      "path": "app/assets/icons/join_system.svg",
+      "sha1": "49ac1323729a74b8b73f285262a0157a10155c5f"
+    },
+    {
+      "path": "app/assets/icons/join_technician.svg",
+      "sha1": "ae3c389e17db417b9ff955960ac1873c9f621a84"
+    },
+    {
+      "path": "app/assets/icons/join_user.svg",
+      "sha1": "9dfabbb92fe260f53c6954ce4abc7d55080d5171"
+    },
+    {
+      "path": "app/assets/icons/keyboard.svg",
+      "sha1": "3f49525d74d7d400b817e66be7befb41354e0c82"
+    },
+    {
+      "path": "app/assets/icons/lan.svg",
+      "sha1": "ae2380343cd941f4fb510bf0b633f1722d47113e"
+    },
+    {
+      "path": "app/assets/icons/location.svg",
+      "sha1": "2f0a1097588c77c605ac72dd84745e45428ff093"
+    },
+    {
+      "path": "app/assets/icons/luna.svg",
+      "sha1": "9677222b8356f47760f5afd474d8dae6ac4a520e"
+    },
+    {
+      "path": "app/assets/icons/mail.svg",
+      "sha1": "bf3c5950e24fd60283a1e23071a3e178f27a406d"
+    },
+    {
+      "path": "app/assets/icons/moked.svg",
+      "sha1": "7c95bead75d7894bf5efb2547d008c9078c52959"
+    },
+    {
+      "path": "app/assets/icons/motion.svg",
+      "sha1": "40ea36d28256122bac8f26972d5ac71317115610"
+    },
+    {
+      "path": "app/assets/icons/network.svg",
+      "sha1": "80a21d2e3fdbcded9cef886e11314773d495712d"
+    },
+    {
+      "path": "app/assets/icons/night.svg",
+      "sha1": "eece4383c9c689265dc40639cd4594df73b5e294"
+    },
+    {
+      "path": "app/assets/icons/offline.svg",
+      "sha1": "426fc8ca8702afc16b45497bcdb32ed6c26d26fa"
+    },
+    {
+      "path": "app/assets/icons/online.svg",
+      "sha1": "da39672acdc14323934de49bd14792fe352aba17"
+    },
+    {
+      "path": "app/assets/icons/partial.svg",
+      "sha1": "2a548e398acfbc42dc743931b9541eb6a561d131"
+    },
+    {
+      "path": "app/assets/icons/partition.svg",
+      "sha1": "6c63581b55128e7f58b3c9ec99deb30489d38289"
+    },
+    {
+      "path": "app/assets/icons/pencil.svg",
+      "sha1": "a38dede59ff628a8d63fffbe4c6a266e9c4b7bf7"
+    },
+    {
+      "path": "app/assets/icons/pgm.svg",
+      "sha1": "de6d803b79e0ef689c02eef205113ae5d95d9728"
+    },
+    {
+      "path": "app/assets/icons/plug_small.svg",
+      "sha1": "75b585ff41bd0f1666f1617d36a82e1d5b94bf91"
+    },
+    {
+      "path": "app/assets/icons/plus.svg",
+      "sha1": "ca6688698de58bc084e2650dc5360c0bd54d97fc"
+    },
+    {
+      "path": "app/assets/icons/push.svg",
+      "sha1": "1e14c50645e2485af84fe24526fa22abc71345c6"
+    },
+    {
+      "path": "app/assets/icons/report.svg",
+      "sha1": "83b9e3d3ec7f4d0eb890326c5f9ac7b63197baa6"
+    },
+    {
+      "path": "app/assets/icons/reset.svg",
+      "sha1": "24b633930fe91ba9804754cb5e9b2862e7055e3e"
+    },
+    {
+      "path": "app/assets/icons/ring.svg",
+      "sha1": "96f111c623e4531b44b5a4928b2beced955d5887"
+    },
+    {
+      "path": "app/assets/icons/rooms.svg",
+      "sha1": "202822b31688c4d3e1d2953a7749f598942533cf"
+    },
+    {
+      "path": "app/assets/icons/sandwich.svg",
+      "sha1": "7138015572f1ca42e190f0e7cff9608b1d13aff1"
+    },
+    {
+      "path": "app/assets/icons/scan-wifi.svg",
+      "sha1": "443c8a94c12c6cc70c4fee9573d9c0f2657b07d8"
+    },
+    {
+      "path": "app/assets/icons/scheduler.svg",
+      "sha1": "405c18acb7772fe7d941796e6d01d6cae5e87a20"
+    },
+    {
+      "path": "app/assets/icons/search.svg",
+      "sha1": "b988c0f310e18fbfb981fc606f85ceece7a6e328"
+    },
+    {
+      "path": "app/assets/icons/search_small.svg",
+      "sha1": "c4f7de5bdbfae9715dca530b223bcddf35960eac"
+    },
+    {
+      "path": "app/assets/icons/selected.svg",
+      "sha1": "4c025dbf3002de01fbde2f18a21ea1bd9851e9ef"
+    },
+    {
+      "path": "app/assets/icons/settings.svg",
+      "sha1": "76af70b333ce077845dbd10b73454a4d60255924"
+    },
+    {
+      "path": "app/assets/icons/signal_0.svg",
+      "sha1": "638b3193211475e7dc021ebf8b2ee67b4fb52645"
+    },
+    {
+      "path": "app/assets/icons/signal_100.svg",
+      "sha1": "89affa83fd61340e40310bdfe331b3bcb3f6f542"
+    },
+    {
+      "path": "app/assets/icons/signal_2.svg",
+      "sha1": "8b9b607648e82eb6fd602ca691ea91c8aad750f2"
+    },
+    {
+      "path": "app/assets/icons/signal_20.svg",
+      "sha1": "f7259c2c4851b0bf38ac4cd311487b19734c753b"
+    },
+    {
+      "path": "app/assets/icons/signal_50.svg",
+      "sha1": "f81589e845318fb36c763f6f8087fec85ae75301"
+    },
+    {
+      "path": "app/assets/icons/sms.svg",
+      "sha1": "172eaa2adeb03a9b7c09cc0fd6674f8abeb87b6e"
+    },
+    {
+      "path": "app/assets/icons/tag.svg",
+      "sha1": "07b894e50620165a1df238ad6b6a379ce483c127"
+    },
+    {
+      "path": "app/assets/icons/temperature.svg",
+      "sha1": "06359166ff4d38ab2877e37a0483f8b4cb2a512f"
+    },
+    {
+      "path": "app/assets/icons/tt.svg",
+      "sha1": "dbedfb6ad5048c22a7c6622d8716ed12c629d8c7"
+    },
+    {
+      "path": "app/assets/icons/updates.svg",
+      "sha1": "e856df2fe44b406398f28cffa6520f610303897e"
+    },
+    {
+      "path": "app/assets/icons/user.svg",
+      "sha1": "ba3a3cd974af98193fcc336803ba4d794f7b4498"
+    },
+    {
+      "path": "app/assets/icons/users.svg",
+      "sha1": "5f5f7cd5340e65043667760779bc3bcfb51a7f7f"
+    },
+    {
+      "path": "app/assets/icons/wifi.svg",
+      "sha1": "ab44339360334e749ec7717a4157756b2d06fb14"
+    },
+    {
+      "path": "app/assets/icons/youtube.svg",
+      "sha1": "0017731f5ad5eb75c0b4b8c1353a23b5fc32fbcc"
+    },
+    {
+      "path": "app/assets/icons/youtube_black.svg",
+      "sha1": "6b97baf8f758625abbb4149c7aebe9a67922823a"
+    },
+    {
+      "path": "app/assets/images/add_baterry_step2.svg",
+      "sha1": "41968ee30ba7b0933cdda25b87f01a04e004dcb4"
+    },
+    {
+      "path": "app/assets/images/add_battery.svg",
+      "sha1": "c855bf940c3715f21b83ee098775dfb88a134f06"
+    },
+    {
+      "path": "app/assets/images/add_battery_step.svg",
+      "sha1": "86144055c85d48758a6f4b191567b1413ccd2ddb"
+    },
+    {
+      "path": "app/assets/images/add_device.svg",
+      "sha1": "b6da155ad12be999549fb7d6ab4b3673a570998a"
+    },
+    {
+      "path": "app/assets/images/arrow.svg",
+      "sha1": "441263c082c4afd73e5520f7f61c8de163268a26"
+    },
+    {
+      "path": "app/assets/images/basket.svg",
+      "sha1": "e134da61e64c25854aff8579988893d85c38fd21"
+    },
+    {
+      "path": "app/assets/images/brand.svg",
+      "sha1": "d45a46d9a75249666f34abef343cd03f74d66fd8"
+    },
+    {
+      "path": "app/assets/images/confety.png",
+      "sha1": "372936a0341b3765a7cebbe9536fc2811b5d10ce"
+    },
+    {
+      "path": "app/assets/images/confety2.png",
+      "sha1": "688c4814b513ae20a84f107231166a104ad5828f"
+    },
+    {
+      "path": "app/assets/images/confety3.png",
+      "sha1": "09fb69603130a1ef90cb1c5a8fb330d4a9f1b89a"
+    },
+    {
+      "path": "app/assets/images/confety_cub1.png",
+      "sha1": "9eaa0741d2acd5499a0f78dba217e4e9436000d8"
+    },
+    {
+      "path": "app/assets/images/confety_cub2.png",
+      "sha1": "a1148adf940cf1d7810bd2a5b28bbaeb09dbfee1"
+    },
+    {
+      "path": "app/assets/images/convenient.svg",
+      "sha1": "d5b0e2b41b7fa84aaec04fa8cec8344a4aac1a24"
+    },
+    {
+      "path": "app/assets/images/convenient_left.svg",
+      "sha1": "5710e7d6dfd1d4b5b86d77f1756ffb8a8df902bb"
+    },
+    {
+      "path": "app/assets/images/devices/corner_wireless.png",
+      "sha1": "ae3e6088a7678a4dd09b122e8353e152e6a7c062"
+    },
+    {
+      "path": "app/assets/images/devices/curtain_mini_wireless.png",
+      "sha1": "eee7e48b12db4b1e71f46f21d0c4d659948e23df"
+    },
+    {
+      "path": "app/assets/images/devices/curtain_pro_wireless.png",
+      "sha1": "6b4ff7c40bb2a88e8bc388d9e73a361395ae5799"
+    },
+    {
+      "path": "app/assets/images/devices/curtain_slim_wireless.png",
+      "sha1": "e2782e4e7e06e56edf3e383b68db769c8c2bf6d8"
+    },
+    {
+      "path": "app/assets/images/devices/flood_wireless.png",
+      "sha1": "7466a81c97d6151ba44bbc8a0f86b4d5b5ea4c24"
+    },
+    {
+      "path": "app/assets/images/devices/guard_wireless.png",
+      "sha1": "d9ff693e156229b3379aa7b5bf951e0506621c30"
+    },
+    {
+      "path": "app/assets/images/devices/magnet_wireless.png",
+      "sha1": "f144928643cbd043385d2f5c01a903e6df5b23f3"
+    },
+    {
+      "path": "app/assets/images/devices/sig_750.png",
+      "sha1": "a881c21bd14febd4456e17232cd36603c40a9f1b"
+    },
+    {
+      "path": "app/assets/images/devices/smoke_heat.png",
+      "sha1": "ecfaf161480f0e06ac72c6d90d893c0ddb595f34"
+    },
+    {
+      "path": "app/assets/images/devices/smoke_wireless.png",
+      "sha1": "1b01fccdcfe000f3ffb7831be58323e47d2bb23c"
+    },
+    {
+      "path": "app/assets/images/devices/wireless_siren.png",
+      "sha1": "d0292947b953c32dd7e9d4a21e40938a9e22fc7f"
+    },
+    {
+      "path": "app/assets/images/enterence.png",
+      "sha1": "fea43b3a7423bde869c67a5aa10836dd26b06762"
+    },
+    {
+      "path": "app/assets/images/ethernet_cable.svg",
+      "sha1": "76a2550a3409094087fd53aa353df3794cdb1600"
+    },
+    {
+      "path": "app/assets/images/exclamation_mark.svg",
+      "sha1": "3c2cc7e1821c548a48defbc893e8f4a20d8f7e08"
+    },
+    {
+      "path": "app/assets/images/facebook.svg",
+      "sha1": "d09a86af24aa4468c431321be0522ae781839bc4"
+    },
+    {
+      "path": "app/assets/images/google.svg",
+      "sha1": "f7a299b3e84c6ddfda1114a095ee0dcbb812fadd"
+    },
+    {
+      "path": "app/assets/images/hub_black.png",
+      "sha1": "d3edbb6d4ed5d30beb207d7967135c3cbc40704b"
+    },
+    {
+      "path": "app/assets/images/hub_qr.svg",
+      "sha1": "9656dcc4aa4808de885153304e0d42ba316bac20"
+    },
+    {
+      "path": "app/assets/images/hub_scan.svg",
+      "sha1": "8f9297cf21119d4535adca83ac98eb7c6f2331b3"
+    },
+    {
+      "path": "app/assets/images/hub_white.png",
+      "sha1": "61f9bac3828083e3aad94e365ed616e6c1592e4b"
+    },
+    {
+      "path": "app/assets/images/living_room.png",
+      "sha1": "e02960ce85014f8495a0bb4a6f490420b0a3f1f1"
+    },
+    {
+      "path": "app/assets/images/logo.svg",
+      "sha1": "43b54814dcb071d841ab775d47128532b9a6fd08"
+    },
+    {
+      "path": "app/assets/images/modal_button.svg",
+      "sha1": "769416d7f7d5bc254d418912cb7ff168f7865a29"
+    },
+    {
+      "path": "app/assets/images/phone_verify.svg",
+      "sha1": "56b174f587af02f5f0179d5061056d348a661614"
+    },
+    {
+      "path": "app/assets/images/photo.svg",
+      "sha1": "a7a36eb7700cad31ff7863f78ee57b25e8749d9a"
+    },
+    {
+      "path": "app/assets/images/press_hand.svg",
+      "sha1": "a6ee6a16ad3c9c236ebb787d7f082b7e04528f46"
+    },
+    {
+      "path": "app/assets/images/press_tamper.svg",
+      "sha1": "ace5a68cf795cab0bd59931a4292e25f2be054f6"
+    },
+    {
+      "path": "app/assets/images/question_mark.svg",
+      "sha1": "1f129d2e94304b8472f11c5eabe67f017bd4a4be"
+    },
+    {
+      "path": "app/assets/images/quick.svg",
+      "sha1": "da440a822055494ee29ac2f48126fa9916164c2c"
+    },
+    {
+      "path": "app/assets/images/quick_right.svg",
+      "sha1": "27e079744403af1400fe59c1fcf21e410cb75771"
+    },
+    {
+      "path": "app/assets/images/real_time.svg",
+      "sha1": "3740ee3b2dba1c22f147d1088c8a386bce56da76"
+    },
+    {
+      "path": "app/assets/images/real_time_top.svg",
+      "sha1": "64fb67f622e8da4c8a7ff4241660ef9da1169428"
+    },
+    {
+      "path": "app/assets/images/tamper_spring.svg",
+      "sha1": "fabb3ab422455191790639d32a31b30effb03960"
+    },
+    {
+      "path": "app/assets/images/tamper_spring_pressed.svg",
+      "sha1": "48cad6cd21d7640e2710f4de7ccd0b2936107e06"
+    },
+    {
+      "path": "app/assets/images/tamper_stage.svg",
+      "sha1": "e48b0b8b9f04c2a72e4bb2171a1accc524bfd301"
+    },
+    {
+      "path": "app/assets/images/welcome.svg",
+      "sha1": "6c91d1f07f6ca99fadf4d4a5c463f6cfdd1ec307"
+    }
+  ]
 }

@@ -33,6 +33,7 @@ export const VerificationCode = () => {
         setIsLoading,
         setIsAuthenticated,
         setAuthUser,
+        updateUser
     } = useStore();
 
     const {isKeyboardOpen} = useKeyboardListener();
@@ -147,16 +148,19 @@ export const VerificationCode = () => {
                 setAuthUser(userData.user);
                 setUser(userData?.user);
                 setIsVerified(true);
+                updateUser(userData.user.uid, {...userProfile, phoneVerified: true});
             } catch (error) {
                 if (error.code == 'auth/invalid-verification-code') {
                     Alert.alert(t('Invalid code.'))
                 } else {
                     Alert.alert(t('Account linking error'))
                 }
+            } finally {
+                setIsLoading(false);
             }
         }
     }
-    const onPressButton = async () => {
+    const onPressOk = async () => {
         if (!hasCode && showResend) {
             await resendCode();
         } else {
@@ -268,7 +272,7 @@ export const VerificationCode = () => {
         <View style={[$bottomButton, {flex: 1}]}>
             {!showResend && <CountdownTimer initialSeconds={60} onTimeout={onTimeout}/>}
             {!hasCode && showResend && <Button onPress={resendCode} title={t('resendCode')}/>}
-            {hasCode && <Button onPress={onPressButton} title={t('ok')}/>}
+            {!isLoading && hasCode && <Button onPress={onPressOk} title={t('ok')}/>}
         </View>
     </Screen>
 
