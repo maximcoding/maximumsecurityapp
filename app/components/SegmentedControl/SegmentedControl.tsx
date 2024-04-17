@@ -1,33 +1,30 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 
-const SegmentedControl = ({segments, onChange}) => {
-    const [selectedSegment, setSelectedSegment] = useState(segments[0].key);
-
-    const handlePress = (key) => {
-        setSelectedSegment(key);
-        if (onChange) {
-            onChange(key);
-        }
-    };
+export const SegmentedControl = ({options}) => {
+    const [selectedOption, setSelectedOption] = useState(options[0]);
 
     return (
         <View style={styles.container}>
-            {segments.map((segment) => (
+            {options.map((option) => (
                 <TouchableOpacity
-                    key={segment.key}
+                    key={option}
                     style={[
-                        styles.segment,
-                        selectedSegment === segment.key && styles.selectedSegment
+                        styles.option,
+                        // Add the selectedOptionStyle if this option is selected
+                        selectedOption === option && styles.selectedOption
                     ]}
-                    onPress={() => handlePress(segment.key)}
+                    onPress={() => setSelectedOption(option)}
                     activeOpacity={0.7}
                 >
-                    <Text style={[
-                        styles.segmentText,
-                        selectedSegment === segment.key && styles.selectedText
-                    ]}>
-                        {segment.title}
+                    <Text
+                        style={[
+                            styles.optionText,
+                            // Add the selectedOptionText style if this option is selected
+                            selectedOption === option && styles.selectedOptionText
+                        ]}
+                    >
+                        {option}
                     </Text>
                 </TouchableOpacity>
             ))}
@@ -38,53 +35,28 @@ const SegmentedControl = ({segments, onChange}) => {
 const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
-        justifyContent: 'center',
-        backgroundColor: '#444', // Adjust to match the screenshot background
+        backgroundColor: '#333',
         borderRadius: 5,
         padding: 2,
     },
-    segment: {
-        flexGrow: 1,
+    option: {
+        flex: 1,
         paddingVertical: 8,
-        paddingHorizontal: 16,
-        backgroundColor: '#888', // Non-selected segment background
+        paddingHorizontal: 12,
+        borderRadius: 5,
         justifyContent: 'center',
         alignItems: 'center',
-        borderRadius: 5,
-        marginHorizontal: 2,
+        backgroundColor: 'transparent',
     },
-    selectedSegment: {
-        backgroundColor: '#FFF', // Selected segment background
+    selectedOption: {
+        backgroundColor: '#555',
     },
-    segmentText: {
-        color: '#FFF', // Non-selected segment text color
-        fontSize: 14,
+    optionText: {
+        color: 'white',
+        fontSize: 16,
     },
-    selectedText: {
-        color: '#000', // Selected segment text color
-    }
+    selectedOptionText: {
+        fontWeight: '600',
+    },
 });
 
-// Usage:
-const MyComponent = () => {
-    const segments = [
-        {key: 'all_activity', title: 'All activity'},
-        {key: 'motion', title: 'Motion'},
-        {key: 'alarm', title: 'Alarm'},
-        // Add more segments if needed
-    ];
-
-    const handleSegmentChange = (key) => {
-        console.log('Selected Segment:', key);
-        // Handle segment change
-    };
-
-    return (
-        <SegmentedControl
-            segments={segments}
-            onChange={handleSegmentChange}
-        />
-    );
-};
-
-export default MyComponent;
