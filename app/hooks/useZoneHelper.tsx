@@ -2,7 +2,6 @@ import {useCallback, useEffect, useState} from "react";
 import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
 import {useStore} from "../store/app.store";
-import {IDeviceItem} from "../components/DeviceItem";
 
 export const useZoneHelper = () => {
 
@@ -44,11 +43,9 @@ export const useZoneHelper = () => {
     }, {});
 
     const result = zones.map((zone: Zone) => {
-      const item: IDeviceItem = {
+      const item = {
         partitions: !!partitionMap ? partitionMap[zone.id]: [],
         zone: zone,
-        rssi: zone.rssi,
-        battery: zone.bat,
       }
       return item;
     });

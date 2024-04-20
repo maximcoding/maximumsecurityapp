@@ -1,6 +1,6 @@
 import {
   Image, ImageStyle,
-  StyleSheet,
+  StyleSheet, SwitchComponent,
   TouchableOpacity, View, ViewStyle,
 } from "react-native";
 import React from "react";

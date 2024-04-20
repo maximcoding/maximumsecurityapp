@@ -7,33 +7,34 @@ import usePreviousScreenName from "../../hooks/usePreviousScreenName";
 import {ChevronIcon} from "../Header/ChevronIcon";
 
 export type BackButton = {
-  title?: string;
-  showTitle?: boolean;
-  style?: ViewStyle;
-  onPress?: () => any;
+    title?: string;
+    showTitle?: boolean;
+    style?: ViewStyle;
+    onPress?: () => any;
 }
 
 export const BackButton = ({onPress, title, style, showTitle = false, ...props}: BackButton) => {
 
-  const {t} = useTranslation();
-  const previousScreenName = usePreviousScreenName();
-  const navigation = useNavigation();
+    const {t} = useTranslation();
+    const previousScreenName = usePreviousScreenName();
+    const navigation = useNavigation();
 
-  const handleOnPress = () => {
-    if (onPress) {
-      onPress();
-    } else {
-      navigation.goBack();
+    const handleOnPress = () => {
+        if (onPress) {
+            onPress();
+        } else {
+            navigation.goBack();
+        }
     }
-  }
 
-  const renderPreviousScreenTitle = () => (<Text style={{}}>{t(title || previousScreenName)}</Text>);
+    const renderPreviousScreenTitle = () => (<Text style={{}}>{t(title || previousScreenName)}</Text>);
 
-  return (<TouchableOpacity
-    onPress={handleOnPress}>
-    <ChevronIcon/>
-    {showTitle && renderPreviousScreenTitle()}
-  </TouchableOpacity>);
+    return (<TouchableOpacity
+        style={style}
+        onPress={handleOnPress}>
+        <ChevronIcon/>
+        {showTitle && renderPreviousScreenTitle()}
+    </TouchableOpacity>);
 }
 
 export const $backButton: TextStyle = {color: palette.gray0}

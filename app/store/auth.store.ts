@@ -1,171 +1,192 @@
-import auth from "@react-native-firebase/auth";
 import {StateCreator} from 'zustand';
 import {useApiService} from "../services/api.service";
 import {useStore} from "./app.store";
 import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
-import {err} from "react-native-svg/lib/typescript/xml";
-import {FirebaseErrorCode} from "../types/error";
+import {FirebaseErrorCode, VerificationMessage} from "../types/error";
+import {useAuthService} from "../services/auth.service";
+import {FirebaseAuthTypes} from "@react-native-firebase/auth";
+import firebase from "firebase/compat";
+import UserCredential = firebase.auth.UserCredential;
+import {Alert} from "react-native";
 
 export interface Credentials {
-  email: string,
-  password: string
+    email: string,
+    password: string
 }
 
 type State = {
-  fcmTokens: any;
-  isAuthenticated?: boolean;
-  uid?: string;
-  accessToken?: string;
-  refreshToken?: string;
-  expirationTime?: number | null;
-  authError?: any;
-  emailError?: any;
-  passwordError?: any;
-  phoneError?: any;
+    authUser: any;
+    fcmTokens: any;
+    isAuthenticated?: boolean;
+    uid?: string;
+    accessToken?: string;
+    refreshToken?: string;
+    expirationTime?: number | null;
+    authError?: any;
+    emailError?: any;
+    passwordError?: any;
+    phoneError?: any;
 }
 
 interface ILogin {
-  (email: string, password: string): void
+    (email: string, password: string,
+     onSuccess: (userProfile: UserProfile, authUser) => any): void
 }
 
 interface IRegister {
-  (email: string, phone: string, password: string, photo: any, firstName: string, onSuccess: any): void
+    (email: string, phone: string, password: string, photo: any, firstName: string, onSuccess: any): void
 }
 
 type Actions = {
-  setFcmTokens: (token: string) => void;
-  login: ILogin;
-  register: IRegister;
-  logout: () => any;
-  setUserUid: (uid: string) => void;
-  setIsAuthenticated: (isAuthenticated: boolean) => void;
-  setAuthError: (authError: any) => void;
-  setPhoneError: (phoneError: any) => void;
-  setEmailError: (emailError: string) => void;
-  setPasswordError: (passwordError: string) => void;
-  reset: () => void;
+    setAuthUser: (authUser: any) => void;
+    setFcmTokens: (token: string) => void;
+    login: ILogin;
+    register: IRegister;
+    logout: () => any;
+    setUserUid: (uid: string) => void;
+    setIsAuthenticated: (isAuthenticated: boolean) => void;
+    setAuthError: (authError: any) => void;
+    setPhoneError: (phoneError: any) => void;
+    setEmailError: (emailError: string) => void;
+    setPasswordError: (passwordError: string) => void;
+    reset: () => void;
 }
 
 export type AuthState = State & Actions;
 
 const InitialState: State = {
-  fcmTokens: [],
-  isAuthenticated: false,
-  accessToken: '',
-  refreshToken: '',
-  authError: '',
-  emailError: '',
-  passwordError: '',
-  phoneError: '',
+    authUser: null,
+    fcmTokens: [],
+    isAuthenticated: false,
+    accessToken: '',
+    refreshToken: '',
+    authError: '',
+    emailError: '',
+    passwordError: '',
+    phoneError: '',
 };
 
 
 const {
-  updateUser,
-  getUser,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
+    updateUser,
+    getUser,
 } = useApiService();
 
+const {
+    sendEmailVerification,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signOut
+} = useAuthService();
 
 export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
-  ...InitialState,
-  setFcmTokens: (newToken: string) => {
-    let fcmTokens = {['token1']: newToken};
-    set(state => {
-      state.fcmTokens = fcmTokens;
-      return state;
-    });
-  },
-  login: async (email: string, password: string) => {
-    const {userProfile, setUserProfile} = useStore.getState();
-    try {
-      const {user} = await signInWithEmailAndPassword(email, password);
-      const savedUser = await getUser(user.uid);
-      savedUser.language = userProfile.language;
-      savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
-      await updateUser(user.uid, savedUser);
-      setUserProfile(savedUser);
-      get().setUserUid(user.uid);
-      get().setIsAuthenticated(true);
-      return user.uid;
-    } catch (err) {
-      get().setAuthError(err);
-      throw err;
-    }
-  },
-  register: async (email: string,
-                   phone: string,
-                   password: string,
-                   imageData: ImageData,
-                   firstName: string,
-                   onSuccess: () => any) => {
-    const {createUser, uploadUserImage, userProfile} = useStore.getState();
-    try {
-      const {user} = await createUserWithEmailAndPassword(email, password);
-      if (user.uid) {
-        await createUser(user.uid, {
-          ...userProfile, email,
-          lastSignInTime: user['lastSignInTime'] || new Date().valueOf(),
-          emailVerified: user.emailVerified,
-          name: firstName, phone
-        } as UserProfile);
-        get().setUserUid(user.uid);
-        get().setIsAuthenticated(true);
-      }
-      if (imageData) {
-        await uploadUserImage(user.uid, imageData);
-      }
-      onSuccess();
-    } catch (err: any) {
-      get().setAuthError(err);
-      throw err;
-    }
-  },
-  logout: async () => {
-    const {setIsLoading} = useStore.getState();
-    try {
-      setIsLoading(true);
-      auth().signOut();
-      get().setIsAuthenticated(false);
-    } catch (authError) {
-      get().setAuthError(authError);
-    } finally {
-      setIsLoading(false);
-    }
-  },
-  setUserUid: (uid: string) => set({uid}),
-  setIsAuthenticated: (isAuthenticated: boolean) => set({isAuthenticated}),
-  setAuthError: (error: any) => {
-    const {setError} = useStore.getState();
-    switch (error?.code) {
-      case FirebaseErrorCode.AuthInvalidEmail:
-      case FirebaseErrorCode.AuthEmailAlreadyInUse:
-        get().setEmailError(error);
-        break;
-      case FirebaseErrorCode.AuthWrongPassword:
-        get().setPasswordError(error);
-        break;
-      case FirebaseErrorCode.DatabasePermissionDenied:
-      case FirebaseErrorCode.AuthNetworkRequestFailed:
-      case FirebaseErrorCode.AuthInternalError:
-      case FirebaseErrorCode.AuthUserNotFound:
-      case FirebaseErrorCode.StoreObjectNotFound:
-      case FirebaseErrorCode.MessagingError:
-      default:
-        setError(error);
-    }
-  },
-  setPhoneError: (phoneError: string) => set({phoneError}),
-  setEmailError: (emailError: string) => set({emailError}),
-  setPasswordError: (passwordError: string) => set({passwordError}),
-  reset: () => {
-    const state = useStore.getState();
-    state.resetDevices();
-    state.resetTheme();
-    state.resetSettings();
-    return set(InitialState);
-  },
+    ...InitialState,
+    setFcmTokens: (newToken: string) => {
+        let fcmTokens = {['token1']: newToken};
+        set(state => {
+            state.fcmTokens = fcmTokens;
+            return state;
+        });
+    },
+    setAuthUser: authUser => {
+        set({authUser})
+    },
+    login: async (email: string, password: string, onSuccess) => {
+        const {userProfile, setUserProfile, setAuthUser, setAuthError} = useStore.getState();
+        try {
+            const {user} = await signInWithEmailAndPassword(email, password);
+            if (user) {
+                setAuthUser(user);
+                const savedUser = await getUser(user.uid);
+                savedUser.language = userProfile.language;
+                savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
+                await updateUser(user.uid, savedUser);
+                setUserProfile(savedUser);
+                get().setUserUid(user.uid);
+                onSuccess(savedUser, user);
+                return user.uid;
+            }
+        } catch (authError) {
+            setAuthError(authError);
+        }
+    },
+    register: async (email: string,
+                     phone: string,
+                     password: string,
+                     imageData: ImageData,
+                     firstName: string,
+                     onSuccess: (email: string, phone: string) => any) => {
+        const {createUser, uploadUserImage, userProfile, setAuthUser} = useStore.getState();
+        try {
+            const credential = await createUserWithEmailAndPassword(email, password);
+            await sendEmailVerification(email);
+            const uid = credential.user?.uid;
+            if (uid) {
+                createUser(uid, {
+                    ...userProfile,
+                    email: email,
+                    phone: phone,
+                    emailVerified: credential?.user?.emailVerified,
+                    name: firstName,
+                } as UserProfile);
+                get().setUserUid(uid);
+            }
+            setAuthUser(credential?.user);
+            if (imageData) {
+                await uploadUserImage(uid, imageData);
+            }
+            onSuccess(email, phone);
+        } catch (err: any) {
+            get().setAuthError(err);
+            throw err;
+        }
+    },
+    logout: async () => {
+        const {setIsLoading} = useStore.getState();
+        try {
+            setIsLoading(true);
+            signOut();
+            get().setIsAuthenticated(false);
+        } catch (authError) {
+            get().setAuthError(authError);
+        } finally {
+            setIsLoading(false);
+        }
+    },
+    setUserUid: (uid: string) => set({uid}),
+    setIsAuthenticated: (isAuthenticated: boolean) => set({isAuthenticated}),
+    setAuthError: (error: any) => {
+        const {setError} = useStore.getState();
+        switch (error?.code) {
+            case FirebaseErrorCode.AuthInvalidEmail:
+            case FirebaseErrorCode.AuthUserNotFound:
+                get().setEmailError(FirebaseErrorCode.AuthInvalidEmail);
+                break;
+            case FirebaseErrorCode.AuthEmailAlreadyInUse:
+                get().setEmailError(FirebaseErrorCode.AuthEmailAlreadyInUse);
+                break;
+            case FirebaseErrorCode.AuthWrongPassword:
+                get().setPasswordError(FirebaseErrorCode.AuthWrongPassword);
+                break;
+            case FirebaseErrorCode.DatabasePermissionDenied:
+            case FirebaseErrorCode.AuthNetworkRequestFailed:
+            case FirebaseErrorCode.AuthInternalError:
+            case FirebaseErrorCode.StoreObjectNotFound:
+            case FirebaseErrorCode.MessagingError:
+            default:
+                setError(error);
+        }
+    },
+    setPhoneError: (phoneError: string) => set({phoneError}),
+    setEmailError: (emailError: string) => set({emailError}),
+    setPasswordError: (passwordError: string) => set({passwordError}),
+    reset: () => {
+        const state = useStore.getState();
+        state.resetDevices();
+        state.resetTheme();
+        state.resetSettings();
+        return set(InitialState);
+    },
 });
 

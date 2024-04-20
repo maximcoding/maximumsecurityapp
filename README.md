@@ -1,6 +1,6 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
-
 # Getting Started
+
+``npm i -g react-native-cli @react-native-community/cli``
 
 >**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
 
@@ -124,4 +124,7 @@ SHA-256: FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B
 #### Document picker
 `react-native-document-picker`
 
+
+### keystore
+`keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android`
 

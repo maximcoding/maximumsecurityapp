@@ -18,7 +18,6 @@ import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
 import {QRCamera} from "../../components/Screen/QRCamera";
 import {UserMenuStack} from "./UserMenuStack";
-import {TextStyle} from "react-native";
 import {palette} from "../../theme";
 import {$headerHeight} from "../../shared/styles";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";

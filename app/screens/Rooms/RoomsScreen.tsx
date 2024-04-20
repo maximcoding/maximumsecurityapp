@@ -1,11 +1,383 @@
-import {FC} from "react";
-import {Text, View} from "react-native";
+import React, {FC, useEffect, useState} from "react";
+import {Animated, Dimensions, FlatList, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
+import {IconSvg} from "../../components";
+import {
+    $borderRadius, $columnCenter, $flex1,
+    $rowCenter,
+    $screenWithPadding,
+    $textCenter, $textSemiBold,
+    $textSmallWhite,
+    $textWhite
+} from "../../shared/styles";
+import {IconName} from "../../assets";
+import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon";
+import {useStore} from "../../store/app.store";
+import {RoomImage} from "./RoomImage";
+import {Screen} from "../../components/Screen/Screen";
+import {palette, spacing} from "../../theme";
+import {useTranslation} from "react-i18next";
+import {useHubName} from "../../hooks/useHubName";
+import {IconSize} from "../../theme/sizing";
+import {responsiveSize} from "../../utils/responsive";
+import {ConfirmModal} from "../../components/Modal/ConfirmModal";
+import {PasswordInput} from "../../components/TextInput/PasswordInput";
+import {fullArm, fullDisarm, partArm, partDisarm} from "../../services/commands";
 
 interface RoomsScreenProps {
 }
 
+enum ModalOperationType {
+    arm,
+    disarm,
+    partArm,
+    partDisarm
+}
+
+
+const WIDTH = 34;
 export const RoomsScreen: FC<RoomsScreenProps> = () => {
-  return (<View>
-    <Text>Rooms Screen</Text>
-  </View>)
+
+    const {selectedHubId, partitions, isLoading, setError, error, updatePartition} = useStore();
+    const [modalOperation, setModalOperation] = useState(null);
+    const [pinCode, setPinCode] = useState(null);
+    const [partitionId, setPartitionId] = useState(null);
+
+    let countArmed = partitions?.filter(p => p.arm === 1)?.length;
+    let maxArmed = partitions?.length;
+    let minArmed = 0;
+
+    const hubName = useHubName();
+    const [direction, setDirection] = useState(ChevronIconDir.down);
+    const [armed, setArmed] = useState(countArmed === minArmed);
+    const [disarmed, setDisarmed] = useState(countArmed === maxArmed);
+    const [partial, setPartial] = useState(countArmed !== minArmed && countArmed !== maxArmed);
+
+    const {t} = useTranslation();
+    const [loadingText, setLoadingText] = useState("");
+    const [isColumn, setIsColumn] = useState(false);
+
+    const onPressChevron = () => {
+        setIsColumn(!isColumn);
+        setDirection(direction === ChevronIconDir.down ? ChevronIconDir.up : ChevronIconDir.down);
+        Animated.timing(animation, {
+            toValue: 1,
+            duration: 500,
+            useNativeDriver: true,
+        }).start(() => {
+            setIsColumn(!isColumn);
+            setDirection(direction === ChevronIconDir.down ? ChevronIconDir.up : ChevronIconDir.down);
+            animation.setValue(0);
+        });
+    }
+
+    const $iconStyle: ViewStyle = {
+        alignSelf: 'center',
+        alignItems: 'center',
+        height: isColumn ? 130 : 64,
+        width: isColumn ? 130 : 64,
+        transform: [{scale: isColumn ? 1.2 : 0.6}],
+        marginBottom: 10,
+    };
+
+    const $labelStyle: TextStyle = {
+        opacity: Number(isColumn),
+        ...$textSmallWhite,
+        ...$textSemiBold,
+    }
+
+    const onSwitch = (partitionId: string, arm: number) => {
+        setPartitionId(partitionId);
+        countArmed = partitions?.filter(p => p.arm === 1)?.length;
+        maxArmed = partitions?.length;
+        minArmed = 0;
+        if (arm === 1) {
+            setModalOperation(ModalOperationType.partArm);
+            setLoadingText('arming');
+        }
+        if (arm === 0) {
+            setModalOperation(ModalOperationType.partDisarm);
+            setLoadingText('disarming');
+        }
+    }
+
+
+    const renderItem = ({item}) => <RoomImage
+        onSwitch={onSwitch}
+        isColumn={isColumn}
+        selectedHubId={selectedHubId} partition={item}/>
+
+    const $showWhenColumn = {
+        opacity: Number(isColumn)
+    }
+
+    const $container: ViewStyle = {
+        alignContent: 'center',
+        flex: isColumn ? 1 : 0,
+    };
+
+    const $chevronContainer: ViewStyle = {
+        flex: 1,
+        paddingVertical: spacing.xxs
+    }
+    const $chevron: ViewStyle = {
+        // paddingBottom: isColumn ? 0 : spacing.md,
+        alignSelf: 'center',
+        justifyContent: 'center',
+        // top: isColumn ? 60 : 0,
+        flex: isColumn ? 1 : 0,
+        // flex: isColumn ? 1 : 0,
+    };
+
+    const handleDisarm = () => {
+        // fullDisarm(selectedHubId);
+    }
+
+    const handleArm = async () => {
+        setModalOperation(ModalOperationType.arm);
+    }
+
+    const handlePartial = () => {
+    }
+
+    const handleNight = () => {
+    }
+
+    const animation = useState(new Animated.Value(0))[0]; // Animation value for transition
+
+    const animatedScale = animation.interpolate({
+        inputRange: [1, 2],
+        outputRange: [1, 1]
+    });
+
+    const animatedStyle = {
+        opacity: animation.interpolate({
+            inputRange: [0.5, 1.5],
+            outputRange: [1, 1] // Fade to 0.5 opacity during switch
+        }),
+        transform: [{scale: animatedScale}]
+    };
+
+    const onModalOk = async () => {
+        const onResponse = (res) => {
+            console.log('onResponse', res);
+            hideModal();
+        }
+        try {
+            switch (modalOperation) {
+                case ModalOperationType.arm:
+                    await fullArm(selectedHubId, pinCode, onResponse);
+                    break;
+                case ModalOperationType.disarm:
+                    await fullDisarm(selectedHubId, pinCode, onResponse);
+                    break;
+                case ModalOperationType.partArm:
+                    await partArm(selectedHubId, partitionId, pinCode, onResponse);
+                    break;
+                case ModalOperationType.partDisarm:
+                    await partDisarm(selectedHubId, partitionId, pinCode, onResponse);
+                    break;
+            }
+        } catch (err) {
+            setError(err.code);
+        }
+    }
+
+    const hideModal = () => {
+        setModalOperation(null);
+        setPinCode(null);
+        setPartitionId(null);
+    };
+
+    const handlePinCode = (value) => setPinCode(value)
+
+    useEffect(() => {
+        setArmed(countArmed === minArmed && partitions?.length > 0);
+        setDisarmed(countArmed === maxArmed && partitions?.length > 0);
+        setPartial(countArmed !== minArmed && countArmed !== maxArmed);
+        setError(null);
+    }, [partitions]);
+
+    if (!selectedHubId) {
+        return <View style={$columnCenter}>
+            <Text style={[$textWhite, $textSemiBold]}>{!partitions.length ? 'No hub data' : ''}</Text>
+        </View>
+    }
+
+    if (!partitions.length) {
+        return <View style={$columnCenter}>
+            <Text style={[$textWhite, $textSemiBold]}>{!partitions.length ? 'No partitions' : ''}</Text>
+        </View>
+    }
+
+    return (<Screen
+        loaderText={loadingText}
+        style={$screenWithPadding}>
+        <View style={$container}>
+            {isColumn && <View style={$rowContainer}>
+                <Text style={[$hubName, $showWhenColumn]}>{t(hubName)}</Text>
+                <TouchableOpacity style={{paddingHorizontal: spacing.sm}} onPress={() => {
+                }}>
+                    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
+                </TouchableOpacity>
+            </View>}
+            <Animated.View style={[isColumn ? $gridContainer : $rowContainer, animatedStyle]}>
+                <TouchableOpacity onPress={handleArm} style={$iconStyle}>
+                    <View style={{
+                        width: responsiveSize(WIDTH),
+                        height: responsiveSize(WIDTH)
+                    }}>
+                        <IconSvg name={IconName.Arm} color={armed ? palette.green : palette.disabled}/>
+                    </View>
+                    <Text style={$labelStyle}>{t('arm')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={handleDisarm}
+                                  style={$iconStyle}>
+                    <View style={{
+                        width: responsiveSize(WIDTH),
+                        height: responsiveSize(WIDTH)
+                    }}>
+                        <IconSvg name={IconName.Disarm} color={disarmed ? palette.green : palette.disabled}/>
+                    </View>
+                    <Text style={$labelStyle}>{t('disarm')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    disabled={true}
+                    onPress={handlePartial}
+                    style={$iconStyle}>
+                    <View style={{
+                        width: responsiveSize(WIDTH),
+                        height: responsiveSize(WIDTH)
+                    }}>
+                        <IconSvg name={IconName.Partial} color={partial ? palette.green : palette.disabled}/>
+                    </View>
+                    <Text style={$labelStyle}>{t('partial')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                    disabled={true}
+                    onPress={handleNight}
+                    style={$iconStyle}>
+                    <View style={{
+                        width: responsiveSize(WIDTH),
+                        height: responsiveSize(WIDTH)
+                    }}>
+                        <IconSvg name={IconName.Night}/>
+                    </View>
+                    <Text style={$labelStyle}>{t('night')}</Text>
+                </TouchableOpacity>
+            </Animated.View>
+        </View>
+        <View style={$chevronContainer}>
+            {isColumn && <View style={{...$flex1, marginTop: spacing.md}}>
+                <View style={$widget}>
+                    <View style={$rowCenter}>
+                        <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>
+                        <Text style={[$textSmallWhite]}>23</Text>
+                    </View>
+                    <View style={$rowCenter}>
+                        <IconSvg name={IconName.Humidity} fillColor={palette.transparent}/>
+                        <Text style={[$textSmallWhite]}>28%</Text>
+                    </View>
+                    <View style={$rowCenter}>
+                        <IconSvg name={IconName.Battery}
+                                 fillColor={palette.transparent}/>
+                        <Text style={[$textSmallWhite, {
+                            paddingHorizontal: spacing.xxs,
+                        }]}>100%</Text>
+                    </View>
+                </View>
+            </View>}
+            <TouchableOpacity
+                style={$chevron}
+                onPress={onPressChevron}>
+                <ChevronIcon direction={direction} size={30} disabled={true}/>
+            </TouchableOpacity>
+            <FlatList style={isColumn ? {} : $scroll}
+                      key={isColumn ? 'v' : 'h'}
+                      data={partitions}
+                      horizontal={isColumn}
+                      numColumns={!isColumn ? 2 : undefined}
+                      renderItem={renderItem}
+                      keyExtractor={item => item.id}
+            />
+        </View>
+        {error && <Text style={$error}>{t(error)}</Text>}
+        <ConfirmModal isVisible={modalOperation !== null}
+                      showClose={true}
+                      title={'enterPinCode'}
+                      leftText={null}
+                      rightText={'ok'}
+                      rightButtonStyle={{
+                          backgroundColor: palette.green
+                      }}
+                      rightButtonTextStyle={{
+                          color: palette.black
+                      }}
+                      disableRightButton={!pinCode?.trim()}
+                      onConfirm={onModalOk}
+                      onDismiss={hideModal}>
+
+            <View style={[{width: '100%'}]}>
+                <PasswordInput
+                    inputStyle={{color: palette.black, height: 50}}
+                    placeholderTextColor={palette.gray4}
+                    placeholder={'pinCode'}
+                    value={pinCode}
+                    setValue={handlePinCode}
+                    error={''}/>
+            </View>
+
+        </ConfirmModal>
+
+    </Screen>)
+}
+
+
+const $error: TextStyle = {
+    flexDirection: 'row',
+    textAlign: 'center',
+    justifyContent: 'center',
+    height: 20,
+    color: palette.orange,
+}
+
+
+const $rowContainer: ViewStyle = {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexWrap: 'nowrap',
+};
+
+const $gridContainer: ViewStyle = {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignContent: 'center',
+    flexWrap: 'wrap',
+    alignSelf: 'center',
+    marginVertical: spacing.md,
+    width: 360,
+}
+
+const $scroll: ViewStyle = {
+    // flex: 1,
+    alignSelf: 'center',
+    height: '100%',
+    flexWrap: "wrap"
+};
+
+const $hubName: TextStyle[] = [
+    {paddingVertical: spacing.sm},
+    $textWhite,
+    $textCenter,
+    $textSemiBold];
+
+const $widget: ViewStyle = {
+    zIndex: 1,
+    paddingVertical: spacing.xs,
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    backgroundColor: palette.gray3,
+    borderRadius: $borderRadius,
+    alignSelf: 'center',
+    width: Dimensions.get('window').width / 1.5,
 }

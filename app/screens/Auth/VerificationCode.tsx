@@ -1,12 +1,10 @@
-import {Button, ScreenX} from "../../components";
-import {Text, TextInput, TextStyle, View, ViewStyle} from "react-native";
+import {Alert, Dimensions, Text, TextInput, TextStyle, View, ViewStyle} from "react-native";
 import {
-  $bottomButton,
-  $headerHeight,
-  $screenWithPadding,
-  $textCenter,
-  $textSmallWhite,
-  $textWhite, alignSelfCenter$
+    $bottomButton,
+    $screenWithPadding,
+    $textCenter,
+    $textSmallWhite,
+    $textWhite, alignSelfCenter$
 } from "../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {palette, spacing} from "../../theme";
@@ -14,133 +12,288 @@ import React, {useEffect, useRef, useState} from "react";
 import {ImageSvg} from "../../assets";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../index";
+import {useStore} from "../../store/app.store";
+import {useAuthService} from "../../services/auth.service";
+import {VerificationMessage} from "../../types/error";
+import {Screen} from "../../components/Screen/Screen";
+import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
+import {useAndroidToast} from "../../hooks/useAndroidToast";
+import useKeyboardListener from "../../hooks/useKeyboardListener";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import CountdownTimer from "../../components/Countdown/Countdown";
+import {Button} from "../../components";
+import {auth} from "../../../firebase.config";
+
 
 export const VerificationCode = () => {
 
-  const NUMBER_REGEX = /^\d+$/;
+    const {
+        userProfile,
+        isLoading,
+        setIsLoading,
+        setIsAuthenticated,
+        setAuthUser,
+        updateUser
+    } = useStore();
 
-  const {t} = useTranslation();
+    const {isKeyboardOpen} = useKeyboardListener();
+    const {isFirstTimeOpen} = useIsFirstTimeOpen();
+    const {t} = useTranslation();
+    const {showToast} = useAndroidToast();
+    const [showResend, setShowResend] = useState(false);
+    const [initializing, setInitializing] = useState(true);
+    const [user, setUser] = useState<any>();
+    const [confirm, setConfirm] = useState(null);
+    const [confirmation, setConfirmation] = useState(null);
+    const [isVerified, setIsVerified] = useState(userProfile.phoneVerified);
 
-  const inputRef1 = useRef(null);
-  const inputRef2 = useRef(null);
-  const inputRef3 = useRef(null);
-  const inputRef4 = useRef(null);
+    const inputRef1 = useRef(null);
+    const inputRef2 = useRef(null);
+    const inputRef3 = useRef(null);
+    const inputRef4 = useRef(null);
+    const inputRef5 = useRef(null);
+    const inputRef6 = useRef(null);
 
-  const [digit1, setDigit1] = useState(null);
-  const [digit2, setDigit2] = useState(null);
-  const [digit3, setDigit3] = useState(null);
-  const [digit4, setDigit4] = useState(null);
+    const [digit1, setDigit1] = useState(null);
+    const [digit2, setDigit2] = useState(null);
+    const [digit3, setDigit3] = useState(null);
+    const [digit4, setDigit4] = useState(null);
+    const [digit5, setDigit5] = useState(null);
+    const [digit6, setDigit6] = useState(null);
 
-  useEffect(() => {
-    if (inputRef1.current) {
-      inputRef1.current.focus();
+    const focusInput = (value, inputRef) => {
+        if (value) {
+            if (inputRef.current) {
+                inputRef.current.focus();
+            }
+        }
     }
-  }, []);
-
-  const focusInput = (value, inputRef) => {
-    if (value) {
-      if (inputRef.current) {
-        inputRef.current.focus();
-      }
+    const isNumeric = (text) => {
+        return /^\d$/.test(text);
     }
-  }
-
-  const isNumeric = (text) => {
-    return NUMBER_REGEX.test(text);
-
-  }
-  const handleOk = () => {
-    // veri
-    navigate(SCREENS.SignupSuccess);
-  }
-
-  const handleDigit1 = (text) => {
-    if (isNumeric(text)) {
-      setDigit1(text)
-      focusInput(text, inputRef2)
+    const handleDigit1 = (text) => {
+        if (isNumeric(text)) {
+            setDigit1(text)
+            focusInput(text, inputRef2)
+        }
     }
-  }
-  const handleDigit2 = (text) => {
-    if (isNumeric(text)) {
-      setDigit2(text)
-      focusInput(text, inputRef3)
+    const handleDigit2 = (text) => {
+        if (isNumeric(text)) {
+            setDigit2(text)
+            focusInput(text, inputRef3)
+        }
     }
-  }
-  const handleDigit3 = (text) => {
-    if (isNumeric(text)) {
-      setDigit3(text)
-      focusInput(text, inputRef4)
+    const handleDigit3 = (text) => {
+        if (isNumeric(text)) {
+            setDigit3(text)
+            focusInput(text, inputRef4)
+        }
     }
-  }
-  const handleDigit4 = (text) => {
-    if (isNumeric(text)) {
-      setDigit4(text)
-      focusInput(text, inputRef4)
+    const handleDigit4 = (text) => {
+        if (isNumeric(text)) {
+            setDigit4(text)
+            focusInput(text, inputRef5)
+        }
     }
-  }
+    const handleDigit5 = (text) => {
+        if (isNumeric(text)) {
+            setDigit5(text)
+            focusInput(text, inputRef6)
+        }
+    }
+    const handleDigit6 = (text) => {
+        if (isNumeric(text)) {
+            setDigit6(text)
+        }
+    }
 
-  const isDisabled = () => digit1 === '' || digit2 === '' || digit3 === '' || digit4 === '';
+    const getCode = () => {
+        let arr = [digit1, digit2, digit3, digit4, digit5, digit6];
+        return arr.join('');
+    }
 
-  const borderColorStyle = (value: string) => ({
-    borderBottomColor: value != null ? palette.white : palette.gray2
-  })
+    const [hasCode, setHasCode] = useState(null);
+    const resetState = () => {
+        setDigit1(null)
+        setDigit2(null)
+        setDigit3(null)
+        setDigit4(null)
+        setDigit5(null)
+        setDigit6(null)
+    }
+    const borderColorStyle = (value: string) => ({
+        borderBottomColor: value != null ? palette.white : palette.gray2
+    })
 
-  return <ScreenX preset={'scroll'} style={$screenWithPadding}>
-    <Text style={$subTitle}>{t('pleaseEnterTheSmsCode')}</Text>
-    <View style={$code}>
-      <TextInput
-        keyboardType={'numeric'}
-        maxLength={1}
-        ref={inputRef1}
-        onChange={handleDigit1}
-        style={[$input, borderColorStyle(digit1)]}/>
-      <TextInput
-        keyboardType={'numeric'}
-        maxLength={1}
-        ref={inputRef2}
-        onChange={handleDigit2}
-        style={[$input, borderColorStyle(digit2)]}/>
-      <TextInput
-        keyboardType={'numeric'}
-        maxLength={1}
-        ref={inputRef3}
-        onChange={handleDigit3}
-        style={[$input, borderColorStyle(digit3)]}/>
-      <TextInput
-        keyboardType={'numeric'}
-        maxLength={1}
-        ref={inputRef4}
-        onChange={handleDigit4}
-        style={[$input, borderColorStyle(digit4)]}/>
-    </View>
-    <View style={[alignSelfCenter$, {paddingTop: spacing.xl}]}>
-      <ImageSvg.PhoneVerify/>
-    </View>
-    <View style={$bottomButton}>
-      <Button
-        disabled={isDisabled()}
+    const opacity = {opacity: isLoading ? 0.1 : 1};
 
-        onPress={handleOk} title={'ok'}/>
-    </View>
-  </ScreenX>
+    const onSuccess = () => {
+        setIsLoading(false);
+        showToast(t(VerificationMessage.PhoneVerified));
+        if (isFirstTimeOpen) {
+            navigate(SCREENS.SignupSuccess);
+        } else {
+            setIsAuthenticated(true);
+        }
+    }
+
+    const verifyCode = async () => {
+        const obj = await AsyncStorage.getItem('confirmation');
+        if (obj) {
+            try {
+                const confirm = confirmation || JSON.parse(obj);
+                setIsLoading(true);
+                const credential = auth.PhoneAuthProvider.credential(confirm.verificationId, getCode());
+                let userData = await auth().currentUser.linkWithCredential(credential);
+                setAuthUser(userData.user);
+                setUser(userData?.user);
+                setIsVerified(true);
+                updateUser(userData.user.uid, {...userProfile, phoneVerified: true});
+            } catch (error) {
+                if (error.code == 'auth/invalid-verification-code') {
+                    Alert.alert(t('Invalid code.'))
+                } else {
+                    Alert.alert(t('Account linking error'))
+                }
+            } finally {
+                setIsLoading(false);
+            }
+        }
+    }
+    const onPressOk = async () => {
+        if (!hasCode && showResend) {
+            await resendCode();
+        } else {
+            verifyCode();
+        }
+    }
+    const resendCode = async () => {
+        try {
+            const confirmation = await auth().verifyPhoneNumber(userProfile?.phone);
+            setConfirm(confirmation);
+            await AsyncStorage.setItem('confirmation', JSON.stringify(confirmation));
+            setConfirmation(confirmation);
+        } catch (e) {
+            Alert.alert(t(VerificationMessage.CodeSentFailed));
+        }
+    }
+    const onTimeout = () => {
+        setIsLoading(false);
+        setShowResend(true);
+    }
+
+
+    function onAuthStateChanged(user) {
+        setUser(user);
+        if (initializing) setInitializing(false);
+    }
+
+    useEffect(() => {
+        const subscriber = auth().onAuthStateChanged(onAuthStateChanged);
+        return subscriber;
+    }, []);
+
+    useEffect(() => {
+        if (isVerified) {
+            onSuccess();
+        }
+    }, [isVerified]);
+    useEffect(() => {
+        resetState();
+        if (inputRef1.current) {
+            inputRef1.current.focus();
+        }
+    }, []);
+    useEffect(() => { // first time
+        if (userProfile.phone && !isLoading) {
+            resendCode();
+        }
+    }, [userProfile.phone]);
+    useEffect(() => {
+        const code = getCode();
+        setHasCode(code?.length === 6);
+    }, [digit1, digit2, digit3, digit4, digit4, digit5, digit6]);
+
+    if (initializing) return null;
+
+    return <Screen loaderText={t('processing')} style={$screenWithPadding}>
+        <View>
+            <Text style={[$subTitle, opacity]}>{t('pleaseEnterTheSmsCode')}</Text>
+            <View style={[$code, opacity]}>
+                <TextInput
+                    editable={!isLoading}
+                    ref={inputRef1}
+                    keyboardType={'numeric'}
+                    maxLength={1}
+                    onChangeText={handleDigit1}
+                    style={[$input, borderColorStyle(digit1)]}/>
+                <TextInput
+                    editable={!isLoading}
+                    ref={inputRef2}
+                    keyboardType={'numeric'}
+                    maxLength={1}
+                    onChangeText={handleDigit2}
+                    style={[$input, borderColorStyle(digit2)]}/>
+                <TextInput
+                    editable={!isLoading}
+                    ref={inputRef3}
+                    keyboardType={'numeric'}
+                    maxLength={1}
+                    onChangeText={handleDigit3}
+                    style={[$input, borderColorStyle(digit3)]}/>
+                <TextInput
+                    editable={!isLoading}
+                    ref={inputRef4}
+                    keyboardType={'numeric'}
+                    maxLength={1}
+                    onChangeText={handleDigit4}
+                    style={[$input, borderColorStyle(digit4)]}/>
+
+                <TextInput
+                    editable={!isLoading}
+                    ref={inputRef5}
+                    keyboardType={'numeric'}
+                    maxLength={1}
+                    onChangeText={handleDigit5}
+                    style={[$input, borderColorStyle(digit5)]}/>
+
+                <TextInput
+                    editable={!isLoading}
+                    keyboardType={'numeric'}
+                    maxLength={1}
+                    ref={inputRef6}
+                    onChangeText={handleDigit6}
+                    style={[$input, borderColorStyle(digit6)]}/>
+            </View>
+            {!isKeyboardOpen && <View style={[alignSelfCenter$, {paddingTop: spacing.xl, ...opacity}]}>
+                <ImageSvg.PhoneVerify/>
+            </View>}
+        </View>
+        <View style={[$bottomButton, {flex: 1}]}>
+            {!showResend && <CountdownTimer initialSeconds={60} onTimeout={onTimeout}/>}
+            {!hasCode && showResend && <Button onPress={resendCode} title={t('resendCode')}/>}
+            {!isLoading && hasCode && <Button onPress={onPressOk} title={t('ok')}/>}
+        </View>
+    </Screen>
+
 }
 
 const $subTitle: TextStyle[] = [$textSmallWhite, $textCenter, {
-  alignSelf: 'center',
-  width: 230,
-  letterSpacing: 0.5,
-  paddingVertical: spacing.lg
+    alignSelf: 'center',
+    width: 230,
+    letterSpacing: 0.5,
+    paddingVertical: spacing.lg
 }];
 const $code: ViewStyle = {
-  ...alignSelfCenter$,
-  flexDirection: 'row',
+    ...alignSelfCenter$,
+    flexDirection: 'row',
 };
 
 const $input: TextStyle[] = [$textWhite, {
-  borderBottomWidth: 2,
-  width: 60,
-  marginHorizontal: spacing.md,
-  fontSize: 30,
-  textAlign: 'center',
+    borderBottomWidth: 2,
+    width: Dimensions.get('window').width / 10,
+    marginHorizontal: spacing.xs,
+    fontSize: 30,
+    textAlign: 'center',
 }];
 

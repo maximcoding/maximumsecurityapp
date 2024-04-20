@@ -11,32 +11,32 @@ import {currentLocale} from "../i18n";
 type Options = Parameters<typeof format>[2]
 
 const getLocale = (): any => {
-  const locale = currentLocale().split("-")[0];
-  return locale === "ar" ? ar : locale === "ko" ? ko : en;
+    const locale = currentLocale().split("-")[0];
+    return locale === "ar" ? ar : locale === "ko" ? ko : en;
 };
 
 export const formatDate = (date: string, dateFormat?: string, options?: Options) => {
-  // const locale = getLocale();
-  // const dateOptions = {
-  //   ...options,
-  //   locale
-  // };
-  return format(parseISO(date), dateFormat ?? "MMM dd, yyyy,hh:mm");
+    // const locale = getLocale();
+    // const dateOptions = {
+    //   ...options,
+    //   locale
+    // };
+    return format(parseISO(date), dateFormat ?? "MMM dd, yyyy,hh:mm");
 };
 
 
 export const secondsToMinutesAndSeconds = (seconds) => {
-  // Calculate minutes (floor division)
-  const minutes = Math.floor(seconds / 60);
-  // Get remaining seconds (modulo)
-  const remainingSeconds = seconds % 60;
+    // Calculate minutes (floor division)
+    const minutes = seconds ? Math.floor(seconds / 60) : 0;
+    // Get remaining seconds (modulo)
+    const remainingSeconds = seconds ? seconds % 60 : 0;
 
-  return {minutes, seconds: remainingSeconds};
+    return {minutes, seconds: remainingSeconds};
 }
 
 export const minutesAndSecondsToSeconds = (minutes, seconds) => {
-  // Calculate total seconds from minutes
-  const secondsFromMinutes = minutes * 60;
-  // Add the individual seconds
-  return secondsFromMinutes + seconds;
+    // Calculate total seconds from minutes
+    const secondsFromMinutes = minutes ? minutes * 60 : 0;
+    // Add the individual seconds
+    return secondsFromMinutes + (seconds || 0);
 }

@@ -6,21 +6,19 @@ import {useStore} from "../../store/app.store";
 
 export const AuthTabsView = (props) => {
 
-  const {t} = useTranslation();
-  const tabScreens = [
-    {
-      key: 'first',
-      title: t(SCREENS.Login),
-      component: Login,
-    },
-    {
-      key: 'second',
-      title: t(SCREENS.Signup),
-      component: Signup,
-    },
-  ];
+    const {t} = useTranslation();
+    const tabScreens = [
+        {
+            key: 'first',
+            title: t(SCREENS.Login),
+            component: Login,
+        },
+        {
+            key: 'second',
+            title: t(SCREENS.Signup),
+            component: Signup,
+        },
+    ];
 
-
-  return (<TabsView {...props}
-                    tabScreens={tabScreens}/>)
+    return (<TabsView {...props} tabScreens={tabScreens}/>)
 }

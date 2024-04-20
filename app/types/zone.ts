@@ -1,4 +1,5 @@
 import {Detector} from "./detectors";
+import {zoneDefaults} from "../desire-defaults";
 
 export enum FailResponse {
   Tamper = 1,
@@ -32,23 +33,7 @@ export type Zone = {
 
 export const defaultZone = (zone?: Zone) => {
   return {
-    name: '',
-    detector: {},
-    '24H': 0,
-    bell: 0,
-    disabled: 0,
-    silent: 0,
-    userCanDisable: 1,
-    userDisabled: 0,
-    enterDelay: 10,
-    existDelay: 20,
-    counterEventNum: 5,
-    failResponse: FailResponse.Tamper,
-    keepAlive: 3600,
-    slaveTo: '',
-    master: 0,
-    autoDisableCount: 0,
-    relayActive: 0,
+    ...zoneDefaults,
     ...zone
   } as Zone;
 }

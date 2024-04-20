@@ -28,7 +28,7 @@ export const IconSvg = (props: IconSvgProps) => {
       height={height}
       width={width}
       fill={fillColor || palette.black}
-      stroke={color}
+      stroke={color || palette.white}
       strokeWidth={strokeWidth || 2}/>)
     </View>
   }
