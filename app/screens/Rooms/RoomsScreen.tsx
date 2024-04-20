@@ -2,10 +2,9 @@ import React, {FC, useEffect, useState} from "react";
 import {Animated, Dimensions, FlatList, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
 import {IconSvg} from "../../components";
 import {
-    $borderRadius, $flex1,
-    $headerTitle, $rowCenter,
+    $borderRadius, $columnCenter, $flex1,
+    $rowCenter,
     $screenWithPadding,
-    $textBold,
     $textCenter, $textSemiBold,
     $textSmallWhite,
     $textWhite
@@ -15,19 +14,33 @@ import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon";
 import {useStore} from "../../store/app.store";
 import {RoomImage} from "./RoomImage";
 import {Screen} from "../../components/Screen/Screen";
-import {fontSize, palette, spacing, typography} from "../../theme";
+import {palette, spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
 import {IconSize} from "../../theme/sizing";
 import {responsiveSize} from "../../utils/responsive";
+import {ConfirmModal} from "../../components/Modal/ConfirmModal";
+import {PasswordInput} from "../../components/TextInput/PasswordInput";
+import {fullArm, fullDisarm, partArm, partDisarm} from "../../services/commands";
 
 interface RoomsScreenProps {
 }
 
+enum ModalOperationType {
+    arm,
+    disarm,
+    partArm,
+    partDisarm
+}
+
+
 const WIDTH = 34;
 export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
-    const {selectedHubId, partitions, isLoading} = useStore();
+    const {selectedHubId, partitions, isLoading, setError, error, updatePartition} = useStore();
+    const [modalOperation, setModalOperation] = useState(null);
+    const [pinCode, setPinCode] = useState(null);
+    const [partitionId, setPartitionId] = useState(null);
 
     let countArmed = partitions?.filter(p => p.arm === 1)?.length;
     let maxArmed = partitions?.length;
@@ -72,14 +85,17 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         ...$textSemiBold,
     }
 
-    const onSwitch = (arm: number) => {
+    const onSwitch = (partitionId: string, arm: number) => {
+        setPartitionId(partitionId);
         countArmed = partitions?.filter(p => p.arm === 1)?.length;
         maxArmed = partitions?.length;
         minArmed = 0;
         if (arm === 1) {
+            setModalOperation(ModalOperationType.partArm);
             setLoadingText('arming');
         }
         if (arm === 0) {
+            setModalOperation(ModalOperationType.partDisarm);
             setLoadingText('disarming');
         }
     }
@@ -113,9 +129,11 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
     };
 
     const handleDisarm = () => {
+        // fullDisarm(selectedHubId);
     }
 
-    const handleArm = () => {
+    const handleArm = async () => {
+        setModalOperation(ModalOperationType.arm);
     }
 
     const handlePartial = () => {
@@ -139,11 +157,57 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         transform: [{scale: animatedScale}]
     };
 
+    const onModalOk = async () => {
+        const onResponse = (res) => {
+            console.log('onResponse', res);
+            hideModal();
+        }
+        try {
+            switch (modalOperation) {
+                case ModalOperationType.arm:
+                    await fullArm(selectedHubId, pinCode, onResponse);
+                    break;
+                case ModalOperationType.disarm:
+                    await fullDisarm(selectedHubId, pinCode, onResponse);
+                    break;
+                case ModalOperationType.partArm:
+                    await partArm(selectedHubId, partitionId, pinCode, onResponse);
+                    break;
+                case ModalOperationType.partDisarm:
+                    await partDisarm(selectedHubId, partitionId, pinCode, onResponse);
+                    break;
+            }
+        } catch (err) {
+            setError(err.code);
+        }
+    }
+
+    const hideModal = () => {
+        setModalOperation(null);
+        setPinCode(null);
+        setPartitionId(null);
+    };
+
+    const handlePinCode = (value) => setPinCode(value)
+
     useEffect(() => {
-        setArmed(countArmed === minArmed);
-        setDisarmed(countArmed === maxArmed);
+        setArmed(countArmed === minArmed && partitions?.length > 0);
+        setDisarmed(countArmed === maxArmed && partitions?.length > 0);
         setPartial(countArmed !== minArmed && countArmed !== maxArmed);
+        setError(null);
     }, [partitions]);
+
+    if (!selectedHubId) {
+        return <View style={$columnCenter}>
+            <Text style={[$textWhite, $textSemiBold]}>{!partitions.length ? 'No hub data' : ''}</Text>
+        </View>
+    }
+
+    if (!partitions.length) {
+        return <View style={$columnCenter}>
+            <Text style={[$textWhite, $textSemiBold]}>{!partitions.length ? 'No partitions' : ''}</Text>
+        </View>
+    }
 
     return (<Screen
         loaderText={loadingText}
@@ -157,14 +221,12 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                 </TouchableOpacity>
             </View>}
             <Animated.View style={[isColumn ? $gridContainer : $rowContainer, animatedStyle]}>
-                <TouchableOpacity onPress={handleArm}
-                                  style={$iconStyle}>
+                <TouchableOpacity onPress={handleArm} style={$iconStyle}>
                     <View style={{
                         width: responsiveSize(WIDTH),
                         height: responsiveSize(WIDTH)
                     }}>
-                        <IconSvg name={IconName.Arm}
-                                 color={armed ? palette.green : palette.disabled}/>
+                        <IconSvg name={IconName.Arm} color={armed ? palette.green : palette.disabled}/>
                     </View>
                     <Text style={$labelStyle}>{t('arm')}</Text>
                 </TouchableOpacity>
@@ -174,24 +236,26 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                         width: responsiveSize(WIDTH),
                         height: responsiveSize(WIDTH)
                     }}>
-                        <IconSvg name={IconName.Disarm}
-                                 color={disarmed ? palette.green : palette.disabled}/>
+                        <IconSvg name={IconName.Disarm} color={disarmed ? palette.green : palette.disabled}/>
                     </View>
                     <Text style={$labelStyle}>{t('disarm')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={handlePartial}
-                                  style={$iconStyle}>
+                <TouchableOpacity
+                    disabled={true}
+                    onPress={handlePartial}
+                    style={$iconStyle}>
                     <View style={{
                         width: responsiveSize(WIDTH),
                         height: responsiveSize(WIDTH)
                     }}>
-                        <IconSvg name={IconName.Partial}
-                                 color={partial ? palette.green : palette.disabled}/>
+                        <IconSvg name={IconName.Partial} color={partial ? palette.green : palette.disabled}/>
                     </View>
                     <Text style={$labelStyle}>{t('partial')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={handleNight}
-                                  style={$iconStyle}>
+                <TouchableOpacity
+                    disabled={true}
+                    onPress={handleNight}
+                    style={$iconStyle}>
                     <View style={{
                         width: responsiveSize(WIDTH),
                         height: responsiveSize(WIDTH)
@@ -236,8 +300,44 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                       keyExtractor={item => item.id}
             />
         </View>
+        {error && <Text style={$error}>{t(error)}</Text>}
+        <ConfirmModal isVisible={modalOperation !== null}
+                      showClose={true}
+                      title={'enterPinCode'}
+                      leftText={null}
+                      rightText={'ok'}
+                      rightButtonStyle={{
+                          backgroundColor: palette.green
+                      }}
+                      rightButtonTextStyle={{
+                          color: palette.black
+                      }}
+                      disableRightButton={!pinCode?.trim()}
+                      onConfirm={onModalOk}
+                      onDismiss={hideModal}>
+
+            <View style={[{width: '100%'}]}>
+                <PasswordInput
+                    inputStyle={{color: palette.black, height: 50}}
+                    placeholderTextColor={palette.gray4}
+                    placeholder={'pinCode'}
+                    value={pinCode}
+                    setValue={handlePinCode}
+                    error={''}/>
+            </View>
+
+        </ConfirmModal>
 
     </Screen>)
+}
+
+
+const $error: TextStyle = {
+    flexDirection: 'row',
+    textAlign: 'center',
+    justifyContent: 'center',
+    height: 20,
+    color: palette.orange,
 }
 
 

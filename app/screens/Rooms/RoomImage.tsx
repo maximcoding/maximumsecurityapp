@@ -19,7 +19,7 @@ import {useStore} from "../../store/app.store";
 export type ObjectPictureProps = {
     selectedHubId: string;
     isColumn?: boolean;
-    onSwitch: (arm: number) => void;
+    onSwitch: (partitionId: string, arm: number) => void;
     partition: any;
     style?: ImageStyle;
     placeholderStyle?: ViewStyle;
@@ -75,12 +75,7 @@ export const RoomImage = (props: ObjectPictureProps) => {
 
     const handleSwitch = () => {
         const arm = Number(!partition.arm);
-        props.onSwitch(arm);
-        setArmed(arm === 1);
-        updatePartition({
-            ...partition,
-            arm: arm
-        })
+        props.onSwitch(partition.id, arm);
     }
 
 
@@ -116,7 +111,7 @@ export const RoomImage = (props: ObjectPictureProps) => {
         <SwitchRow
             labelText={''}
             showExclamation={false}
-            isEnabled={armed}
+            isEnabled={partition.arm === 1}
             onValueChange={handleSwitch}/>
     </View>)
 

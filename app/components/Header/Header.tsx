@@ -9,7 +9,8 @@ const Header = (props: HeaderProps) => {
     containerStyle={[{
       paddingVertical: 20,
       alignContent: 'center',
-      borderBottomWidth: 0
+      borderBottomWidth: 0,
+        height: $headerHeight,
     }, props.containerStyle]
     }
     backgroundColor={palette.black}

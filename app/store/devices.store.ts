@@ -67,11 +67,11 @@ const InitialState: State = {
 };
 
 const {
-    getDevices,
+    getUserDevices,
     registerDevice,
     checkHubDeviceExist,
     updateHubDevice,
-    getDevice,
+    getUserDevice,
     removeHubDevice,
     deletePartition,
     getPartitions,
@@ -107,7 +107,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         try {
             if (uid) {
                 setIsLoading(true);
-                const hubs: HubUnit[] = await getDevices(uid);
+                const hubs: HubUnit[] = await getUserDevices(uid);
                 for (const hub of hubs) {
                     hub.name = await getDeviceInfo(hub.id);
                 }
@@ -173,17 +173,19 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             setIsLoading(true);
             if (uid && newHubId && hub) {
                 const onResponse = (data: HubUnit, error?: any) => {
-                    let updatedHubs = hubs?.length ? [...hubs] : [];
-                    updatedHubs.push({id: newHubId, ...hub});
-                    set(state => {
-                        state.hubs = updatedHubs;
-                        if (error) {
-                            setError(error);
+                    if (!!data?.id) {
+                        let updatedHubs = hubs?.length ? [...hubs] : [];
+                        updatedHubs.push({id: newHubId, ...hub});
+                        set(state => {
+                            state.hubs = updatedHubs;
+                            if (error) {
+                                setError(error);
+                                return state;
+                            }
                             return state;
-                        }
-                        return state;
-                    });
-                    get().selectHub(newHubId);
+                        });
+                        get().selectHub(newHubId);
+                    }
                 };
                 await registerDevice(uid, newHubId, hub, hubName, onResponse);
                 // create first default Partitions
@@ -251,7 +253,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         try {
             setIsLoading(true);
             if (hubId && uid) {
-                const hub: HubUnit = await getDevice(uid, hubId);
+                const hub: HubUnit = await getUserDevice(uid, hubId);
                 set(state => {
                     state.hubs[hubId] = hub;
                     return state;

@@ -94,7 +94,6 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
           </View>}
 
         </TouchableOpacity>
-
         {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
       </View>
       {showScanDeviceQR && <AddHubState/>}

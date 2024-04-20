@@ -82,8 +82,7 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
             <Image source={detectorImage || ImagePng.HubBlack} style={styles.image}/>
             <ListItem.Content>
                 <ListItem.Title><ListItemTitle title={item?.zone?.name}/></ListItem.Title>
-                {partitionNames?.length &&
-                    <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
+                {!!partitionNames && <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
                 <View style={styles.icons}>
                     <View style={styles.battery}>
                         {renderBattery()}

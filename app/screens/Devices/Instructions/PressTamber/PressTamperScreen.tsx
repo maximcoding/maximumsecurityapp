@@ -19,212 +19,211 @@ import {PressTamperAnimation} from "./PressTamperAnimation";
 import {Loader} from "../../../../components/Loader";
 import {ScreenX} from "../../../../components";
 import {InfoMessage} from "../../../../types/error";
+import {sirenLearnStart, zoneLearnStart} from "../../../../services/commands";
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
-  navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
-  route: any;
-  onContinue: (zone: Zone, partition: SystemParamPartition) => void;
+    navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
+    route: any;
+    onContinue: (zone: Zone, partition: SystemParamPartition) => void;
 }
 
 export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
-  const {t} = useTranslation();
+    const {t} = useTranslation();
 
-  const {uid, selectedHubId} = useStore();
+    const {uid, selectedHubId} = useStore();
 
-  const {
-    removeReportedDetectors,
-  } = useApiService();
+    const {
+        removeReportedDetectors,
+    } = useApiService();
 
-  const {showToast} = useAndroidToast();
-  const {validateValue, validateAndSave, error, inputValid} = useDetectorValidator();
+    const {showToast} = useAndroidToast();
+    const {validateValue, validateAndSave, error, inputValid} = useDetectorValidator();
 
 
-  const [showPressTamper, setShowPressTamper] = useState(false);
-  const [serialNumber, setSerialNumber] = useState<string>();
-  const [detectorListener, setDetectorListener] = useState();
-  const [commandListener, setCommandListener] = useState();
-  const [reportedDetectorRef, setReportedDetectorRef] = useState<any>();
-  const [reportedCmdRef, setReportedCmdRef] = useState<any>();
-  const [commandTime, setCommandTime] = useState<string>();
-  const saveData = async (serialNumber: string) => {
-    validateAndSave(serialNumber)
-      .then(succeed => {
-        if (succeed) {
-          // @ts-ignore
-          const {zone, partition} = succeed;
-          const {onContinue} = props;
-          onContinue && onContinue(zone, partition);
-          unListenReportedDetector();
-          unListenReportedCommand();
+    const [showPressTamper, setShowPressTamper] = useState(false);
+    const [serialNumber, setSerialNumber] = useState<string>();
+
+    const [detectorListener, setDetectorListener] = useState();
+    const [commandListener, setCommandListener] = useState();
+    const [reportedDetectorRef, setReportedDetectorRef] = useState<any>();
+    const [reportedDetectorCmdRef, setReportedDetectorCmdRef] = useState<any>();
+
+    const [commandTime, setCommandTime] = useState<string>();
+    const saveData = async (serialNumber: string) => {
+        validateAndSave(serialNumber)
+            .then(succeed => {
+                if (succeed) {
+                    // @ts-ignore
+                    const {zone, partition} = succeed;
+                    const {onContinue} = props;
+                    onContinue && onContinue(zone, partition);
+                    unListenReportedDetector();
+                    unListenReportedCommand();
+                }
+            }).catch(e => {
+            Alert.alert('could not add ' + serialNumber, e);
+        });
+    }
+
+    const parseReportedDetector = (res) => {
+        const keys = Object.keys(res || {});
+        const serial = keys.find(key => !key.includes('active'));
+        const hexType = Number(res[serial]?.type) || null;
+        if (serial && hexType) {
+            const sn = `${decimalTypeToHex(hexType)}-${serial.trim()}`;
+            if (!serialNumber) {
+                // {"CD55CA": {"type": 3, "updated": "2024-01-02 14:40:35"}, "active": 1}
+                validateValue(sn);
+                setSerialNumber(sn);
+            }
         }
-      }).catch(e => {
-      Alert.alert('could not add ' + serialNumber, e);
-    });
-  }
+    }
 
-  const parseReportedDetector = (res) => {
-    const keys = Object.keys(res);
-    let serial = null;
-    if (keys?.length) {
-      serial = keys.find(key => !key.includes('active'));
-    }
-    const hexType = Number(res[serial]?.type) || null;
-    if (!!serial && hexType) {
-      const sn = decimalTypeToHex(hexType)?.concat('-')?.concat(serial?.trim());
-      if (!serialNumber) {
-        // {"CD55CA": {"type": 3, "updated": "2024-01-02 14:40:35"}, "active": 1}
-        validateValue(sn);
-        setSerialNumber(sn);
-      }
-    }
-  }
-
-  const retryZoneCommand = (res) => {
-    if (res && commandTime) {
-      if (!res?.includes('OK') && !res?.includes(commandTime)) {
-        showToast(t(InfoMessage.retryZoneLearn));
-        zoneCommand();
-      }
-    }
-  }
-
-  useEffect(() => {
-    if (error) {
-      Alert.alert(t(error), serialNumber);
-    }
-  }, [error])
-
-  const listenReportedCommand = () => {
-    if (commandListener) {
-      return;
-    }
-    try {
-      let listener = reportedCmdRef.on(DBEventType.value, snapshot => {
-        const res = snapshot?.val();
-        // retryZoneCommand(res);
-      });
-      setCommandListener(listener);
-    } catch (e) {
-      Alert.alert(e);
-    }
-  }
-  const listenReportedDetector = () => {
-    if (detectorListener) {
-      return;
-    }
-    try {
-      let listener = reportedDetectorRef.on(DBEventType.value, snapshot => {
-        const res = snapshot?.val();
-        if (!res) {
-          return;
+    const retryZoneCommand = (res) => {
+        if (res && commandTime) {
+            if (!res?.includes('OK') && !res?.includes(commandTime)) {
+                showToast(t(InfoMessage.retryZoneLearn));
+                zoneCommand();
+            }
         }
-        parseReportedDetector(res);
-      });
-      setDetectorListener(listener);
-    } catch (e) {
-      Alert.alert(e);
     }
-  }
-  const unListenReportedDetector = () => reportedDetectorRef.off(DBEventType.value, detectorListener);
-  const unListenReportedCommand = () => reportedDetectorRef.off(DBEventType.value, commandListener);
 
-  const zoneCommandResponse = (res) => {
-    try {
-      if (!res) {
-        return;
-      }
-      showToast(res);
-    } catch (e) {
-      Alert.alert(e);
+    useEffect(() => {
+        if (error) {
+            Alert.alert(t(error), serialNumber);
+        }
+    }, [error])
+
+    const listenReportedCommand = () => {
+        if (commandListener) {
+            return;
+        }
+        try {
+            let listener = reportedDetectorCmdRef.on(DBEventType.value, snapshot => {
+                const res = snapshot?.val();
+                // retryZoneCommand(res);
+            });
+            setCommandListener(listener);
+        } catch (e) {
+            Alert.alert(e);
+        }
     }
-  }
-
-  const zoneCommand = async () => {
-    await removeReportedDetectors(selectedHubId);
-    const time = new Date().getTime().toString();
-    setCommandTime(time);
-    const startCommand = `zone learn start : ${time} : ${uid}`;
-    const path = `devices/${selectedHubId}/desired/cmd`;
-    await writeFirebase(path, startCommand, (res) => zoneCommandResponse(res));
-    showToast(startCommand);
-  }
-
-  useEffect(() => {
-    if (selectedHubId) {
-      if (!reportedDetectorRef) {
-        const dbRef = databaseRef(`devices/${selectedHubId}/reported/detectors`);
-        setReportedDetectorRef(dbRef);
-      }
-      if (!reportedCmdRef) {
-        const dbRef = databaseRef(`devices/${selectedHubId}/reported/cmd`);
-        setReportedCmdRef(dbRef);
-      }
+    const listenReportedDetector = () => {
+        if (detectorListener) {
+            return;
+        }
+        try {
+            let listener = reportedDetectorRef.on(DBEventType.value, snapshot => {
+                const res = snapshot?.val();
+                if (!res) {
+                    return;
+                }
+                parseReportedDetector(res);
+            });
+            setDetectorListener(listener);
+        } catch (e) {
+            Alert.alert(e);
+        }
     }
-  }, [selectedHubId]);
+    const unListenReportedDetector = () => reportedDetectorRef.off(DBEventType.value, detectorListener);
+    const unListenReportedCommand = () => reportedDetectorRef.off(DBEventType.value, commandListener);
 
-  useEffect(() => {
-    if (!showPressTamper && selectedHubId) {
-      setShowPressTamper(true);
-      zoneCommand();
+    const commandResponse = (res) => {
+        try {
+            if (!res) {
+                return;
+            }
+            showToast(res);
+        } catch (e) {
+            Alert.alert(e);
+        }
     }
-  }, []);
 
-  useEffect(() => {
-    listenReportedCommand();
-  }, [selectedHubId, reportedCmdRef]);
-
-  useEffect(() => {
-    listenReportedDetector();
-  }, [selectedHubId, reportedDetectorRef]);
-
-  useEffect(() => {
-    if (inputValid && !!serialNumber) {
-      setShowPressTamper(false);
-      // unlisten all
-      saveData(serialNumber);
+    const zoneCommand = async () => {
+        await removeReportedDetectors(selectedHubId);
+        await sirenLearnStart( uid, selectedHubId, commandResponse)
+        await zoneLearnStart( uid, selectedHubId, commandResponse)
+        showToast('learn start');
+        const time = new Date().getTime().toString();
+        setCommandTime(time);
     }
-  }, [inputValid, serialNumber]);
 
-  return (<ScreenX
-      style={$screenWithPadding}
-      preset={'scroll'}
-      contentContainerStyle={{flex: 1}}
-      safeAreaEdges={["top", "bottom"]}>
+    useEffect(() => {
+        if (selectedHubId) {
+            if (!reportedDetectorRef) {
+                const dbRef = databaseRef(`devices/${selectedHubId}/reported/detectors`);
+                setReportedDetectorRef(dbRef);
+            }
+            if (!reportedDetectorCmdRef) {
+                const dbRef = databaseRef(`devices/${selectedHubId}/reported/cmd`);
+                setReportedDetectorCmdRef(dbRef);
+            }
+        }
+    }, [selectedHubId]);
 
-      <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
+    useEffect(() => {
+        if (!showPressTamper && selectedHubId) {
+            setShowPressTamper(true);
+            zoneCommand();
+        }
+    }, []);
 
-      <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
+    useEffect(() => {
+        listenReportedCommand();
+    }, [selectedHubId, reportedDetectorCmdRef]);
 
-      <PressTamperAnimation show={showPressTamper}/>
+    useEffect(() => {
+        listenReportedDetector();
+    }, [selectedHubId, reportedDetectorRef]);
 
-      {!showPressTamper && <Loader text={'loading'}/>}
+    useEffect(() => {
+        if (inputValid && !!serialNumber) {
+            setShowPressTamper(false);
+            // unlisten all
+            saveData(serialNumber);
+        }
+    }, [inputValid, serialNumber]);
 
-      {error && <Text style={$error}>{t(error)}</Text>}
+    return (<ScreenX
+            style={$screenWithPadding}
+            preset={'scroll'}
+            contentContainerStyle={{flex: 1}}
+            safeAreaEdges={["top", "bottom"]}>
 
-    </ScreenX>
-  )
+            <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
+
+            <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
+
+            <PressTamperAnimation show={showPressTamper}/>
+
+            {!showPressTamper && <Loader text={'loading'}/>}
+
+            {error && <Text style={$error}>{t(error)}</Text>}
+
+        </ScreenX>
+    )
 }
 
 export const avatar$ = {
-  height: 72,
-  width: 72,
-  marginBottom: spacing.sm,
+    height: 72,
+    width: 72,
+    marginBottom: spacing.sm,
 };
 
 const $error: TextStyle = {
-  flexDirection: 'row',
-  textAlign: 'center',
-  justifyContent: 'center',
-  height: 20,
-  paddingTop: spacing.md,
-  color: palette.orange,
+    flexDirection: 'row',
+    textAlign: 'center',
+    justifyContent: 'center',
+    height: 20,
+    paddingTop: spacing.md,
+    color: palette.orange,
 }
 
 const $success: TextStyle = {
-  flex: 1,
-  textAlign: 'center',
-  fontSize: fontSize.xlarge,
-  fontWeight: 'bold',
-  color: palette.green,
+    flex: 1,
+    textAlign: 'center',
+    fontSize: fontSize.xlarge,
+    fontWeight: 'bold',
+    color: palette.green,
 }

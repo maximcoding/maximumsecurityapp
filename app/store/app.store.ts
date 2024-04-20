@@ -32,7 +32,7 @@ export const useStore = create<IStore>()(
             isLoading: false,
             error: null,
             setError: (err: Error) => {
-                switch (err?.code) {
+                switch (err?.code || err) {
                     case FirebaseErrorCode.DatabasePermissionDenied:
                         err.message = ErrorMessage.DeviceError;
                         break;

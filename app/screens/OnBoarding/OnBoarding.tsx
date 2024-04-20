@@ -19,6 +19,7 @@ import {AddBattery} from "./Pages/AddBattery";
 import {EthernetCable} from "./Pages/EthernetCable";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
 import {fontSize, spacing} from "../../theme";
+import {$headerHeight} from "../../shared/styles";
 
 export type OnBoardingParamList = {
     [SCREENS.OnBoardingPages]: undefined
@@ -67,36 +68,82 @@ const OnBoardingPages = (props) => {
 
     const pages = [{
         header: <Header
-            leftComponent={<BackButton onPress={goBack} style={{paddingTop: spacing.sm}}/>}
-            centerComponent={<PageTitle title={'quick'} style={{fontSize: fontSize.xxlarge}}/>}/>,
+            containerStyle={{
+                minHeight: $headerHeight,
+                borderBottomWidth: 0
+            }}
+            leftComponent={<BackButton onPress={goBack}/>}
+            centerComponent={<PageTitle title={'quick'} style={{
+                top: spacing.md,
+                fontSize: fontSize.xxlarge
+            }}/>}/>,
         component: <Quick/>,
     }, {
-        header: <Header leftComponent={<BackButton onPress={handlePageBack} style={{paddingTop: spacing.sm}}/>}
-                        centerComponent={<PageTitle title={'convenient'} style={{fontSize: fontSize.xxlarge}}/>}/>,
+        header: <Header
+            containerStyle={{
+                minHeight: $headerHeight,
+                borderBottomWidth: 0
+            }}
+            leftComponent={<BackButton onPress={handlePageBack}/>}
+                        centerComponent={<PageTitle title={'convenient'} style={{
+                            top: spacing.md,
+                            fontSize: fontSize.xxlarge
+                        }}/>}/>,
         component: <Convenient/>,
     },
         {
             header: <Header
-                leftComponent={<BackButton onPress={handlePageBack} style={{paddingTop: spacing.sm}}/>}
-                centerComponent={<PageTitle title={'realTime'} style={{fontSize: fontSize.xxlarge}}/>}/>,
+                containerStyle={{
+                    minHeight: $headerHeight,
+                    borderBottomWidth: 0
+                }}
+                leftComponent={<BackButton onPress={handlePageBack}/>}
+                centerComponent={<PageTitle title={'realTime'} style={{
+                    top: spacing.md,
+                    fontSize: fontSize.xxlarge
+                }}/>}/>,
             component: <Realtime/>
         },
         {
             header: <Header
+                containerStyle={{
+                    minHeight: $headerHeight,
+                    borderBottomWidth: 0,
+                }}
                 leftComponent={<BackButton onPress={handlePageBack}/>}
-                centerComponent={<PageTitle title={'wifiConnection'}/>}/>,
+                centerComponent={<PageTitle
+                    style={{
+                        fontSize: fontSize.large
+                    }}
+                    title={'wifiConnection'}/>}/>,
             component: <Wifi/>
         },
         {
             header: <Header
+                containerStyle={{
+                    minHeight: $headerHeight,
+                    borderBottomWidth: 0
+                }}
                 leftComponent={<BackButton onPress={handlePageBack}/>}
-                centerComponent={<PageTitle title={'addBattery'}/>}/>,
+                centerComponent={<PageTitle
+                    style={{
+                        fontSize: fontSize.large
+                    }}
+                    title={'addBattery'}/>}/>,
             component: <AddBattery/>
         },
         {
             header: <Header
+                containerStyle={{
+                    minHeight: $headerHeight,
+                    borderBottomWidth: 0
+                }}
                 leftComponent={<BackButton onPress={handlePageBack}/>}
-                centerComponent={<PageTitle title={'ethernetCable'}/>}/>,
+                centerComponent={<PageTitle
+                    style={{
+                        fontSize: fontSize.large
+                    }}
+                    title={'ethernetCable'}/>}/>,
             component: <EthernetCable/>
         },
     ];

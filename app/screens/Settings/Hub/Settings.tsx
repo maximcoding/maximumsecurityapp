@@ -10,6 +10,7 @@ import React, {useState} from "react";
 import {palette} from "../../../theme";
 import {TouchableOpacity} from "react-native";
 import {ListItemValue} from "../../../components/ListItem/ListItemValue";
+import {LocationSettings} from "./LocationSettings";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     SystemInformation = 'systemInformation',
@@ -148,14 +149,7 @@ export const Settings = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem
-                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.LocationSettings)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.Location} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.LocationSettings}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
+            <LocationSettings/>
             <DividerGradient/>
 
             <ListItem

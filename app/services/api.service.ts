@@ -11,7 +11,7 @@ import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
 import {ID, incrementId} from "../utils/detector-utils";
-import firebase from "firebase/compat";
+import {desiredConfigDefaults} from "../desire-defaults";
 
 export enum DBEventType {
     value = "value",
@@ -121,8 +121,8 @@ interface IApiService {
 
     // CRUD user hubs
     // users/${uid}/acl/${hubDeviceId}
-    getDevices: (item: any) => Promise<HubUnit[]>;
-    getDevice: (id: string, deviceId: string) => Promise<any>;
+    getUserDevices: (item: any) => Promise<HubUnit[]>;
+    getUserDevice: (id: string, deviceId: string) => Promise<any>;
     registerDevice: (uid: string, deviceId: string, userHub: HubUnit, hubName: string, onResponse?: any) => Promise<any>;
     updateHubDevice: (uid: string, deviceId: string, userHub: HubUnit) => Promise<any>;
     removeHubDevice: (uid: string, deviceId: string) => Promise<any>;
@@ -236,30 +236,21 @@ class ApiService implements IApiService {
         } finally {
         }
     }
-    getDevices = async (uid: string) => {
+    getUserDevices = async (uid: string) => {
         try {
-            const res = await readFirebase(`/users/${uid}/acl/`);
-            if (!res || !Object.keys(res)?.length) {
+            const userDevices = await readFirebase(`/users/${uid}/acl/`);
+            if (!userDevices || !Object.keys(userDevices)?.length) {
                 return [];
             }
-            return flatMap(res);
+            return flatMap(userDevices);
         } catch (err) {
             throw err;
         } finally {
         }
     }
-    getDevice = async (uid: string, deviceId: string): Promise<HubUnit> => {
+    getUserDevice = async (uid: string, deviceId: string): Promise<HubUnit> => {
         try {
             return await readFirebase(`users/${uid}/acl/${deviceId}`);
-        } catch (err) {
-            throw err;
-        } finally {
-        }
-    }
-
-    getDeviceConfigs = async (uid: string, deviceId: string): Promise<HubUnit> => {
-        try {
-            return await readFirebase(`users/${uid}/acl/${deviceId}/desired/configs`);
         } catch (err) {
             throw err;
         } finally {
@@ -268,19 +259,19 @@ class ApiService implements IApiService {
     registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, name: string, onResponse?: any) => {
         const {role, code, expirationTime} = hubDevice;
         try {
-            // hubDevice.role = UserRole.Technician;
             await writeFirebase(`users/${uid}/acl/${deviceId}`, {
                 code: hubDevice.code,
                 role: hubDevice.role,
                 attempts: hubDevice.attempts,
                 isLocked: hubDevice.isLocked
             }, onResponse);
-            let addUserToDevice = hubDevice.role === UserRole.Technician;
-            if (addUserToDevice) {
+            let isTechnician = hubDevice.role === UserRole.Technician;
+            if (isTechnician) {
                 await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
                 if (name) {
                     await this.setDeviceInfo(deviceId, name);
                 }
+                await updateFirebase(`devices/${deviceId}`, desiredConfigDefaults);
             }
         } catch (err) {
             const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
@@ -326,6 +317,7 @@ class ApiService implements IApiService {
             throw e;
         }
     }
+
     getDeviceInfo = async (deviceId: string) => {
         try {
             return await readFirebase(`devices/${deviceId}/desired/info/name`);
