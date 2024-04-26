@@ -132,7 +132,7 @@ export const RoomImage = (props: ObjectPictureProps) => {
 const $title: ViewStyle = {
     ...$textSmallWhite,
     ...$textSemiBold,
-    paddingVertical: spacing.xxs,
+    padding: spacing.xxs,
     // width: WIDTH - 10,
 }
 

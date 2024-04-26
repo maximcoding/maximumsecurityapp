@@ -4,8 +4,8 @@ import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {useStore} from "../../../store/app.store";
 import {IconSvg} from "../../../components";
 import {
-  $background,
-  $textWhite
+    $background,
+    $textWhite
 } from "../../../shared/styles";
 import {fontSize, palette, spacing} from "../../../theme";
 import {useTranslation} from "react-i18next";
@@ -21,111 +21,124 @@ import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
 import {useFocusEffect} from "@react-navigation/native";
 
 interface SelectedHubScreenProps extends HomeTabsParamList {
-  navigation: any;
-  route?: any;
+    navigation: any;
+    route?: any;
 }
 
 export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScreen(props: SelectedHubScreenProps) {
 
-  const {loadPartitions, loadZones, selectedHubId, hubs, setScannedItems, setScannedQR, partitions, error} = useStore();
+    const {
+        loadPartitions,
+        loadZones,
+        selectedHubId,
+        setScannedItems,
+        setScannedQR,
+        hubs,
+        partitions,
+        error
+    } = useStore();
 
-  const {t} = useTranslation();
-  const [shouldAddHub] = useState(selectedHubId);
-  const [showScanDeviceQR, setShowScanHubQR] = useState(false);
-  const hubName = useHubName();
 
-  const handleOnHubAdd = () => {
-    if (selectedHubId) {
-      navigate(SCREENS.HubsModal);
-    } else {
-      navigate(NAVIGATIONS.AddHubStack);
+    const {t} = useTranslation();
+    const [shouldAddHub] = useState(selectedHubId);
+    const [showScanDeviceQR, setShowScanHubQR] = useState(false);
+    const hubName = useHubName();
+
+    const handleOnHubAdd = () => {
+        if (selectedHubId && hubs?.length) {
+            navigate(SCREENS.HubsModal);
+        } else {
+            navigate(NAVIGATIONS.AddHubStack);
+        }
     }
-  }
-  // TODO  In Case lock screen view
-  const handleAddDeviceUnit = () => {
-    const mode = PicCodeMode.set;
-    const pinCodeParams: PinCodeScreenParams = {
-      mode,
-      hubId: ''
+    // TODO  In Case lock screen view
+    const handleAddDeviceUnit = () => {
+        const mode = PicCodeMode.set;
+        const pinCodeParams: PinCodeScreenParams = {
+            mode,
+            hubId: ''
+        };
+        navigate(SCREENS.PinCode, pinCodeParams);
     };
-    navigate(SCREENS.PinCode, pinCodeParams);
-  };
 
-  useFocusEffect(
-    useCallback(() => {
-      setScannedItems(null);
-      setScannedQR(null);
-      setShowScanHubQR(!hubs?.length || !selectedHubId);
-      return () => {
-      }
-    }, [hubs, selectedHubId])
-  );
+    useFocusEffect(
+        useCallback(() => {
+            setScannedItems(null);
+            setScannedQR(null);
+            return () => {
+            }
+        }, [hubs, selectedHubId])
+    );
+
+    useEffect(() => {
+        setShowScanHubQR(hubs?.length === 0);
+    }, [hubs]);
 
 
-  useEffect(() => {
-    if (selectedHubId) {
-      loadZones();
-      loadPartitions();
+    useEffect(() => {
+        if (selectedHubId) {
+            loadZones();
+            loadPartitions();
+        }
+    }, [selectedHubId]);
+
+    const handleSearch = (value) => {
     }
-  }, [selectedHubId]);
 
-  const handleSearch = (value) => {
-  }
+    return (
+        <Screen style={$background}>
+            <View style={styles.hubAndPlus}>
+                <Text style={styles.hubName}>{t(hubName)}</Text>
+                <View style={styles.orangeIndicator}></View>
 
-  return (
-    <Screen style={$background}>
-      <View style={styles.hubAndPlus}>
-        <Text style={styles.hubName}>{t(hubName)}</Text>
-        <View style={styles.orangeIndicator}></View>
+                <TouchableOpacity onPress={handleOnHubAdd}>
 
-        <TouchableOpacity onPress={handleOnHubAdd}>
+                    {shouldAddHub && <View style={styles.plusButton}>
+                        <IconSvg
+                            height={24}
+                            width={24}
+                            name={IconName.Plus} size={20} color={palette.green}/>
+                    </View>}
 
-          {shouldAddHub && <View style={styles.plusButton}>
-            <IconSvg
-              height={24}
-              width={24}
-              name={IconName.Plus} size={20} color={palette.green}/>
-          </View>}
+                    {!shouldAddHub && <View style={styles.plusButton}>
+                        <AnimatedGlowingShadow>
+                            <IconSvg name={IconName.Plus} size={17} color={palette.green}/>
+                        </AnimatedGlowingShadow>
+                    </View>}
 
-          {!shouldAddHub && <View style={styles.plusButton}>
-            <AnimatedGlowingShadow>
-              <IconSvg name={IconName.Plus} size={17} color={palette.green}/>
-            </AnimatedGlowingShadow>
-          </View>}
-
-        </TouchableOpacity>
-        {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
-      </View>
-      {showScanDeviceQR && <AddHubState/>}
-      {!showScanDeviceQR && <HubTabs {...props}/>}
-    </Screen>
-  );
+                </TouchableOpacity>
+                {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
+            </View>
+            {showScanDeviceQR && <AddHubState/>}
+            {!showScanDeviceQR && <HubTabs {...props}/>}
+        </Screen>
+    );
 
 }
 
 const styles = StyleSheet.create({
-  orangeIndicator: {
-    bottom: 8,
-    left: 2,
-    backgroundColor: palette.orange,
-    width: 8,
-    height: 8,
-    borderRadius: 50
-  },
-  hubAndPlus: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingBottom: spacing.sm,
-  },
-  plusButton: {
-    marginLeft: spacing.xs,
-  },
-  hubName: {
-    ...$textWhite,
-    marginRight: spacing.xs,
-    fontSize: fontSize.large,
-    fontWeight: '400'
-  }
+    orangeIndicator: {
+        bottom: 8,
+        left: 2,
+        backgroundColor: palette.orange,
+        width: 8,
+        height: 8,
+        borderRadius: 50
+    },
+    hubAndPlus: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingBottom: spacing.sm,
+    },
+    plusButton: {
+        marginLeft: spacing.xs,
+    },
+    hubName: {
+        ...$textWhite,
+        marginRight: spacing.xs,
+        fontSize: fontSize.large,
+        fontWeight: '400'
+    }
 });
 

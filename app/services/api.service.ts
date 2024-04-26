@@ -334,9 +334,9 @@ class ApiService implements IApiService {
             throw err;
         }
     }
-    removeHubDevice = async (uid: string, deviceId: string, onEvent?: any) => {
+    removeHubDevice = async (uid: string, deviceId: string) => {
         try {
-            await writeFirebase(`users/${uid}/acl/${deviceId}`, null, onEvent);
+            await removeFirebase(`users/${uid}/acl/${deviceId}`, null);
         } catch (err) {
             throw err;
         }
@@ -448,7 +448,7 @@ class ApiService implements IApiService {
             const partitions = await this.getPartitions(deviceId);
             const id = incrementId(partitions);
             const partition = part || defaultPartition(id || '001');
-            await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${id}`, partition);
+            await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${ID(+id)}`, partition);
             return {...partition, id};
         } catch (err) {
             throw err

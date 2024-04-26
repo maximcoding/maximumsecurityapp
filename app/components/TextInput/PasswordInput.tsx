@@ -14,6 +14,7 @@ import {IconName} from "../../assets";
 export interface PasswordErrorProps {
     placeholder?: string;
     inputStyle?: TextStyle;
+    iconStyle?: TextStyle;
     placeholderTextColor?: string;
     iconColor?: string;
     value: string;
@@ -28,6 +29,7 @@ export const PasswordInput = ({
                                   value,
                                   setValue,
                                   iconColor,
+                                  iconStyle,
                                   error
                               }: PasswordErrorProps) => {
     const {t} = useTranslation()
@@ -66,7 +68,8 @@ export const PasswordInput = ({
                 value={value}
                 onChangeText={setValue}
             />
-            <TouchableOpacity style={{...$eyeIcon, opacity: value ? 1 : 0}} onPress={toggleShowPassword}>
+            <TouchableOpacity style={[{...$eyeIcon, opacity: value ? 1 : 0}, iconStyle]}
+                              onPress={toggleShowPassword}>
                 {passwordIcon}
             </TouchableOpacity>
         </View>

@@ -8,18 +8,20 @@ import {palette} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
-import {Settings} from "../../screens/Settings/Hub/Settings";
+import {HUB_SETTINGS_NAVIGATIONS, Settings} from "../../screens/Settings/Hub/Settings";
 import {BackButton} from "../../components/Buttons/BackButton";
 import {UsersScreen} from "../../screens/Settings/UsersScreen";
 import {UserDetailsScreen} from "../../screens/Settings/UserDetails";
 import {AdvancedSettings} from "../../screens/Settings/Hub/AdvancedSettings";
+import {NetworkSettings} from "../../screens/Settings/Hub/NetworkSettings";
 
 export type MenuNavigatorParamList = {
-  [USER_MENU_SCREENS.UserMenu]: undefined
-  [USER_MENU_SCREENS.Settings]: undefined
-  [USER_MENU_SCREENS.Users]: undefined
-  [USER_MENU_SCREENS.UserDetails]: undefined
-  [USER_MENU_SCREENS.AdvancedSettings]: undefined
+    [USER_MENU_SCREENS.UserMenu]: undefined
+    [USER_MENU_SCREENS.Settings]: undefined
+    [USER_MENU_SCREENS.Users]: undefined
+    [USER_MENU_SCREENS.UserDetails]: undefined
+    [USER_MENU_SCREENS.AdvancedSettings]: undefined
+    [HUB_SETTINGS_NAVIGATIONS.NetworkSettings]: undefined
 }
 
 const Stack = createNativeStackNavigator<MenuNavigatorParamList>()
@@ -27,43 +29,47 @@ const Stack = createNativeStackNavigator<MenuNavigatorParamList>()
 export type UserMenuNavigatorProps<T extends keyof HubStackScreenList> = NativeStackScreenProps<HubStackScreenList, T>
 
 export const UserMenuStack = (props) => {
-  const {t} = useTranslation();
-  const hubName = useHubName();
+    const {t} = useTranslation();
+    const hubName = useHubName();
 
-  return (
-    <Stack.Navigator initialRouteName={USER_MENU_SCREENS.UserMenu} screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
-      <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
-                    options={props => ScreenOptions(props, t(hubName), t)}/>
+    return (
+        <Stack.Navigator initialRouteName={USER_MENU_SCREENS.UserMenu}
+                         screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
+            <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
+                          options={props => ScreenOptions(props, t(hubName), t)}/>
 
-      <Stack.Screen name={USER_MENU_SCREENS.Settings} component={Settings}
-                    options={props => ScreenOptions(props, t(hubName), t)}/>
+            <Stack.Screen name={USER_MENU_SCREENS.Settings} component={Settings}
+                          options={props => ScreenOptions(props, t(hubName), t)}/>
 
-      <Stack.Screen name={USER_MENU_SCREENS.Users} component={UsersScreen}
-                    options={props => ScreenOptions(props, t(hubName), t)}/>
+            <Stack.Screen name={USER_MENU_SCREENS.Users} component={UsersScreen}
+                          options={props => ScreenOptions(props, t(hubName), t)}/>
 
-      <Stack.Screen name={USER_MENU_SCREENS.UserDetails} component={UserDetailsScreen}
-                    options={props => ScreenOptions(props, t(hubName), t)}/>
+            <Stack.Screen name={USER_MENU_SCREENS.UserDetails} component={UserDetailsScreen}
+                          options={props => ScreenOptions(props, t(hubName), t)}/>
 
-      <Stack.Screen name={USER_MENU_SCREENS.AdvancedSettings} component={AdvancedSettings}
-                    options={props => ScreenOptions(props, t(hubName), t)}/>
+            <Stack.Screen name={USER_MENU_SCREENS.AdvancedSettings} component={AdvancedSettings}
+                          options={props => ScreenOptions(props, t(hubName), t)}/>
 
-    </Stack.Navigator>
-  )
+            <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.NetworkSettings} component={NetworkSettings}
+                          options={props => ScreenOptions(props, t(hubName), t)}/>
+
+        </Stack.Navigator>
+    )
 }
 
 
 const ScreenOptions = (props, hubName, t) => {
-  return {
-    ...props,
-    headerShown: true, // mandatory
-    headerShadowVisible: false, // removed bottom border
-    headerBackTitleVisible: false,
-    headerBackVisible: false,
-    headerTitleAlign: 'center',
-    headerTitleStyle: $headerTitle,
-    headerTintColor: palette.white,
-    headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
-    headerTitle: (p) => <HeaderTitle title={hubName + ' | ' + t(props?.route?.name)}/>,
-  }
+    return {
+        ...props,
+        headerShown: true, // mandatory
+        headerShadowVisible: false, // removed bottom border
+        headerBackTitleVisible: false,
+        headerBackVisible: false,
+        headerTitleAlign: 'center',
+        headerTitleStyle: $headerTitle,
+        headerTintColor: palette.white,
+        headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
+        headerTitle: (p) => <HeaderTitle title={hubName + ' | ' + t(props?.route?.name)}/>,
+    }
 }
 

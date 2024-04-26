@@ -9,10 +9,7 @@ import {DividerGradient} from "../../../components/DividerGradient";
 import React, {useState} from "react";
 import {TouchableOpacity} from "react-native";
 import {ListItemValue} from "../../../components/ListItem/ListItemValue";
-import {HUB_SETTINGS_NAVIGATIONS} from "./Settings";
 import {palette} from "../../../theme";
-import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIcon";
-import {IconSize} from "../../../theme/sizing";
 
 export enum HUB_ADVANCED_SETTINGS_NAVIGATIONS {
     SystemOptions = 'systemOptions',
