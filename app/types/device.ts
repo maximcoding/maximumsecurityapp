@@ -36,6 +36,7 @@ export interface NetworkWifi {
     enabled: BooleanType;
     psw: string;
     ssid: string;
+    staticIP: string;
 }
 
 export type DeviceNetwork = {

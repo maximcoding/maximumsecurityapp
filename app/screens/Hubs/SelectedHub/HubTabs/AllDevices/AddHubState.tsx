@@ -4,8 +4,8 @@ import {ImageSvg} from "../../../../../assets";
 import React from "react";
 
 export const AddHubState = () => {
-  return (<View style={$columnCenter}>
-    <ImageSvg.HubQR/>
-  </View>)
+    return (<View style={$columnCenter}>
+        <ImageSvg.HubQR/>
+    </View>)
 
 }

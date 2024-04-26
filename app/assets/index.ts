@@ -278,7 +278,8 @@ export enum IconName {
     Clock = 'Clock',
     Ring = 'Ring',
     DeleteCross = 'DeleteCross',
-    JoinSystem = 'JoinSystem'
+    JoinSystem = 'JoinSystem',
+    Wifi = 'Wifi',
 }
 
 export enum FlagName {
