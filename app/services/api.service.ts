@@ -271,6 +271,7 @@ class ApiService implements IApiService {
                 if (name) {
                     await this.setDeviceInfo(deviceId, name);
                 }
+                // TODO should be removed after cloud will store this values on hub creation
                 await updateFirebase(`devices/${deviceId}`, desiredConfigDefaults);
             }
         } catch (err) {

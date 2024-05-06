@@ -77,7 +77,7 @@ export const LanSettings = () => {
         onPress={() => setExpanded(!expanded)}>
         <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={true}>
             <SwitchRow labelText={'enabled'}
                        showExclamation={false}
                        isEnabled={lanSettings?.enabled === 1}
@@ -92,7 +92,7 @@ export const LanSettings = () => {
         </ListItem>
 
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={true}>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput keyboardType={'numeric'}
                            placeholder={'prio'}
                            value={lanSettings?.prio + ''} onChange={handlePrio} title={'prio'}/>

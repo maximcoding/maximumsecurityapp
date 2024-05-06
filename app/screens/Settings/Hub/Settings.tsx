@@ -1,16 +1,25 @@
 import {Screen} from "../../../components/Screen/Screen";
-import {$accordionListItemIcon, $listItem, $screenWithPadding} from "../../../shared/styles";
+import {
+    $accordionListItemIcon,
+    $columnCenter, $disabled,
+    $listItem,
+    $screenWithPadding,
+    $textSemiBold,
+    $textWhite
+} from "../../../shared/styles";
 import {ListItem} from "@rneui/base";
 import {navigate} from "../../../navigators";
-import {IconSvg} from "../../../components";
+import {IconSvg, ScreenX} from "../../../components";
 import {IconName} from "../../../assets";
 import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
 import {DividerGradient} from "../../../components/DividerGradient";
 import React, {useState} from "react";
 import {palette} from "../../../theme";
-import {TouchableOpacity} from "react-native";
+import {Text, TouchableOpacity, View} from "react-native";
 import {ListItemValue} from "../../../components/ListItem/ListItemValue";
 import {LocationSettings} from "./LocationSettings";
+import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
+import {IconSize} from "../../../theme/sizing";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     SystemInformation = 'systemInformation',
@@ -21,6 +30,9 @@ export enum HUB_SETTINGS_NAVIGATIONS {
     NetworkSettings = 'networkSettings',
     Cameras = 'cameras',
     HubPassword = 'hubPassword',
+    CentralStations = 'centralStations',
+    Contacts = 'contacts',
+    AutoArm = 'autoArm',
 }
 
 
@@ -40,7 +52,7 @@ export const Settings = () => {
 
     const iconColor = expanded ? palette.green : palette.gray1;
 
-    return (<Screen style={$screenWithPadding}>
+    return (<ScreenX preset={'scroll'} safeAreaEdges={["top", "bottom"]} style={$screenWithPadding}>
 
             <ListItem.Accordion
                 // icon={<ChevronIcon direction={ChevronIconDir.down} size={IconSize.Button}/>}
@@ -140,6 +152,8 @@ export const Settings = () => {
             <DividerGradient/>
 
             <ListItem
+                disabled={true}
+                style={$disabled}
                 onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Updates)}
                 containerStyle={$listItem}>
                 <IconSvg name={IconName.Updates} width={30} height={30}/>
@@ -153,6 +167,8 @@ export const Settings = () => {
             <DividerGradient/>
 
             <ListItem
+                disabled={true}
+                style={$disabled}
                 onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.PartitionSettings)}
                 containerStyle={$listItem}>
                 <IconSvg name={IconName.Partition} width={30} height={30}/>
@@ -173,6 +189,8 @@ export const Settings = () => {
             <DividerGradient/>
 
             <ListItem
+                disabled={true}
+                style={$disabled}
                 onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Cameras)}
                 containerStyle={$listItem}>
                 <IconSvg name={IconName.Cameras} width={30} height={30}/>
@@ -183,6 +201,8 @@ export const Settings = () => {
             <DividerGradient/>
 
             <ListItem
+                disabled={true}
+                style={$disabled}
                 onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.HubPassword)}
                 containerStyle={$listItem}>
                 <IconSvg name={IconName.HubPassword} width={30} height={30}/>
@@ -191,6 +211,40 @@ export const Settings = () => {
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>
-        </Screen>
+
+
+            <ListItem
+                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.CentralStations)}
+                containerStyle={$listItem}>
+                <SimpleLineIcon name={'compass'} color={palette.orange} size={IconSize.ListItem}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.CentralStations}/></ListItem.Title>
+                </ListItem.Content>
+            </ListItem>
+
+            <DividerGradient/>
+
+            <ListItem
+                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Contacts)}
+                containerStyle={$listItem}>
+                <SimpleLineIcon name={'call-out'} color={palette.orange} size={IconSize.ListItem}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Contacts}/></ListItem.Title>
+                </ListItem.Content>
+            </ListItem>
+            <DividerGradient/>
+
+
+            <ListItem
+                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.AutoArm)}
+                containerStyle={$listItem}>
+                <SimpleLineIcon name={'shield'} color={palette.orange} size={IconSize.ListItem}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.AutoArm}/></ListItem.Title>
+                </ListItem.Content>
+            </ListItem>
+            <DividerGradient/>
+
+        </ScreenX>
     )
 }

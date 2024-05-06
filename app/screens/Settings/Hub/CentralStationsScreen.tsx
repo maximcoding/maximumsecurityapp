@@ -1,0 +1,201 @@
+import {readFirebase, updateFirebase} from "../../../services/api.service";
+import {BooleanType} from "../../../types/device";
+import {useStore} from "../../../store/app.store";
+import React, {useEffect, useState} from "react";
+import {spacing} from "../../../theme";
+import {ListItem} from "@rneui/base";
+import {$listItem} from "../../../shared/styles";
+import {SwitchRow} from "../../Hubs/ZoneFeatures/components/shared/SwitchRow";
+import {ListItemInput} from "../../../components/ListItem/ListItemInput";
+import {CentralStation, CentralStations} from "../../../types/centralStations";
+import {View} from "react-native";
+import {Screen} from "../../../components/Screen/Screen";
+import {Loader} from "../../../components/Loader";
+import {DividerGradient} from "../../../components/DividerGradient";
+
+export const CentralStationsScreen = () => {
+
+    const objectId = '01';
+    const fetch = async (hubId: string) => readFirebase(`devices/${hubId}/desired/configs/centralStations`);
+
+    const updateData = (hubId: string, data: CentralStations) => updateFirebase(`devices/${hubId}/desired/configs/centralStations`, data);
+
+    const updateObject = (hubId: string, objectId: string, obj: CentralStation) => updateFirebase(`devices/${hubId}/desired/configs/centralStations/${objectId}`, obj);
+
+    const {selectedHubId, setIsLoading, isLoading} = useStore();
+
+    const [data, setData] = useState<CentralStations>();
+    const [object, setObject] = useState<CentralStation>();
+
+
+    const handleEventCloseTime = async (eventCloseTime: number) => {
+        const obj: CentralStations = {...data, eventCloseTime};
+        setData(obj);
+        await updateData(selectedHubId, obj);
+    }
+    const handleRetryCount = async (retryCount: number) => {
+        const obj: CentralStations = {...data, retryCount};
+        setData(obj);
+        await updateData(selectedHubId, obj);
+    }
+    const handleRetryInterval = async (retryInterval: number) => {
+        const obj: CentralStations = {...data, retryInterval};
+        setData(obj);
+        await updateData(selectedHubId, obj);
+    }
+
+
+    // Central Station
+
+    const handleAccount = async (account: string) => {
+        const obj: CentralStation = {...data[objectId], account};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+    const handleDialNumber = async (dialNumber: string) => {
+        const obj: CentralStation = {...data[objectId], dialNumber};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+
+
+    const handleEnabled = async (val: number) => {
+        const obj = {...data[objectId], enabled: val ? 1 : 0 as BooleanType};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+
+    const handleIncTimeStamp = async (val: number) => {
+        const obj: CentralStation = {...data[objectId], incTimeStamp: val ? 1 : 0 as BooleanType};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+
+    const handleEncryptedAES = async (val: number) => {
+        const obj: CentralStation = {...data[objectId], encryptedAES: val ? 1 : 0 as BooleanType};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+
+    const handleIpAddr = async (ipAddr: number) => {
+        const obj: CentralStation = {...data[objectId], ipAddr};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+
+    const handlePsw = async (psw: string) => {
+        const obj: CentralStation = {...data[objectId], psw};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+
+    const handleName = async (name: string) => {
+        const obj: CentralStation = {...data[objectId], name};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+
+    const handlePort = async (value: number) => {
+        const obj: CentralStation = {...data[objectId], port: +value};
+        setObject(obj);
+        await updateObject(selectedHubId, objectId, obj);
+    }
+
+    useEffect(() => {
+        setIsLoading(true);
+        fetch(selectedHubId).then((res: CentralStations) => {
+            setData(res);
+            setIsLoading(false);
+            // const filtered = Object.keys(res).filter(item => /^0\d$/.test(item)).map(obj => ({
+            //     objectId: obj,
+            //     expanded: false
+            // })).sort();
+            // setList(filtered);
+        });
+    }, [selectedHubId]);
+
+    if (isLoading) {
+        return <Loader/>
+    }
+
+    return (<Screen>
+        <View>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput keyboardType={'numeric'} placeholder={'eventCloseTime'} value={data?.eventCloseTime + ''}
+                               onChange={handleEventCloseTime} title={'eventCloseTime'}/>
+            </ListItem>
+            <DividerGradient/>
+
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput keyboardType={'numeric'} placeholder={'retryCount'} value={data?.retryCount + ''}
+                               onChange={handleRetryCount} title={'retryCount'}/>
+            </ListItem>
+            <DividerGradient/>
+
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput keyboardType={'numeric'} placeholder={'retryInterval'} value={data?.retryInterval + ''}
+                               onChange={handleRetryInterval} title={'retryInterval'}/>
+            </ListItem>
+            <DividerGradient/>
+
+        </View>
+
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <SwitchRow labelText={'enabled'} showExclamation={false}
+                       isEnabled={object?.enabled === 1}
+                       onValueChange={value => handleEnabled(+value)}/>
+        </ListItem>
+        <DividerGradient/>
+
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <ListItemInput placeholder={'account'}
+                           value={object?.account}
+                           onChange={value => handleAccount(value)} title={'account'}/>
+        </ListItem>
+        <DividerGradient/>
+
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <ListItemInput keyboardType={'numeric'} placeholder={'dialNumber'}
+                           value={object?.dialNumber}
+                           onChange={value => handleDialNumber(value)} title={'dialNumber'}/>
+        </ListItem>
+        <DividerGradient/>
+
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <SwitchRow labelText={'encryptedAES'} showExclamation={false}
+                       isEnabled={object?.encryptedAES === 1}
+                       onValueChange={value => handleEncryptedAES(+value)}/>
+        </ListItem>
+        <DividerGradient/>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <SwitchRow labelText={'incTimeStamp'} showExclamation={false}
+                       isEnabled={object?.incTimeStamp === 1}
+                       onValueChange={value => handleIncTimeStamp(+value)}/>
+        </ListItem>
+        <DividerGradient/>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <ListItemInput placeholder={'ipAddr'} value={object?.ipAddr}
+                           onChange={(value) => handleIpAddr(value)}
+                           title={'ipAddr'}/>
+        </ListItem>
+        <DividerGradient/>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <ListItemInput placeholder={'name'} value={object?.name ? object?.name + '' : ''}
+                           onChange={value => handleName(value)}
+                           title={'name'}/>
+        </ListItem>
+        <DividerGradient/>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <ListItemInput keyboardType={'numeric'} placeholder={'port'} value={object?.port ? object?.port + '' : ''}
+                           onChange={value => handlePort(value)}
+                           title={'port'}/>
+        </ListItem>
+        <DividerGradient/>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <ListItemInput placeholder={'****'} isPassword={true} keyboardType={'numeric'}
+                           value={object?.pswAES}
+                           onChange={(value => handlePsw(value))} title={'pswAES'}/>
+        </ListItem>
+        <DividerGradient/>
+    </Screen>)
+}

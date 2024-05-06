@@ -14,6 +14,9 @@ import {UsersScreen} from "../../screens/Settings/UsersScreen";
 import {UserDetailsScreen} from "../../screens/Settings/UserDetails";
 import {AdvancedSettings} from "../../screens/Settings/Hub/AdvancedSettings";
 import {NetworkSettings} from "../../screens/Settings/Hub/NetworkSettings";
+import {CentralStationsScreen} from "../../screens/Settings/Hub/CentralStationsScreen";
+import {ContactsScreen} from "../../screens/Settings/Hub/ContactsScreen";
+import {AutoArmScreen} from "../../screens/Settings/Hub/AutoArmScreen";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
@@ -36,22 +39,31 @@ export const UserMenuStack = (props) => {
         <Stack.Navigator initialRouteName={USER_MENU_SCREENS.UserMenu}
                          screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
-                          options={props => ScreenOptions(props, t(hubName), t)}/>
+                          options={props => ScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.Settings} component={Settings}
-                          options={props => ScreenOptions(props, t(hubName), t)}/>
+                          options={props => ScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.Users} component={UsersScreen}
-                          options={props => ScreenOptions(props, t(hubName), t)}/>
+                          options={props => ScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.UserDetails} component={UserDetailsScreen}
-                          options={props => ScreenOptions(props, t(hubName), t)}/>
+                          options={props => ScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.AdvancedSettings} component={AdvancedSettings}
-                          options={props => ScreenOptions(props, t(hubName), t)}/>
+                          options={props => ScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.NetworkSettings} component={NetworkSettings}
-                          options={props => ScreenOptions(props, t(hubName), t)}/>
+                          options={props => ScreenOptions(props, hubName, t)}/>
+
+            <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.CentralStations} component={CentralStationsScreen}
+                          options={props => ScreenOptions(props, hubName, t)}/>
+
+            <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.Contacts} component={ContactsScreen}
+                          options={props => ScreenOptions(props, hubName, t)}/>
+
+            <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.AutoArm} component={AutoArmScreen}
+                          options={props => ScreenOptions(props, hubName, t)}/>
 
         </Stack.Navigator>
     )

@@ -4,8 +4,6 @@ import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
-import {ErrorMessage} from "../types/error";
-import {useCallback} from "react";
 
 export type HubUnit = {
     id?: string;
