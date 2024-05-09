@@ -78,8 +78,10 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     }
 
     const handleOnPressContinue = async () => {
+        setIsLoading(true);
         if (!isValid) {
             setError(t(ValidationMessage.InvalidSerialNumber))
+            setIsLoading(false);
             return;
         }
         setIsKeyboardOpen(false);
@@ -87,10 +89,9 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
         let exist = await checkHubDeviceExist(deviceId);
         if (exist) {
             setError(t(ValidationMessage.DeviceAlreadyExist));
-            setIsLoading(true);
+            setIsLoading(false);
             return;
         }
-        setIsLoading(true);
         const userHub: HubUnit = {
             code: parseInt(code),
             expirationTime: createExpirationTime(),
@@ -98,12 +99,14 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
         }
         const deviceName = hubName;
         try {
+            setIsLoading(true);
             const res = await registerHubDevice(deviceId, userHub, deviceName, () => onSuccess(deviceId, deviceName))
         } catch (e) {
             Alert.alert(t(e.code), e.message);
             setError(t(e.code));
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     };
 
 

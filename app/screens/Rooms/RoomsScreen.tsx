@@ -22,6 +22,7 @@ import {responsiveSize} from "../../utils/responsive";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {fullArm, fullDisarm, partArm, partDisarm} from "../../services/commands";
+import {useApiService} from "../../services/api.service";
 
 interface RoomsScreenProps {
 }
@@ -37,19 +38,19 @@ enum ModalOperationType {
 const WIDTH = 34;
 export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
-    const {selectedHubId, partitions, isLoading, setError, error, updatePartition} = useStore();
+    const {selectedHubId, partitions, isLoading, setError, error, updatePartition, uid} = useStore();
     const [modalOperation, setModalOperation] = useState(null);
     const [pinCode, setPinCode] = useState(null);
     const [partitionId, setPartitionId] = useState(null);
-
+    const {getArmedData} = useApiService();
     let countArmed = partitions?.filter(p => p.arm === 1)?.length;
     let maxArmed = partitions?.length;
     let minArmed = 0;
 
     const hubName = useHubName();
     const [direction, setDirection] = useState(ChevronIconDir.down);
-    const [armed, setArmed] = useState(countArmed === minArmed);
-    const [disarmed, setDisarmed] = useState(countArmed === maxArmed);
+    const [armed, setArmed] = useState(false);
+    const [disarmed, setDisarmed] = useState(false);
     const [partial, setPartial] = useState(countArmed !== minArmed && countArmed !== maxArmed);
 
     const {t} = useTranslation();
@@ -129,7 +130,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
     };
 
     const handleDisarm = () => {
-        // fullDisarm(selectedHubId);
+        setModalOperation(ModalOperationType.disarm);
     }
 
     const handleArm = async () => {
@@ -159,22 +160,21 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const onModalOk = async () => {
         const onResponse = (res) => {
-            console.log('onResponse', res);
             hideModal();
         }
         try {
             switch (modalOperation) {
                 case ModalOperationType.arm:
-                    await fullArm(selectedHubId, pinCode, onResponse);
+                    await fullArm(selectedHubId, pinCode, uid, onResponse);
                     break;
                 case ModalOperationType.disarm:
-                    await fullDisarm(selectedHubId, pinCode, onResponse);
+                    await fullDisarm(selectedHubId, pinCode, uid, onResponse);
                     break;
                 case ModalOperationType.partArm:
-                    await partArm(selectedHubId, partitionId, pinCode, onResponse);
+                    await partArm(selectedHubId, partitionId, pinCode, uid, onResponse);
                     break;
                 case ModalOperationType.partDisarm:
-                    await partDisarm(selectedHubId, partitionId, pinCode, onResponse);
+                    await partDisarm(selectedHubId, partitionId, pinCode, uid, onResponse);
                     break;
             }
         } catch (err) {
@@ -191,9 +191,11 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
     const handlePinCode = (value) => setPinCode(value)
 
     useEffect(() => {
-        setArmed(countArmed === minArmed && partitions?.length > 0);
-        setDisarmed(countArmed === maxArmed && partitions?.length > 0);
-        setPartial(countArmed !== minArmed && countArmed !== maxArmed);
+        getArmedData(selectedHubId).then(res => {
+            setArmed(res);
+            setDisarmed(!res);
+            setPartial(countArmed !== minArmed && countArmed !== maxArmed);
+        });
         setError(null);
     }, [partitions]);
 

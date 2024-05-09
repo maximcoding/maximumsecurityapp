@@ -120,20 +120,20 @@ export const CentralStationsScreen = () => {
 
     return (<Screen>
         <View>
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-                <ListItemInput keyboardType={'numeric'} placeholder={'eventCloseTime'} value={data?.eventCloseTime + ''}
-                               onChange={handleEventCloseTime} title={'eventCloseTime'}/>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>*/}
+            {/*    <ListItemInput keyboardType={'numeric'} placeholder={'eventCloseTime'} value={data?.eventCloseTime + ''}*/}
+            {/*                   onChange={handleEventCloseTime} title={'eventCloseTime'}/>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
+
+            {/*<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>*/}
+            {/*    <ListItemInput keyboardType={'numeric'} placeholder={'retryCount'} value={data?.retryCount + ''}*/}
+            {/*                   onChange={handleRetryCount} title={'retryCount'}/>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-                <ListItemInput keyboardType={'numeric'} placeholder={'retryCount'} value={data?.retryCount + ''}
-                               onChange={handleRetryCount} title={'retryCount'}/>
-            </ListItem>
-            <DividerGradient/>
-
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-                <ListItemInput keyboardType={'numeric'} placeholder={'retryInterval'} value={data?.retryInterval + ''}
+                <ListItemInput keyboardType={'numeric'} placeholder={'retryInterval'} value={data?.retryInterval ? data?.retryInterval + '': ''}
                                onChange={handleRetryInterval} title={'retryInterval'}/>
             </ListItem>
             <DividerGradient/>

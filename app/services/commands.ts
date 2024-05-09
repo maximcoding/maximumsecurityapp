@@ -31,23 +31,27 @@ export const rssiTestStop = async (selectedHubId: string, onResponse: any) => {
 }
 
 
-export const fullArm = async (selectedHubId: string, pinCode: string, onResponse: any) => {
-    const cmd = `full arm ${pinCode}`;
+export const fullArm = async (selectedHubId: string, pinCode: string, uid: string, onResponse: any) => {
+    const time = new Date().getTime().toString();
+    const cmd = `full arm ${pinCode}:${time}:${uid}`;
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
 }
 
-export const fullDisarm = async (selectedHubId: string, pinCode: string, onResponse: any) => {
-    const cmd = `full disarm ${pinCode}`;
+export const fullDisarm = async (selectedHubId: string, pinCode: string, uid: string, onResponse: any) => {
+    const time = new Date().getTime().toString();
+    const cmd = `full disarm ${pinCode}:${time}:${uid}`;
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
 }
 
-export const partArm = async (selectedHubId: string, partitionId: number, pinCode: string, onResponse: any) => {
-    const cmd = `part arm ${ID(partitionId)} ${pinCode}`;
+export const partArm = async (selectedHubId: string, partitionId: number, pinCode: string, uid: string, onResponse: any) => {
+    const time = new Date().getTime().toString();
+    const cmd = `part arm ${ID(partitionId)} ${pinCode}:${time}:${uid}`;
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
 }
 
-export const partDisarm = async (selectedHubId: string, partitionId: number, pinCode: string, onResponse: any) => {
-    const cmd = `part disarm ${ID(partitionId)} ${pinCode}`;
+export const partDisarm = async (selectedHubId: string, partitionId: number, pinCode: string, uid: string, onResponse: any) => {
+    const time = new Date().getTime().toString();
+    const cmd = `part disarm ${ID(partitionId)} ${pinCode}:${time}:${uid}`;
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
 }
 

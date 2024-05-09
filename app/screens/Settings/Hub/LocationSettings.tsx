@@ -41,10 +41,13 @@ export const LocationSettings = () => {
 
     const getLocation = async (hubId: string) => readFirebase(`devices/${hubId}/desired/configs/location`);
     const updateLocation = async (obj) => {
+        if (!obj) {
+            return;
+        }
         setIsLoading(true);
         const call = async () => {
-            const parsedLat = parseFloat(obj.lat);
-            const parsedLon = parseFloat(obj.lon);
+            const parsedLat = parseFloat(obj?.lat);
+            const parsedLon = parseFloat(obj?.lon);
             const lat = isNaN(parsedLat) ? 0 : parsedLat;
             const lon = isNaN(parsedLon) ? 0 : parsedLon;
             await updateFirebase(`devices/${selectedHubId}/desired/configs/location`, {lat, lon});
