@@ -5,6 +5,7 @@ const path = (hubId: string) => `devices/${hubId}/desired/cmd`;
 
 export const zoneLearnStart = async (uid: string, selectedHubId: string, onResponse: (res: any) => any) => {
     const time = new Date().getTime().toString();
+    // await sirenLearnStart(uid, selectedHubId, onResponse);
     const cmd = `zone learn start :${time}:${uid}`;
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
 }

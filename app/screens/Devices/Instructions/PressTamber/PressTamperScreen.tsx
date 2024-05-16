@@ -62,7 +62,8 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
                     unListenReportedCommand();
                 }
             }).catch(e => {
-            Alert.alert('could not add ' + serialNumber, e);
+                console.log(e);
+            // Alert.alert('could not add ' + serialNumber, e);
         });
     }
 
@@ -91,7 +92,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     useEffect(() => {
         if (error) {
-            Alert.alert(t(error), serialNumber);
+            // Alert.alert(t(error), serialNumber);
         }
     }, [error])
 
@@ -106,7 +107,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             });
             setCommandListener(listener);
         } catch (e) {
-            Alert.alert(e);
+            // Alert.alert(e);
         }
     }
     const listenReportedDetector = () => {
@@ -123,7 +124,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             });
             setDetectorListener(listener);
         } catch (e) {
-            Alert.alert(e);
+            // Alert.alert(e);
         }
     }
     const unListenReportedDetector = () => reportedDetectorRef.off(DBEventType.value, detectorListener);
@@ -136,7 +137,8 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             }
             showToast(res);
         } catch (e) {
-            Alert.alert(e);
+            console.log('e')
+            // Alert.alert(e);
         }
     }
 
@@ -190,7 +192,10 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             contentContainerStyle={{flex: 1}}
             safeAreaEdges={["top", "bottom"]}>
 
-            <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
+            <Avatar style={avatar$}
+                    placeholderTop={-12}
+                    placeholderHeight={90}
+                    placeholderWidth={90}/>
 
             <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
 
