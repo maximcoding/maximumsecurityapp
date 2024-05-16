@@ -50,8 +50,7 @@
           "threshold": -45,
           "time": 60
         },
-        "partitions": {
-        },
+        "partitions": {},
         "shabbat": {}
       },
       "sysResp": {

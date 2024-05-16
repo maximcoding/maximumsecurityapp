@@ -193,10 +193,10 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
                     return state;
                 });
                 const partitions = await getPartitions(newHubId);
-                if (!partitions?.length) {
+                // if (!partitions?.length) {
                     // create first default Partitions
-                    await get().addPartition();
-                }
+                    // await get().addPartition();
+                // }
                 onSuccess();
             }
         } catch (error) {
