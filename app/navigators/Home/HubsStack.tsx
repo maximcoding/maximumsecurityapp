@@ -48,13 +48,6 @@ export type HubStackScreenProps<T extends keyof HubStackScreenList> = NativeStac
 
 export const HubsStack = () => {
 
-    const {loadHubs, uid} = useStore();
-
-    useEffect(() => {
-        loadHubs(uid);
-    }, [uid]);
-
-
     return (
         <Stack.Navigator initialRouteName={SCREENS.SelectedHub} screenOptions={StackScreenOptions}>
             <Stack.Screen name={SCREENS.SelectedHub} component={SelectedHub}/>

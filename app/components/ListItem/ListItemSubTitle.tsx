@@ -11,7 +11,9 @@ export interface ItemSubtitleValueProps {
 
 export const ListItemSubtitle = ({title, style, disabled}: ItemSubtitleValueProps) => {
     const {t} = useTranslation();
-    return <Text style={[disabled ? $listItemSubtitleDisabled : $listItemSubtitle, style]}>{t(title)}</Text>
+    return <Text
+        numberOfLines={1} ellipsizeMode='tail'
+        style={[disabled ? $listItemSubtitleDisabled : $listItemSubtitle, style]}>{t(title)}</Text>
 }
 
 

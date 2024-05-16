@@ -95,7 +95,7 @@ export const HubModalList = ({navigation}) => {
                       onDismiss={hideConfirmModal}>
 
             <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToRemove')}
-                <Text style={$removeItemStyle}> {itemToRemove?.id}<Text> ? </Text></Text>
+                <Text style={$removeItemStyle}> {hubName || itemToRemove?.id}<Text> ? </Text></Text>
             </Text>
 
         </ConfirmModal>
@@ -121,8 +121,7 @@ export const HubModalList = ({navigation}) => {
         </View>
         <DividerGradient/>
         <ScrollView style={{flex: 1}}>
-            {list?.map((obj) => (
-                <View key={obj?.id} style={[{flex: 1}]}>
+            {list?.map((obj) => (<View key={obj?.id} style={[{flex: 1}]}>
                     <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
                         <TouchableOpacity
                             onPress={() => handleOnPressHub(obj.id)}
@@ -139,8 +138,7 @@ export const HubModalList = ({navigation}) => {
                             <RedButton title={t('remove')} onPress={() => handleRemoveHub(obj)}/>
                         </View>
                     </View>
-                </View>)
-            )}
+                </View>))}
         </ScrollView>
     </ScreenModal>)
 }

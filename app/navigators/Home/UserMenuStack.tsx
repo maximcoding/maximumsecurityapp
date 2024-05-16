@@ -17,6 +17,7 @@ import {NetworkSettings} from "../../screens/Settings/Hub/NetworkSettings";
 import {CentralStationsScreen} from "../../screens/Settings/Hub/CentralStationsScreen";
 import {ContactsScreen} from "../../screens/Settings/Hub/ContactsScreen";
 import {AutoArmScreen} from "../../screens/Settings/Hub/AutoArmScreen";
+import {View} from "react-native";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
@@ -32,12 +33,15 @@ const Stack = createNativeStackNavigator<MenuNavigatorParamList>()
 export type UserMenuNavigatorProps<T extends keyof HubStackScreenList> = NativeStackScreenProps<HubStackScreenList, T>
 
 export const UserMenuStack = (props) => {
+
     const {t} = useTranslation();
+
     const hubName = useHubName();
 
     return (
         <Stack.Navigator initialRouteName={USER_MENU_SCREENS.UserMenu}
                          screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
+
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
 
@@ -71,6 +75,8 @@ export const UserMenuStack = (props) => {
 
 
 const ScreenOptions = (props, hubName, t) => {
+    const routeName = t(props?.route?.name);
+    const title = hubName ? (hubName + ' | ') + routeName : routeName;
     return {
         ...props,
         headerShown: true, // mandatory
@@ -81,7 +87,7 @@ const ScreenOptions = (props, hubName, t) => {
         headerTitleStyle: $headerTitle,
         headerTintColor: palette.white,
         headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
-        headerTitle: (p) => <HeaderTitle title={hubName + ' | ' + t(props?.route?.name)}/>,
+        headerTitle: (p) => <HeaderTitle title={title}/>,
     }
 }
 

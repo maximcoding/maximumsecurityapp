@@ -108,10 +108,10 @@ export const Signup: FC<SignupScreenProps> = () => {
 
     useEffect(() => {
         // pre-fill from keychain or storage
-        setEmail("maximcoding@gmail.com");
-        setPassword("123123");
-        setConfirmPassword("123123");
-        setPhone("0546556585")
+        setEmail("");
+        setPassword("");
+        setConfirmPassword("");
+        setPhone("")
 
         // cleanup on unmount
         return () => {

@@ -7,6 +7,7 @@ import {createSettingsState, SettingsState} from "./settings.store";
 import {immer} from "zustand/middleware/immer";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {FirebaseErrorCode, Error, ErrorMessage} from "../types/error";
+import {useApiService} from "../services/api.service";
 
 
 interface State {
@@ -27,6 +28,7 @@ export interface IStore extends AppState, AuthState, DevicesState, ThemeState, S
 }
 
 
+const {getUser} = useApiService();
 export const useStore = create<IStore>()(
     immer(persist((set, get, api) => ({
             isLoading: false,

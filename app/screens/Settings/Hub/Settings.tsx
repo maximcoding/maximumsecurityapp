@@ -151,17 +151,17 @@ export const Settings = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem
-                disabled={true}
-                style={$disabled}
-                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Updates)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.Updates} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Updates}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem*/}
+            {/*    disabled={true}*/}
+            {/*    style={$disabled}*/}
+            {/*    onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Updates)}*/}
+            {/*    containerStyle={$listItem}>*/}
+            {/*    <IconSvg name={IconName.Updates} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Updates}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
             <LocationSettings/>
             <DividerGradient/>
@@ -188,17 +188,17 @@ export const Settings = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem
-                disabled={true}
-                style={$disabled}
-                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Cameras)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.Cameras} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Cameras}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem*/}
+            {/*    disabled={true}*/}
+            {/*    style={$disabled}*/}
+            {/*    onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Cameras)}*/}
+            {/*    containerStyle={$listItem}>*/}
+            {/*    <IconSvg name={IconName.Cameras} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Cameras}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
             <ListItem
                 disabled={true}

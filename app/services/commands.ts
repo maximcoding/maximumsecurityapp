@@ -5,13 +5,13 @@ const path = (hubId: string) => `devices/${hubId}/desired/cmd`;
 
 export const zoneLearnStart = async (uid: string, selectedHubId: string, onResponse: (res: any) => any) => {
     const time = new Date().getTime().toString();
-    const cmd = `zone learn start : ${time} : ${uid}`;
+    const cmd = `zone learn start :${time}:${uid}`;
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
 }
 
 export const sirenLearnStart = async (uid: string, selectedHubId: string, onResponse: (res: any) => any) => {
     const time = new Date().getTime().toString();
-    const cmd = `siren learn start : ${time} : ${uid}`;
+    const cmd = `siren learn start :${time}:${uid}`;
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
 }
 
@@ -58,7 +58,7 @@ export const partDisarm = async (selectedHubId: string, partitionId: number, pin
 // only if is Shabbat Mode is set to MANUAL or MANUAL_AND_AUTO
 export const shabbatModeStart = async (selectedHubId: string, uid: string, onResponse: any) => {
     const time = new Date().getTime().toString();
-    const cmd = `shabbat mode start : ${time} : ${uid}`;
+    const cmd = `shabbat mode start:${time}:${uid}`;
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
 }
 

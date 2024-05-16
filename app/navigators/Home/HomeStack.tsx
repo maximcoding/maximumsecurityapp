@@ -1,9 +1,9 @@
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {NAVIGATIONS, SCREENS} from "../../screens";
-import React, {useEffect} from "react";
+import React, {useEffect, useLayoutEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
-  StackScreenOptions, StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
+    StackScreenOptions, StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
@@ -24,98 +24,98 @@ import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
 
 export type HomeTabsParamList = {
-  [NAVIGATIONS.RoomsStack]: undefined
-  [NAVIGATIONS.HubsStack]: undefined
-  [NAVIGATIONS.NotificationStack]: undefined
-  [NAVIGATIONS.YoutubeStack]: undefined
+    [NAVIGATIONS.RoomsStack]: undefined
+    [NAVIGATIONS.HubsStack]: undefined
+    [NAVIGATIONS.NotificationStack]: undefined
+    [NAVIGATIONS.YoutubeStack]: undefined
 }
 const Tab = createBottomTabNavigator<HomeTabsParamList>();
 
 const HomeTabs = () => {
 
-  const {setFcmTokens, updateFcmTokens, uid, error, setError} = useStore();
-  const {showToast} = useAndroidToast();
+    const {setFcmTokens, updateFcmTokens, loadHubs, hubs, uid, error, setError} = useStore();
+    const {showToast} = useAndroidToast();
 
-  // useEffect(() => {
-  //   if (error) {
-  //     Alert.alert(error.code);
-  //   }
-  // }, [error])
+    useLayoutEffect(() => {
+        if (uid) {
+            loadHubs(uid);
+        }
+    }, [uid]);
 
-  useEffect(() => {
-    if (uid) {
-      getMessagingPermissionsToken()
-        .then(res => {
-          const {status, newToken} = res;
-          setFcmTokens(newToken);
-          showToast('FCM is ' + status)
-          updateFcmTokens();
-        }).catch(e => {
-        setError(e);
-      });
-    }
-  }, [uid]);
+    useEffect(() => {
+        if (uid) {
+            getMessagingPermissionsToken()
+                .then(res => {
+                    const {status, newToken} = res;
+                    setFcmTokens(newToken);
+                    showToast('FCM is ' + status)
+                    updateFcmTokens();
+                }).catch(e => {
+                setError(e);
+            });
+        }
+    }, [uid]);
 
 
-  return (
-    <Tab.Navigator screenOptions={HomeScreenOptions} initialRouteName={NAVIGATIONS.HubsStack}>
-      <Tab.Screen name={NAVIGATIONS.RoomsStack} component={RoomsStack}/>
-      <Tab.Screen name={NAVIGATIONS.HubsStack} component={HubsStack}/>
-      <Tab.Screen name={NAVIGATIONS.NotificationStack} component={NotificationsStack}/>
-      <Tab.Screen name={NAVIGATIONS.YoutubeStack} component={YoutubeStack}/>
-    </Tab.Navigator>
-  );
+    return (
+        <Tab.Navigator screenOptions={HomeScreenOptions} initialRouteName={NAVIGATIONS.HubsStack}>
+            <Tab.Screen name={NAVIGATIONS.RoomsStack} component={RoomsStack}/>
+            <Tab.Screen name={NAVIGATIONS.HubsStack} component={HubsStack}/>
+            <Tab.Screen name={NAVIGATIONS.NotificationStack} component={NotificationsStack}/>
+            <Tab.Screen name={NAVIGATIONS.YoutubeStack} component={YoutubeStack}/>
+        </Tab.Navigator>
+    );
 };
 
 const HomeScreenOptions = (props) => {
 
-  return {
-    ...TabScreenOptions(props),
-    ...StackScreenWithHeaderOptions(props),
-    headerLeft: () => <AvatarUserName/>,
-    headerRight: () => <SandwichButton/>,
-  }
+    return {
+        ...TabScreenOptions(props),
+        ...StackScreenWithHeaderOptions(props),
+        headerLeft: () => <AvatarUserName/>,
+        headerRight: () => <SandwichButton/>,
+    }
 }
 
 export type HomeStackParamList = {
-  [SCREENS.Languages]: undefined,
-  [NAVIGATIONS.OnBoarding]: undefined,
-  [NAVIGATIONS.HomeTabs]: undefined,
-  [NAVIGATIONS.AddHubStack]: undefined,
-  [NAVIGATIONS.AddDeviceStack]: undefined
-  [NAVIGATIONS.UserMenuStack]: undefined
-  [SCREENS.ZoneFeatures]: undefined
-  [SCREENS.QRCamera]: undefined
+    [SCREENS.Languages]: undefined,
+    [NAVIGATIONS.OnBoarding]: undefined,
+    [NAVIGATIONS.HomeTabs]: undefined,
+    [NAVIGATIONS.AddHubStack]: undefined,
+    [NAVIGATIONS.AddDeviceStack]: undefined
+    [NAVIGATIONS.UserMenuStack]: undefined
+    [SCREENS.ZoneFeatures]: undefined
+    [SCREENS.QRCamera]: undefined
 }
 const Stack = createStackNavigator<HomeStackParamList>();
 
 
 export const HomeStack = () => {
 
-  return <Stack.Navigator initialRouteName={NAVIGATIONS.HomeTabs} screenOptions={StackScreenOptions}>
-    <Stack.Screen name={NAVIGATIONS.HomeTabs} component={HomeTabs}/>
-    <Stack.Screen name={NAVIGATIONS.AddHubStack} component={AddHubStack}/>
-    <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}/>
-    <Stack.Screen name={NAVIGATIONS.UserMenuStack} component={UserMenuStack}/>
-    <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={ZoneFeatureOptions}/>
-    <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
-  </Stack.Navigator>
+    return <Stack.Navigator initialRouteName={NAVIGATIONS.HomeTabs} screenOptions={StackScreenOptions}>
+        <Stack.Screen name={NAVIGATIONS.HomeTabs} component={HomeTabs}/>
+        <Stack.Screen name={NAVIGATIONS.AddHubStack} component={AddHubStack}/>
+        <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}/>
+        <Stack.Screen name={NAVIGATIONS.UserMenuStack} component={UserMenuStack}/>
+        <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={ZoneFeatureOptions}/>
+        <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
+    </Stack.Navigator>
 }
 
 export const ZoneFeatureOptions = (props: any) => {
-  return {
-    ...StackScreenWithBackButtonOptions(props),
-    headerTitleContainerStyle: {
-      paddingVertical: 10,
-    },
-    headerStyle: {
-      height: $headerHeight,
-      backgroundColor: palette.transparent,
-      borderBottomWidth: 0
-    },
-    headerTitle: (props) => {
-      return <HeaderTitle {...props} title={SCREENS.ZoneFeatures}/>
-    },
-    headerRight: () => <SandwichButton/>,
-  }
+    return {
+        ...StackScreenWithBackButtonOptions(props),
+        headerTitleContainerStyle: {
+            paddingVertical: 10,
+        },
+        headerStyle: {
+            height: $headerHeight,
+            backgroundColor: palette.transparent,
+            borderBottomWidth: 0
+        },
+        headerTitle: (props) => {
+            return <HeaderTitle {...props} title={SCREENS.ZoneFeatures}/>
+        },
+        headerRight: () => <SandwichButton/>,
+    }
 }

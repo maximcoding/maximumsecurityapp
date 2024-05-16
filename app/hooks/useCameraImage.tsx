@@ -4,58 +4,61 @@ import useCamera from "./useCamera";
 
 const useCameraImage = (path: string) => {
 
-  const {downloadImage, uploadImage} = useApiService();
+    const {downloadImage, uploadImage} = useApiService();
 
-  const {openCamera} = useCamera({cameraType: 'front', mediaType: 'photo'});
+    const {openCamera} = useCamera({cameraType: 'front', mediaType: 'photo'});
 
-  const [uri, setUri] = useState('');
-  const [isLoading, setIsLoading] = useState(true);
+    const [uri, setUri] = useState('');
+    const [isLoading, setIsLoading] = useState(true);
 
-  const getImage = useCallback(async (path) => {
-    setIsLoading(true);
-    if (typeof path !== "string") {
-      return;
+    const getImage = useCallback(async (path) => {
+        setIsLoading(true);
+        if (typeof path !== "string") {
+            return;
+        }
+        try {
+            const uri = await downloadImage(path);
+            setUri(uri);
+        } catch (error) {
+        } finally {
+            setIsLoading(false);
+        }
+    }, [path]);
+
+    const shotAndUpload = useCallback(async (path: string) => {
+        const data = await openCamera();
+        if (!data?.uri) {
+            return;
+        }
+        setIsLoading(true);
+        const res = await uploadImage(path, data?.uri);
+        await getImage(path);
+        setIsLoading(false);
+    }, [path, uri]);
+
+    useEffect(() => {
+        if (!uri && path) {
+            getImage(path);
+        }
+    }, [uri, path]);
+
+    // Sometimes we want to run side-effects when a screen is focused.
+    // A side effect may involve things like adding an event listener,
+    // fetching data, updating document title, etc.
+    // While this can be achieved using focus and blur events, it's not very ergonomic.
+
+    // useFocusEffect(
+    //   useCallback(() => {
+    //     const unsubscribe = getUserImage();
+    //     return () => unsubscribe();
+    //   }, [useuserProfilerId])
+    // );
+
+    return {
+        uri,
+        isLoading,
+        getImage,
+        shotAndUpload
     }
-    try {
-      const uri = await downloadImage(path);
-      setUri(uri);
-    } catch (error) {
-    } finally {
-      setIsLoading(false);
-    }
-  }, [path]);
-
-  const shotAndUpload = useCallback(async (path: string) => {
-    const {uri} = await openCamera();
-    setIsLoading(true);
-    const res = await uploadImage(path, uri);
-    await getImage(path);
-    setIsLoading(false);
-  }, [path, uri]);
-
-  useEffect(() => {
-    if (!uri && path) {
-      getImage(path);
-    }
-  }, [uri, path]);
-
-  // Sometimes we want to run side-effects when a screen is focused.
-  // A side effect may involve things like adding an event listener,
-  // fetching data, updating document title, etc.
-  // While this can be achieved using focus and blur events, it's not very ergonomic.
-
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     const unsubscribe = getUserImage();
-  //     return () => unsubscribe();
-  //   }, [useuserProfilerId])
-  // );
-
-  return {
-    uri,
-    isLoading,
-    getImage,
-    shotAndUpload
-  }
 }
 export default useCameraImage;

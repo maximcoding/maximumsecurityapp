@@ -1,0 +1,122 @@
+{
+  "acl": {
+    "robCode": 1133,
+    "tech": {
+      "code": 1122,
+      "expirationTime": 1734522048318
+    }
+  },
+  "desired": {
+    "_logged": "",
+    "cmd": "",
+    "configs": {
+      "audio": {
+        "volCall": 100,
+        "volSpk": 75
+      },
+      "centralStations": {
+        "eventCloseTime": 60,
+        "retryCount": 3,
+        "retryInterval": 20
+      },
+      "networks": {
+        "lan": {
+          "enabled": 0,
+          "prio": 200
+        },
+        "wifi": {
+          "enabled": 0,
+          "prio": 300
+        },
+        "cellular": {
+          "01": {
+            "enabled": 0,
+            "prio": 400
+          },
+          "02": {
+            "enabled": 0,
+            "prio": 400
+          }
+        }
+      },
+      "remoteDebug": {
+        "addr": "80.178.98.197",
+        "port": 0
+      },
+      "sysParams": {
+        "disableTroubleInAutoArm": 0,
+        "rfJam": {
+          "enable": 1,
+          "threshold": -45,
+          "time": 60
+        },
+        "partitions": {
+        },
+        "shabbat": {}
+      },
+      "sysResp": {
+        "sysEve": {
+          "alarm": "0",
+          "commFail": "1,4",
+          "lowBat": "1,4",
+          "powerDrop": "1,4",
+          "rfJam": "1,4",
+          "robberyCode": "1,4",
+          "tamper": "1,4",
+          "wrongCode": {
+            "action": "1,4",
+            "retry": 5
+          }
+        },
+        "zoneEve": {
+          "24H": {
+            "antiMask": "1,2,3,4",
+            "detect": "1,2,3,4",
+            "heat": "1,2,3,4",
+            "lossDevice": "1,2,3,4",
+            "lowBat": "1,2,3,4",
+            "smoke": "1,2,3,4",
+            "tamper": "1,2,3,4,"
+          },
+          "arm": {
+            "antiMask": "1,2,3,4",
+            "detect": "1,2,3,4",
+            "heat": "1,2,3,4",
+            "lossDevice": "1,2,3,4",
+            "lowBat": "1,2,3,4",
+            "smoke": "1,2,3,4",
+            "tamper": "1,2,3,4,"
+          },
+          "normal": {
+            "antiMask": "1,2,3,4",
+            "detect": "1,2,3,4",
+            "heat": "1,2,3,4",
+            "lossDevice": "1,2,3,4",
+            "lowBat": "1,2,3,4",
+            "smoke": "1,2,3,4",
+            "tamper": "1,2,3,4,"
+          },
+          "partition": {
+            "antiMask": "1,2,3,4",
+            "detect": "1,2,3,4",
+            "heat": "1,2,3,4",
+            "lossDevice": "1,2,3,4",
+            "lowBat": "1,2,3,4",
+            "smoke": "1,2,3,4",
+            "tamper": "1,2,3,4,"
+          }
+        },
+        "zoneEve2AlarmCount": "TBD"
+      },
+      "timers": {
+        "reportDelay": {
+          "batFail": 90,
+          "commFail": 120,
+          "vinFail": 180
+        }
+      },
+      "zones": {}
+    }
+  },
+  "reported": {}
+}

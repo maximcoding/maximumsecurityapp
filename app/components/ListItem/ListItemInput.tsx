@@ -7,6 +7,7 @@ import {PasswordInput} from "../TextInput/PasswordInput";
 import {useTranslation} from "react-i18next";
 
 export interface ListItemInputProps {
+    disabled?: boolean;
     value: string;
     placeholder?: string;
     isPassword?: boolean;
@@ -14,7 +15,7 @@ export interface ListItemInputProps {
     title: string;
     valueButton?: boolean;
     onValuePress?: any;
-    onChange: any;
+    onChange?: any;
 }
 
 export const ListItemInput = (props: ListItemInputProps) => {
@@ -46,6 +47,7 @@ export const ListItemInput = (props: ListItemInputProps) => {
                 error={''}
             />}
             {!isPassword && <TextInput
+                editable={!props.disabled}
                 placeholder={placeholder}
                 keyboardType={keyboardType || 'default'}
                 value={value}

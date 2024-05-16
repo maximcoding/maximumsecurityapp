@@ -269,25 +269,25 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
             </Animated.View>
         </View>
         <View style={$chevronContainer}>
-            {isColumn && <View style={{...$flex1, marginTop: spacing.md}}>
-                <View style={$widget}>
-                    <View style={$rowCenter}>
-                        <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>
-                        <Text style={[$textSmallWhite]}>23</Text>
-                    </View>
-                    <View style={$rowCenter}>
-                        <IconSvg name={IconName.Humidity} fillColor={palette.transparent}/>
-                        <Text style={[$textSmallWhite]}>28%</Text>
-                    </View>
-                    <View style={$rowCenter}>
-                        <IconSvg name={IconName.Battery}
-                                 fillColor={palette.transparent}/>
-                        <Text style={[$textSmallWhite, {
-                            paddingHorizontal: spacing.xxs,
-                        }]}>100%</Text>
-                    </View>
-                </View>
-            </View>}
+            {/*{isColumn && <View style={{...$flex1, marginTop: spacing.md}}>*/}
+            {/*    <View style={$widget}>*/}
+            {/*        <View style={$rowCenter}>*/}
+            {/*            <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>*/}
+            {/*            <Text style={[$textSmallWhite]}>23</Text>*/}
+            {/*        </View>*/}
+            {/*        <View style={$rowCenter}>*/}
+            {/*            <IconSvg name={IconName.Humidity} fillColor={palette.transparent}/>*/}
+            {/*            <Text style={[$textSmallWhite]}>28%</Text>*/}
+            {/*        </View>*/}
+            {/*        <View style={$rowCenter}>*/}
+            {/*            <IconSvg name={IconName.Battery}*/}
+            {/*                     fillColor={palette.transparent}/>*/}
+            {/*            <Text style={[$textSmallWhite, {*/}
+            {/*                paddingHorizontal: spacing.xxs,*/}
+            {/*            }]}>100%</Text>*/}
+            {/*        </View>*/}
+            {/*    </View>*/}
+            {/*</View>}*/}
             <TouchableOpacity
                 style={$chevron}
                 onPress={onPressChevron}>

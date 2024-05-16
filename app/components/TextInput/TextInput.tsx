@@ -79,6 +79,7 @@ export const TextInput = (props: TextInputProps) => {
 const $style: TextStyle = {
     opacity: 0.8,
     ...$textInput,
+    minHeight: 54,
     paddingTop: spacing.md,
     paddingBottom: spacing.xxs,
     color: palette.black,

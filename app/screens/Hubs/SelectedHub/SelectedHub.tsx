@@ -19,6 +19,7 @@ import {useHubName} from "../../../hooks/useHubName";
 import {Screen} from "../../../components/Screen/Screen";
 import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
 import {useFocusEffect} from "@react-navigation/native";
+import {useApiService} from "../../../services/api.service";
 
 interface SelectedHubScreenProps extends HomeTabsParamList {
     navigation: any;
@@ -34,10 +35,21 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
         setScannedItems,
         setScannedQR,
         hubs,
-        partitions,
-        error
+        userProfile,
+        setUserProfile,
+        uid
     } = useStore();
+    const {getUser} = useApiService();
 
+
+    useEffect(() => {
+        getUser(uid).then(res => {
+            if (res.role) {
+                console.log('updating user profile', res);
+                setUserProfile(res)
+            }
+        });
+    }, [uid]);
 
     const {t} = useTranslation();
     const [shouldAddHub] = useState(selectedHubId);
@@ -88,25 +100,22 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
     return (
         <Screen style={$background}>
             <View style={styles.hubAndPlus}>
-                <Text style={styles.hubName}>{t(hubName)}</Text>
+                <Text style={styles.hubName}>{t(hubName || 'addHub')}</Text>
                 <View style={styles.orangeIndicator}></View>
 
-                <TouchableOpacity onPress={handleOnHubAdd}>
-
+                {<TouchableOpacity onPress={handleOnHubAdd}>
                     {shouldAddHub && <View style={styles.plusButton}>
                         <IconSvg
                             height={24}
                             width={24}
                             name={IconName.Plus} size={20} color={palette.green}/>
                     </View>}
-
                     {!shouldAddHub && <View style={styles.plusButton}>
                         <AnimatedGlowingShadow>
                             <IconSvg name={IconName.Plus} size={17} color={palette.green}/>
                         </AnimatedGlowingShadow>
                     </View>}
-
-                </TouchableOpacity>
+                </TouchableOpacity>}
                 {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
             </View>
             {showScanDeviceQR && <AddHubState/>}

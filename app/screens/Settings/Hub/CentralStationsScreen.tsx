@@ -46,57 +46,56 @@ export const CentralStationsScreen = () => {
 
 
     // Central Station
-
     const handleAccount = async (account: string) => {
-        const obj: CentralStation = {...data[objectId], account};
+        const obj: CentralStation = {...object, account};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
     const handleDialNumber = async (dialNumber: string) => {
-        const obj: CentralStation = {...data[objectId], dialNumber};
+        const obj: CentralStation = {...object, dialNumber};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
 
 
     const handleEnabled = async (val: number) => {
-        const obj = {...data[objectId], enabled: val ? 1 : 0 as BooleanType};
+        const obj = {...object, enabled: val ? 1 : 0 as BooleanType};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
 
     const handleIncTimeStamp = async (val: number) => {
-        const obj: CentralStation = {...data[objectId], incTimeStamp: val ? 1 : 0 as BooleanType};
+        const obj: CentralStation = {...object, incTimeStamp: val ? 1 : 0 as BooleanType};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
 
     const handleEncryptedAES = async (val: number) => {
-        const obj: CentralStation = {...data[objectId], encryptedAES: val ? 1 : 0 as BooleanType};
+        const obj: CentralStation = {...object, encryptedAES: val ? 1 : 0 as BooleanType};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
 
-    const handleIpAddr = async (ipAddr: number) => {
-        const obj: CentralStation = {...data[objectId], ipAddr};
+    const handleIpAddr = async (ipAddr) => {
+        const obj: CentralStation = {...object, ipAddr};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
 
-    const handlePsw = async (psw: string) => {
-        const obj: CentralStation = {...data[objectId], psw};
+    const handlePsw = async (pswAES: string) => {
+        const obj: CentralStation = {...object, pswAES};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
 
     const handleName = async (name: string) => {
-        const obj: CentralStation = {...data[objectId], name};
+        const obj: CentralStation = {...object, name};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
 
     const handlePort = async (value: number) => {
-        const obj: CentralStation = {...data[objectId], port: +value};
+        const obj: CentralStation = {...object, port: +value};
         setObject(obj);
         await updateObject(selectedHubId, objectId, obj);
     }
@@ -133,7 +132,8 @@ export const CentralStationsScreen = () => {
             {/*<DividerGradient/>*/}
 
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-                <ListItemInput keyboardType={'numeric'} placeholder={'retryInterval'} value={data?.retryInterval ? data?.retryInterval + '': ''}
+                <ListItemInput keyboardType={'numeric'} placeholder={'retryInterval'}
+                               value={data?.retryInterval ? data?.retryInterval + '' : ''}
                                onChange={handleRetryInterval} title={'retryInterval'}/>
             </ListItem>
             <DividerGradient/>
@@ -154,12 +154,14 @@ export const CentralStationsScreen = () => {
         </ListItem>
         <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput keyboardType={'numeric'} placeholder={'dialNumber'}
-                           value={object?.dialNumber}
-                           onChange={value => handleDialNumber(value)} title={'dialNumber'}/>
-        </ListItem>
-        <DividerGradient/>
+        {/*<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>*/}
+        {/*    <ListItemInput keyboardType={'numeric'}*/}
+        {/*                   placeholder={'dialNumber'}*/}
+        {/*                   value={object?.dialNumber}*/}
+        {/*                   onChange={value => handleDialNumber(value)}*/}
+        {/*                   title={'dialNumber'}/>*/}
+        {/*</ListItem>*/}
+        {/*<DividerGradient/>*/}
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
             <SwitchRow labelText={'encryptedAES'} showExclamation={false}
@@ -176,13 +178,13 @@ export const CentralStationsScreen = () => {
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
             <ListItemInput placeholder={'ipAddr'} value={object?.ipAddr}
                            onChange={(value) => handleIpAddr(value)}
-                           title={'ipAddr'}/>
+                           title={'address'}/>
         </ListItem>
         <DividerGradient/>
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput placeholder={'name'} value={object?.name ? object?.name + '' : ''}
+            <ListItemInput placeholder={'nameLow'} value={object?.name ? object?.name + '' : ''}
                            onChange={value => handleName(value)}
-                           title={'name'}/>
+                           title={'nameLow'}/>
         </ListItem>
         <DividerGradient/>
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>

@@ -50,6 +50,10 @@ export const $textSmallGray: TextStyle = {
     ...$textSmall, color: palette.gray1,
 }
 
+export const $textSmallGreen: TextStyle = {
+    ...$textSmall, color: palette.green2,
+}
+
 export const $textTiny: TextStyle = {
     ...$text, fontSize: typography.fontSize.mini,
 }
@@ -162,7 +166,7 @@ export const $listItemSubtitleDisabled: TextStyle = {
 }
 export const $listItemValue: TextStyle = {
     fontSize: typography.fontSize.small,
-    color: palette.gray0
+    color: palette.white
 }
 export const $listItemValueDisabled: TextStyle = {
     ...$listItemValue,

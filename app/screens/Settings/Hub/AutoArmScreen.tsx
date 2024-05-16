@@ -7,7 +7,7 @@ import {ListItem} from "@rneui/base";
 import {
     $accordionListItemIcon,
     $listItem,
-    $textSmallGray,
+    $textSmallGray, $textSmallGreen, $textSmallWhite,
     $textWhite
 } from "../../../shared/styles";
 import {palette, spacing} from "../../../theme";
@@ -18,7 +18,7 @@ import {Platform, StyleSheet, Text, TextStyle, TouchableOpacity, View} from "rea
 import {useTranslation} from "react-i18next";
 import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIcon";
 import {IconSize} from "../../../theme/sizing";
-import {Button, IconSvg} from "../../../components";
+import {IconSvg} from "../../../components";
 import {IconName} from "../../../assets";
 import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -36,7 +36,7 @@ interface OneTime {
 
 export const AutoArmScreen = () => {
 
-    const [expandedDaily, setExpandedDaily] = useState(false);
+    const [expandedDaily, setExpandedDaily] = useState(true);
     const [expandedOneTime, setExpandedOneTime] = useState(false);
 
     const {t} = useTranslation();
@@ -47,16 +47,32 @@ export const AutoArmScreen = () => {
 
     const [daily, setDaily] = useState<Daily>();
     const [oneTime, setOneTime] = useState<OneTime>();
-
+    const [startTime, setStartTime] = useState<any>();
+    const [startDateTime, setStartDateTime] = useState<any>()
     const handleEnableDaily = async (val) => {
         const obj = {...daily, enable: Number(val)};
         setDaily(obj);
         await updateDaily(selectedHubId, obj);
     }
-    const handleDays = async (days: any) => {
-        const obj = {...daily, days};
-        setDaily(obj);
-        await updateDaily(selectedHubId, obj);
+    const handleDays = async (dayPressed: string) => {
+        let current = [];
+        if (daily.days) {
+            current = daily.days.split(',');
+        }
+        if (current?.includes(dayPressed)) {
+            current = current.filter(day => +day !== +dayPressed);
+        } else {
+            if (current) {
+                current.push(dayPressed);
+            } else {
+                current = [dayPressed];
+            }
+        }
+        const updatedDays = current?.length ? current.sort().join(',') : '';
+        const updatedDaily: Daily = {...daily, days: updatedDays};
+        setDaily(updatedDaily);
+        setSelectedDays(updatedDays);
+        await updateDaily(selectedHubId, updatedDaily);
     }
 
     const handleStartTime = async (startTime: string) => {
@@ -76,49 +92,37 @@ export const AutoArmScreen = () => {
     }
 
 
-    const [date, setDate] = useState(new Date());
-    const [mode, setMode] = useState('time');
-    const [show, setShow] = useState(false);
+    const [showTime, setShowTime] = useState(false);
+    const [showDateTime, setShowDateTime] = useState(false);
 
-    const onChange = (event, selectedDate) => {
-        const currentDate = selectedDate || date;
-        setShow(Platform.OS === 'ios');
-        setDate(currentDate);
+    const onChangeTime = async (event, value) => {
+        console.log(value);
+        setShowTime(Platform.OS === 'ios');
+        await handleStartTime(value);
+    }
+    const onChangeDateTime = async (event, value) => {
+        setShowDateTime(Platform.OS === 'ios');
+        await handleStartDateTimeOneTime(value);
     };
 
-    const showMode = (currentMode) => {
-        setShow(true);
-        setMode(currentMode);
+
+    const showTimepicker = () => setShowTime(true);
+
+    const showDatePicker = () => {
+        console.log('aaaa');
+        setShowDateTime(true)
     };
 
-    const showTimepicker = () => {
-        showMode('time');
-    };
+    const [selectedDays, setSelectedDays] = useState<string>();
 
-    const [selectedDays, setSelectedDays] = useState([]);
-
-    const handleDayToggle = (day) => {
-        setSelectedDays(prev => {
-            const currentIndex = prev.indexOf(day);
-            const newSelectedDays = [...prev];
-
-            if (currentIndex === -1) {
-                newSelectedDays.push(day); // Add day if not already selected
-            } else {
-                newSelectedDays.splice(currentIndex, 1); // Remove day if already selected
-            }
-
-            // Sort days numerically to maintain the order 1, 2, 3...
-            newSelectedDays.sort((a, b) => a - b);
-
-            return newSelectedDays;
-        });
-    };
 
     useEffect(() => {
         setIsLoading(true);
         fetch(selectedHubId).then((res) => {
+            setStartTime(new Date(res?.daily?.startTime));
+            setStartDateTime(new Date(res?.oneTime?.startDateTime));
             setDaily(res?.daily);
+            setSelectedDays(res?.daily?.days);
             setOneTime(res?.oneTime);
             setIsLoading(false);
         });
@@ -156,11 +160,12 @@ export const AutoArmScreen = () => {
                 }}>
                     <Text style={$text}>{t('days')}</Text>
                     <View style={styles.container}>
-                        {[1, 2, 3, 4, 5, 6, 7].map(day => (
+                        {['1', '2', '3', '4', '5', '6', '7'].map(day => (
                             <TouchableOpacity
-                                style={selectedDays.includes(day) ? $selectedDay : $defaultDay}
-                                key={day} onPress={() => handleDayToggle(day)}>
-                                <Text style={$textSmallGray}>{day}</Text>
+                                style={selectedDays?.includes(day) ? $selectedDay : $defaultDay}
+                                key={day} onPress={() => handleDays(day + '')}>
+                                <Text
+                                    style={selectedDays?.includes(day) ? $textSmallWhite : $textSmallGray}>{day}</Text>
                             </TouchableOpacity>
                         ))}
                     </View>
@@ -173,18 +178,27 @@ export const AutoArmScreen = () => {
 
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
                 <ListItemInput placeholder={'startTime'} value={daily?.startTime ? daily?.startTime + '' : ''}
-                               onChange={value => handleStartTime(value)}
                                onValuePress={showTimepicker}
                                valueButton={true}
                                title={'startTime'}/>
-                {show && (
+                {showTime && (
                     <DateTimePicker
                         testID="dateTimePicker"
-                        value={date}
-                        mode={mode}
+                        value={startTime}
+                        mode={'time'}
                         is24Hour={true}
                         display="default"
-                        onChange={onChange}
+                        onChange={onChangeTime}
+                    />
+                )}
+                {showDateTime && (
+                    <DateTimePicker
+                        testID="dateTimePicker"
+                        value={startDateTime}
+                        mode={'date'}
+                        is24Hour={true}
+                        display="default"
+                        onChange={onChangeDateTime}
                     />
                 )}
             </ListItem>
@@ -216,9 +230,11 @@ export const AutoArmScreen = () => {
 
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
                 <ListItemInput placeholder={'startDateTime'}
-                               value={oneTime?.startDateTime ? oneTime.startDateTime + '' : ''}
-                               onChange={value => handleStartDateTimeOneTime(value)}
+                               value={oneTime?.startDateTime ? oneTime?.startDateTime + '' : ''}
+                               onValuePress={showDatePicker}
+                               valueButton={true}
                                title={'startDateTime'}/>
+
             </ListItem>
             <DividerGradient/>
         </ListItem.Accordion>
@@ -257,4 +273,6 @@ const $defaultDay: TextStyle = {
 
 const $selectedDay: TextStyle = {
     ...$defaultDay,
+    backgroundColor: palette.green2,
+    color: palette.white,
 }

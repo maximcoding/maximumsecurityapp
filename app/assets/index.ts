@@ -75,6 +75,7 @@ import Clock from './icons/clock.svg';
 import Ring from './icons/ring.svg';
 import DeleteCross from './icons/delete_cross.svg';
 import JoinSystem from './icons/join_system.svg';
+import ShabbatStatus from './icons/shabbat_status.svg';
 
 import Usa from "./flags/usa.svg";
 import Israel from "./flags/israel.svg";
@@ -279,6 +280,7 @@ export enum IconName {
     Ring = 'Ring',
     DeleteCross = 'DeleteCross',
     JoinSystem = 'JoinSystem',
+    ShabbatStatus = 'ShabbatStatus',
     Wifi = 'Wifi',
 }
 
@@ -387,6 +389,7 @@ export const AppIcon = {
     [IconName.Clock]: Clock,
     [IconName.DeleteCross]: DeleteCross,
     [IconName.JoinSystem]: JoinSystem,
+    [IconName.ShabbatStatus]: ShabbatStatus,
     [IconName.Ring]: Ring
 
 }

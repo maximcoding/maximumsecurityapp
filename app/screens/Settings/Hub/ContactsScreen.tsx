@@ -80,9 +80,9 @@ export const ContactsScreen = () => {
         <DividerGradient/>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput placeholder={'name'} value={object?.name ? object?.name + '' : ''}
+            <ListItemInput placeholder={'contactName'} value={object?.name ? object?.name + '' : ''}
                            onChange={value => handleName(value)}
-                           title={'name'}/>
+                           title={'contactName'}/>
         </ListItem>
         <DividerGradient/>
 
@@ -94,14 +94,14 @@ export const ContactsScreen = () => {
         <DividerGradient/>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput placeholder={'tellCall'} value={object?.telCall ? object?.telCall + '' : ''}
+            <ListItemInput placeholder={'phoneToCall'} value={object?.telCall ? object?.telCall + '' : ''}
                            onChange={value => handleTelCall(value)}
-                           title={'tellCall'}/>
+                           title={'telCall'}/>
         </ListItem>
         <DividerGradient/>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput placeholder={'telSMS'} value={object?.telSMS ? object?.telSMS + '' : ''}
+            <ListItemInput placeholder={'phoneToSMS'} value={object?.telSMS ? object?.telSMS + '' : ''}
                            onChange={value => handleSMS(value)}
                            title={'telSMS'}/>
         </ListItem>

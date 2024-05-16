@@ -14,14 +14,13 @@ import {NETWORK_SETTINGS_NAVIGATIONS} from "./NetworkSettings";
 import {DividerGradient} from "../../../components/DividerGradient";
 import {SwitchRow} from "../../Hubs/ZoneFeatures/components/shared/SwitchRow";
 import {ListItemInput} from "../../../components/ListItem/ListItemInput";
+import {useTranslation} from "react-i18next";
 
-export const CellularSettings = () => {
-
-    const cellularId = '01' // route.params.cellularId;
+export const CellularSettings = ({cellularId}) => {
+    const {t} = useTranslation();
     const fetch = async (hubId: string) => readFirebase(`devices/${hubId}/desired/configs/networks/cellular/${cellularId}`);
 
     const update = (hubId: string, obj: NetworkCellular) => updateFirebase(`devices/${hubId}/desired/configs/networks/cellular/${cellularId}`, obj);
-
 
     const {selectedHubId, setIsLoading} = useStore();
 
@@ -76,7 +75,7 @@ export const CellularSettings = () => {
                 color={iconColor} style={[$accordionListItemIcon]} name={IconName.Gsm}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle
-                        title={NETWORK_SETTINGS_NAVIGATIONS.GSM}/></ListItem.Title>
+                        title={t(NETWORK_SETTINGS_NAVIGATIONS.GSM) + ' ' + cellularId}/></ListItem.Title>
                 </ListItem.Content>
             </>
         }
@@ -101,15 +100,16 @@ export const CellularSettings = () => {
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput keyboardType={'numeric'}
-                           placeholder={'prio'}
-                           value={cellularSettings?.prio + ''} onChange={handlePrio} title={'prio'}/>
+                           placeholder={'priority'}
+                           value={cellularSettings?.prio ? cellularSettings?.prio + '' : ''} onChange={handlePrio}
+                           title={'priority'}/>
         </ListItem>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput
                 placeholder={'****'}
                 isPassword={true}
-                keyboardType={'numeric'} value={cellularSettings?.psw} onChange={handlePsw} title={'password'}/>
+                keyboardType={'numeric'} value={cellularSettings?.psw} onChange={handlePsw} title={'passwordLow'}/>
         </ListItem>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
