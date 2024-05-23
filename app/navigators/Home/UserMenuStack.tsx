@@ -1,6 +1,6 @@
 import React from "react"
 import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack"
-import {USER_MENU_SCREENS, UserMenuScreen} from "../../screens"
+import {NAVIGATIONS, USER_MENU_SCREENS, UserMenuScreen} from "../../screens"
 import {StackScreenWithBackButtonHeaderTitleOptions, StackScreenWithHeaderOptions} from "../options/StackScreenOptions";
 import {HubStackScreenList} from "./HubsStack";
 import {$headerTitle} from "../../shared/styles";
@@ -11,21 +11,24 @@ import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {HUB_SETTINGS_NAVIGATIONS, Settings} from "../../screens/Settings/Hub/Settings";
 import {BackButton} from "../../components/Buttons/BackButton";
 import {UsersScreen} from "../../screens/Settings/UsersScreen";
-import {UserDetailsScreen} from "../../screens/Settings/UserDetails";
+import {UserDetailsScreen} from "../../screens/Settings/UserDetails/UserDetails";
 import {AdvancedSettings} from "../../screens/Settings/Hub/AdvancedSettings";
 import {NetworkSettings} from "../../screens/Settings/Hub/NetworkSettings";
 import {CentralStationsScreen} from "../../screens/Settings/Hub/CentralStationsScreen";
 import {ContactsScreen} from "../../screens/Settings/Hub/ContactsScreen";
 import {AutoArmScreen} from "../../screens/Settings/Hub/AutoArmScreen";
-import {View} from "react-native";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
     [USER_MENU_SCREENS.Settings]: undefined
-    [USER_MENU_SCREENS.Users]: undefined
     [USER_MENU_SCREENS.UserDetails]: undefined
-    [USER_MENU_SCREENS.AdvancedSettings]: undefined
+    [USER_MENU_SCREENS.AddNewHub]: undefined
+    [HUB_SETTINGS_NAVIGATIONS.Users]: undefined
+    [HUB_SETTINGS_NAVIGATIONS.AdvancedSettings]: undefined
     [HUB_SETTINGS_NAVIGATIONS.NetworkSettings]: undefined
+    [HUB_SETTINGS_NAVIGATIONS.CentralStations]: undefined
+    [HUB_SETTINGS_NAVIGATIONS.Contacts]: undefined
+    [HUB_SETTINGS_NAVIGATIONS.AutoArm]: undefined
 }
 
 const Stack = createNativeStackNavigator<MenuNavigatorParamList>()
@@ -47,25 +50,20 @@ export const UserMenuStack = (props) => {
 
             <Stack.Screen name={USER_MENU_SCREENS.Settings} component={Settings}
                           options={props => ScreenOptions(props, hubName, t)}/>
-
-            <Stack.Screen name={USER_MENU_SCREENS.Users} component={UsersScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
-
             <Stack.Screen name={USER_MENU_SCREENS.UserDetails} component={UserDetailsScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
 
-            <Stack.Screen name={USER_MENU_SCREENS.AdvancedSettings} component={AdvancedSettings}
-                          options={props => ScreenOptions(props, hubName, t)}/>
 
+            <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.Users} component={UsersScreen}
+                          options={props => ScreenOptions(props, hubName, t)}/>
+            <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.AdvancedSettings} component={AdvancedSettings}
+                          options={props => ScreenOptions(props, hubName, t)}/>
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.NetworkSettings} component={NetworkSettings}
                           options={props => ScreenOptions(props, hubName, t)}/>
-
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.CentralStations} component={CentralStationsScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
-
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.Contacts} component={ContactsScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
-
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.AutoArm} component={AutoArmScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
 

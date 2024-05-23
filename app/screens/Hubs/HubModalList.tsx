@@ -21,14 +21,12 @@ import {$rowCenter, $textBold, $textSmall, $textSmallWhite, $textWhite} from "..
 import {useStore} from "../../store/app.store";
 import {goBack, navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index";
-import {Spinner} from "../../components/Spinner";
 import {RedButton} from "../../components/Buttons/RedButton";
 import {SearchItem} from "../../components/TextInput/SearchItem";
 import {CameraImage} from "../../components/CameraImage";
 import {useHubName} from "../../hooks/useHubName";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {HubUnit} from "../../store/devices.store";
-import {useApiService} from "../../services/api.service";
 
 export const HubModalList = ({navigation}) => {
 

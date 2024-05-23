@@ -117,6 +117,7 @@ interface IApiService {
     // register owner by technician
     getDeviceUsers: (deviceId: string) => Promise<any>;
     addUserToHub: (hubId: string, role: UserRole, userUID: string, code: number) => Promise<any>;
+
     // CRUD user hubs
     // users/${uid}/acl/${hubDeviceId}
     getUserDevices: (item: any) => Promise<HubUnit[]>;
@@ -296,7 +297,6 @@ class ApiService implements IApiService {
                 role: role,
                 expirationTime: 0
             }
-            console.log('object', object);
             await writeFirebase(`devices/${hubId}/acl/${userUID}`, object);
         } catch (err) {
             throw err
@@ -306,6 +306,24 @@ class ApiService implements IApiService {
     getUserFromHub = async (hubId: string, userUID: string) => {
         try {
             return await readFirebase(`devices/${hubId}/acl/${userUID}/`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
+
+    getTechFromHub = async (hubId: string) => {
+        try {
+            return await readFirebase(`devices/${hubId}/acl/${UserRole.Technician}/`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
+
+    removeUserFromHub = async (hubId: string, userUID: string) => {
+        try {
+            return await removeFirebase(`devices/${hubId}/acl/${userUID}`);
         } catch (err) {
             throw err
         } finally {
@@ -487,6 +505,14 @@ class ApiService implements IApiService {
         }
     }
 
+    getSysParams = async (hubId: string) => {
+        try {
+            return readFirebase(`devices/${hubId}/desired/configs/sysParams`)
+        } catch (err) {
+            throw err
+        }
+    }
+
     // ALERTS
     // USER HUB UNITS ( BE DEVICES )
     listenReportedAlerts = async (onResponse: (data: any, deviceId: string) => any) => {
@@ -518,12 +544,5 @@ class ApiService implements IApiService {
 
 const apiService = new ApiService();
 export const useApiService = () => apiService;
-
-// TODO
-// CRUD partitions
-// devices/Test_123/desired/configs/sysParams/partitions
-
-// CRUD ZONES
-// devices/Test_123/desired/configs/zones
 
 

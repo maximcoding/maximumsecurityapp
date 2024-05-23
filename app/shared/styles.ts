@@ -12,7 +12,7 @@ export const $grayedOut: ViewStyle = {opacity: 0.2}
 export const $disabled: ViewStyle = {opacity: 0.5};
 
 
-export const $headerHeight =  responsiveSize(60);
+export const $headerHeight = responsiveSize(60);
 
 
 export const $text: TextStyle = {
@@ -33,6 +33,7 @@ export const $textWhite: TextStyle = {
     color: palette.white,
 }
 
+export const $semiColumn: TextStyle[] = [$textWhite, {fontWeight: 'bold'}];
 export const $textGray: TextStyle = {
     ...$text,
     color: palette.gray1,

@@ -18,20 +18,19 @@ import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
 import {navigate} from "../../navigators";
 import {Screen} from "../../components/Screen/Screen";
-import {ListItemValueButton} from "../../components/ListItem/ListItemValueButton";
+import {NAVIGATIONS} from "../index";
 
 interface UserMenuScreenProps {
 }
 
 
 export enum USER_MENU_SCREENS {
+    Users = 'users',
+    Settings = "settings",
     UserMenu = 'userMenu',
     UserDetails = 'userDetails',
-    Settings = "settings",
-    Users = 'users',
     AddAccount = 'addAccount',
     AddNewHub = 'addNewHub',
-    AdvancedSettings = 'advancedSettings',
     JoinToSystem = 'joinToSystem'
 }
 
@@ -60,9 +59,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
             </View>
 
 
-            {selectedHubId && <ListItem
-                containerStyle={$listItem}
-                onPress={() => navigate(USER_MENU_SCREENS.Settings)}>
+            {selectedHubId && <ListItem containerStyle={$listItem} onPress={() => navigate(USER_MENU_SCREENS.Settings)}>
                 <IconSvg
                     color={palette.white}
                     name={IconName.Settings} width={30} height={30}/>
@@ -72,19 +69,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
             </ListItem>}
             {selectedHubId && <DividerGradient/>}
 
-            {selectedHubId && <ListItem
-                containerStyle={$listItem}
-                onPress={() => navigate(USER_MENU_SCREENS.Users)}>
-                <IconSvg name={IconName.Users} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Users}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>}
-            {selectedHubId && <DividerGradient/>}
-
-            <ListItem style={$disabled}
-                      containerStyle={$listItem}
-                      onPress={() => navigate(USER_MENU_SCREENS.AddAccount)}>
+            <ListItem style={$disabled} containerStyle={$listItem} onPress={() => navigate(USER_MENU_SCREENS.AddAccount)}>
                 <IconSvg name={IconName.Account} width={30} height={30}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddAccount}/></ListItem.Title>
@@ -92,9 +77,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem style={$disabled}
-                      onPress={() => navigate(USER_MENU_SCREENS.AddNewHub)}
-                      containerStyle={$listItem}>
+            <ListItem onPress={() => navigate(NAVIGATIONS.AddHubStack)} containerStyle={$listItem}>
                 <IconSvg name={IconName.PlusSmall} width={30} height={30}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddNewHub}/></ListItem.Title>
@@ -102,19 +85,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
             </ListItem>
             <DividerGradient/>
 
-            {selectedHubId && <ListItem
-                onPress={() => navigate(USER_MENU_SCREENS.AdvancedSettings)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.AdvancedSettings} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AdvancedSettings}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>}
-            {selectedHubId && <DividerGradient/>}
-
-            <ListItem style={$disabled}
-                      onPress={() => navigate(USER_MENU_SCREENS.JoinToSystem)}
-                      containerStyle={$listItem}>
+            <ListItem style={$disabled} onPress={() => navigate(USER_MENU_SCREENS.JoinToSystem)} containerStyle={$listItem}>
                 <IconSvg name={IconName.JoinSystem} width={30} height={30}/>
                 <ListItem.Content>
                     <ListItem.Title>

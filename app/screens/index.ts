@@ -1,5 +1,6 @@
 import {UserMenuNavigatorProps} from "../navigators/Home/UserMenuStack";
 import {VerificationEmail} from "./Auth/VerificationEmail";
+import {ShabbatStatusModal} from "./Hubs/ZoneFeatures/ShabbatStatusModal";
 
 export * from "./Auth/Login"
 export * from "./Auth/Signup"
@@ -91,6 +92,7 @@ export enum SCREENS {
     ClockSettings = "clockSettings",
     AddZone = 'addZone',
     ZoneFeatures = "zoneFeatures",
+    ShabbatStatusModal = 'zoneFeaturesShabbat',
     NetworkSettings = 'networkSettings',
     Youtube = 'youtube'
 }

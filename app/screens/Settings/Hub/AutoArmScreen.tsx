@@ -22,6 +22,7 @@ import {IconSvg} from "../../../components";
 import {IconName} from "../../../assets";
 import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
 import DateTimePicker from '@react-native-community/datetimepicker';
+import {getDateTimeFormatted, getTimeFormatted, parseDateTime, parseTimeToDate} from "../../../utils/formatDate";
 
 interface Daily {
     enable: number;
@@ -37,18 +38,29 @@ interface OneTime {
 export const AutoArmScreen = () => {
 
     const [expandedDaily, setExpandedDaily] = useState(true);
-    const [expandedOneTime, setExpandedOneTime] = useState(false);
+    const [expandedOneTime, setExpandedOneTime] = useState(true);
+    const [daily, setDaily] = useState();
+    const [oneTime, setOneTime] = useState();
+    const [startTime, setStartTime] = useState();
+    const [startDateTime, setStartDateTime] = useState();
+    const [showTime, setShowTime] = useState(false);
+    const [showDateTime, setShowDateTime] = useState(false);
+    const { t } = useTranslation();
+    const { selectedHubId, setIsLoading, isLoading } = useStore();
 
-    const {t} = useTranslation();
-    const {selectedHubId, setIsLoading, isLoading} = useStore();
-    const fetch = async (hubId: string) => readFirebase(`devices/${hubId}/desired/configs/autoArm`);
+
+    const fetchConfig = async () => {
+        setIsLoading(true);
+        const res = await readFirebase(`devices/${selectedHubId}/desired/configs/autoArm`);
+        setStartTime(res?.daily?.startTime || getTimeFormatted(new Date()));
+        setStartDateTime(res?.oneTime?.startDateTime || getDateTimeFormatted(new Date()));
+        setDaily(res?.daily);
+        setOneTime(res?.oneTime);
+        setIsLoading(false);
+    };
     const updateDaily = (hubId: string, data: any) => updateFirebase(`devices/${hubId}/desired/configs/autoArm/daily`, data);
     const updateOneTime = (hubId: string, data: any) => updateFirebase(`devices/${hubId}/desired/configs/autoArm/oneTime`, data);
 
-    const [daily, setDaily] = useState<Daily>();
-    const [oneTime, setOneTime] = useState<OneTime>();
-    const [startTime, setStartTime] = useState<any>();
-    const [startDateTime, setStartDateTime] = useState<any>()
     const handleEnableDaily = async (val) => {
         const obj = {...daily, enable: Number(val)};
         setDaily(obj);
@@ -56,8 +68,8 @@ export const AutoArmScreen = () => {
     }
     const handleDays = async (dayPressed: string) => {
         let current = [];
-        if (daily.days) {
-            current = daily.days.split(',');
+        if (daily?.days) {
+            current = daily?.days?.split(',');
         }
         if (current?.includes(dayPressed)) {
             current = current.filter(day => +day !== +dayPressed);
@@ -75,41 +87,34 @@ export const AutoArmScreen = () => {
         await updateDaily(selectedHubId, updatedDaily);
     }
 
-    const handleStartTime = async (startTime: string) => {
-        const obj = {...daily, startTime};
-        setDaily(obj);
-        await updateDaily(selectedHubId, obj);
-    }
-
     const handleEnableOneTime = async (val) => {
         const obj = {...oneTime, enable: Number(val)};
         setOneTime(obj);
         await updateOneTime(selectedHubId, obj);
     }
-    const handleStartDateTimeOneTime = async (startDateTime) => {
-        const obj: OneTime = {...oneTime, startDateTime};
-        await updateOneTime(selectedHubId, obj);
-    }
-
-
-    const [showTime, setShowTime] = useState(false);
-    const [showDateTime, setShowDateTime] = useState(false);
 
     const onChangeTime = async (event, value) => {
-        console.log(value);
         setShowTime(Platform.OS === 'ios');
-        await handleStartTime(value);
+        const startTime = getTimeFormatted(value);
+        setStartTime(startTime);
+        const obj = {...daily, startTime};
+        setDaily(obj);
+        await updateDaily(selectedHubId, obj);
     }
     const onChangeDateTime = async (event, value) => {
         setShowDateTime(Platform.OS === 'ios');
-        await handleStartDateTimeOneTime(value);
+        const startDateTime = getDateTimeFormatted(value);
+        setStartDateTime(startDateTime);
+        const obj: OneTime = {...oneTime, startDateTime};
+        await updateOneTime(selectedHubId, obj);
     };
 
 
-    const showTimepicker = () => setShowTime(true);
+    const showTimepicker = () => {
+        setShowTime(true);
+    }
 
     const showDatePicker = () => {
-        console.log('aaaa');
         setShowDateTime(true)
     };
 
@@ -117,15 +122,7 @@ export const AutoArmScreen = () => {
 
 
     useEffect(() => {
-        setIsLoading(true);
-        fetch(selectedHubId).then((res) => {
-            setStartTime(new Date(res?.daily?.startTime));
-            setStartDateTime(new Date(res?.oneTime?.startDateTime));
-            setDaily(res?.daily);
-            setSelectedDays(res?.daily?.days);
-            setOneTime(res?.oneTime);
-            setIsLoading(false);
-        });
+        fetchConfig();
     }, [selectedHubId]);
 
     if (isLoading) {
@@ -154,10 +151,7 @@ export const AutoArmScreen = () => {
             <DividerGradient/>
 
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-                <View style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                }}>
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
                     <Text style={$text}>{t('days')}</Text>
                     <View style={styles.container}>
                         {['1', '2', '3', '4', '5', '6', '7'].map(day => (
@@ -170,31 +164,30 @@ export const AutoArmScreen = () => {
                         ))}
                     </View>
                 </View>
-                {/*<ListItemInput placeholder={'days'} value={daily?.days ? daily?.days + '' : ''}*/}
-                {/*               onChange={value => handleDays(value)}*/}
-                {/*               title={'days'}/>*/}
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-                <ListItemInput placeholder={'startTime'} value={daily?.startTime ? daily?.startTime + '' : ''}
+            <ListItem containerStyle={[$listItem]}>
+                <ListItemInput value={startTime + ''}
                                onValuePress={showTimepicker}
                                valueButton={true}
+                               placeholder={'startTime'}
                                title={'startTime'}/>
+
                 {showTime && (
                     <DateTimePicker
-                        testID="dateTimePicker"
-                        value={startTime}
+                        testID="timePicker"
+                        display={'clock'}
+                        value={parseTimeToDate(startTime)}
                         mode={'time'}
                         is24Hour={true}
-                        display="default"
                         onChange={onChangeTime}
                     />
                 )}
                 {showDateTime && (
                     <DateTimePicker
                         testID="dateTimePicker"
-                        value={startDateTime}
+                        value={parseDateTime(startDateTime)}
                         mode={'date'}
                         is24Hour={true}
                         display="default"
@@ -207,6 +200,7 @@ export const AutoArmScreen = () => {
 
         </ListItem.Accordion>
 
+        <DividerGradient/>
 
         <ListItem.Accordion
             icon={<ChevronIcon direction={ChevronIconDir.down} size={IconSize.Button}/>}
@@ -228,9 +222,9 @@ export const AutoArmScreen = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <ListItem containerStyle={[$listItem]}>
                 <ListItemInput placeholder={'startDateTime'}
-                               value={oneTime?.startDateTime ? oneTime?.startDateTime + '' : ''}
+                               value={startDateTime ? startDateTime + '' : ''}
                                onValuePress={showDatePicker}
                                valueButton={true}
                                title={'startDateTime'}/>
@@ -242,20 +236,6 @@ export const AutoArmScreen = () => {
     </Screen>)
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingVertical: spacing.sm
-    },
-});
-
-const $text: TextStyle = {
-    ...$textWhite,
-    flex: 1,
-    paddingRight: spacing.sm,
-}
 
 const $defaultDay: TextStyle = {
     width: 30,
@@ -269,6 +249,40 @@ const $defaultDay: TextStyle = {
     alignItems: "center",
     backgroundColor: palette.blackLight,
     borderColor: palette.gray4
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingVertical: spacing.sm
+    },
+    defaultDay: {
+        width: 30,
+        paddingHorizontal: spacing.xs,
+        marginHorizontal: spacing.xxxs,
+        color: palette.white,
+        borderRadius: 2,
+        borderWidth: 1,
+        alignContent: 'center',
+        justifyContent: 'center',
+        alignItems: "center",
+        backgroundColor: palette.blackLight,
+        borderColor: palette.gray4
+    },
+    selectedDay: {
+        ...$defaultDay,
+        backgroundColor: palette.green2,
+        color: palette.white,
+    },
+});
+
+
+const $text: TextStyle = {
+    ...$textWhite,
+    flex: 1,
+    paddingRight: spacing.sm,
 }
 
 const $selectedDay: TextStyle = {

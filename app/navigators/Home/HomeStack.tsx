@@ -3,6 +3,7 @@ import {NAVIGATIONS, SCREENS} from "../../screens";
 import React, {useEffect, useLayoutEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
+    StackModalScreenOptions,
     StackScreenOptions, StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
@@ -22,6 +23,7 @@ import {palette} from "../../theme";
 import {$headerHeight} from "../../shared/styles";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
+import {ShabbatStatusModal} from "../../screens/Hubs/ZoneFeatures/ShabbatStatusModal";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -77,6 +79,8 @@ const HomeScreenOptions = (props) => {
     }
 }
 
+
+
 export type HomeStackParamList = {
     [SCREENS.Languages]: undefined,
     [NAVIGATIONS.OnBoarding]: undefined,
@@ -86,6 +90,7 @@ export type HomeStackParamList = {
     [NAVIGATIONS.UserMenuStack]: undefined
     [SCREENS.ZoneFeatures]: undefined
     [SCREENS.QRCamera]: undefined
+    [SCREENS.ShabbatStatusModal]: undefined;
 }
 const Stack = createStackNavigator<HomeStackParamList>();
 
@@ -98,6 +103,9 @@ export const HomeStack = () => {
         <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}/>
         <Stack.Screen name={NAVIGATIONS.UserMenuStack} component={UserMenuStack}/>
         <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={ZoneFeatureOptions}/>
+        <Stack.Group screenOptions={StackModalScreenOptions}>
+            <Stack.Screen name={SCREENS.ShabbatStatusModal} component={ShabbatStatusModal}/>
+        </Stack.Group>
         <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
     </Stack.Navigator>
 }
