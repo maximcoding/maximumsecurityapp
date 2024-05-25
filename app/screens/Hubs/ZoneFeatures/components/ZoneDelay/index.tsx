@@ -44,7 +44,7 @@ export interface EntryInputProps {
   onSecChange: (sec: number) => void;
 }
 
-const EntryMinRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) => {
+export const EntryMinRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) => {
 
   const {t} = useTranslation();
   return <View style={styles.inputContainer}>
@@ -58,7 +58,7 @@ const EntryMinRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) =>
     <Text style={styles.underInputLabel}>{t('min')}</Text>
   </View>
 });
-const EntrySecRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) => {
+export const EntrySecRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) => {
 
   const {t} = useTranslation();
 
@@ -73,7 +73,7 @@ const EntrySecRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) =>
     <Text style={styles.underInputLabel}>{t('sec')}</Text>
   </View>)
 })
-const EntryDelay = ({onMinChange, onSecChange, min, sec}: EntryInputProps) => {
+export const EntryDelay = ({onMinChange, onSecChange, min, sec}: EntryInputProps) => {
 
   const entryMinRef = useRef(null);
   const entrySecRef = useRef(null);
@@ -125,7 +125,7 @@ const EntryDelay = ({onMinChange, onSecChange, min, sec}: EntryInputProps) => {
     </View>
   </View>)
 }
-const ExitDelay = ({onSecChange, onMinChange, sec, min}: EntryInputProps) => {
+export const ExitDelay = ({onSecChange, onMinChange, sec, min}: EntryInputProps) => {
 
   const entryMinRef = useRef(null);
   const entrySecRef = useRef(null);

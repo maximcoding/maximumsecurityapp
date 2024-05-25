@@ -5,7 +5,6 @@ import {HubUnit} from "../store/devices.store";
 import {Zone} from "../types/zone";
 import {defaultPartition, SystemParamPartition} from "../types/systemParams";
 import {UserRole} from "../types";
-import {createExpirationTime, createRandom4DigitPinCode} from "../utils/expirationTime";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
@@ -117,7 +116,7 @@ interface IApiService {
     // CRUD device owners / users
     // register owner by technician
     getDeviceUsers: (deviceId: string) => Promise<any>;
-    registerOwner: (hubDeviceId: string, ownerUid: string) => Promise<any>;
+    addUserToHub: (hubId: string, role: UserRole, userUID: string, code: number) => Promise<any>;
 
     // CRUD user hubs
     // users/${uid}/acl/${hubDeviceId}
@@ -256,22 +255,26 @@ class ApiService implements IApiService {
         } finally {
         }
     }
-    registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, name: string, onResponse?: any) => {
-        const {role, code, expirationTime} = hubDevice;
+    registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, name: string, userUID: string, onResponse?: any) => {
+        const {code, expirationTime} = hubDevice;
         try {
             await writeFirebase(`users/${uid}/acl/${deviceId}`, {
                 code: hubDevice.code,
-                role: hubDevice.role,
+                role: UserRole.Technician,
                 attempts: hubDevice.attempts,
                 isLocked: hubDevice.isLocked
             }, onResponse);
-            let isTechnician = hubDevice.role === UserRole.Technician;
-            if (isTechnician) {
-                await writeFirebase(`devices/${deviceId}/acl/${role}`, {code, expirationTime}, onResponse);
-                if (name) {
-                    await this.setDeviceInfo(deviceId, name);
-                }
-                await updateFirebase(`devices/${deviceId}`, desiredConfigDefaults);
+            // switch (hubDevice.role) {
+            //     case UserRole.Technician:
+            await writeFirebase(`devices/${deviceId}/acl/${UserRole.Technician}`, {code, expirationTime}, onResponse);
+            // break;
+            // case UserRole.Owner:
+            // case UserRole.Operator:
+            //     await updateFirebase(`devices/${deviceId}/acl/${userUID}/`, {code, role}, onResponse);
+            //     break;
+            // }
+            if (name) {
+                await this.setDeviceInfo(deviceId, name);
             }
         } catch (err) {
             const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
@@ -287,27 +290,54 @@ class ApiService implements IApiService {
         } finally {
         }
     }
-    registerOwner = async (deviceId: string, ownerUid: string) => {
+    addUserToHub = async (hubId: string, role: UserRole, userUID: string, code: number) => {
         try {
             const object = {
-                role: UserRole.Owner,
-                expirationTime: createExpirationTime(),
-                code: createRandom4DigitPinCode()
+                code: code,
+                role: role,
+                expirationTime: 0
             }
-            await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
+            await writeFirebase(`devices/${hubId}/acl/${userUID}`, object);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
+    getUserFromHub = async (hubId: string, userUID: string) => {
+        try {
+            return await readFirebase(`devices/${hubId}/acl/${userUID}/`);
         } catch (err) {
             throw err
         } finally {
         }
     };
 
-    registerOwnerDevice = async (deviceId, ownerUid: string) => {
-        const object = {
-            role: UserRole.Owner,
-            expirationTime: createExpirationTime(),
-            code: createRandom4DigitPinCode()
+    getTechFromHub = async (hubId: string) => {
+        try {
+            return await readFirebase(`devices/${hubId}/acl/${UserRole.Technician}/`);
+        } catch (err) {
+            throw err
+        } finally {
         }
-        await writeFirebase(`devices/${deviceId}/acl/${ownerUid}`, object);
+    };
+
+    removeUserFromHub = async (hubId: string, userUID: string) => {
+        try {
+            return await removeFirebase(`devices/${hubId}/acl/${userUID}`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
+
+    // no permissions for others
+    getUserFromUsers = async (userUID: string) => {
+        try {
+            return await readFirebase(`users/${userUID}`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
     };
 
     setDeviceInfo = async (deviceId: string, hubName: string) => {
@@ -431,9 +461,9 @@ class ApiService implements IApiService {
     }
 
     // DEVICE PARTITIONS
-    getPartitions = async (deviceId: string) => {
+    getPartitions = async (hubId: string) => {
         try {
-            const res = await readFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`);
+            const res = await readFirebase(`devices/${hubId}/desired/configs/sysParams/partitions`);
             if (!res || !Object.keys(res)?.length) {
                 return [];
             }
@@ -446,9 +476,10 @@ class ApiService implements IApiService {
     addPartition = async (deviceId: string, part: SystemParamPartition) => {
         try {
             const partitions = await this.getPartitions(deviceId);
-            const id = incrementId(partitions);
-            const partition = part || defaultPartition(id || '001');
-            await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${ID(+id)}`, partition);
+            const nextId = incrementId(partitions);
+            const id = ID(+nextId) || '001';
+            const partition = part || defaultPartition(id);
+            await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${id}`, partition);
             return {...partition, id};
         } catch (err) {
             throw err
@@ -471,6 +502,14 @@ class ApiService implements IApiService {
         } catch (err) {
             throw err
         } finally {
+        }
+    }
+
+    getSysParams = async (hubId: string) => {
+        try {
+            return readFirebase(`devices/${hubId}/desired/configs/sysParams`)
+        } catch (err) {
+            throw err
         }
     }
 
@@ -505,12 +544,5 @@ class ApiService implements IApiService {
 
 const apiService = new ApiService();
 export const useApiService = () => apiService;
-
-// TODO
-// CRUD partitions
-// devices/Test_123/desired/configs/sysParams/partitions
-
-// CRUD ZONES
-// devices/Test_123/desired/configs/zones
 
 

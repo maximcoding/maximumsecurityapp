@@ -24,7 +24,7 @@ export const LanSettings = () => {
 
     const {selectedHubId, setIsLoading} = useStore();
 
-    const [expanded, setExpanded] = useState(false);
+    const [expanded, setExpanded] = useState(true);
     const iconColor = expanded ? palette.green : palette.gray1;
 
     const [lanSettings, setLanSettings] = useState<NetworkLan>(null);
@@ -77,7 +77,7 @@ export const LanSettings = () => {
         onPress={() => setExpanded(!expanded)}>
         <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={true}>
             <SwitchRow labelText={'enabled'}
                        showExclamation={false}
                        isEnabled={lanSettings?.enabled === 1}
@@ -85,25 +85,26 @@ export const LanSettings = () => {
         </ListItem>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
-            <ListItemInput
-                keyboardType={'numeric'}
-                placeholder={'defaultGW'}
-                value={lanSettings?.defaultGW} onChange={handleDefaultGW} title={'defaultGW'}/>
-        </ListItem>
-
-
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={true}>
             <ListItemInput keyboardType={'numeric'}
-                           placeholder={'prio'}
-                           value={lanSettings?.prio + ''} onChange={handlePrio} title={'prio'}/>
+                           placeholder={'priority'}
+                           value={lanSettings?.prio ? lanSettings?.prio + '' : ''} onChange={handlePrio}
+                           title={'priority'}/>
         </ListItem>
+
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput
                 keyboardType={'numeric'}
-                placeholder={'staticIP'}
-                value={lanSettings?.staticIP} onChange={handleStaticIp} title={'staticIP'}/>
+                placeholder={'defaultGW'}
+                value={lanSettings?.defaultGW} onChange={handleDefaultGW} title={'router'}/>
         </ListItem>
+
+        {/*<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>*/}
+        {/*    <ListItemInput*/}
+        {/*        keyboardType={'numeric'}*/}
+        {/*        placeholder={'staticIP'}*/}
+        {/*        value={lanSettings?.staticIP} onChange={handleStaticIp} title={'staticIP'}/>*/}
+        {/*</ListItem>*/}
 
     </ListItem.Accordion>
 }

@@ -13,6 +13,7 @@ import {Loader} from "../components/Loader";
 import {StatusBar} from "react-native";
 import {useTranslation} from "react-i18next";
 import {palette} from "../theme";
+import {useApiService} from "../services/api.service";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -26,9 +27,9 @@ import {palette} from "../theme";
  *   https://reactnavigation.org/docs/typescript/#organizing-types
  */
 export type AppStackParamList = {
-  [NAVIGATIONS.HomeTabs]: undefined,
-  [NAVIGATIONS.ControlMenuTabs]: undefined,
-  [NAVIGATIONS.AuthTabsView]: undefined;
+    [NAVIGATIONS.HomeTabs]: undefined,
+    [NAVIGATIONS.ControlMenuTabs]: undefined,
+    [NAVIGATIONS.AuthTabsView]: undefined;
 }
 
 /**
@@ -48,31 +49,31 @@ const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 export const AppStack = (props: AppStackProps) => {
 
-  const {t} = useTranslation();
-  const {isAuthenticated, theme, error} = useStore();
-  const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
-  useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
+    const {t} = useTranslation();
+    const {isAuthenticated, theme, error} = useStore();
+    const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
+    useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
-  const onReady = () => BootSplash.hide({fade: true});
+    const onReady = () => BootSplash.hide({fade: true});
 
-  if (!isRestored) {
-    return <Loader/>;
-  }
+    if (!isRestored) {
+        return <Loader/>;
+    }
 
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle="light-content" backgroundColor={palette.black}/>
-      <NavigationContainer
-        ref={navigationRef}
-        initialState={initialState}
-        onStateChange={onStateChange}
-        onReady={onReady}
-        theme={theme}
-        {...props}
-      >
-        {isAuthenticated ? <HomeStack/> : <AuthStack/>}
-      </NavigationContainer>
-    </SafeAreaProvider>
-  );
+    return (
+        <SafeAreaProvider>
+            <StatusBar barStyle="light-content" backgroundColor={palette.black}/>
+            <NavigationContainer
+                ref={navigationRef}
+                initialState={initialState}
+                onStateChange={onStateChange}
+                onReady={onReady}
+                theme={theme}
+                {...props}
+            >
+                {isAuthenticated ? <HomeStack/> : <AuthStack/>}
+            </NavigationContainer>
+        </SafeAreaProvider>
+    );
 };

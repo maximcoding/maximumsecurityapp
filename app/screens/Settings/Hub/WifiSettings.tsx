@@ -24,7 +24,7 @@ export const WifiSettings = () => {
 
     const {selectedHubId, setIsLoading} = useStore();
 
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(false);
     const iconColor = expanded ? palette.green : palette.gray1;
 
     const [wifiSettings, setWifiSettings] = useState<NetworkWifi>(null);
@@ -92,15 +92,15 @@ export const WifiSettings = () => {
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput keyboardType={'numeric'}
-                           placeholder={'prio'}
-                           value={wifiSettings?.prio + ''} onChange={handlePrio} title={'prio'}/>
+                           placeholder={'priority'}
+                           value={wifiSettings?.prio ? wifiSettings?.prio + '' : ''} onChange={handlePrio} title={'prio'}/>
         </ListItem>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput
                 placeholder={'****'}
                 isPassword={true}
-                keyboardType={'numeric'} value={wifiSettings?.psw} onChange={handlePsw} title={'password'}/>
+                keyboardType={'numeric'} value={wifiSettings?.psw} onChange={handlePsw} title={'passwordLow'}/>
         </ListItem>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
@@ -109,12 +109,12 @@ export const WifiSettings = () => {
                 keyboardType={'numeric'} value={wifiSettings?.ssid} onChange={handleSsid} title={'ssid'}/>
         </ListItem>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
-            <ListItemInput
-                keyboardType={'numeric'}
-                placeholder={'staticIP'}
-                value={wifiSettings?.staticIP} onChange={handleStaticIp} title={'staticIP'}/>
-        </ListItem>
+        {/*<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>*/}
+        {/*    <ListItemInput*/}
+        {/*        keyboardType={'numeric'}*/}
+        {/*        placeholder={'staticIP'}*/}
+        {/*        value={wifiSettings?.staticIP} onChange={handleStaticIp} title={'staticIP'}/>*/}
+        {/*</ListItem>*/}
 
     </ListItem.Accordion>
 }

@@ -48,7 +48,7 @@ export const HubControlMenuScreen = ({navigation, route}: ControlMenuScreenProps
   const {hubId, code} = route.params;
 
   const {uid, getHubDevice, updateHubDevice, error, setError} = useStore(state => state);
-  const {registerOwner} = useApiService();
+  // const {addUserToDevice} = useApiService();
   const [userDevice, setUserDevice] = useState<HubUnit>();
 
   const [expanded, setExpanded] = useState(false);
@@ -62,26 +62,6 @@ export const HubControlMenuScreen = ({navigation, route}: ControlMenuScreenProps
   }
   const handleNetworkOnPress = () => {
     navigate(SCREENS.NetworkSettings, {hubId})
-  }
-
-  const handleShareButton = async () => {
-    try {
-      const result = await Share.share({
-        title: t('shareUIDMessage'),
-        message: t(uid)
-      });
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          // shared with activity type of result.activityType
-        } else {
-          // shared
-        }
-      } else if (result.action === Share.dismissedAction) {
-        // dismissed
-      }
-    } catch (error: any) {
-      Alert.alert(error.message);
-    }
   }
 
   const handleConfirmDate = async (date: Date) => {

@@ -1,9 +1,9 @@
 import {ListItem} from "@rneui/base";
 import {
-    $accordionListItemIcon,
-    $listItem,
+    $accordionListItemIcon, $columnCenter,
+    $listItem, $textSemiBold, $textWhite,
 } from "../../../shared/styles";
-import {IconSvg} from "../../../components";
+import {Button, IconSvg} from "../../../components";
 import {IconName} from "../../../assets";
 import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
 import {DividerGradient} from "../../../components/DividerGradient";
@@ -13,17 +13,19 @@ import {palette, spacing} from "../../../theme";
 import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIcon";
 import {IconSize} from "../../../theme/sizing";
 import {ListItemInput} from "../../../components/ListItem/ListItemInput";
-import {ListItemSubtitle} from "../../../components/ListItem/ListItemSubTitle";
 import {useStore} from "../../../store/app.store";
 import {readFirebase, updateFirebase} from "../../../services/api.service";
 import debounce from "../../../utils/debounce";
+import GetLocation from 'react-native-get-location'
+import {Alert} from "react-native";
+import {useTranslation} from "react-i18next";
 
 export const LocationSettings = () => {
     const {selectedHubId, setIsLoading} = useStore();
     const [expanded, setExpanded] = useState(false);
-
-    const [lat, setLat] = useState(null);
-    const [lon, setLon] = useState(null);
+    const {t} = useTranslation();
+    const [lat, setLat] = useState('');
+    const [lon, setLon] = useState('');
 
     const onLatChange = async (value) => {
         setLat(value);
@@ -42,23 +44,40 @@ export const LocationSettings = () => {
     const updateLocation = async (obj) => {
         setIsLoading(true);
         const call = async () => {
-            const parsedLat = parseFloat(obj.lat);
-            const parsedLon = parseFloat(obj.lon);
-            const lat = isNaN(parsedLat) ? 0 : parsedLat;
-            const lon = isNaN(parsedLon) ? 0 : parsedLon;
-            await updateFirebase(`devices/${selectedHubId}/desired/configs/location`, {lat, lon});
+            await updateFirebase(`devices/${selectedHubId}/desired/configs/location`, obj);
         }
         debounce(call(), 1000);
         setIsLoading(false);
     }
 
+    const saveLocation = () => {
+        if (lat && lon) {
+            Alert.alert(t('locationAlreadySet'));
+            return;
+        }
+        GetLocation.getCurrentPosition({enableHighAccuracy: true, timeout: 60000})
+            .then(location => {
+                const {latitude, longitude} = location;
+                setLat(String(latitude));
+                setLon(String(longitude));
+                updateLocation({lat: latitude, lon: longitude});
+
+            })
+            .catch(error => {
+                const {code, message} = error;
+                console.warn(code, message);
+            });
+    }
+
     useEffect(() => {
         setIsLoading(true);
         getLocation(selectedHubId).then(res => {
-            const {lat, lon} = res;
-            if (lat && lon) {
-                setLat(String(lat));
-                setLon(String(lon));
+            if (res) {
+                const {lat, lon} = res;
+                if (lat && lon) {
+                    setLat(String(lat));
+                    setLon(String(lon));
+                }
             }
             setIsLoading(false);
         });
@@ -66,30 +85,38 @@ export const LocationSettings = () => {
 
     const iconColor = expanded ? palette.green : palette.gray1;
 
+
     return <ListItem.Accordion
         icon={<ChevronIcon direction={ChevronIconDir.down} size={IconSize.Button}/>}
         containerStyle={$listItem}
         content={
             <>
-                <IconSvg color={iconColor} style={[$accordionListItemIcon]} name={IconName.Location}/>
+                <IconSvg color={palette.gray1} style={[$accordionListItemIcon]} name={IconName.Location}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.LocationSettings}/></ListItem.Title>
-                    {!expanded && <ListItem.Subtitle><ListItemSubtitle title={lat + ' , ' + lon}/></ListItem.Subtitle>}
                 </ListItem.Content>
             </>
         }
         isExpanded={expanded}
         onPress={handleExpand}>
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
             <ListItemInput
+                disabled={true}
                 keyboardType={'numeric'}
-                value={lat} onChange={onLatChange} title={'latitude'}/>
+                value={lat} onChange={() => {
+            }} title={'latitude'}/>
         </ListItem>
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
+        <DividerGradient/>
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
             <ListItemInput
+                disabled={true}
                 keyboardType={'numeric'}
                 value={lon}
-                onChange={onLonChange} title={'longitude'}/>
+                onChange={() => {
+                }} title={'longitude'}/>
         </ListItem>
+        <Button
+            disabled={!!(lat && lon)}
+            onPress={saveLocation} title={'setLocation'}/>
     </ListItem.Accordion>
 }

@@ -45,13 +45,13 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
 
     const renderBattery = () => {
         if (battery >= 3950 && battery <= 4300) {
-            return <IconSvg name={IconName.Battery100} />;
+            return <IconSvg name={IconName.Battery100}/>;
         } else if (battery >= 3650 && battery < 3950) {
-            return <IconSvg name={IconName.Battery50} />;
+            return <IconSvg name={IconName.Battery50}/>;
         } else if (battery >= 3000 && battery < 3650) {
-            return <IconSvg name={IconName.Battery20} />;
+            return <IconSvg name={IconName.Battery20}/>;
         } else {
-            return <IconSvg name={IconName.Battery0} />;
+            return <IconSvg name={IconName.Battery0}/>;
         }
     }
 
@@ -78,24 +78,25 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
     }, [reportedZones, zoneId]);
 
     return (<>
-        <ListItem containerStyle={[$listItem]}>
-            <Image source={detectorImage || ImagePng.HubBlack} style={styles.image}/>
-            <ListItem.Content>
-                <ListItem.Title><ListItemTitle title={item?.zone?.name}/></ListItem.Title>
-                {!!partitionNames && <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
-                <View style={styles.icons}>
-                    <View style={styles.battery}>
-                        {renderBattery()}
+        <TouchableOpacity onPress={() => handleZoneFeatures(item?.zone?.id)}>
+            <ListItem containerStyle={[$listItem]}>
+                <Image source={detectorImage || ImagePng.HubBlack} style={styles.image}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={item?.zone?.name}/></ListItem.Title>
+                    {!!partitionNames &&
+                        <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
+                    <View style={styles.icons}>
+                        <View style={styles.battery}>
+                            {renderBattery()}
+                        </View>
+                        <View>
+                            {renderSignal()}
+                        </View>
                     </View>
-                    <View>
-                        {renderSignal()}
-                    </View>
-                </View>
-            </ListItem.Content>
-            <TouchableOpacity onPress={() => handleZoneFeatures(item?.zone?.id)}>
+                </ListItem.Content>
                 <ChevronIcon direction={ChevronIconDir.right} size={24} disabled={true}/>
-            </TouchableOpacity>
-        </ListItem>
+            </ListItem>
+        </TouchableOpacity>
         <View style={[$screenPadding]}><Divider/></View>
     </>);
 };

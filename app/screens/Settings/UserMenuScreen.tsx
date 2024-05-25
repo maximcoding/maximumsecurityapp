@@ -18,52 +18,31 @@ import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
 import {navigate} from "../../navigators";
 import {Screen} from "../../components/Screen/Screen";
+import {NAVIGATIONS} from "../index";
 
 interface UserMenuScreenProps {
 }
 
 
 export enum USER_MENU_SCREENS {
+    Users = 'users',
+    Settings = "settings",
     UserMenu = 'userMenu',
     UserDetails = 'userDetails',
-    Settings = "settings",
-    Users = 'users',
     AddAccount = 'addAccount',
     AddNewHub = 'addNewHub',
-    AdvancedSettings = 'advancedSettings',
     JoinToSystem = 'joinToSystem'
 }
 
 export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
 
-    const {uid, logout, userProfile} = useStore();
+    const {uid, logout, userProfile, selectedHubId} = useStore();
     const {t} = useTranslation();
-
-    const handleShareButton = async () => {
-        try {
-            const result = await Share.share({
-                title: t('shareUIDMessage'),
-                message: t(uid)
-            });
-            if (result.action === Share.sharedAction) {
-                if (result.activityType) {
-                    // shared with activity type of result.activityType
-                } else {
-                    // shared
-                }
-            } else if (result.action === Share.dismissedAction) {
-                // dismissed
-            }
-        } catch (error: any) {
-            Alert.alert(error.message);
-        }
-    }
 
     const handleLogout = async () => logout();
 
 
     return (<Screen style={$screenWithPadding}>
-
             <View style={{alignItems: 'center'}}>
                 <View style={{paddingVertical: spacing.md}}>
                     <Avatar
@@ -79,40 +58,18 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
                 <UserName style={{fontSize: fontSize.normal}}/>
             </View>
 
-            {/*TODO SHARE BUTTON*/}
-            {/*<ListItem bottomDivider containerStyle={$listItem}>*/}
-            {/*  <ListItem.Content>*/}
-            {/*    <ListItem.Title><ListItemTitle title={'uid'}/></ListItem.Title>*/}
-            {/*    <ListItem.Subtitle><ListItemSubtitle title={uid ? uid : ''}/></ListItem.Subtitle>*/}
-            {/*  </ListItem.Content>*/}
-            {/*  <ListItemValueButton color={palette.orange} title={'share'} iconName={'share-alt'} onPress={handleShareButton}/>*/}
-            {/*</ListItem>*/}
 
-            <ListItem
-                containerStyle={$listItem}
-                onPress={() => navigate(USER_MENU_SCREENS.Settings)}>
+            {selectedHubId && <ListItem containerStyle={$listItem} onPress={() => navigate(USER_MENU_SCREENS.Settings)}>
                 <IconSvg
                     color={palette.white}
                     name={IconName.Settings} width={30} height={30}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Settings}/></ListItem.Title>
                 </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            </ListItem>}
+            {selectedHubId && <DividerGradient/>}
 
-            <ListItem
-                containerStyle={$listItem}
-                onPress={() => navigate(USER_MENU_SCREENS.Users)}>
-                <IconSvg name={IconName.Users} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Users}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
-
-            <ListItem style={$disabled}
-                      containerStyle={$listItem}
-                      onPress={() => navigate(USER_MENU_SCREENS.AddAccount)}>
+            <ListItem style={$disabled} containerStyle={$listItem} onPress={() => navigate(USER_MENU_SCREENS.AddAccount)}>
                 <IconSvg name={IconName.Account} width={30} height={30}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddAccount}/></ListItem.Title>
@@ -120,9 +77,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem style={$disabled}
-                      onPress={() => navigate(USER_MENU_SCREENS.AddNewHub)}
-                      containerStyle={$listItem}>
+            <ListItem onPress={() => navigate(NAVIGATIONS.AddHubStack)} containerStyle={$listItem}>
                 <IconSvg name={IconName.PlusSmall} width={30} height={30}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddNewHub}/></ListItem.Title>
@@ -130,19 +85,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem
-                onPress={() => navigate(USER_MENU_SCREENS.AdvancedSettings)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.AdvancedSettings} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AdvancedSettings}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
-
-            <ListItem style={$disabled}
-                      onPress={() => navigate(USER_MENU_SCREENS.JoinToSystem)}
-                      containerStyle={$listItem}>
+            <ListItem style={$disabled} onPress={() => navigate(USER_MENU_SCREENS.JoinToSystem)} containerStyle={$listItem}>
                 <IconSvg name={IconName.JoinSystem} width={30} height={30}/>
                 <ListItem.Content>
                     <ListItem.Title>
@@ -151,14 +94,19 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
                 </ListItem.Content>
             </ListItem>
 
-
             <View style={$bottomButton}>
                 <Button onPress={handleLogout} title={'logout'}/>
             </View>
 
+
         </Screen>
     );
 };
+
+const $sharedButton: ViewStyle = {
+    position: 'absolute',
+    right: 1
+}
 
 const $logout: TextStyle[] = [$listItemTitle, $borderBottom, {letterSpacing: 0.4, fontWeight: '500'}];
 

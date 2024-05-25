@@ -1,5 +1,7 @@
 import {FailResponse} from "./types/zone";
 import {BooleanType, Location, NetworkCellular, NetworkLan, NetworkWifi} from "./types/device";
+import {CentralStations} from "./types/centralStations";
+import {SystemParams} from "./types/systemParams";
 
 export const desiredConfigDefaults = {
     audio: {
@@ -13,8 +15,14 @@ export const desiredConfigDefaults = {
             threshold: -45,
             time: 60
         }
-    }
+    } as SystemParams,
+    centralStations: {
+        eventCloseTime: 60,
+        retryCount: 3,
+        retryInterval: 20
+    } as CentralStations
 }
+
 
 export const zoneDefaults = {
     name: '',
@@ -55,7 +63,8 @@ export const networkWifiDefaults: NetworkWifi = {
     prio: 400,
     enabled: 0,
     psw: "",
-    ssid: ""
+    ssid: "",
+    staticIP: '0.0.0.0'
 }
 
 export const locationDefaults: Location = {

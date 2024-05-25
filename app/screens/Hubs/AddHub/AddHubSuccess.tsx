@@ -10,6 +10,7 @@ import {Button} from "../../../components";
 import {spacing} from "../../../theme";
 import {StackActions, useNavigation} from "@react-navigation/native";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
+import {useHubName} from "../../../hooks/useHubName";
 
 
 export type HubAddedSuccessProps = {

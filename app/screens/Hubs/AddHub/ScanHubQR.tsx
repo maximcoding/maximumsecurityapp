@@ -1,10 +1,10 @@
-import React, {FC, useState} from "react"
+import React, {FC, useEffect, useState} from "react"
 import {SCREENS} from "../../index";
 import {HubStackScreenProps, HubStackScreenList} from "../../../navigators";
 import {Button, TextInput} from "../../../components";
 import {useTranslation} from "react-i18next";
 import {Alert, Text, TextStyle, View, ViewStyle} from "react-native";
-import {palette} from "../../../theme";
+import {fontFamily, fontSize, palette} from "../../../theme";
 import {spacing} from "../../../theme";
 import {useStore} from "../../../store/app.store";
 import {RouteProp} from "@react-navigation/native";
@@ -15,9 +15,14 @@ import {HubUnit} from "../../../store/devices.store";
 import {UserRole} from "../../../types";
 import useKeyboardListener from "../../../hooks/useKeyboardListener";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
-import {Spinner} from "../../../components/Spinner";
 import {ValidationMessage} from "../../../types/error";
 import {Loader} from "../../../components/Loader";
+import {ListItem} from "@rneui/base";
+import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
+import {Picker} from "@react-native-picker/picker";
+import {$borderRadius, $listItem, $textGray, $textSmallGray, $textSmallWhite, $textWhite} from "../../../shared/styles";
+import {DividerGradient} from "../../../components/DividerGradient";
+import {useApiService} from "../../../services/api.service";
 
 export interface ScanHubQRRouteParams {
     code?: string;
@@ -37,7 +42,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
 
     const {t} = useTranslation();
     const {setIsKeyboardOpen, isKeyboardOpen} = useKeyboardListener();
-    const {registerHubDevice, checkHubDeviceExist} = useStore();
+    const {registerHubDevice, checkHubDeviceExist, uid} = useStore();
     const hubIdRegex = /^\d{15}/;
     const [hubName, setHubName] = useState<string>('');
     const [code, setCode] = useState<string>('');
@@ -46,6 +51,8 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     const [isLoading, setIsLoading] = useState(false);
     const [isValid, setIsValid] = useState(true);
     const [error, setError] = useState<ValidationMessage | string>();
+    const [userRole, setUserRole] = useState(UserRole.Owner);
+    const {addUserToHub, getUserFromHub, getUserFromUsers} = useApiService();
 
 
     const handleHubNameChange = (value: string) => {
@@ -78,8 +85,10 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     }
 
     const handleOnPressContinue = async () => {
+        setIsLoading(true);
         if (!isValid) {
             setError(t(ValidationMessage.InvalidSerialNumber))
+            setIsLoading(false);
             return;
         }
         setIsKeyboardOpen(false);
@@ -87,24 +96,30 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
         let exist = await checkHubDeviceExist(deviceId);
         if (exist) {
             setError(t(ValidationMessage.DeviceAlreadyExist));
-            setIsLoading(true);
+            setIsLoading(false);
             return;
         }
-        setIsLoading(true);
         const userHub: HubUnit = {
             code: parseInt(code),
             expirationTime: createExpirationTime(),
-            role: UserRole.Technician,
+            role: userRole,
         }
         const deviceName = hubName;
         try {
-            const res = await registerHubDevice(deviceId, userHub, deviceName, () => onSuccess(deviceId, deviceName))
+            setIsLoading(true);
+            const res = await registerHubDevice(deviceId, userHub, deviceName, uid, () => onSuccess(deviceId, deviceName))
         } catch (e) {
             Alert.alert(t(e.code), e.message);
             setError(t(e.code));
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     };
+
+    useEffect(() => {
+        getUserFromUsers(uid).then(res => {
+        });
+    }, []);
 
 
     return (
@@ -112,8 +127,22 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
                     showScanner={!isKeyboardOpen}
                     isHub={true}
                     onScan={value => onScan(value)}>
-
             <View style={$inputs}>
+                {/*<ListItem containerStyle={$roleField} topDivider={true}>*/}
+                {/*    <ListItem.Content>*/}
+                {/*        <ListItem.Title><ListItemTitle*/}
+                {/*            style={$textSmallWhite}*/}
+                {/*            title={t('selectYourRole')}/></ListItem.Title>*/}
+                {/*    </ListItem.Content>*/}
+                {/*    <Picker*/}
+                {/*        style={$picker}*/}
+                {/*        selectedValue={userRole}*/}
+                {/*        onValueChange={(itemValue, itemIndex) => setUserRole(itemValue)}>*/}
+                {/*        <Picker.Item label={t(UserRole.Owner)} value={UserRole.Owner}/>*/}
+                {/*        <Picker.Item label={t(UserRole.Operator)} value={UserRole.Operator}/>*/}
+                {/*    </Picker>*/}
+                {/*</ListItem>*/}
+                {/*<DividerGradient/>*/}
                 <TextInput
                     clearButtonMode={"always"}
                     letterSpacing={1}
@@ -157,6 +186,26 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
         </ScanScreen>
     )
 }
+
+const $picker: TextStyle = {
+    paddingHorizontal: 0,
+    marginHorizontal: 0,
+    marginVertical: 0,
+    paddingVertical: 0,
+    maxHeight: 54,
+    width: 150,
+    borderRadius: $borderRadius
+};
+
+const $roleField: TextStyle = {
+    ...$listItem,
+    borderTopWidth: 0,
+    height: 60,
+    width: 340,
+    right: 10,
+    backgroundColor: palette.transparent
+}
+
 const $input: TextStyle = {
     color: palette.white
 };

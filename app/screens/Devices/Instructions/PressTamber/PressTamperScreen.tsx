@@ -4,7 +4,7 @@ import {fontSize, palette, spacing} from "../../../../theme";
 import React, {useEffect, useState} from "react";
 import {$screenWithPadding} from "../../../../shared/styles";
 import {SCREENS} from "../../../index";
-import {databaseRef, DBEventType, useApiService, writeFirebase} from "../../../../services/api.service";
+import {databaseRef, DBEventType, useApiService} from "../../../../services/api.service";
 import {useStore} from "../../../../store/app.store";
 import {PageTitle} from "../../../../components/Titles/PageTitle";
 import {useDetectorValidator} from "../../../../hooks/useDetectorValidator";
@@ -19,7 +19,7 @@ import {PressTamperAnimation} from "./PressTamperAnimation";
 import {Loader} from "../../../../components/Loader";
 import {ScreenX} from "../../../../components";
 import {InfoMessage} from "../../../../types/error";
-import {sirenLearnStart, zoneLearnStart} from "../../../../services/commands";
+import {zoneLearnStart} from "../../../../services/commands";
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
     navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
@@ -62,7 +62,8 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
                     unListenReportedCommand();
                 }
             }).catch(e => {
-            Alert.alert('could not add ' + serialNumber, e);
+                console.log(e);
+            // Alert.alert('could not add ' + serialNumber, e);
         });
     }
 
@@ -91,7 +92,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     useEffect(() => {
         if (error) {
-            Alert.alert(t(error), serialNumber);
+            // Alert.alert(t(error), serialNumber);
         }
     }, [error])
 
@@ -106,7 +107,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             });
             setCommandListener(listener);
         } catch (e) {
-            Alert.alert(e);
+            // Alert.alert(e);
         }
     }
     const listenReportedDetector = () => {
@@ -123,7 +124,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             });
             setDetectorListener(listener);
         } catch (e) {
-            Alert.alert(e);
+            // Alert.alert(e);
         }
     }
     const unListenReportedDetector = () => reportedDetectorRef.off(DBEventType.value, detectorListener);
@@ -136,13 +137,13 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             }
             showToast(res);
         } catch (e) {
-            Alert.alert(e);
+            console.log('e')
+            // Alert.alert(e);
         }
     }
 
     const zoneCommand = async () => {
         await removeReportedDetectors(selectedHubId);
-        await sirenLearnStart( uid, selectedHubId, commandResponse)
         await zoneLearnStart( uid, selectedHubId, commandResponse)
         showToast('learn start');
         const time = new Date().getTime().toString();
@@ -191,7 +192,10 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             contentContainerStyle={{flex: 1}}
             safeAreaEdges={["top", "bottom"]}>
 
-            <Avatar style={avatar$} placeholderHeight={90} placeholderWidth={90}/>
+            <Avatar style={avatar$}
+                    placeholderTop={-12}
+                    placeholderHeight={90}
+                    placeholderWidth={90}/>
 
             <PageTitle style={{fontSize: 24}} title={'pressTamper'}/>
 

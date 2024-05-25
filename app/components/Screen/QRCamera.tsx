@@ -9,9 +9,6 @@ import {useDetectorValidator} from "../../hooks/useDetectorValidator";
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
 import {runOnJS} from "react-native-reanimated";
 import {requestAndroidCameraPermission} from "../../utils/permissions";
-import {Button} from "../Buttons/Button";
-import {IconSvg} from "../IconSvg";
-import {IconName} from "../../assets";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {palette, spacing} from "../../theme";
 import {IconSize} from "../../theme/sizing";
@@ -63,7 +60,7 @@ export const QRCamera = ({navigation, route}) => {
     const takePhoto = () => {
         camera.current.takePhoto()
             .then(photo => {
-                handleCloseCamera();
+                closeCamera();
             })
     };
 

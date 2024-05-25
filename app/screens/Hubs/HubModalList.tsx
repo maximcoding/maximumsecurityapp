@@ -21,14 +21,12 @@ import {$rowCenter, $textBold, $textSmall, $textSmallWhite, $textWhite} from "..
 import {useStore} from "../../store/app.store";
 import {goBack, navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index";
-import {Spinner} from "../../components/Spinner";
 import {RedButton} from "../../components/Buttons/RedButton";
 import {SearchItem} from "../../components/TextInput/SearchItem";
 import {CameraImage} from "../../components/CameraImage";
 import {useHubName} from "../../hooks/useHubName";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {HubUnit} from "../../store/devices.store";
-import {useApiService} from "../../services/api.service";
 
 export const HubModalList = ({navigation}) => {
 
@@ -95,7 +93,7 @@ export const HubModalList = ({navigation}) => {
                       onDismiss={hideConfirmModal}>
 
             <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToRemove')}
-                <Text style={$removeItemStyle}> {itemToRemove?.id}<Text> ? </Text></Text>
+                <Text style={$removeItemStyle}> {hubName || itemToRemove?.id}<Text> ? </Text></Text>
             </Text>
 
         </ConfirmModal>
@@ -121,8 +119,7 @@ export const HubModalList = ({navigation}) => {
         </View>
         <DividerGradient/>
         <ScrollView style={{flex: 1}}>
-            {list?.map((obj) => (
-                <View key={obj?.id} style={[{flex: 1}]}>
+            {list?.map((obj) => (<View key={obj?.id} style={[{flex: 1}]}>
                     <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
                         <TouchableOpacity
                             onPress={() => handleOnPressHub(obj.id)}
@@ -139,8 +136,7 @@ export const HubModalList = ({navigation}) => {
                             <RedButton title={t('remove')} onPress={() => handleRemoveHub(obj)}/>
                         </View>
                     </View>
-                </View>)
-            )}
+                </View>))}
         </ScrollView>
     </ScreenModal>)
 }

@@ -9,7 +9,7 @@ import {$inputHeight, $zoneFeaturesRow} from "./styles";
 export interface SwitchRowProps {
   styles?: StyleProp<any>[];
   labelText: string;
-  showExclamation: boolean;
+  showExclamation?: boolean;
   isEnabled: boolean;
   onValueChange: (value: boolean) => void;
 }

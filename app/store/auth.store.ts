@@ -9,6 +9,7 @@ import {FirebaseAuthTypes} from "@react-native-firebase/auth";
 import firebase from "firebase/compat";
 import UserCredential = firebase.auth.UserCredential;
 import {Alert} from "react-native";
+import {UserRole} from "../types";
 
 export interface Credentials {
     email: string,
@@ -20,6 +21,7 @@ type State = {
     fcmTokens: any;
     isAuthenticated?: boolean;
     uid?: string;
+    role?: UserRole;
     accessToken?: string;
     refreshToken?: string;
     expirationTime?: number | null;

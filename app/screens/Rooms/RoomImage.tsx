@@ -39,17 +39,15 @@ export const RoomImage = (props: ObjectPictureProps) => {
 
     const [downloadUrl, setDownloadUrl] = useState(`images/devices/${selectedHubId}/partitions/${partition?.id}`);
 
-    const {
-        shotAndUpload,
-        uri,
-        isLoading
-    } = useCameraImage(`images/devices/${selectedHubId}/partitions/${partition.id}`);
+    const camera = useCameraImage(`images/devices/${selectedHubId}/partitions/${partition.id}`);
 
     const [armed, setArmed] = useState(partition.arm === 1);
     const {updatePartition} = useStore();
     const handleOnPress = () => {
         if (!disableUpload) {
-            downloadUrl && shotAndUpload && shotAndUpload(downloadUrl);
+            if (camera.shotAndUpload) {
+                downloadUrl && camera.shotAndUpload(downloadUrl);
+            }
         }
     }
 
@@ -63,11 +61,11 @@ export const RoomImage = (props: ObjectPictureProps) => {
     }
 
     const showPlaceHolder = () => {
-        if (!uri) {
+        if (!camera?.uri) {
             return <View style={[$placeholder, props.placeholderStyle,
-                isLoading ? {backgroundColor: palette.transparent} : {}]}>
-                {isLoading && <Spinner/>}
-                {!isLoading && cameraIcon($topLeft)}
+                camera?.isLoading ? {backgroundColor: palette.transparent} : {}]}>
+                {camera?.isLoading && <Spinner/>}
+                {!camera?.isLoading && cameraIcon($topLeft)}
                 {switchButton()}
             </View>;
         }
@@ -99,7 +97,8 @@ export const RoomImage = (props: ObjectPictureProps) => {
     }
 
     const renderImage = () => {
-        if (uri) {
+        if (camera?.uri) {
+            const {uri} = camera;
             return <View style={[styles.imageShadow]}>
                 <Image style={[$image, props.style]} source={{uri}}/>
                 {switchButton()}
