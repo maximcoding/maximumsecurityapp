@@ -8,7 +8,7 @@ import {ListItemValueButton} from "../../../components/ListItem/ListItemValueBut
 import {Alert, Share, Text, TouchableOpacity, View, ViewStyle} from "react-native";
 import {DividerGradient} from "../../../components/DividerGradient";
 import React, {useEffect, useState} from "react";
-import Clipboard from "@react-native-clipboard/clipboard";
+import {Clipboard} from 'react-native';
 import {createRandom4DigitPinCode} from "../../../utils/expirationTime";
 import {useAndroidToast} from "../../../hooks/useAndroidToast";
 import {useTranslation} from "react-i18next";

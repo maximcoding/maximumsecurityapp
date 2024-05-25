@@ -23,7 +23,7 @@ import {DividerGradient} from "../../../components/DividerGradient";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {IconSize} from "../../../theme/sizing";
 import {Picker} from "@react-native-picker/picker";
-import Clipboard from "@react-native-clipboard/clipboard";
+import {Clipboard} from 'react-native';
 import {Button as MyButton} from "../../../components/Buttons/Button";
 import {createRandom4DigitPinCode} from "../../../utils/expirationTime";
 import {UsersPinCode} from "./UsersPinCode";
