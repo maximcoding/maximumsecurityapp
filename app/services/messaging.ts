@@ -5,6 +5,7 @@ import {useApiService} from "./api.service";
 import {isIOS} from "../utils";
 import PushNotificationIOS from "@react-native-community/push-notification-ios";
 
+
 PushNotification.configure({
 
   /*  onRegister: function (token) {

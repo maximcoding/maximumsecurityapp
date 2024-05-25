@@ -1,7 +1,7 @@
 import {ListItem} from "@rneui/base";
 import {
-    $accordionListItemIcon, $columnCenter,
-    $listItem, $textSemiBold, $textWhite,
+    $accordionListItemIcon,
+    $listItem,
 } from "../../../shared/styles";
 import {Button, IconSvg} from "../../../components";
 import {IconName} from "../../../assets";

@@ -5,10 +5,6 @@ import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
 import {FirebaseErrorCode, VerificationMessage} from "../types/error";
 import {useAuthService} from "../services/auth.service";
-import {FirebaseAuthTypes} from "@react-native-firebase/auth";
-import firebase from "firebase/compat";
-import UserCredential = firebase.auth.UserCredential;
-import {Alert} from "react-native";
 import {UserRole} from "../types";
 
 export interface Credentials {

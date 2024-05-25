@@ -1,8 +1,5 @@
 import {auth} from "../../firebase.config";
 import {Alert} from "react-native";
-import firebase from "firebase/compat";
-import ConfirmationResult = firebase.auth.ConfirmationResult;
-import UserCredential = firebase.auth.UserCredential;
 
 
 interface IAuthService {
@@ -47,7 +44,7 @@ class AuthService implements IAuthService {
     }
 
     // Sign In With credentials from confirmation code
-    signInWithCredential = async (confirmation: ConfirmationResult, code6Digit: string) => {
+    signInWithCredential = async (confirmation, code6Digit: string) => {
         try {
             // Sign in using the credential
             const credential = auth.PhoneAuthProvider.credential(confirmation.verificationId, code6Digit);
