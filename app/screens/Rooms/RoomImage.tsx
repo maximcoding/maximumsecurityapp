@@ -3,7 +3,7 @@ import {
     StyleSheet, Text,
     TouchableOpacity, View, ViewStyle,
 } from "react-native";
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {palette, spacing} from "../../theme";
 import {$borderRadius, $textBold, $textSemiBold, $textSmall, $textSmallWhite, $textWhite} from "../../shared/styles";
 import useCameraImage from "../../hooks/useCameraImage";
@@ -50,7 +50,6 @@ export const RoomImage = (props: ObjectPictureProps) => {
             }
         }
     }
-
 
     const cameraIcon = (styles?: any) => {
         return (<View style={styles}>
@@ -110,7 +109,7 @@ export const RoomImage = (props: ObjectPictureProps) => {
         <SwitchRow
             labelText={''}
             showExclamation={false}
-            isEnabled={partition.arm === 1}
+            isEnabled={armed}
             onValueChange={handleSwitch}/>
     </View>)
 

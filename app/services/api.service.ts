@@ -3,7 +3,7 @@ import {auth, database, messaging, storage} from "../../firebase.config";
 import {UserProfile} from "../types/userProfile";
 import {HubUnit} from "../store/devices.store";
 import {Zone} from "../types/zone";
-import {defaultPartition, SystemParamPartition} from "../types/systemParams";
+import {AutoArmSet, defaultPartition, Shabbat, SystemParamPartition, SystemParams} from "../types/systemParams";
 import {UserRole} from "../types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
@@ -11,6 +11,7 @@ import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
 import {ID, incrementId} from "../utils/detector-utils";
 import {desiredConfigDefaults} from "../desire-defaults";
+import {ShabbatMode} from "../screens/Settings/Hub/ShabbatMode.tsx";
 
 export enum DBEventType {
     value = "value",
@@ -130,14 +131,14 @@ interface IApiService {
     // CRUD zones
     // devices/${deviceId}/desired/configs/zones/
     getZones: (devicesId: string) => any;
-    addZone: (deviceId: string, zone: Zone) => Promise<Zone>;
+    addZone: (deviceId: string, zone: Zone) => any;
     updateZone: (deviceId: string, zone: Zone) => any;
     deleteZone: (deviceId: string, zoneId: string) => any;
 
     // CRUD partitions
     // devices/${deviceId}/desired/configs/sysParams/partitions
     getPartitions: (deviceId: string) => any;
-    addPartition: (deviceId: string, partition: SystemParamPartition) => Promise<SystemParamPartition>;
+    addPartition: (deviceId: string, partition: SystemParamPartition) => any;
     updatePartition: (deviceId: string, partition: SystemParamPartition) => any;
     deletePartition: (deviceId: string, partitionId: string) => any;
 
@@ -422,6 +423,14 @@ class ApiService implements IApiService {
         }
     }
 
+    getZone = async (deviceId: string, zoneId: string) => {
+        try {
+            return await readFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
     getReportedZones = async (deviceId: string) => {
         try {
             return await readFirebase(`devices/${deviceId}/reported/zones`);
@@ -478,7 +487,7 @@ class ApiService implements IApiService {
             const partitions = await this.getPartitions(deviceId);
             const nextId = incrementId(partitions);
             const id = ID(+nextId) || '001';
-            const partition = part || defaultPartition(id);
+            const partition = part || defaultPartition(id as any);
             await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${id}`, partition);
             return {...partition, id};
         } catch (err) {
@@ -508,6 +517,37 @@ class ApiService implements IApiService {
     getSysParams = async (hubId: string) => {
         try {
             return readFirebase(`devices/${hubId}/desired/configs/sysParams`)
+        } catch (err) {
+            throw err
+        }
+    }
+
+    updateShabbatMode = async (hubId: string, mode: ShabbatMode) => {
+        try {
+            return writeFirebase(`devices/${hubId}/desired/configs/sysParams/shabbat/mode`, mode);
+        } catch (err) {
+            throw err
+        }
+    }
+
+    updateShabbatAutoArm = async (hubId: string, id: string, data: AutoArmSet) => {
+        try {
+            return writeFirebase(`devices/${hubId}/desired/configs/sysParams/shabbat/mode/autoArmSets/${id}/`, data);
+        } catch (err) {
+            throw err
+        }
+    }
+
+    updateFullSleepZones = async (hubId: string, fullSleepZones: string) => {
+        try {
+            return writeFirebase(`devices/${hubId}/desired/configs/sysParams/shabbat/fullSleepZones`, fullSleepZones)
+        } catch (err) {
+            throw err
+        }
+    }
+    updatePartialSleepZones = async (hubId: string, partialSleepZones: string) => {
+        try {
+            return writeFirebase(`devices/${hubId}/desired/configs/sysParams/shabbat/partialSleepZones`, partialSleepZones)
         } catch (err) {
             throw err
         }

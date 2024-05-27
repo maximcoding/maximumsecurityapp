@@ -158,6 +158,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         transform: [{scale: animatedScale}]
     };
 
+
     const onModalOk = async () => {
         const onResponse = (res) => {
             hideModal();

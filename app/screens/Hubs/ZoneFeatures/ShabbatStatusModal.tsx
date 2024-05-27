@@ -1,18 +1,24 @@
 import {ScreenModal} from "../../../components/Screen/ScreenModal";
-import {ConfirmModal} from "../../../components/Modal/ConfirmModal";
-import {Image, ScrollView, Text, TextStyle, TouchableOpacity, View} from "react-native";
-import {$borderRadius, $rowCenter, $textBold, $textSmallWhite, $textWhite} from "../../../shared/styles";
+import {Alert, Text, TextStyle, View} from "react-native";
+import {
+    $borderRadius,
+    $flex1,
+    $rowCenter,
+    $screenPadding,
+    $textBold, $textGray,
+    $textWhite
+} from "../../../shared/styles";
 import {palette, spacing} from "../../../theme";
-import {IconSvg} from "../../../components";
-import {IconName, ImagePng} from "../../../assets";
-import {IconSize} from "../../../theme/sizing";
-import {RedButton} from "../../../components/Buttons/RedButton";
 import React, {useEffect, useState} from "react";
-import {Picker} from "@react-native-picker/picker";
 import {useTranslation} from "react-i18next";
-import {SystemParams} from "../../../types/systemParams";
+import {Shabbat, SystemParams} from "../../../types/systemParams";
 import {useStore} from "../../../store/app.store";
 import {useApiService} from "../../../services/api.service";
+import {RadioButton} from "react-native-paper";
+import {Zone} from "../../../types/zone.ts";
+import {useShabbatStatus} from "../../../hooks/useShabbatStatus.tsx";
+import {goBack} from "../../../navigators";
+import {DividerGradient} from "../../../components/DividerGradient.tsx";
 
 export enum ShabbatStatusEnum {
     WorksNormally = 'worksNormally',
@@ -22,66 +28,138 @@ export enum ShabbatStatusEnum {
 
 export const ShabbatStatusModal = (props) => {
 
-    const params = props.route.params;
-
-    const list = Object.keys(ShabbatStatusEnum);
-    const {setIsLoading, selectedHubId} = useStore();
-    const {getSysParams} = useApiService();
-    const [shabbatStatus, setShabbatStatus] = useState<ShabbatStatusEnum>();
     const {t} = useTranslation();
-    const handleOnPressItem = (hubId) => {
-    }
+    const params = props.route.params;
+    const {selectedHubId, updateZone} = useStore();
+    const {selectedZone, setSelectedZone, shabbatStatus, getShabbatStatus, setShabbatStatus} = useShabbatStatus();
+    const {updatePartialSleepZones, updateFullSleepZones} = useApiService();
 
-    const getShabatStatus = async () => {
-        setIsLoading(true);
-        const sysParams: SystemParams = await getSysParams(selectedHubId);
-        if (sysParams.shabbat?.fullSleepZones?.includes(params?.zoneId)) {
-            setShabbatStatus(ShabbatStatusEnum.DoesNotWorksSaturday);
-        } else if (sysParams.shabbat?.partialSleepZones?.includes(params?.zoneId)) {
-            setShabbatStatus(ShabbatStatusEnum.WorksNormally);
-        } else {
-            setShabbatStatus(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm);
-        }
-        setIsLoading(false);
-    }
+    const [shabbat, setShabbat] = useState<Shabbat>();
 
     useEffect(() => {
         if (params?.zoneId) {
-            getShabatStatus();
+            getShabbatStatus(params?.zoneId);
         }
-    }, [selectedHubId]);
+    }, [params?.zoneId]);
 
-
-    const handleShabbat = (value, index) => {
+    const handleShabbat = (value) => {
+        switch (value) {
+            case ShabbatStatusEnum.DoesNotWorksSaturday:
+                updatePartialZone();
+                updateSleepZone(true);
+                updateZone24(true);
+                break;
+            case ShabbatStatusEnum.WorksNormally:
+                updatePartialZone(true);
+                updateSleepZone();
+                updateZone24(true);
+                break;
+            case ShabbatStatusEnum.DoesNotWorkSystemIsDisarm:
+                updateSleepZone();
+                updatePartialZone();
+                updateZone24();
+                break;
+        }
         setShabbatStatus(value);
+        setTimeout(() => {
+            goBack();
+        }, 500);
     }
 
+    const updateZone24 = (enable = false) => {
+        const updatedZone = {...selectedZone, '24H': Number(enable)} as Zone;
+        setSelectedZone(updatedZone);
+        updateZone(selectedHubId, updatedZone);
+    }
 
-    return (<ScreenModal>
+    const updatePartialZone = (add?: boolean) => {
+        const zoneId = params?.zoneId;
+        let zones = [];
+        if (shabbat?.partialSleepZones?.length) {
+            zones = shabbat.partialSleepZones.split(',');
+            if (zones.includes(zoneId?.toString())) {
+                zones = zones.filter(zone => zone !== zoneId);
+            }
+        }
+        if (add) {
+            zones.push(zoneId);
+        }
+        const partialSleepZones = zones.join(',');
+        const updatedShabbat = {...shabbat, partialSleepZones} as Shabbat;
+        setShabbat(updatedShabbat);
+        try {
+            updatePartialSleepZones(selectedHubId, partialSleepZones);
+        } catch (e) {
+            Alert.alert(e?.message);
+        }
+    }
 
-        <Picker style={$picker} selectedValue={shabbatStatus} onValueChange={handleShabbat}>
-            <Picker.Item
-                style={shabbatStatus === ShabbatStatusEnum.WorksNormally ? $selectedPicker : $pickerItem}
-                label={t(ShabbatStatusEnum.WorksNormally)}
-                value={ShabbatStatusEnum.WorksNormally}/>
-            <Picker.Item
-                style={shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? $selectedPicker : $pickerItem}
-                label={t(ShabbatStatusEnum.DoesNotWorksSaturday)}
-                value={ShabbatStatusEnum.DoesNotWorksSaturday}/>
-            <Picker.Item
-                style={shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? $selectedPicker : $pickerItem}
-                label={t(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm)}
-                value={ShabbatStatusEnum.DoesNotWorkSystemIsDisarm}/>
-        </Picker>
-        {/*</ListItem>*/}
+    const updateSleepZone = (add?: boolean) => {
+        const zoneId = params?.zoneId;
+        let zones = [];
+        if (shabbat?.fullSleepZones?.length) {
+            zones = shabbat.fullSleepZones.split(',');
+            if (zones.includes(zoneId?.toString())) {
+                zones = zones.filter(zone => zone !== zoneId);
+            }
+        }
+        if (add) {
+            zones.push(zoneId);
+        }
+        const fullSleepZones = zones.join(',');
+        const updatedShabbat = {...shabbat, fullSleepZones} as Shabbat;
+        setShabbat(updatedShabbat);
+        try {
+            updateFullSleepZones(selectedHubId, fullSleepZones);
+        } catch (e) {
+            Alert.alert(e?.message);
+        }
+    }
 
-        {/*<ScrollView style={{flex: 1}}>*/}
-        {/*    {list?.map((item) => (<View key={item} style={[{flex: 1}]}>*/}
-        {/*        <View style={[$rowCenter, {paddingVertical: spacing.md}]}>*/}
-        {/*            <Text style={$textSmallWhite}>item</Text>*/}
-        {/*        </View>*/}
-        {/*    </View>))}*/}
-        {/*</ScrollView>*/}
+    return (<ScreenModal style={$screenPadding}>
+        <View style={{paddingTop: spacing.xl, paddingBottom: spacing.sm}}>
+            <Text style={[$textBold, $textWhite]}>{t('shabbatStatus')}</Text>
+        </View>
+        <DividerGradient/>
+        <View style={{paddingTop: spacing.md}}>
+            <View style={[$rowCenter]}>
+                <Text style={[shabbatStatus === ShabbatStatusEnum.WorksNormally ? $textWhite : $textGray, $flex1]}>
+                    {t(ShabbatStatusEnum.WorksNormally)}</Text>
+                <RadioButton
+                    color={shabbatStatus === ShabbatStatusEnum.WorksNormally ? $selectedColor : $notSelectedColor}
+                    value={shabbatStatus}
+                    status={shabbatStatus === ShabbatStatusEnum.WorksNormally ? 'checked' : 'unchecked'}
+                    onPress={() => handleShabbat(ShabbatStatusEnum.WorksNormally)}
+                />
+            </View>
+        </View>
+
+        <View style={{paddingTop: spacing.md}}>
+            <View style={[$rowCenter]}>
+                <Text style={[shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? $textWhite : $textGray, $flex1]}
+                >{t(ShabbatStatusEnum.DoesNotWorksSaturday)}</Text>
+                <RadioButton
+                    color={shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? $selectedColor : $notSelectedColor}
+                    value={shabbatStatus}
+                    status={shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? 'checked' : 'unchecked'}
+                    onPress={() => handleShabbat(ShabbatStatusEnum.DoesNotWorksSaturday)}
+                />
+            </View>
+        </View>
+
+        <View style={{paddingTop: spacing.md}}>
+            <View style={[$rowCenter]}>
+                <Text style={[shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? $textWhite : $textGray, $flex1]}
+                    numberOfLines={2}>{t(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm)}</Text>
+                <RadioButton
+                    color={shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? $selectedColor : $notSelectedColor}
+                    value={shabbatStatus}
+                    status={shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? 'checked' : 'unchecked'}
+                    onPress={() => handleShabbat(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm)}
+                />
+            </View>
+        </View>
+
     </ScreenModal>)
 }
 
@@ -95,12 +173,6 @@ const $picker: TextStyle = {
     borderRadius: $borderRadius
 };
 
-const $selectedPicker: TextStyle = {
-    backgroundColor: palette.black,
-    color: palette.white
-}
 
-const $pickerItem: TextStyle = {
-    backgroundColor: palette.black,
-    color: palette.gray3
-}
+const $selectedColor = '#197ab6';
+const $notSelectedColor = palette.gray3;

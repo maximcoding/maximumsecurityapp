@@ -4,6 +4,7 @@ import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
 import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
+import {ShabbatStatusEnum} from "../screens/Hubs/ZoneFeatures/ShabbatStatusModal.tsx";
 
 export type HubUnit = {
     id?: string;
@@ -20,6 +21,7 @@ export type HubsRecords = Record<string, HubUnit>;
 type State = {
     error: any;
     hubs?: HubUnit[];
+    shabbatStatus: ShabbatStatusEnum;
     partitions: SystemParamPartition[];
     selectedHubId?: string;
     selectedHubName?: string;
@@ -45,10 +47,12 @@ type Actions = {
     loadHubs: (uid: string) => any;
     loadPartitions: () => Promise<any>;
     loadZones: () => Promise<Zone[]>;
+    updateZone: (hubId: string, zone: Zone) => void;
     resetDevices: () => void;
     setScannedItems: (scannedItems: string[]) => void;
     resetScannedProducts: () => void;
-    setScannedQR: (value: string) => void
+    setScannedQR: (value: string) => void;
+    setShabbatStatus: (value: ShabbatStatusEnum) => void;
 }
 
 export type DevicesState = State & Actions;
@@ -58,6 +62,7 @@ const InitialState: State = {
     hubs: [],
     zones: [],
     partitions: [],
+    shabbatStatus: null,
     selectedHubId: null,
     selectedHubName: null,
     error: '',
@@ -74,6 +79,7 @@ const {
     deletePartition,
     getPartitions,
     getZones,
+    updateZone,
     addPartition,
     updatePartition,
     getDeviceInfo,
@@ -99,6 +105,10 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         } finally {
             setIsLoading(false);
         }
+    },
+    updateZone: async (hubId: string, zone: Zone) => {
+        await updateZone(hubId, zone);
+        await get().loadZones();
     },
     loadHubs: async (uid: string) => {
         const {setIsLoading, setError, selectedHubId} = useStore.getState();
@@ -194,8 +204,8 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
                 });
                 const partitions = await getPartitions(newHubId);
                 // if (!partitions?.length) {
-                    // create first default Partitions
-                    // await get().addPartition();
+                // create first default Partitions
+                // await get().addPartition();
                 // }
                 onSuccess();
             }
@@ -205,6 +215,13 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             setIsLoading(false);
         }
     },
+    setShabbatStatus: async (value: ShabbatStatusEnum) => {
+        set(state => {
+            state.shabbatStatus = value;
+            return state;
+        });
+    },
+    // const [shabbatStatus, setShabbatStatus] = useState<ShabbatStatusEnum>();
     checkHubDeviceExist: async (newHubId: string) => {
         const {setIsLoading, uid, setError} = useStore.getState();
         try {

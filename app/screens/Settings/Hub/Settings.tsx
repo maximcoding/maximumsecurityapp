@@ -32,6 +32,7 @@ export enum HUB_SETTINGS_NAVIGATIONS {
     CentralStations = 'centralStations',
     Contacts = 'contacts',
     AutoArm = 'autoArm',
+    ShabbatMode = 'shabbatMode',
 }
 
 
@@ -79,33 +80,33 @@ export const Settings = () => {
 
             <DividerGradient/>
 
-            <ListItem
-                disabled={true}
-                style={$disabled}
-                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Updates)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.Updates} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Updates}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem*/}
+            {/*    disabled={true}*/}
+            {/*    style={$disabled}*/}
+            {/*    onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Updates)}*/}
+            {/*    containerStyle={$listItem}>*/}
+            {/*    <IconSvg name={IconName.Updates} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Updates}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
             <LocationSettings/>
             <DividerGradient/>
 
-            <ListItem
-                disabled={true}
-                style={$disabled}
-                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.PartitionSettings)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.Partition} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle
-                        title={HUB_SETTINGS_NAVIGATIONS.PartitionSettings}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem*/}
+            {/*    disabled={true}*/}
+            {/*    style={$disabled}*/}
+            {/*    onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.PartitionSettings)}*/}
+            {/*    containerStyle={$listItem}>*/}
+            {/*    <IconSvg name={IconName.Partition} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle*/}
+            {/*            title={HUB_SETTINGS_NAVIGATIONS.PartitionSettings}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
             <ListItem
                 onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.NetworkSettings)}
@@ -118,29 +119,29 @@ export const Settings = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem
-                disabled={true}
-                style={$disabled}
-                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Cameras)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.Cameras} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Cameras}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem*/}
+            {/*    disabled={true}*/}
+            {/*    style={$disabled}*/}
+            {/*    onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Cameras)}*/}
+            {/*    containerStyle={$listItem}>*/}
+            {/*    <IconSvg name={IconName.Cameras} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Cameras}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
-            <ListItem
-                disabled={true}
-                style={$disabled}
-                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.HubPassword)}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.HubPassword} width={30} height={30}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.HubPassword}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem*/}
+            {/*    disabled={true}*/}
+            {/*    style={$disabled}*/}
+            {/*    onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.HubPassword)}*/}
+            {/*    containerStyle={$listItem}>*/}
+            {/*    <IconSvg name={IconName.HubPassword} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.HubPassword}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
 
             <ListItem
@@ -172,6 +173,17 @@ export const Settings = () => {
                 <SimpleLineIcon name={'shield'} color={palette.orange} size={IconSize.ListItem}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.AutoArm}/></ListItem.Title>
+                </ListItem.Content>
+            </ListItem>
+
+            <DividerGradient/>
+            <ListItem
+                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.ShabbatMode)}
+                containerStyle={$listItem}>
+                <SimpleLineIcon name={'calendar'} color={'yellow'} size={IconSize.ListItem}/>
+                {/*<IconSvg name={IconName.ShabbatStatus}/>*/}
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.ShabbatMode}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>

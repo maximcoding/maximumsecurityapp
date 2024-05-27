@@ -1,4 +1,4 @@
-import {KeyboardType, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {KeyboardType, SafeAreaView, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {$flex1, $rowCenter, $textSmallGray, $textSmallWhite, $textWhite} from "../../shared/styles";
 import {TextInput} from "../TextInput/TextInput";
 import {palette, spacing} from "../../theme";
@@ -9,6 +9,7 @@ import {useTranslation} from "react-i18next";
 export interface ListItemInputProps {
     disabled?: boolean;
     value: string;
+    style?: TextStyle;
     placeholder?: string;
     isPassword?: boolean;
     keyboardType?: KeyboardType;
@@ -21,14 +22,10 @@ export interface ListItemInputProps {
 export const ListItemInput = (props: ListItemInputProps) => {
 
     const {t} = useTranslation();
-    const {value, keyboardType, valueButton, title, onValuePress, onChange, placeholder, isPassword} = props;
+    const {value, style, keyboardType, valueButton, title, onValuePress, onChange, placeholder, isPassword} = props;
 
-    return <View style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-    }}>
-        {title && <Text
-            style={$text}>{t(title)}</Text>}
+    return <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        {title && <Text style={$text}>{t(title)}</Text>}
 
         {valueButton && <TouchableOpacity onPress={onValuePress}>
             <Text style={$value}>{value}</Text>

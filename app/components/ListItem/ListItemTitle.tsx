@@ -4,15 +4,16 @@ import {$listItemTitle} from "../../shared/styles";
 import React from "react";
 
 export interface ItemValueElement {
-  title: string;
-  style?: TextStyle | TextStyle[];
+    title: string;
+    oneLine?: boolean;
+    style?: TextStyle | TextStyle[];
 }
 
-export const ListItemTitle = ({title, style}: ItemValueElement) => {
+export const ListItemTitle = ({title, style, oneLine}: ItemValueElement) => {
 
-  const {t} = useTranslation();
+    const {t} = useTranslation();
 
-  return <Text style={[$listItemTitle, style]}>{t(title)}</Text>;
+    return (<Text numberOfLines={oneLine ? 1 : null} style={[$listItemTitle, style]}>{t(title)}</Text>)
 }
 
 

@@ -3,6 +3,7 @@ import {NAVIGATIONS, SCREENS} from "../../screens";
 import React, {useEffect, useLayoutEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
+    HalfStackModalScreenOptions,
     StackModalScreenOptions,
     StackScreenOptions, StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
@@ -80,7 +81,6 @@ const HomeScreenOptions = (props) => {
 }
 
 
-
 export type HomeStackParamList = {
     [SCREENS.Languages]: undefined,
     [NAVIGATIONS.OnBoarding]: undefined,
@@ -103,7 +103,7 @@ export const HomeStack = () => {
         <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}/>
         <Stack.Screen name={NAVIGATIONS.UserMenuStack} component={UserMenuStack}/>
         <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={ZoneFeatureOptions}/>
-        <Stack.Group screenOptions={StackModalScreenOptions}>
+        <Stack.Group screenOptions={HalfStackModalScreenOptions}>
             <Stack.Screen name={SCREENS.ShabbatStatusModal} component={ShabbatStatusModal}/>
         </Stack.Group>
         <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>

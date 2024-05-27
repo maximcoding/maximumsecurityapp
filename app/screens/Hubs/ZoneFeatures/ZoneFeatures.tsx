@@ -2,7 +2,7 @@ import {IconSvg, ScreenX} from "../../../components";
 import {ImageStyle, StyleSheet, TextInput, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {$borderRadius, $listItem, $screenWithPadding} from "../../../shared/styles";
 import {RouteProp} from "@react-navigation/native";
-import {HubStackScreenList, navigate} from "../../../navigators";
+import {goBack, HubStackScreenList, navigate} from "../../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {HomeStackParamList} from "../../../navigators/Home/HomeStack";
 import React, {useEffect, useState} from "react";
@@ -27,8 +27,7 @@ import {ListItemValue} from "../../../components/ListItem/ListItemValue";
 
 import {ScrollView} from 'react-native-gesture-handler';
 import {SCREENS} from "../../index";
-import {SystemParams} from "../../../types/systemParams";
-import {ShabbatStatusEnum} from "./ShabbatStatusModal";
+import {useShabbatStatus} from "../../../hooks/useShabbatStatus.tsx";
 
 export interface ZoneFeaturesPropsParams {
     zoneId: string;
@@ -43,35 +42,22 @@ export interface ZoneFeaturesProps {
     route: ZoneFeaturesPropsRoute;
 }
 
+
 export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
-    const {zones, selectedHubId, uid, getHubDevice, isLoading, setIsLoading} = useStore();
     const {zoneId} = route.params;
-
+    const {selectedHubId} = useStore();
+    const {updateZone} = useApiService();
+    const {selectedZone, setSelectedZone, shabbatStatus, setZoneId, setShabbatStatus} = useShabbatStatus();
     const {t} = useTranslation();
-    const {updateZone, getSysParams} = useApiService();
-    const [selectedZone, setSelectedZone] = useState<Zone>();
-    const [downloadUrl, setDownloadUrl] = useState('');
-    const [shabbatStatus, setShabbatStatus] = useState<ShabbatStatusEnum>();
 
-    const getShabatStatus = async () => {
-        setIsLoading(true);
-        const sysParams: SystemParams = await getSysParams(selectedHubId);
-        if (sysParams.shabbat?.fullSleepZones?.includes(zoneId)) {
-            setShabbatStatus(ShabbatStatusEnum.DoesNotWorksSaturday);
-        } else if (sysParams.shabbat?.partialSleepZones?.includes(selectedZone.id)) {
-            setShabbatStatus(ShabbatStatusEnum.WorksNormally);
-        } else {
-            setShabbatStatus(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm);
-        }
-        setIsLoading(false);
-    }
+    const [downloadUrl, setDownloadUrl] = useState('');
 
     useEffect(() => {
         if (zoneId) {
-            getShabatStatus();
+            setZoneId(zoneId);
         }
-    }, [selectedHubId]);
+    }, [zoneId]);
 
     useEffect(() => {
         if (!selectedHubId || !selectedZone) {
@@ -80,13 +66,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         setDownloadUrl(`images/devices/${selectedHubId}/${selectedZone?.name}`);
     }, [selectedHubId, selectedZone]);
 
-
-    useEffect(() => {
-        const zone = zones.find(zone => zone.id === zoneId);
-        if (zone) {
-            setSelectedZone(zone);
-        }
-    }, [zoneId, zones]);
 
     const updateAutoByPass = (value) => {
         const number = Number(value);
@@ -102,9 +81,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         await updateZone(selectedHubId, zone);
     }
 
-    const handleShabbat = (value, index) => {
-        setShabbatStatus(value);
-    }
 
     if (!selectedZone) {
         return <Loader/>
@@ -132,7 +108,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             <ListItem containerStyle={$listItem}>
                 <IconSvg name={IconName.ShabbatStatus}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={'shabbatStatus'}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={''} oneLine={true}/></ListItem.Title>
                 </ListItem.Content>
                 <TouchableOpacity onPress={() => navigate(SCREENS.ShabbatStatusModal, {zoneId: selectedZone?.id})}>
                     <ListItem.Title><ListItemValue value={t(shabbatStatus)}/></ListItem.Title>

@@ -3,42 +3,45 @@ import {DevicePng} from "../assets";
 import {Zone} from "../types/zone";
 
 export const decimalTypeToHex = (decimal: number) => {
-  const parsed = "0" + decimal?.toString(16)?.toUpperCase();
-  return !!DetectorIdNameMap[parsed] ? parsed as DetectorType : null;
+    const parsed = "0" + decimal?.toString(16)?.toUpperCase();
+    return !!DetectorIdNameMap[parsed] ? parsed as DetectorType : null;
 }
 
 export const hexTypeToDecimal = (hexType: DetectorType) => {
-  const decimalValue = parseInt(hexType, 16);
-  return decimalValue;
+    const decimalValue = parseInt(hexType, 16);
+    return decimalValue;
 }
 
 export const getDetectorImage = (zone: Zone) => {
-  const hexId = decimalTypeToHex(zone.detector.type);
-  const detectorName = DetectorIdNameMap[hexId];
-  return DevicePng[detectorName];
+    const hexId = decimalTypeToHex(zone.detector.type);
+    const detectorName = DetectorIdNameMap[hexId];
+    return DevicePng[detectorName];
 }
 
 export const getDetectorName = (zone: Zone) => {
-  return DetectorIdNameMap[decimalTypeToHex(zone.detector.type)];
+    return DetectorIdNameMap[decimalTypeToHex(zone.detector.type)];
 }
 
 
 export const incrementId = (array: any[]) => {
-  let spaces = [];
-  let counter = 1;
-  if (array?.length) {
-    let nextId = Math.max(...array.map((item) => Number(item.id)));
-    array.forEach(el => spaces[+el.id - 1] = el.id);
-    const missing = spaces.findIndex(el => el === undefined);
-    if (missing > -1) {
-      nextId = missing;
+    let spaces = [];
+    let counter = 1;
+    if (array?.length) {
+        let nextId = Math.max(...array.map((item) => Number(item.id)));
+        array.forEach(el => spaces[+el.id - 1] = el.id);
+        const missing = spaces.findIndex(el => el === undefined);
+        if (missing > -1) {
+            nextId = missing;
+        }
+        counter = +nextId + 1;
     }
-    counter = +nextId + 1;
-  }
-  return ID(counter);
+    return ID(counter);
 }
 
 export const ID = (index: number) => {
-  return index?.toString().padStart(3, '0');
+    if (index?.toString().startsWith('0')) {
+        return index;
+    }
+    return index?.toString().padStart(3, '0');
 }
 

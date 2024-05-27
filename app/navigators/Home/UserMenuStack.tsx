@@ -17,6 +17,7 @@ import {NetworkSettings} from "../../screens/Settings/Hub/NetworkSettings";
 import {CentralStationsScreen} from "../../screens/Settings/Hub/CentralStationsScreen";
 import {ContactsScreen} from "../../screens/Settings/Hub/ContactsScreen";
 import {AutoArmScreen} from "../../screens/Settings/Hub/AutoArmScreen";
+import {ShabbatModeScreen} from "../../screens/Settings/Hub/ShabbatMode.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
@@ -65,6 +66,9 @@ export const UserMenuStack = (props) => {
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.Contacts} component={ContactsScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.AutoArm} component={AutoArmScreen}
+                          options={props => ScreenOptions(props, hubName, t)}/>
+
+            <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.ShabbatMode} component={ShabbatModeScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
 
         </Stack.Navigator>
