@@ -8,7 +8,7 @@ import {HomeStack} from "./Home/HomeStack";
 import {useStore} from "../store/app.store";
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {AuthStack} from "./AuthStack";
-import BootSplash from 'react-native-bootsplash';
+// import BootSplash from 'react-native-bootsplash';
 import {Loader} from "../components/Loader";
 import {StatusBar} from "react-native";
 import {useTranslation} from "react-i18next";
@@ -54,7 +54,9 @@ export const AppStack = (props: AppStackProps) => {
     const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
     useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
-    const onReady = () => BootSplash.hide({fade: true});
+    const onReady = () => {
+        // BootSplash.hide({fade: true});
+    }
 
     if (!isRestored) {
         return <Loader/>;
