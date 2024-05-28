@@ -178,11 +178,10 @@ export const Settings = () => {
 
             <DividerGradient/>
             <ListItem
-                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.ShabbatMode)}
+                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.ShabbatMode, {hubId: selectedHubId})}
                 containerStyle={$listItem}>
-                <SimpleLineIcon name={'calendar'} color={'yellow'} size={IconSize.ListItem}/>
-                {/*<IconSvg name={IconName.ShabbatStatus}/>*/}
-                <ListItem.Content>
+                <IconSvg style={{right: 4}} name={IconName.Shabbat} size={IconSize.Button}/>
+                <ListItem.Content style={{right: 6}}>
                     <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.ShabbatMode}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>

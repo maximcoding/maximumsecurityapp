@@ -1,5 +1,15 @@
 import React, {FC, useEffect, useState} from "react";
-import {Animated, Dimensions, FlatList, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
+import {
+    Animated,
+    Dimensions,
+    FlatList,
+    StyleSheet,
+    Text,
+    TextStyle,
+    TouchableOpacity,
+    View,
+    ViewStyle
+} from 'react-native';
 import {IconSvg} from "../../components";
 import {
     $borderRadius, $columnCenter, $flex1,
@@ -216,29 +226,22 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         loaderText={loadingText}
         style={$screenWithPadding}>
         <View style={$container}>
-            {isColumn && <View style={$rowContainer}>
-                <Text style={[$hubName, $showWhenColumn]}>{t(hubName)}</Text>
-                <TouchableOpacity style={{paddingHorizontal: spacing.sm}} onPress={() => {
+            {isColumn && <View style={styles.rowContainer}>
+                <Text style={[styles.hubName, $showWhenColumn]}>{t(hubName)}</Text>
+                <TouchableOpacity style={styles.pencil} onPress={() => {
                 }}>
                     <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
                 </TouchableOpacity>
             </View>}
-            <Animated.View style={[isColumn ? $gridContainer : $rowContainer, animatedStyle]}>
+            <Animated.View style={[isColumn ? styles.gridContainer : styles.rowContainer, animatedStyle]}>
                 <TouchableOpacity onPress={handleArm} style={$iconStyle}>
-                    <View style={{
-                        width: responsiveSize(WIDTH),
-                        height: responsiveSize(WIDTH)
-                    }}>
+                    <View style={styles.icon}>
                         <IconSvg name={IconName.Arm} color={armed ? palette.green : palette.disabled}/>
                     </View>
                     <Text style={$labelStyle}>{t('arm')}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={handleDisarm}
-                                  style={$iconStyle}>
-                    <View style={{
-                        width: responsiveSize(WIDTH),
-                        height: responsiveSize(WIDTH)
-                    }}>
+                <TouchableOpacity onPress={handleDisarm} style={$iconStyle}>
+                    <View style={styles.icon}>
                         <IconSvg name={IconName.Disarm} color={disarmed ? palette.green : palette.disabled}/>
                     </View>
                     <Text style={$labelStyle}>{t('disarm')}</Text>
@@ -247,10 +250,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                     disabled={true}
                     onPress={handlePartial}
                     style={$iconStyle}>
-                    <View style={{
-                        width: responsiveSize(WIDTH),
-                        height: responsiveSize(WIDTH)
-                    }}>
+                    <View style={styles.icon}>
                         <IconSvg name={IconName.Partial} color={partial ? palette.green : palette.disabled}/>
                     </View>
                     <Text style={$labelStyle}>{t('partial')}</Text>
@@ -259,10 +259,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                     disabled={true}
                     onPress={handleNight}
                     style={$iconStyle}>
-                    <View style={{
-                        width: responsiveSize(WIDTH),
-                        height: responsiveSize(WIDTH)
-                    }}>
+                    <View style={styles.icon}>
                         <IconSvg name={IconName.Night}/>
                     </View>
                     <Text style={$labelStyle}>{t('night')}</Text>
@@ -294,7 +291,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                 onPress={onPressChevron}>
                 <ChevronIcon direction={direction} size={30} disabled={true}/>
             </TouchableOpacity>
-            <FlatList style={isColumn ? {} : $scroll}
+            <FlatList style={isColumn ? {} : styles.scroll}
                       key={isColumn ? 'v' : 'h'}
                       data={partitions}
                       horizontal={isColumn}
@@ -303,25 +300,21 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                       keyExtractor={item => item.id}
             />
         </View>
-        {error && <Text style={$error}>{t(error)}</Text>}
+        {error && <Text style={styles.error}>{t(error)}</Text>}
         <ConfirmModal isVisible={modalOperation !== null}
                       showClose={true}
                       title={'enterPinCode'}
                       leftText={null}
                       rightText={'ok'}
-                      rightButtonStyle={{
-                          backgroundColor: palette.green
-                      }}
-                      rightButtonTextStyle={{
-                          color: palette.black
-                      }}
+                      rightButtonStyle={styles.rightButtonStyle}
+                      rightButtonTextStyle={styles.rightButtonTextStyle}
                       disableRightButton={!pinCode?.trim()}
                       onConfirm={onModalOk}
                       onDismiss={hideModal}>
 
-            <View style={[{width: '100%'}]}>
+            <View style={styles.enterPin}>
                 <PasswordInput
-                    inputStyle={{color: palette.black, height: 50}}
+                    inputStyle={styles.input}
                     placeholderTextColor={palette.gray4}
                     placeholder={'pinCode'}
                     value={pinCode}
@@ -334,53 +327,63 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
     </Screen>)
 }
 
+const styles = StyleSheet.create({
+    icon: {
+        width: responsiveSize(WIDTH),
+        height: responsiveSize(WIDTH)
+    },
+    pencil: {paddingHorizontal: spacing.sm},
+    rowContainer: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        flexWrap: 'nowrap',
+    },
+    gridContainer: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignContent: 'center',
+        flexWrap: 'wrap',
+        alignSelf: 'center',
+        marginVertical: spacing.md,
+        width: 360,
+    },
+    rightButtonTextStyle: {
+        color: palette.black
+    },
+    rightButtonStyle: {
+        backgroundColor: palette.green
+    },
+    error: {
+        flexDirection: 'row',
+        textAlign: 'center',
+        justifyContent: 'center',
+        height: 20,
+        color: palette.orange,
+    },
+    input: {color: palette.black, height: 50},
+    enterPin: {width: '80%', alignSelf: 'center'},
+    scroll: {
+        // flex: 1,
+        alignSelf: 'center',
+        height: '100%',
+        flexWrap: "wrap"
+    },
+    hubName: {
+        paddingVertical: spacing.sm,
+        ...$textWhite,
+        ...$textCenter,
+        ...$textSemiBold
+    },
+    widget: {
+        zIndex: 1,
+        paddingVertical: spacing.xs,
+        flexDirection: 'row',
+        justifyContent: 'space-evenly',
+        backgroundColor: palette.gray3,
+        borderRadius: $borderRadius,
+        alignSelf: 'center',
+        width: Dimensions.get('window').width / 1.5,
+    }
+})
 
-const $error: TextStyle = {
-    flexDirection: 'row',
-    textAlign: 'center',
-    justifyContent: 'center',
-    height: 20,
-    color: palette.orange,
-}
-
-
-const $rowContainer: ViewStyle = {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexWrap: 'nowrap',
-};
-
-const $gridContainer: ViewStyle = {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignContent: 'center',
-    flexWrap: 'wrap',
-    alignSelf: 'center',
-    marginVertical: spacing.md,
-    width: 360,
-}
-
-const $scroll: ViewStyle = {
-    // flex: 1,
-    alignSelf: 'center',
-    height: '100%',
-    flexWrap: "wrap"
-};
-
-const $hubName: TextStyle[] = [
-    {paddingVertical: spacing.sm},
-    $textWhite,
-    $textCenter,
-    $textSemiBold];
-
-const $widget: ViewStyle = {
-    zIndex: 1,
-    paddingVertical: spacing.xs,
-    flexDirection: 'row',
-    justifyContent: 'space-evenly',
-    backgroundColor: palette.gray3,
-    borderRadius: $borderRadius,
-    alignSelf: 'center',
-    width: Dimensions.get('window').width / 1.5,
-}

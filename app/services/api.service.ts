@@ -9,7 +9,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
-import {ID, incrementId} from "../utils/detector-utils";
+import {ID, ID_SMALL, incrementId} from "../utils/detector-utils";
 import {desiredConfigDefaults} from "../desire-defaults";
 import {ShabbatMode} from "../screens/Settings/Hub/ShabbatMode.tsx";
 
@@ -39,6 +39,8 @@ export const devices_id_acl = (hubDeviceId: string) => `devices/${hubDeviceId}/a
 export const users_uid = (uid: any) => `users/${uid}`;
 export const users_uid_acl = (uid: any) => `users/${uid}/acl`;
 export const users_uid_acl_devices_id = (uid: any, hubDeviceId: string) => users_uid_acl(uid) + '/' + devices_id(hubDeviceId)
+
+const hub_shabbat = (hubId: string) => `devices/${hubId}/desired/configs/sysParams/shabbat`;
 // One-time read
 // https://rnfirebase.io/database/usage
 export const readFirebase = async (path: string) => {
@@ -291,6 +293,16 @@ class ApiService implements IApiService {
         } finally {
         }
     }
+
+    getHubsDesired = async (deviceId: string): Promise<any> => {
+        try {
+            return await readFirebase(`devices/${deviceId}/desired`);
+        } catch (err) {
+            throw err;
+        } finally {
+        }
+    }
+
     addUserToHub = async (hubId: string, role: UserRole, userUID: string, code: number) => {
         try {
             const object = {
@@ -524,7 +536,7 @@ class ApiService implements IApiService {
 
     updateShabbatMode = async (hubId: string, mode: ShabbatMode) => {
         try {
-            return writeFirebase(`devices/${hubId}/desired/configs/sysParams/shabbat/mode`, mode);
+            return writeFirebase(`${hub_shabbat(hubId)}/mode`, mode);
         } catch (err) {
             throw err
         }
@@ -532,7 +544,7 @@ class ApiService implements IApiService {
 
     updateShabbatAutoArm = async (hubId: string, id: string, data: AutoArmSet) => {
         try {
-            return writeFirebase(`devices/${hubId}/desired/configs/sysParams/shabbat/mode/autoArmSets/${id}/`, data);
+            return writeFirebase(`${hub_shabbat(hubId)}/autoArmSets/${ID_SMALL(+id)}/`, data);
         } catch (err) {
             throw err
         }
@@ -540,14 +552,14 @@ class ApiService implements IApiService {
 
     updateFullSleepZones = async (hubId: string, fullSleepZones: string) => {
         try {
-            return writeFirebase(`devices/${hubId}/desired/configs/sysParams/shabbat/fullSleepZones`, fullSleepZones)
+            return writeFirebase(`${hub_shabbat(hubId)}/fullSleepZones`, fullSleepZones)
         } catch (err) {
             throw err
         }
     }
     updatePartialSleepZones = async (hubId: string, partialSleepZones: string) => {
         try {
-            return writeFirebase(`devices/${hubId}/desired/configs/sysParams/shabbat/partialSleepZones`, partialSleepZones)
+            return writeFirebase(`${hub_shabbat(hubId)}/partialSleepZones`, partialSleepZones)
         } catch (err) {
             throw err
         }

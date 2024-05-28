@@ -3,13 +3,12 @@ import {getTimeFormatted, parseTimeToDate} from "../../../utils/formatDate.ts";
 import React, {useEffect, useState} from "react";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import {
-    $borderRadius,
+    $borderRadius, $disabled,
     $listItem,
     $screenPadding
 } from "../../../shared/styles.ts";
 import {useApiService} from "../../../services/api.service.ts";
 import {AutoArmSet, SystemParams} from "../../../types/systemParams.ts";
-import {useStore} from "../../../store/app.store.ts";
 import {ListItem} from "@rneui/base";
 import {SwitchRow} from "../../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 import {DividerGradient} from "../../../components/DividerGradient.tsx";
@@ -21,6 +20,7 @@ import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {Picker} from "@react-native-picker/picker";
 import {useTranslation} from "react-i18next";
 import {Screen} from "../../../components/Screen/Screen.tsx";
+import {useStore} from "../../../store/app.store.ts";
 
 
 export enum ShabbatMode {
@@ -42,20 +42,21 @@ const enum ArmDisarm {
     disarm = 'disarm'
 }
 
-export const ShabbatModeScreen = () => {
+export const ShabbatModeScreen = ({route}) => {
+
+    const selectedHubId = route?.params?.hubId;
 
     const [mode, setMode] = useState<ShabbatMode>();
-    const [expanded, setExpanded] = useState<boolean[]>([false, false]);
     const [showTime, setShowTime] = useState(false);
     const [armDisarm, setArmDisarm] = useState<ArmDisarm>();
     const [activeID, setActiveID] = useState<string>();
     const [calenderTime, setCalendarTime] = useState<any>();
-    const [autoArmSetsIds, setAutoArmIds] = useState<string[]>();
+    const {setIsLoading} = useStore()
+    const [autoArmSetsIds, setAutoArmSetsIds] = useState<string[]>();
     const [autoArmSets, setAutoArmSets] = useState<{ [key: string]: AutoArmSet }>();
 
     const {t} = useTranslation();
     const {getSysParams, updateShabbatAutoArm, updateShabbatMode} = useApiService();
-    const {selectedHubId} = useStore();
 
     const showTimepicker = (id: string, armDisarm: ArmDisarm) => {
         const value = autoArmSets[id][armDisarm];
@@ -66,13 +67,16 @@ export const ShabbatModeScreen = () => {
     }
 
     const fetchData = async () => {
+        setIsLoading(true);
         const sysParams: SystemParams = await getSysParams(selectedHubId);
         const res = sysParams.shabbat;
         if (res) {
             setMode(res.mode);
             setAutoArmSets(res.autoArmSets);
-            setAutoArmIds(Object.keys(res?.autoArmSets).filter(key => !key?.startsWith('0')));
+            const ids = Object.keys(res.autoArmSets)?.filter(key => +key !== 0);
+            setAutoArmSetsIds(ids);
         }
+        setIsLoading(false);
     }
 
     useEffect(() => {
@@ -112,12 +116,15 @@ export const ShabbatModeScreen = () => {
             obj = {...obj, enabled: value ? 1 : 0}
             let settings = autoArmSets;
             settings[id] = obj;
-            setAutoArmSets(settings);
-            updateShabbatAutoArm(selectedHubId, id, obj);
+            updateShabbatAutoArm(selectedHubId, id, obj).then(() => {
+                fetchData();
+            });
         } catch (e) {
             Alert.alert(e.message);
         }
     }
+
+    const isAutoArmEnabled = (value: number) => value === 1;
 
     const labelText = (id: string) => t('autoArm') + ' ' + id;
 
@@ -151,33 +158,36 @@ export const ShabbatModeScreen = () => {
         <DividerGradient/>
         {autoArmSetsIds?.map((id: string) => (
             <View key={id}>
-                <ListItem containerStyle={$listItem} topDivider={false}>
+                <ListItem
+                    disabled={mode === ShabbatMode.Disabled}
+                    containerStyle={[$listItem, mode === ShabbatMode.Disabled ? $disabled : {}]} topDivider={false}>
                     <Icon type={IconType.Feather} name={'clock'} size={IconSize.Button} color={palette.white}/>
                     <ListItem.Content>
-                        <SwitchRow labelText={labelText(id)} showExclamation={false}
-                                   isEnabled={autoArmSets[id]?.enabled === 1}
-                                   onValueChange={value => handleEnabled(id, value)}/>
+                        <SwitchRow
+                            disabled={mode === ShabbatMode.Disabled}
+                            labelText={labelText(id)} showExclamation={false}
+                            isEnabled={autoArmSets[id]?.enabled === 1}
+                            onValueChange={value => handleEnabled(id, value)}/>
                     </ListItem.Content>
                 </ListItem>
                 <DividerGradient/>
-
-                {autoArmSets[id]?.enabled && <View style={{}}>
-                    <ListItem containerStyle={$row}>
+                {isAutoArmEnabled(autoArmSets[id]?.enabled) && <View>
+                    <ListItem containerStyle={[$row, mode === ShabbatMode.Disabled ? $disabled : {}]}>
                         <ListItemInput value={autoArmSets[id]?.arm + ''}
                                        onValuePress={() => showTimepicker(id, ArmDisarm.arm)}
                                        valueButton={true}
                                        placeholder={'arm'}
                                        title={'arm'}/>
                     </ListItem>
-                    <ListItem containerStyle={$row}>
+                    <ListItem containerStyle={[$row, mode === ShabbatMode.Disabled ? $disabled : {}]}>
                         <ListItemInput value={autoArmSets[id]?.disarm + ''}
                                        onValuePress={() => showTimepicker(id, ArmDisarm.disarm)}
                                        valueButton={true}
                                        placeholder={'disarm'}
                                        title={'disarm'}/>
                     </ListItem>
-                    <DividerGradient/></View>
-                }
+                    <DividerGradient/>
+                </View>}
             </View>
         ))}
         {showTime && <DateTimePicker
@@ -201,6 +211,7 @@ const $picker: TextStyle = {
     width: 150,
     borderRadius: $borderRadius
 };
+
 
 const $selectedPicker: TextStyle = {
     backgroundColor: palette.black,

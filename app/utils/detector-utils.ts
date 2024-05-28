@@ -45,3 +45,10 @@ export const ID = (index: number) => {
     return index?.toString().padStart(3, '0');
 }
 
+export const ID_SMALL = (index: number) => {
+    if (index?.toString().startsWith('0')) {
+        return index;
+    }
+    return index?.toString().padStart(2, '0');
+}
+

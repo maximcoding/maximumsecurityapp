@@ -323,7 +323,7 @@
   "selectYourRole": "Select your role",
   "worksNormally": "Works normally",
   "doesNotWorksSaturday": "Doesn't work while Saturday",
-  "doesNotWorkSystemIsDisarm": "Doesn't work while system is Disarm",
+  "doesNotWorkSystemIsDisarm": "System is disarmed",
   "byPass": "Bypass",
   "byPassEnabled": "Bypass enabled",
   "shabbat": "Shabbat",

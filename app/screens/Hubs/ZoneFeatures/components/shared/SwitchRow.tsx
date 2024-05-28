@@ -7,62 +7,68 @@ import {TextLabel} from "./TextLabel";
 import {$inputHeight, $zoneFeaturesRow} from "./styles";
 
 export interface SwitchRowProps {
-  styles?: StyleProp<any>[];
-  labelText: string;
-  showExclamation?: boolean;
-  isEnabled: boolean;
-  onValueChange: (value: boolean) => void;
+    styles?: StyleProp<any>[];
+    labelText: string;
+    disabled?: boolean;
+    showExclamation?: boolean;
+    isEnabled: boolean;
+    onValueChange: (value: boolean) => void;
 }
 
 export const SwitchRow = (props: SwitchRowProps) => {
 
-  const {showExclamation, labelText, isEnabled} = props;
-  const {t} = useTranslation();
+    const {showExclamation, labelText, isEnabled} = props;
+    const {t} = useTranslation();
 
-  const toggleSwitch = () => {
-    const {onValueChange} = props;
-    onValueChange(!isEnabled);
-  }
+    const toggleSwitch = () => {
+        if (props.disabled) {
+            return;
+        }
+        const {onValueChange} = props;
+        onValueChange(!isEnabled);
+    }
 
 
-  return (<View style={[$zoneFeaturesRow, props.styles]}>
+    return (<View style={[$zoneFeaturesRow, props.styles]}>
 
-    {labelText && <TextLabel text={t(labelText)} style={{flex: 1}}/>}
+        {labelText && <TextLabel text={t(labelText)} style={{flex: 1}}/>}
 
-    <View style={styles.rightContent}>
+        <View style={styles.rightContent}>
 
-      {showExclamation && <View style={styles.mark}>
-        <ImageSvg.Exclamation/>
-      </View>}
+            {showExclamation && <View style={styles.mark}>
+                <ImageSvg.Exclamation/>
+            </View>}
 
-      <View style={[styles.switchContainer, {backgroundColor: isEnabled ? palette.green2 : palette.gray2}]}>
-        <Switch style={styles.switch}
-                trackColor={{false: palette.transparent, true: palette.transparent}}
-                thumbColor={isEnabled ? palette.white : palette.white}
-                ios_backgroundColor={palette.gray2}
-                onValueChange={toggleSwitch}
-                value={isEnabled}/>
-      </View>
+            <View style={[styles.switchContainer, {backgroundColor: isEnabled ? palette.green2 : palette.gray2}]}>
+                <Switch
+                    disabled={props?.disabled}
+                    style={styles.switch}
+                    trackColor={{false: palette.transparent, true: palette.transparent}}
+                    thumbColor={isEnabled ? palette.white : palette.white}
+                    ios_backgroundColor={palette.gray2}
+                    onValueChange={toggleSwitch}
+                    value={isEnabled}/>
+            </View>
 
-    </View>
+        </View>
 
-  </View>)
+    </View>)
 }
 const styles = StyleSheet.create({
-  mark: {
-    paddingHorizontal:
-    spacing.xs
-  },
-  rightContent: {
-    flexDirection: 'row',
-    alignItems: 'center'
-  },
-  switchContainer: {
-    ...$inputHeight,
-    backgroundColor: palette.gray2,
-    borderRadius: 60,
-    paddingHorizontal: 2,
-  },
-  switch: {margin: 2, transform: [{scaleX: 1.3}, {scaleY: 1.3}]}
+    mark: {
+        paddingHorizontal:
+        spacing.xs
+    },
+    rightContent: {
+        flexDirection: 'row',
+        alignItems: 'center'
+    },
+    switchContainer: {
+        ...$inputHeight,
+        backgroundColor: palette.gray2,
+        borderRadius: 60,
+        paddingHorizontal: 2,
+    },
+    switch: {margin: 2, transform: [{scaleX: 1.3}, {scaleY: 1.3}]}
 })
 

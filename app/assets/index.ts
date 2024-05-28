@@ -76,6 +76,7 @@ import Ring from './icons/ring.svg';
 import DeleteCross from './icons/delete_cross.svg';
 import JoinSystem from './icons/join_system.svg';
 import ShabbatStatus from './icons/shabbat_status.svg';
+import Shabbat from './icons/shabbat.svg';
 
 import Usa from "./flags/usa.svg";
 import Israel from "./flags/israel.svg";
@@ -143,6 +144,7 @@ export const ImagePng = {
     ConfetyCub2: require('./images/confety_cub2.png'),
     ArmedHub: require('./icons/armed_hub.png'),
     DisarmedHub: require('./icons/disarmed_hub.png'),
+    WifiLarge: require('./images/wi-fi-large.png')
 }
 
 export const ImageSvg = {
@@ -280,6 +282,7 @@ export enum IconName {
     Ring = 'Ring',
     DeleteCross = 'DeleteCross',
     JoinSystem = 'JoinSystem',
+    Shabbat = 'Shabbat',
     ShabbatStatus = 'ShabbatStatus',
     Wifi = 'Wifi',
 }
@@ -390,6 +393,7 @@ export const AppIcon = {
     [IconName.DeleteCross]: DeleteCross,
     [IconName.JoinSystem]: JoinSystem,
     [IconName.ShabbatStatus]: ShabbatStatus,
+    [IconName.Shabbat]: Shabbat,
     [IconName.Ring]: Ring
 
 }

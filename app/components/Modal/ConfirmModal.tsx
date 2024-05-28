@@ -2,7 +2,7 @@ import React, {ReactNode} from "react";
 import {useTranslation} from "react-i18next";
 import {Modal, Text, TextStyle, TouchableOpacity, TouchableWithoutFeedback, View, ViewStyle} from "react-native";
 import {fontSize, palette, spacing} from "../../theme";
-import {$borderRadius, $flex1, $text, $textSmallGray} from "../../shared/styles";
+import {$borderRadius, $flex1, $text, $textGray, $textSmallGray} from "../../shared/styles";
 import {Button} from "../Buttons/Button";
 import {IconSvg} from "../IconSvg";
 import {IconName} from "../../assets";
@@ -64,10 +64,9 @@ export const ConfirmModal = (props: ConfirmModalProps) => {
 
             <View style={[$modalStyle, modalStyle]}>
                 {showClose && <TouchableOpacity onPress={handleLeft}>
-                    <Text>X</Text>
+                    <Text style={$textGray}>X</Text>
                 </TouchableOpacity>}
                 <Text style={$modalTitle}>{t(title)}</Text>
-                {/*<DividerGradient/>*/}
 
                 <View style={{flex: 1, alignItems: 'flex-start'}}>
                     {children}
