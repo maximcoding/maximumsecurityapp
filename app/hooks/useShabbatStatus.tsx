@@ -4,7 +4,6 @@ import {useEffect, useState} from "react";
 import {useApiService} from "../services/api.service.ts";
 import {Zone} from "../types/zone.ts";
 import {useStore} from "../store/app.store.ts";
-import {ShabbatMode, ShabbatModeText} from "../screens/UserMenu/HubSettings/ShabbatMode.tsx";
 
 export const useShabbatStatus = () => {
 
@@ -17,6 +16,10 @@ export const useShabbatStatus = () => {
         setIsLoading(true);
         setZoneId(zoneId);
         const zone = await getZone(selectedHubId, zoneId);
+        if (!zone) {
+            setShabbatStatus(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm);
+            return;
+        }
         setSelectedZone(zone);
         const sysParams: SystemParams = await getSysParams(selectedHubId);
         if (Boolean(zone['24H'])) {

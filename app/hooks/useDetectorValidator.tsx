@@ -10,112 +10,109 @@ import {useTranslation} from "react-i18next";
 
 export const useDetectorValidator = () => {
 
-  const maxLength = 9;
+    const maxLength = 9;
 
-  const {t} = useTranslation();
-  const regexPattern = [
-    '^[0-9A-Fa-f]{2}-', // '2 hex value and '-',
-    '[0-9A-Fa-f]{6}', // 6 hex value
-    `^.{${maxLength},}$`, // exactly 9 chars
-  ];
+    const {t} = useTranslation();
+    const regexPattern = [
+        '^[0-9A-Fa-f]{2}-', // '2 hex value and '-',
+        '[0-9A-Fa-f]{6}', // 6 hex value
+        `^.{${maxLength},}$`, // exactly 9 chars
+    ];
 
-  const {getZones, addZone, updateZone} = useApiService();
-  const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
-  const [error, setErrorState] = useState<string>();
+    const {getZones, addZone, updateZone} = useApiService();
+    const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
+    const [error, setErrorState] = useState<string>();
 
-  const setError = (errorMessage: ValidationMessage | ErrorMessage, params?: any) => setErrorState(t(errorMessage, {params}))
+    // @ts-ignore
+    const setError = (errorMessage: ValidationMessage | ErrorMessage, params?: any) => setErrorState(t(errorMessage, params))
 
-  const {validatePattern} = useRegexValidator();
+    const {validatePattern} = useRegexValidator();
 
-  const [inputValid, setInputValid] = useState(false);
+    const [inputValid, setInputValid] = useState(false);
 
-  const parseValue = (value: string) => value?.toLocaleUpperCase().split('-');
+    const parseValue = (value: string) => value?.toLocaleUpperCase().split('-');
 
-  const validateAndSave = async (value: string) => {
-    try {
-      const isValid = await validate(value);
-      if (isValid) {
-        const {hexType, hexId} = isValid;
-        const {zone, partition} = await saveData(hexType, hexId);
-        return {zone, partition};
-      }
-      return isValid;
-    } catch (error) {
-      throw error
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  const saveData = async (hexType, hexId) => {
-    try {
-      const detector = {
-        id: hexId,
-        type: hexTypeToDecimal(hexType),
-        params: '',
-      } as Detector;
-      const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
-      if (zone) {
-        const firstPartition = {...partitions[0]};
-        const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
-        zones.push(zone.id.toString());
-        firstPartition.zones = zones.join(',');
-        const partition = await updatePartition(firstPartition);
-        return {zone, partition}
-      }
-    } catch (e) {
-      throw e;
-    }
-  }
-
-  const validate = async (value: string) => {
-
-    if (!_validateSN()) {
-      return false;
+    const validateAndSave = async (value: string) => {
+        try {
+            const isValid = await validate(value);
+            if (isValid) {
+                const {hexType, hexId} = isValid;
+                const {zone, partition} = await saveData(hexType, hexId);
+                return {zone, partition};
+            }
+            return isValid;
+        } catch (error) {
+            throw error
+        } finally {
+            setIsLoading(false);
+        }
     }
 
-    const [hexType, hexId] = parseValue(value);
-
-    const typeIsValid = _validateType(hexType as DetectorType);
-    if (!typeIsValid) {
-      return false;
+    const saveData = async (hexType, hexId) => {
+        try {
+            const detector = {id: hexId, type: hexTypeToDecimal(hexType), params: ''} as Detector;
+            const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
+            if (zone) {
+                const firstPartition = {...partitions[0]};
+                const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
+                zones.push(zone.id.toString());
+                firstPartition.zones = zones.join(',');
+                const partition = await updatePartition(firstPartition);
+                return {zone, partition}
+            }
+        } catch (e) {
+            throw e;
+        }
     }
 
-    const alreadyExist = await _alreadyExist(hexId);
-    if (alreadyExist) {
-      return false;
+    const validate = async (value: string) => {
+
+        if (!_validateSN()) {
+            return false;
+        }
+
+        const [hexType, hexId] = parseValue(value);
+
+        const typeIsValid = _validateType(hexType as DetectorType);
+        if (!typeIsValid) {
+            return false;
+        }
+
+        const alreadyExist = await _alreadyExist(hexId);
+        if (alreadyExist) {
+            return false;
+        }
+
+        return {hexType, hexId};
     }
 
-    return {hexType, hexId};
-  }
+    const _validateType = (hexType: DetectorType) => {
+        const unknownName = !DetectorIdNameMap[hexType];
+        setError(unknownName ? ValidationMessage.UnrecognizedDeviceType : null);
+        return !unknownName;
+    }
 
-  const _validateType = (hexType: DetectorType) => {
-    const unknownName = !DetectorIdNameMap[hexType];
-    setError(unknownName ? ValidationMessage.UnrecognizedDeviceType : null);
-    return !unknownName;
-  }
+    const _alreadyExist = async (hexId: string) => {
+        const zones = await getZones(selectedHubId);
+        const alreadyExist: Zone = zones?.find(zone => zone.detector.id === hexId);
+        setError(!!alreadyExist ? ValidationMessage.DeviceAlreadyExist : null, {zoneName: alreadyExist?.name});
+        return alreadyExist;
+    }
 
-  const _alreadyExist = async (hexId: string) => {
-    const zones = await getZones(selectedHubId);
-    const alreadyExist = zones?.some(zone => zone.detector.id === hexId);
-    setError(alreadyExist ? ValidationMessage.DeviceAlreadyExist : null);
-    return alreadyExist;
-  }
+    const _validateSN = () => {
+        setError(inputValid ? null : ValidationMessage.InvalidSerialNumber);
+        return inputValid;
+    }
 
-  const _validateSN = () => {
-    setError(inputValid ? null : ValidationMessage.InvalidSerialNumber);
-    return inputValid;
-  }
+    const validateValue = (value: string) => setInputValid(validatePattern(value, regexPattern));
 
-  const validateValue = (value: string) => setInputValid(validatePattern(value, regexPattern));
-
-  return {
-    inputValid,
-    maxLength,
-    validate,
-    validateValue,
-    validateAndSave,
-    error,
-    setError
-  }
+    return {
+        inputValid,
+        maxLength,
+        validate,
+        validateValue,
+        validateAndSave,
+        error,
+        setError
+    }
 }

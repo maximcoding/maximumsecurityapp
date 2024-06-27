@@ -2,7 +2,7 @@ import DeviceItem from "../../../../../components/DeviceItem";
 import React, {useEffect, useRef, useState} from "react";
 import {AddDevicesButton, AddDeviceState} from "./AddDeviceState";
 import {useStore} from "../../../../../store/app.store";
-import {Alert, FlatList, SafeAreaView, View} from "react-native";
+import {Alert, FlatList, SafeAreaView, StyleSheet, View} from "react-native";
 import {spacing} from "../../../../../theme";
 import {$screenPadding} from "../../../../../shared/styles";
 import {useZoneHelper} from "../../../../../hooks/useZoneHelper";
@@ -57,7 +57,7 @@ export const AllDevices = () => {
         reportedZones={reportedZones}
         item={item} onPress={handleOnPressDevice}/>;
 
-    return (<SafeAreaView style={{flex: 1, paddingBottom: spacing.xxl, paddingTop: spacing.md}}>
+    return (<SafeAreaView style={styles.container}>
         <FlatList
             data={allDevices}
             showsVerticalScrollIndicator={true}
@@ -65,10 +65,15 @@ export const AllDevices = () => {
             keyExtractor={(item, index) => index.toString()}
         />
         {selectedHubId &&
-            <View style={[$screenPadding, {height: 0}]}>
+            <View style={styles.addButton}>
                 <AddDevicesButton/>
             </View>}
     </SafeAreaView>)
 }
+
+const styles = StyleSheet.create({
+    container: {flex: 1, paddingBottom: spacing.xxl, paddingTop: spacing.md},
+    addButton: {...$screenPadding, height: 0}
+})
 
 

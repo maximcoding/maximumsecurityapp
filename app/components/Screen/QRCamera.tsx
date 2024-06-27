@@ -37,13 +37,13 @@ export const QRCamera = ({navigation, route}) => {
     const [hasPermissions, setHasPermissions] = useState(false);
     const [isValid, setIsValid] = useState(false);
 
+    const validateHub = (value) => /^\d{15}/.test(value);
     const codeScanner = useCodeScanner({
         codeTypes: ['qr'],
         onCodeScanned: (codes) => {
             const value = codes[0]?.value;
             if (isHub) {
-                const val = /^\d{15}/.test(value);
-                setIsValid(val)
+                setIsValid(validateHub(value));
             } else {
                 validateValue(value);
             }
@@ -89,18 +89,20 @@ export const QRCamera = ({navigation, route}) => {
 
 
     useEffect(() => {
-        setIsValid(inputValid);
+        if (inputValid) {
+            setIsValid(inputValid);
+        }
     }, [inputValid]);
 
     useEffect(() => {
-        if (!isValid && scannedValue) {
-            Alert.alert('QR code is not supported', scannedValue);
+        if (!inputValid && scannedValue) {
+            Alert.alert('QR code is not recognized', scannedValue);
             return;
         }
-        if (isValid && scannedValue) {
+        if (inputValid && scannedValue) {
             takePhoto();
         }
-    }, [isValid, scannedValue]);
+    }, [inputValid, scannedValue]);
 
 
     const closeCamera = () => {

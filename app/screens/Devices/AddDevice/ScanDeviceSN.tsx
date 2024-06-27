@@ -71,7 +71,7 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
                         onContinue && onContinue(zone, partition);
                     }
                 }).catch(err => {
-                setError(ErrorMessage.CouldNotSaveSN, serialNumber);
+                setError(ErrorMessage.CouldNotSaveSN);
             });
         }
     };
@@ -87,8 +87,6 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
         if (response) {
             setIsLoading(true);
             onSuccess(response.zone, response.partition);
-        } else {
-            setError(ErrorMessage.CouldNotSaveScannedSN, serialNumber);
         }
     };
 

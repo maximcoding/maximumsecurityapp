@@ -1,8 +1,8 @@
-import {Alert, Text, TextStyle} from "react-native";
+import {Alert, Text, TextStyle, View} from "react-native";
 import {Avatar} from "../../../../components/Avatar/Avatar";
 import {fontSize, palette, spacing} from "../../../../theme";
 import React, {useEffect, useState} from "react";
-import {$screenWithPadding} from "../../../../shared/styles";
+import {$bottomButton, $screenWithPadding} from "../../../../shared/styles";
 import {SCREENS} from "../../../index";
 import {databaseRef, DBEventType, useApiService} from "../../../../services/api.service";
 import {useStore} from "../../../../store/app.store";
@@ -17,9 +17,10 @@ import {useAndroidToast} from "../../../../hooks/useAndroidToast";
 import {decimalTypeToHex} from "../../../../utils/detector-utils";
 import {PressTamperAnimation} from "./PressTamperAnimation";
 import {Loader} from "../../../../components/Loader";
-import {ScreenX} from "../../../../components";
+import {Button, ScreenX} from "../../../../components";
 import {InfoMessage} from "../../../../types/error";
 import {zoneLearnStart} from "../../../../services/commands";
+import CountdownTimer from "../../../../components/Countdown/Countdown.tsx";
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
     navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
@@ -186,6 +187,16 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         }
     }, [inputValid, serialNumber]);
 
+    const [showResend, setShowResend] = useState(false);
+    const onTimeout = () => {
+        setShowResend(true);
+    }
+
+    const onRetryPress = () => {
+        setShowResend(false);
+        zoneCommand();
+    }
+
     return (<ScreenX
             style={$screenWithPadding}
             preset={'scroll'}
@@ -204,6 +215,11 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             {!showPressTamper && <Loader text={'loading'}/>}
 
             {error && <Text style={$error}>{t(error)}</Text>}
+
+            <View style={[$bottomButton, {flex: 1}]}>
+                {!showResend && <CountdownTimer initialSeconds={90} onTimeout={onTimeout}/>}
+                {showResend && <Button onPress={onRetryPress} title={t('retry')}></Button>}
+            </View>
 
         </ScreenX>
     )

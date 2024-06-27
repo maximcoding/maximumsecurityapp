@@ -46,18 +46,18 @@ export interface ZoneFeaturesProps {
 export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
     const {zoneId} = route.params;
-    const {selectedHubId} = useStore();
+    const {selectedHubId, zones, setIsLoading} = useStore();
     const {updateZone} = useApiService();
     const {selectedZone, setSelectedZone, shabbatStatus, setZoneId, setShabbatStatus} = useShabbatStatus();
     const {t} = useTranslation();
-
     const [downloadUrl, setDownloadUrl] = useState('');
 
     useEffect(() => {
-        if (zoneId) {
+        if (zoneId && zones) {
+            setSelectedZone(zones.find(zone => zone.id === zoneId));
             setZoneId(zoneId);
         }
-    }, [zoneId]);
+    }, [zoneId, zones]);
 
     useEffect(() => {
         if (!selectedHubId || !selectedZone) {
@@ -111,7 +111,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                     <ListItem.Title><ListItemTitle title={''} oneLine={true}/></ListItem.Title>
                 </ListItem.Content>
                 <TouchableOpacity onPress={() => navigate(SCREENS.ShabbatStatusModal, {zoneId: selectedZone?.id})}>
-                    <ListItem.Title><ListItemValue value={t(shabbatStatus)}/></ListItem.Title>
+                    <ListItem.Title><ListItemValue numberOfLines={1} value={t(shabbatStatus)}/></ListItem.Title>
                 </TouchableOpacity>
             </ListItem>
             <DividerGradient/>
