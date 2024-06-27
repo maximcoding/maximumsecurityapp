@@ -56,12 +56,12 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
     }
 
     const renderSignal = () => {
-        if (signal >= -100 && signal <= -80) {
-            return <IconSvg name={IconName.Signal100}/>;
-        } else if (signal > -80 && signal <= -60) {
-            return <IconSvg name={IconName.Signal50}/>;
-        } else if (signal > -60 && signal <= -25) {
+        if (signal < -120) {
+            return <IconSvg name={IconName.Signal0}/>;
+        } else if (signal >= -120 && signal <= -100) {
             return <IconSvg name={IconName.Signal20}/>;
+        } else if (signal > -100 && signal <= -60) {
+            return <IconSvg name={IconName.Signal50}/>;
         } else {
             return <IconSvg name={IconName.Signal0}/>;
         }

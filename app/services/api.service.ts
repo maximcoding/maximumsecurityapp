@@ -1,17 +1,17 @@
-import {auth, database, messaging, storage} from "../../firebase.config";
+import {auth, database, storage} from "../../firebase.config";
 
 import {UserProfile} from "../types/userProfile";
 import {HubUnit} from "../store/devices.store";
 import {Zone} from "../types/zone";
-import {AutoArmSet, defaultPartition, Shabbat, SystemParamPartition, SystemParams} from "../types/systemParams";
+import {AutoArmSet, defaultPartition, SystemParamPartition} from "../types/systemParams";
 import {UserRole} from "../types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
 import {ID, ID_SMALL, incrementId} from "../utils/detector-utils";
-import {desiredConfigDefaults} from "../desire-defaults";
-import {ShabbatMode} from "../screens/Settings/Hub/ShabbatMode.tsx";
+import {ShabbatMode} from "../screens/HubSettings/ShabbatMode.tsx";
+import {CentralStation} from "../types/centralStations.ts";
 
 export enum DBEventType {
     value = "value",
@@ -120,6 +120,8 @@ interface IApiService {
     // register owner by technician
     getDeviceUsers: (deviceId: string) => Promise<any>;
     addUserToHub: (hubId: string, role: UserRole, userUID: string, code: number) => Promise<any>;
+    setDeviceName: (uid: string, hubId: string, name: string) => Promise<any>;
+    getDeviceName: (uid: string, hubId: string) => Promise<any>;
 
     // CRUD user hubs
     // users/${uid}/acl/${hubDeviceId}
@@ -258,6 +260,15 @@ class ApiService implements IApiService {
         } finally {
         }
     }
+
+    getHubAlerts = async (uid: string, deviceId: string): Promise<HubUnit> => {
+        try {
+            return await readFirebase(`users/${uid}/alerts/${deviceId}`);
+        } catch (err) {
+            throw err;
+        } finally {
+        }
+    }
     registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, name: string, userUID: string, onResponse?: any) => {
         const {code, expirationTime} = hubDevice;
         try {
@@ -277,7 +288,7 @@ class ApiService implements IApiService {
             //     break;
             // }
             if (name) {
-                await this.setDeviceInfo(deviceId, name);
+                await this.setDeviceName(uid, deviceId, name);
             }
         } catch (err) {
             const res = await removeFirebase(`users/${uid}/acl/${deviceId}`, onResponse);
@@ -303,6 +314,15 @@ class ApiService implements IApiService {
         }
     }
 
+    getHubsReported = async (deviceId: string): Promise<any> => {
+        try {
+            return await readFirebase(`devices/${deviceId}/reported`);
+        } catch (err) {
+            throw err;
+        } finally {
+        }
+    }
+
     addUserToHub = async (hubId: string, role: UserRole, userUID: string, code: number) => {
         try {
             const object = {
@@ -316,9 +336,51 @@ class ApiService implements IApiService {
         } finally {
         }
     };
+
+    updateUserCode = async (role: UserRole, hubId: string, uid: string, code: number) => {
+        try {
+            if (role === UserRole.Owner) {
+                await writeFirebase(`devices/${hubId}/acl/${uid}/code`, code);
+            }
+            if (role === UserRole.Operator) {
+                await writeFirebase(`users/${uid}/acl/${hubId}/code`, code);
+            }
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
+
+    updateUserExpiration = async (hubId: string, userUID: string, code: number) => {
+        try {
+            await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime`, code);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
+
+    updateTechCode = async (hubId: string, code: number) => {
+        try {
+            await writeFirebase(`devices/${hubId}/acl/tech/code`, code);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
+
+    updateTechExpiration = async (hubId: string, code: number) => {
+        try {
+            await writeFirebase(`devices/${hubId}/acl/tech/expirationTime`, code);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
     getUserFromHub = async (hubId: string, userUID: string) => {
         try {
-            return await readFirebase(`devices/${hubId}/acl/${userUID}/`);
+            return await readFirebase(`users/${userUID}/acl/${hubId}/`);
+            // return await readFirebase(`devices/${hubId}/acl/${userUID}/`);
         } catch (err) {
             throw err
         } finally {
@@ -361,9 +423,25 @@ class ApiService implements IApiService {
         }
     }
 
-    getDeviceInfo = async (deviceId: string) => {
+
+    removeFCMFromUser = async (uid: string) => {
         try {
-            return await readFirebase(`devices/${deviceId}/desired/info/name`);
+            return await writeFirebase(`users/${uid}/fcmTokens/`, null);
+        } catch (e) {
+            throw e;
+        }
+    }
+    setDeviceName = async (uid: string, deviceId: string, hubName: string) => {
+        try {
+            return await writeFirebase(`users/${uid}/acl/${deviceId}/name`, hubName);
+        } catch (e) {
+            throw e;
+        }
+    }
+
+    getDeviceName = async (uid: string, deviceId: string) => {
+        try {
+            return await readFirebase(`users/${uid}/acl/${deviceId}/name`);
         } catch (e) {
             throw e;
         }
@@ -379,7 +457,9 @@ class ApiService implements IApiService {
     }
     removeHubDevice = async (uid: string, deviceId: string) => {
         try {
+            console.log('removeHub', deviceId);
             await removeFirebase(`users/${uid}/acl/${deviceId}`, null);
+            // await removeFirebase(`devices/${deviceId}/acl/${uid}`, null);
         } catch (err) {
             throw err;
         }

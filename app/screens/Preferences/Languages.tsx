@@ -1,0 +1,109 @@
+import * as React from "react";
+import {useEffect, useState} from "react";
+import {useStore} from "../../store/app.store.ts";
+import {I18nManager, StyleSheet, View, ViewStyle} from "react-native";
+import {SearchItemList} from "../../components/SearchItemList.tsx";
+import {currentLocale, i18n, LanguageKey} from "../../i18n";
+import {PageTitle} from "../../components/Titles/PageTitle.tsx";
+import {spacing} from "../../theme";
+import RNRestart from 'react-native-restart';
+import {Button, IconSvg, ScreenX} from "../../components";
+import {FlagName, ImageName} from "../../assets";
+import {$bottomButton, $headerHeight, $screenWithPadding} from "../../shared/styles.ts";
+import {navigate} from "../../navigators";
+import {NAVIGATIONS} from "../index.ts";
+
+
+export const LANGUAGES = [{
+    title: 'english',
+    key: LanguageKey.english,
+    image: <IconSvg name={FlagName.Usa} width={30} height={30}/>,
+}, {
+    title: 'spanish',
+    key: LanguageKey.spanish,
+    image: <IconSvg name={FlagName.Spain} width={30} height={30}/>,
+}, {
+    title: 'hebrew',
+    key: LanguageKey.hebrew,
+    image: <IconSvg name={FlagName.Israel} width={30} height={30}/>,
+}];
+
+export const Languages = (props) => {
+
+    const isPreferences = props?.route?.params?.isPreferences;
+
+    const {userProfile, setLanguage, setIsLoading} = useStore();
+    const [selected, setSelected] = useState<any>();
+
+
+    const findSelected = (value: string) => LANGUAGES?.find(item => value?.includes(item.key));
+
+    const handleFindLanguage = async (selected: any) => {
+        const {key} = selected;
+        setLanguage(key);
+        const isRtl = key === LanguageKey.hebrew;
+        const isPrevRtl = I18nManager.isRTL;
+        if (isRtl) {
+            I18nManager.forceRTL(isRtl);
+            setIsLoading(true);
+            RNRestart.restart();
+        } else if (isPrevRtl) {
+            I18nManager.forceRTL(isRtl);
+            setIsLoading(true);
+            RNRestart.restart();
+        }
+        setIsLoading(false);
+        setSelected(selected);
+        await i18n.changeLanguage(key);
+    }
+
+    useEffect(() => {
+        setSelected(findSelected(userProfile.language || currentLocale));
+    }, []);
+
+    const handleContinue = () => {
+        navigate(NAVIGATIONS.AuthTabsView);
+    };
+
+    return (
+        <ScreenX preset={'scroll'} contentContainerStyle={styles.container}
+                 safeAreaEdges={["top", "bottom"]}>
+
+            <View style={styles.image}>
+                <IconSvg name={ImageName.Brand} style={styles.image}/>
+            </View>
+            <View style={styles.title}>
+                <PageTitle title={'language'}/>
+            </View>
+            <View style={styles.dropdown}>
+                <SearchItemList onSelect={handleFindLanguage}
+                                selected={selected}
+                                data={LANGUAGES}
+                                placeholder={'findYourLanguage'}/>
+            </View>
+            <View style={$bottomButton}>
+                <Button onPress={handleContinue} title={isPreferences ? 'change' : 'continue'}/>
+            </View>
+        </ScreenX>)
+}
+
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        paddingTop: $headerHeight,
+        ...$screenWithPadding
+    },
+    image: {
+        alignSelf: 'center',
+    },
+    title: {
+        alignSelf: 'center',
+        paddingTop: spacing.xs,
+    },
+    dropdown: {
+        flexDirection: 'column',
+        paddingTop: spacing.lg
+    }
+})
+

@@ -1,19 +1,19 @@
-import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIcon";
-import {IconSize} from "../../../theme/sizing";
-import {$accordionListItemIcon, $listItem} from "../../../shared/styles";
-import {IconSvg} from "../../../components";
-import {IconName} from "../../../assets";
+import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
+import {IconSize} from "../../theme/sizing.ts";
+import {$accordionListItemIcon, $listItem} from "../../shared/styles.ts";
+import {IconSvg} from "../../components";
+import {IconName} from "../../assets";
 import {ListItem} from "@rneui/base";
-import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
-import {DividerGradient} from "../../../components/DividerGradient";
-import {palette, spacing} from "../../../theme";
-import {ListItemInput} from "../../../components/ListItem/ListItemInput";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
+import {palette, spacing} from "../../theme";
+import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import React, {useEffect, useState} from "react";
-import {NETWORK_SETTINGS_NAVIGATIONS} from "./NetworkSettings";
-import {SwitchRow} from "../../Hubs/ZoneFeatures/components/shared/SwitchRow";
-import {readFirebase, updateFirebase} from "../../../services/api.service";
-import {useStore} from "../../../store/app.store";
-import {BooleanType, NetworkWifi} from "../../../types/device";
+import {NETWORK_SETTINGS_NAVIGATIONS} from "./NetworkSettings.tsx";
+import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
+import {readFirebase, updateFirebase} from "../../services/api.service.ts";
+import {useStore} from "../../store/app.store.ts";
+import {BooleanType, NetworkWifi} from "../../types/device.ts";
 
 export const WifiSettings = () => {
 

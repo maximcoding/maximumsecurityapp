@@ -10,7 +10,7 @@ import {
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
 import {RoomsStack} from "./RoomsStack";
-import {NotificationsStack} from "./NotificationsStack";
+import {AlertsStack} from "./AlertsStack.tsx";
 import {AddHubStack} from "./AddHubStack";
 import {AddDeviceStack} from "./AddDeviceStack";
 import {YoutubeStack} from "./YoutubeStack";
@@ -29,7 +29,7 @@ import {ShabbatStatusModal} from "../../screens/Hubs/ZoneFeatures/ShabbatStatusM
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
     [NAVIGATIONS.HubsStack]: undefined
-    [NAVIGATIONS.NotificationStack]: undefined
+    [NAVIGATIONS.AlertsStack]: undefined
     [NAVIGATIONS.YoutubeStack]: undefined
 }
 const Tab = createBottomTabNavigator<HomeTabsParamList>();
@@ -64,7 +64,7 @@ const HomeTabs = () => {
         <Tab.Navigator screenOptions={HomeScreenOptions} initialRouteName={NAVIGATIONS.HubsStack}>
             <Tab.Screen name={NAVIGATIONS.RoomsStack} component={RoomsStack}/>
             <Tab.Screen name={NAVIGATIONS.HubsStack} component={HubsStack}/>
-            <Tab.Screen name={NAVIGATIONS.NotificationStack} component={NotificationsStack}/>
+            <Tab.Screen name={NAVIGATIONS.AlertsStack} component={AlertsStack}/>
             <Tab.Screen name={NAVIGATIONS.YoutubeStack} component={YoutubeStack}/>
         </Tab.Navigator>
     );

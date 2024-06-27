@@ -13,6 +13,8 @@ import {IconName} from "../../assets";
 
 export interface PasswordErrorProps {
     placeholder?: string;
+    maxLength?: number;
+    keyboardType?: any;
     inputStyle?: TextStyle;
     iconStyle?: TextStyle;
     placeholderTextColor?: string;
@@ -30,6 +32,8 @@ export const PasswordInput = ({
                                   setValue,
                                   iconColor,
                                   iconStyle,
+                                  keyboardType,
+                                  maxLength,
                                   error
                               }: PasswordErrorProps) => {
     const {t} = useTranslation()
@@ -57,6 +61,8 @@ export const PasswordInput = ({
         {/*</View>*/}
         <View style={{justifyContent: 'center'}}>
             <TextInput
+                maxLength={maxLength}
+                keyboardType={keyboardType}
                 style={error ? $textInputError : (inputStyle || $textInput)}
                 secureTextEntry={!showPassword}
                 autoCorrect={false}

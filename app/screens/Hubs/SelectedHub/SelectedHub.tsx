@@ -13,13 +13,13 @@ import {IconName} from "../../../assets";
 import {AnimatedGlowingShadow} from "../../../components/Animated/AnimatedGlowingShadow";
 import AnimatedArrow from "../../../components/Animated/AnimatedArrow";
 import {navigate} from "../../../navigators";
-import {NAVIGATIONS, PicCodeMode, PinCodeScreenParams, SCREENS} from "../../index";
+import {NAVIGATIONS, SCREENS} from "../../index";
 import {HubTabs} from "./HubTabs/HubTabs";
-import {useHubName} from "../../../hooks/useHubName";
 import {Screen} from "../../../components/Screen/Screen";
 import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
 import {useFocusEffect} from "@react-navigation/native";
 import {useApiService} from "../../../services/api.service";
+import {PicCodeMode, PinCodeScreenParams} from "../../UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";
 
 interface SelectedHubScreenProps extends HomeTabsParamList {
     navigation: any;
@@ -32,6 +32,7 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
         loadPartitions,
         loadZones,
         selectedHubId,
+        selectedHubName,
         setScannedItems,
         setScannedQR,
         hubs,
@@ -54,7 +55,6 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
     const {t} = useTranslation();
     const [shouldAddHub] = useState(selectedHubId);
     const [showScanDeviceQR, setShowScanHubQR] = useState(false);
-    const hubName = useHubName();
 
     const handleOnHubAdd = () => {
         if (selectedHubId && hubs?.length) {
@@ -94,13 +94,10 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
         }
     }, [selectedHubId]);
 
-    const handleSearch = (value) => {
-    }
-
     return (
         <Screen style={$background}>
             <View style={styles.hubAndPlus}>
-                <Text style={styles.hubName}>{t(hubName || 'addHub')}</Text>
+                <Text style={styles.hubName}>{t(selectedHubName || 'addHub')}</Text>
                 <View style={styles.orangeIndicator}></View>
 
                 {<TouchableOpacity onPress={handleOnHubAdd}>

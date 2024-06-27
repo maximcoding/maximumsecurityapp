@@ -14,7 +14,7 @@ import {IconSvg} from "../../components";
 import {
     $borderRadius, $columnCenter, $flex1,
     $rowCenter,
-    $screenWithPadding,
+    $screenWithPadding, $textBold,
     $textCenter, $textSemiBold,
     $textSmallWhite,
     $textWhite
@@ -24,7 +24,7 @@ import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon";
 import {useStore} from "../../store/app.store";
 import {RoomImage} from "./RoomImage";
 import {Screen} from "../../components/Screen/Screen";
-import {palette, spacing} from "../../theme";
+import {fontSize, palette, spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
 import {IconSize} from "../../theme/sizing";
@@ -48,7 +48,7 @@ enum ModalOperationType {
 const WIDTH = 34;
 export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
-    const {selectedHubId, partitions, isLoading, setError, error, updatePartition, uid} = useStore();
+    const {selectedHubId, partitions, isLoading, setError, error, updatePartition, loadPartitions, uid} = useStore();
     const [modalOperation, setModalOperation] = useState(null);
     const [pinCode, setPinCode] = useState(null);
     const [partitionId, setPartitionId] = useState(null);
@@ -57,7 +57,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
     let maxArmed = partitions?.length;
     let minArmed = 0;
 
-    const hubName = useHubName();
+    const {hubName} = useHubName();
     const [direction, setDirection] = useState(ChevronIconDir.down);
     const [armed, setArmed] = useState(false);
     const [disarmed, setDisarmed] = useState(false);
@@ -110,6 +110,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
             setLoadingText('disarming');
         }
     }
+
 
 
     const renderItem = ({item}) => <RoomImage
@@ -171,7 +172,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const onModalOk = async () => {
         const onResponse = (res) => {
-            hideModal();
+            hideModal(res);
         }
         try {
             switch (modalOperation) {
@@ -188,12 +189,15 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                     await partDisarm(selectedHubId, partitionId, pinCode, uid, onResponse);
                     break;
             }
+            setTimeout(() => {
+                loadPartitions();
+            }, 3000);
         } catch (err) {
             setError(err.code);
         }
     }
 
-    const hideModal = () => {
+    const hideModal = (partitionId?: any) => {
         setModalOperation(null);
         setPinCode(null);
         setPartitionId(null);
@@ -228,10 +232,9 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         <View style={$container}>
             {isColumn && <View style={styles.rowContainer}>
                 <Text style={[styles.hubName, $showWhenColumn]}>{t(hubName)}</Text>
-                <TouchableOpacity style={styles.pencil} onPress={() => {
-                }}>
-                    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
-                </TouchableOpacity>
+                {/*<TouchableOpacity style={styles.pencil} onPress={() => {}}>*/}
+                {/*    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>*/}
+                {/*</TouchableOpacity>*/}
             </View>}
             <Animated.View style={[isColumn ? styles.gridContainer : styles.rowContainer, animatedStyle]}>
                 <TouchableOpacity onPress={handleArm} style={$iconStyle}>
@@ -314,6 +317,8 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
             <View style={styles.enterPin}>
                 <PasswordInput
+                    keyboardType={'numeric'}
+                    maxLength={4}
                     inputStyle={styles.input}
                     placeholderTextColor={palette.gray4}
                     placeholder={'pinCode'}
@@ -373,7 +378,8 @@ const styles = StyleSheet.create({
         paddingVertical: spacing.sm,
         ...$textWhite,
         ...$textCenter,
-        ...$textSemiBold
+        ...$textBold,
+        fontSize: fontSize.large
     },
     widget: {
         zIndex: 1,

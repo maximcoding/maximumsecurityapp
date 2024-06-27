@@ -8,7 +8,7 @@ import {
 import {BackButton} from "../components/Buttons/BackButton";
 import {createStackNavigator} from "@react-navigation/stack";
 import {AuthTabsView} from "../screens/Auth/AuthTabsView";
-import {Languages} from "../screens/Languages";
+import {Languages} from "../screens/Preferences/Languages.tsx";
 import {VerificationCode} from "../screens/Auth/VerificationCode";
 import {SignupSuccess} from "../screens/Auth/SignupSuccess";
 import {useTranslation} from "react-i18next";

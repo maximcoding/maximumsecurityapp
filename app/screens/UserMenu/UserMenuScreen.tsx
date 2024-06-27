@@ -1,0 +1,154 @@
+import React, {FC} from "react";
+import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {ListItem} from "@rneui/base";
+import {useTranslation} from "react-i18next";
+import {fontSize, palette, spacing} from "../../theme";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
+import {useStore} from "../../store/app.store";
+import {Avatar} from "../../components/Avatar/Avatar";
+import {
+    $bottomButton,
+    $screenWithPadding, $textSmallGray, $textSmallWhite, $textWhite
+} from "../../shared/styles";
+import {Button, IconSvg, ScreenX} from "../../components";
+import {UserName} from "../../components/Avatar/AvatarUserName";
+import {DividerGradient} from "../../components/DividerGradient";
+import {IconName} from "../../assets";
+import {navigate} from "../../navigators";
+import {Screen} from "../../components/Screen/Screen";
+import {NAVIGATIONS} from "../index";
+import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
+import {IconSize} from "../../theme/sizing.ts";
+
+interface UserMenuScreenProps {
+}
+
+
+export enum USER_MENU_SCREENS {
+    Users = 'users',
+    Preferences = 'preferences',
+    HubSettings = "hubSettings",
+    HubReports = "hubReports",
+    UserMenu = 'userMenu',
+    UserDetails = 'userDetails',
+    AddAccount = 'addAccount',
+    AddNewHub = 'addNewHub',
+    JoinToSystem = 'joinToSystem'
+}
+
+export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
+
+    const {uid, logout, userProfile, selectedHubId, loadHubs, hubs} = useStore();
+    const {t} = useTranslation();
+
+    const handleLogout = async () => logout();
+
+
+    const account = t('userAccount');
+    const languages = t('language');
+
+    const syncHubs = () => {
+        if (uid) {
+            loadHubs(uid);
+        }
+    }
+
+    return (<Screen style={$screenWithPadding}>
+
+            <TouchableOpacity onPress={() => syncHubs()} style={{position: 'absolute', right: 30}}>
+                <SimpleLineIcon name={'cloud-download'} color={palette.green} size={IconSize.RoundButton}/>
+                <Text style={[{fontSize: fontSize.tiny}]}>Sync</Text>
+            </TouchableOpacity>
+
+            <View style={styles.avatarContainer}>
+                <View style={styles.avatarInnerContainer}>
+                    <Avatar placeholderTop={-15} placeholderHeight={124} placeholderWidth={124} style={styles.avatar}/>
+                </View>
+                <UserName style={{fontSize: fontSize.normal}}/>
+            </View>
+
+            {selectedHubId && <ListItem
+                containerStyle={styles.listItem}
+                onPress={() => navigate(USER_MENU_SCREENS.Preferences)}>
+                <IconSvg color={palette.white} name={IconName.Account} width={30} height={30}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Preferences}/></ListItem.Title>
+                </ListItem.Content>
+                <ListItem.Chevron/>
+            </ListItem>}
+            {selectedHubId && <DividerGradient/>}
+
+            {selectedHubId &&
+                <ListItem containerStyle={styles.listItem} onPress={() => navigate(USER_MENU_SCREENS.HubSettings)}>
+                    <IconSvg color={palette.white} name={IconName.AdvancedSettings} width={30} height={30}/>
+                    <ListItem.Content>
+                        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.HubSettings}/></ListItem.Title>
+                    </ListItem.Content>
+                </ListItem>}
+            {selectedHubId && <DividerGradient/>}
+
+            {selectedHubId && <ListItem
+                containerStyle={styles.listItem}
+                onPress={() => navigate(USER_MENU_SCREENS.HubReports)}>
+                <IconSvg color={palette.white} name={IconName.Report} width={30} height={30}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.HubReports}/></ListItem.Title>
+                </ListItem.Content>
+            </ListItem>}
+            {selectedHubId && <DividerGradient/>}
+
+            {/*<ListItem style={$disabled} containerStyle={styles.listItem}*/}
+            {/*          onPress={() => navigate(USER_MENU_SCREENS.AddAccount)}>*/}
+            {/*    <IconSvg name={IconName.Account} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddAccount}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
+
+            <ListItem onPress={() => navigate(NAVIGATIONS.AddHubStack)} containerStyle={styles.listItem}>
+                <IconSvg name={IconName.PlusSmall} width={30} height={30}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddNewHub}/></ListItem.Title>
+                </ListItem.Content>
+            </ListItem>
+            <DividerGradient/>
+
+            {/*<ListItem style={$disabled} onPress={() => navigate(USER_MENU_SCREENS.JoinToSystem)}*/}
+            {/*          containerStyle={styles.listItem}>*/}
+            {/*    <IconSvg name={IconName.JoinSystem} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title>*/}
+            {/*            <ListItemTitle title={USER_MENU_SCREENS.JoinToSystem}/>*/}
+            {/*        </ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+
+            <View style={$bottomButton}>
+                <Button onPress={handleLogout} title={'logout'}/>
+            </View>
+
+
+        </Screen>
+    );
+};
+
+const styles = StyleSheet.create({
+    avatarContainer: {alignItems: 'center'},
+    avatarInnerContainer: {paddingVertical: spacing.md},
+    avatar: {
+        height: 100,
+        width: 100,
+        alignSelf: 'center'
+    },
+    shareButton: {
+        position: 'absolute',
+        right: 1
+    },
+    listItem: {
+        paddingVertical: spacing.md,
+        backgroundColor: palette.black
+    }
+});
+
+

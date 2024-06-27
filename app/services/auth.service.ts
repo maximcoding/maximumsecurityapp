@@ -1,8 +1,5 @@
-import {auth} from "../../firebase.config";
+import {auth, messaging} from "../../firebase.config";
 import {Alert} from "react-native";
-import firebase from "firebase/compat";
-import ConfirmationResult = firebase.auth.ConfirmationResult;
-import UserCredential = firebase.auth.UserCredential;
 
 
 interface IAuthService {
@@ -47,7 +44,7 @@ class AuthService implements IAuthService {
     }
 
     // Sign In With credentials from confirmation code
-    signInWithCredential = async (confirmation: ConfirmationResult, code6Digit: string) => {
+    signInWithCredential = async (confirmation: any, code6Digit: string) => {
         try {
             // Sign in using the credential
             const credential = auth.PhoneAuthProvider.credential(confirmation.verificationId, code6Digit);
@@ -128,8 +125,13 @@ class AuthService implements IAuthService {
         }
     }
 
-    signOut = () => {
-        auth().signOut();
+    signOut = async () => {
+        try {
+            auth().signOut().then(() => console.log('User signed out!'));
+            await messaging().unregisterDeviceForRemoteMessages();
+        } catch (e) {
+            throw e;
+        }
     }
 
 }

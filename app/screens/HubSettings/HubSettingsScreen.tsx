@@ -1,26 +1,26 @@
-import {
-    $disabled,
-    $listItem,
-    $screenWithPadding,
-} from "../../../shared/styles";
 import {ListItem} from "@rneui/base";
-import {navigate} from "../../../navigators";
-import {IconSvg} from "../../../components";
-import {IconName} from "../../../assets";
-import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
-import {DividerGradient} from "../../../components/DividerGradient";
 import React, {useState} from "react";
-import {palette} from "../../../theme";
-import {LocationSettings} from "./LocationSettings";
+import {LocationSettings} from "./LocationSettings.tsx";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
-import {IconSize} from "../../../theme/sizing";
-import {USER_MENU_SCREENS} from "../UserMenuScreen";
-import {useStore} from "../../../store/app.store";
 import {ScrollView} from 'react-native-gesture-handler';
-import {SystemInformation} from "./SystemInformation";
+import {SystemInformation} from "./SystemInformation.tsx";
+import {AccessSettingsScreen} from "../UserDetails/AccessSettingsScreen/AccessSettingsScreen.tsx";
+import {useStore} from "../../store/app.store.ts";
+import {palette, spacing} from "../../theme";
+import {$listItem, $listItemTitle, $screenWithPadding} from "../../shared/styles.ts";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
+import {navigate} from "../../navigators";
+import {IconName} from "../../assets";
+import {IconSvg} from "../../components";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
+import {IconSize} from "../../theme/sizing.ts";
+import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import {useHubName} from "../../hooks/useHubName.tsx";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     Users = 'users',
+    SelectRole = 'selectRole',
+    PinCode = 'pinCodeScreen',
     SystemInformation = 'systemInformation',
     AdvancedSettings = 'advancedSettings',
     Updates = 'updates',
@@ -46,24 +46,27 @@ export enum HUB_NETWORK_SETTINGS_NAVIGATIONS {
     HubGSM = 'hubGSM',
 }
 
-export const Settings = () => {
+export const HubSettingsScreen = () => {
 
-    const {selectedHubId} = useStore();
+    const {selectedHubId, uid} = useStore();
     const [expanded, setExpanded] = useState(false);
-
     const iconColor = expanded ? palette.green : palette.gray1;
 
     return (<ScrollView style={$screenWithPadding}>
 
-            <SystemInformation/>
 
+            {selectedHubId && <SystemInformation/>}
+            {selectedHubId && <DividerGradient/>}
+
+            {selectedHubId && <AccessSettingsScreen hubId={selectedHubId} code={'1233'}/>}
+            {selectedHubId && <DividerGradient/>}
 
             {selectedHubId && <ListItem
                 containerStyle={$listItem}
-                onPress={() => navigate(USER_MENU_SCREENS.Users)}>
+                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Users)}>
                 <IconSvg name={IconName.Users} width={30} height={30}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Users}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Users}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>}
             {selectedHubId && <DividerGradient/>}
@@ -71,7 +74,7 @@ export const Settings = () => {
             <ListItem
                 onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.AdvancedSettings)}
                 containerStyle={$listItem}>
-                <IconSvg name={IconName.Report}/>
+                <IconSvg name={IconName.AdvancedSettings}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle
                         title={HUB_SETTINGS_NAVIGATIONS.AdvancedSettings}/></ListItem.Title>

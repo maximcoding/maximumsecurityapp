@@ -1,28 +1,29 @@
-import {readFirebase, updateFirebase} from "../../../services/api.service";
-import {useStore} from "../../../store/app.store";
 import React, {useEffect, useState} from "react";
-import {Loader} from "../../../components/Loader";
-import {Screen} from "../../../components/Screen/Screen";
 import {ListItem} from "@rneui/base";
+import {Platform, StyleSheet, Text, TextStyle, TouchableOpacity, View} from "react-native";
+import {useTranslation} from "react-i18next";
+import DateTimePicker from '@react-native-community/datetimepicker';
+import {useStore} from "../../store/app.store.ts";
+import {readFirebase, updateFirebase} from "../../services/api.service.ts";
+import {getDateTimeFormatted, getTimeFormatted, parseDateTime, parseTimeToDate} from "../../utils/formatDate.ts";
+import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
+import {Screen} from "../../components/Screen/Screen.tsx";
+import {Loader} from "../../components/Loader.tsx";
+import {IconSize} from "../../theme/sizing.ts";
 import {
     $accordionListItemIcon,
     $listItem,
-    $textSmallGray, $textSmallGreen, $textSmallWhite,
-    $textWhite
-} from "../../../shared/styles";
-import {palette, spacing} from "../../../theme";
-import {ListItemInput} from "../../../components/ListItem/ListItemInput";
-import {DividerGradient} from "../../../components/DividerGradient";
-import {SwitchRow} from "../../Hubs/ZoneFeatures/components/shared/SwitchRow";
-import {Platform, StyleSheet, Text, TextStyle, TouchableOpacity, View} from "react-native";
-import {useTranslation} from "react-i18next";
-import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIcon";
-import {IconSize} from "../../../theme/sizing";
-import {IconSvg} from "../../../components";
-import {IconName} from "../../../assets";
-import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
-import DateTimePicker from '@react-native-community/datetimepicker';
-import {getDateTimeFormatted, getTimeFormatted, parseDateTime, parseTimeToDate} from "../../../utils/formatDate";
+    $listItemTitle,
+    $textSmallGray,
+    $textSmallWhite, $textWhite
+} from "../../shared/styles.ts";
+import {palette, spacing} from "../../theme";
+import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
+import {IconSvg} from "../../components";
+import {IconName} from "../../assets";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
+import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 
 interface Daily {
     enable: number;
@@ -39,14 +40,14 @@ export const AutoArmScreen = () => {
 
     const [expandedDaily, setExpandedDaily] = useState(true);
     const [expandedOneTime, setExpandedOneTime] = useState(true);
-    const [daily, setDaily] = useState();
-    const [oneTime, setOneTime] = useState();
+    const [daily, setDaily] = useState<Daily>();
+    const [oneTime, setOneTime] = useState<OneTime>();
     const [startTime, setStartTime] = useState();
     const [startDateTime, setStartDateTime] = useState();
     const [showTime, setShowTime] = useState(false);
     const [showDateTime, setShowDateTime] = useState(false);
-    const { t } = useTranslation();
-    const { selectedHubId, setIsLoading, isLoading } = useStore();
+    const {t} = useTranslation();
+    const {selectedHubId, setIsLoading, isLoading} = useStore();
 
 
     const fetchConfig = async () => {
@@ -55,7 +56,10 @@ export const AutoArmScreen = () => {
         setStartTime(res?.daily?.startTime || getTimeFormatted(new Date()));
         setStartDateTime(res?.oneTime?.startDateTime || getDateTimeFormatted(new Date()));
         setDaily(res?.daily);
-        setOneTime(res?.oneTime);
+        setSelectedDays(res?.daily?.days?.split(','));
+        if (res?.oneTime) {
+            setOneTime(res?.oneTime);
+        }
         setIsLoading(false);
     };
     const updateDaily = (hubId: string, data: any) => updateFirebase(`devices/${hubId}/desired/configs/autoArm/daily`, data);
@@ -96,7 +100,7 @@ export const AutoArmScreen = () => {
     const onChangeTime = async (event, value) => {
         setShowTime(Platform.OS === 'ios');
         const startTime = getTimeFormatted(value);
-        setStartTime(startTime);
+        setStartTime(startTime as any);
         const obj = {...daily, startTime};
         setDaily(obj);
         await updateDaily(selectedHubId, obj);
@@ -104,7 +108,7 @@ export const AutoArmScreen = () => {
     const onChangeDateTime = async (event, value) => {
         setShowDateTime(Platform.OS === 'ios');
         const startDateTime = getDateTimeFormatted(value);
-        setStartDateTime(startDateTime);
+        setStartDateTime(startDateTime as any);
         const obj: OneTime = {...oneTime, startDateTime};
         await updateOneTime(selectedHubId, obj);
     };
@@ -119,6 +123,7 @@ export const AutoArmScreen = () => {
     };
 
     const [selectedDays, setSelectedDays] = useState<string>();
+
 
 
     useEffect(() => {
@@ -137,7 +142,7 @@ export const AutoArmScreen = () => {
                 <>
                     <IconSvg color={palette.gray1} style={[$accordionListItemIcon]} name={IconName.Scheduler}/>
                     <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'daily'}/></ListItem.Title>
+                        <ListItem.Title><ListItemTitle style={$listItemTitle} title={'daily'}/></ListItem.Title>
                     </ListItem.Content>
                 </>
             }

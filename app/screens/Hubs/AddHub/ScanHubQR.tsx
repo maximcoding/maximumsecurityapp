@@ -52,20 +52,26 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     const [isValid, setIsValid] = useState(true);
     const [error, setError] = useState<ValidationMessage | string>();
     const [userRole, setUserRole] = useState(UserRole.Owner);
+    const [passcodeValid, setPasscodeValid] = useState(false);
+    const [hubIdValid, setHubIdValid] = useState(false);
     const {addUserToHub, getUserFromHub, getUserFromUsers} = useApiService();
-
+    const MAX_LENGTH = 4
 
     const handleHubNameChange = (value: string) => {
         setHubName(value);
     }
 
     const handlePasscodeChange = (value: string) => {
-        setCode(value?.trim())
+        const val = value?.trim();
+        setCode(val);
+        setPasscodeValid(val?.length === MAX_LENGTH);
     }
 
     const handleIdChange = (value: string) => {
         setIsValid(true); //TODO add in production hubIdRegex.test(value)
-        setHubId(value?.trim());
+        const val = value?.trim();
+        setHubId(val);
+        setHubIdValid(val?.length === 15);
     }
 
     const onCancelPress = () => {
@@ -107,7 +113,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
         const deviceName = hubName;
         try {
             setIsLoading(true);
-            const res = await registerHubDevice(deviceId, userHub, deviceName, uid, () => onSuccess(deviceId, deviceName))
+            const res = await registerHubDevice(deviceId, userHub, hubName, uid, () => onSuccess(deviceId, deviceName))
         } catch (e) {
             Alert.alert(t(e.code), e.message);
             setError(t(e.code));
@@ -157,20 +163,24 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
                 <TextInput
                     clearButtonMode={"always"}
                     letterSpacing={1}
+                    keyboardType={'numeric'}
                     style={$input}
                     autoCorrect={false}
                     editable={isEditable}
                     selectTextOnFocus={false}
                     placeholderTextColor={palette.white}
                     value={code}
+                    maxLength={MAX_LENGTH}
                     placeholder={'enterPasscode'}
                     onChange={handlePasscodeChange}/>
                 <TextInput
                     clearButtonMode={"always"}
                     letterSpacing={1}
+                    keyboardType={'numeric'}
                     autoCorrect={false}
                     editable={isEditable}
                     style={$input}
+                    maxLength={15}
                     selectTextOnFocus={false}
                     value={hubId}
                     placeholderTextColor={palette.white}
@@ -179,7 +189,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
                 <Text style={$error}>{error}</Text>
             </View>
             <View style={$scanButtons}>
-                <Button disabled={isLoading}
+                <Button disabled={isLoading || !passcodeValid || !hubIdValid}
                         onPress={handleOnPressContinue} title={'continue'}/>
             </View>
             {isLoading && <Loader/>}

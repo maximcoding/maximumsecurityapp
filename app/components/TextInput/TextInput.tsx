@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useRef} from "react";
+import React, {Ref, useCallback, useEffect, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import {TextInput as ReactTextInput, TextStyle} from "react-native";
 import {palette} from "../../theme";
@@ -15,6 +15,7 @@ export type TextInputProps = {
     placeholderTextColor?: string;
     value?: string;
     onChange?: (value: string) => void;
+    minLength?: number;
     maxLength?: number;
     keyboardType?: any;
     editable?: boolean;
@@ -65,6 +66,7 @@ export const TextInput = (props: TextInputProps) => {
             value={value}
             editable={editable}
             keyboardType={props.keyboardType || 'default'}
+            minLength={props.minLength}
             maxLength={props.maxLength}
             textAlign={isRTL ? "right" : "left"}
             underlineColorAndroid="transparent"

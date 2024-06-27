@@ -1,7 +1,7 @@
 import {useStore} from "../store/app.store";
 import {useApiService} from "../services/api.service";
 import {useState} from "react";
-import {Detector, DetectorIdNameMap, DetectorType, DetectorTypeId} from "../types/detectors";
+import {Detector, DetectorIdNameMap, DetectorType} from "../types/detectors";
 import {defaultZone, Zone} from "../types/zone";
 import {useRegexValidator} from "./useRegexValidator";
 import {hexTypeToDecimal} from "../utils/detector-utils";
@@ -54,7 +54,7 @@ export const useDetectorValidator = () => {
         type: hexTypeToDecimal(hexType),
         params: '',
       } as Detector;
-      const zone: Zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
+      const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
       if (zone) {
         const firstPartition = {...partitions[0]};
         const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];

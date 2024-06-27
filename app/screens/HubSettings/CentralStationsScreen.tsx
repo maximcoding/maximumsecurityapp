@@ -1,24 +1,27 @@
-import {readFirebase, updateFirebase} from "../../../services/api.service";
-import {BooleanType} from "../../../types/device";
-import {useStore} from "../../../store/app.store";
+import {readFirebase, updateFirebase} from "../../services/api.service.ts";
+import {BooleanType} from "../../types/device.ts";
+import {useStore} from "../../store/app.store.ts";
 import React, {useEffect, useState} from "react";
-import {spacing} from "../../../theme";
+import {spacing} from "../../theme";
 import {ListItem} from "@rneui/base";
-import {$listItem} from "../../../shared/styles";
-import {SwitchRow} from "../../Hubs/ZoneFeatures/components/shared/SwitchRow";
-import {ListItemInput} from "../../../components/ListItem/ListItemInput";
-import {CentralStation, CentralStations} from "../../../types/centralStations";
+import {$listItem} from "../../shared/styles.ts";
+import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
+import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import {CentralStation, CentralStations} from "../../types/centralStations.ts";
 import {View} from "react-native";
-import {Screen} from "../../../components/Screen/Screen";
-import {Loader} from "../../../components/Loader";
-import {DividerGradient} from "../../../components/DividerGradient";
+import {Screen} from "../../components/Screen/Screen.tsx";
+import {Loader} from "../../components/Loader.tsx";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
+
 
 export const CentralStationsScreen = () => {
 
     const objectId = '01';
     const fetch = async (hubId: string) => readFirebase(`devices/${hubId}/desired/configs/centralStations`);
 
-    const updateData = (hubId: string, data: CentralStations) => updateFirebase(`devices/${hubId}/desired/configs/centralStations`, data);
+    const updateData = async (hubId: string, data: CentralStations) => {
+        await updateFirebase(`devices/${hubId}/desired/configs/centralStations`, data);
+    }
 
     const updateObject = (hubId: string, objectId: string, obj: CentralStation) => updateFirebase(`devices/${hubId}/desired/configs/centralStations/${objectId}`, obj);
 
@@ -28,18 +31,28 @@ export const CentralStationsScreen = () => {
     const [object, setObject] = useState<CentralStation>();
 
 
-    const handleEventCloseTime = async (eventCloseTime: number) => {
-        const obj: CentralStations = {...data, eventCloseTime};
+    const handleEventCloseTime = async (value: number) => {
+        const obj: CentralStations = {...data};
+        setData(obj);
+        obj.eventCloseTime = Number(value);
+        await updateData(selectedHubId, obj);
+    }
+    const handleRetryCount = async (value: number) => {
+        // if (value >= 3 || value <= 7) {
+        //     return;
+        // }
+        const obj: CentralStations = {...data};
+        obj.retryCount = Number(value);
         setData(obj);
         await updateData(selectedHubId, obj);
     }
-    const handleRetryCount = async (retryCount: number) => {
-        const obj: CentralStations = {...data, retryCount};
-        setData(obj);
-        await updateData(selectedHubId, obj);
-    }
-    const handleRetryInterval = async (retryInterval: number) => {
-        const obj: CentralStations = {...data, retryInterval};
+    const handleRetryInterval = async (value: number) => {
+        // if (value >= 320 || value <= 120) {
+        //     return;
+        // }
+        const obj: CentralStations = {...data};
+
+        obj.retryInterval = Number(value);
         setData(obj);
         await updateData(selectedHubId, obj);
     }
@@ -119,20 +132,27 @@ export const CentralStationsScreen = () => {
 
     return (<Screen>
         <View>
-            {/*<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>*/}
-            {/*    <ListItemInput keyboardType={'numeric'} placeholder={'eventCloseTime'} value={data?.eventCloseTime + ''}*/}
-            {/*                   onChange={handleEventCloseTime} title={'eventCloseTime'}/>*/}
-            {/*</ListItem>*/}
-            {/*<DividerGradient/>*/}
-
-            {/*<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>*/}
-            {/*    <ListItemInput keyboardType={'numeric'} placeholder={'retryCount'} value={data?.retryCount + ''}*/}
-            {/*                   onChange={handleRetryCount} title={'retryCount'}/>*/}
-            {/*</ListItem>*/}
-            {/*<DividerGradient/>*/}
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput keyboardType={'numeric'}
+                               maxLength={3}
+                               placeholder={''}
+                               value={data?.eventCloseTime + ''}
+                               onChange={handleEventCloseTime} title={'eventCloseTime'}/>
+            </ListItem>
+            <DividerGradient/>
 
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-                <ListItemInput keyboardType={'numeric'} placeholder={'retryInterval'}
+                <ListItemInput keyboardType={'numeric'}
+                               maxLength={3}
+                               placeholder={''} value={data?.retryCount + ''}
+                               onChange={handleRetryCount} title={'retryCount'}/>
+            </ListItem>
+            <DividerGradient/>
+
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput keyboardType={'numeric'}
+                               maxLength={3}
+                               placeholder={''}
                                value={data?.retryInterval ? data?.retryInterval + '' : ''}
                                onChange={handleRetryInterval} title={'retryInterval'}/>
             </ListItem>

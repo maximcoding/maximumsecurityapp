@@ -1,15 +1,15 @@
-import {Screen} from "../../../components/Screen/Screen";
-import {$accordionListItemIcon, $disabled, $grayedOut, $listItem, $screenWithPadding} from "../../../shared/styles";
+import {Screen} from "../../components/Screen/Screen.tsx";
+import {$accordionListItemIcon, $disabled, $grayedOut, $listItem, $screenWithPadding} from "../../shared/styles.ts";
 import {ListItem} from "@rneui/base";
-import {navigate} from "../../../navigators";
-import {IconSvg} from "../../../components";
-import {IconName} from "../../../assets";
-import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
-import {DividerGradient} from "../../../components/DividerGradient";
+import {navigate} from "../../navigators";
+import {IconSvg} from "../../components";
+import {IconName} from "../../assets";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
 import React, {useState} from "react";
 import {TouchableOpacity} from "react-native";
-import {ListItemValue} from "../../../components/ListItem/ListItemValue";
-import {palette} from "../../../theme";
+import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
+import {palette} from "../../theme";
 
 export enum HUB_ADVANCED_SETTINGS_NAVIGATIONS {
     SystemOptions = 'systemOptions',

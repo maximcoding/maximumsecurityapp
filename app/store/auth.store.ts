@@ -5,9 +5,6 @@ import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
 import {FirebaseErrorCode, VerificationMessage} from "../types/error";
 import {useAuthService} from "../services/auth.service";
-import {FirebaseAuthTypes} from "@react-native-firebase/auth";
-import firebase from "firebase/compat";
-import UserCredential = firebase.auth.UserCredential;
 import {Alert} from "react-native";
 import {UserRole} from "../types";
 
@@ -82,6 +79,8 @@ const {
     signOut
 } = useAuthService();
 
+const {removeFCMFromUser} = useApiService();
+
 export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     ...InitialState,
     setFcmTokens: (newToken: string) => {
@@ -148,9 +147,11 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
         const {setIsLoading} = useStore.getState();
         try {
             setIsLoading(true);
-            signOut();
+            // removeFCMFromUser(get().uid);
+            await signOut();
             get().setIsAuthenticated(false);
         } catch (authError) {
+            Alert.alert('logout error', authError.message);
             get().setAuthError(authError);
         } finally {
             setIsLoading(false);

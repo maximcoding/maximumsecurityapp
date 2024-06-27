@@ -2,10 +2,12 @@ import {useEffect, useState} from "react";
 import {useStore} from "../store/app.store";
 import {useApiService} from "../services/api.service";
 import {UserRole} from "../types";
+import {HubUnit, UserAcl} from "../store/devices.store.ts";
+import {Alert} from "react-native";
 
 export const useUserAcl = () => {
-    const { getUserFromHub, getTechFromHub } = useApiService();
-    const { uid, selectedHubId } = useStore();
+    const {getUserFromHub, getTechFromHub, updateHubDevice} = useApiService();
+    const {uid, selectedHubId} = useStore();
 
     const [role, setRole] = useState<UserRole>();
     const [code, setCode] = useState<number>();
@@ -15,14 +17,19 @@ export const useUserAcl = () => {
         if (!selectedHubId || !uid) {
             return;
         }
-
         const fetchData = async () => {
             try {
                 const user = await getUserFromHub(selectedHubId, uid);
                 if (user) {
-                    setRole(user.role);
-                    setCode(user.code);
-                    setExpirationTime(user.expirationTime);
+                    if (user.role) {
+                        setRole(user?.role);
+                    }
+                    if (user.code) {
+                        setCode(user?.code);
+                    }
+                    if (user?.expirationTime) {
+                        setExpirationTime(user?.expirationTime);
+                    }
                 } else {
                     const tech = await getTechFromHub(selectedHubId);
                     if (tech) {
@@ -35,14 +42,22 @@ export const useUserAcl = () => {
                 console.error('Error fetching data from hub', error);
             }
         };
-
         fetchData();
-
-        // Optional: Cleanup function to handle component unmounting during fetch operations
         return () => {
-            // Implement cleanup if necessary, e.g., canceling API requests
         };
     }, [selectedHubId, uid, getUserFromHub, getTechFromHub]);
 
-    return { role, code, expirationTime };
+
+    const updateAccess = async (hubId: string, data: UserAcl) => {
+        try {
+            await updateHubDevice(uid, hubId, data);
+            setExpirationTime(data.expirationTime);
+            setCode(data.code);
+            setRole(data.role);
+        } catch (e) {
+            Alert.alert(e.message);
+        }
+    }
+
+    return {role, code, expirationTime, setExpirationTime, setCode, setRole, updateAccess: updateAccess};
 };

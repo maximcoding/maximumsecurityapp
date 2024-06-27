@@ -1,5 +1,5 @@
 import DeviceItem from "../../../../../components/DeviceItem";
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 import {AddDevicesButton, AddDeviceState} from "./AddDeviceState";
 import {useStore} from "../../../../../store/app.store";
 import {Alert, FlatList, SafeAreaView, View} from "react-native";
@@ -8,7 +8,6 @@ import {$screenPadding} from "../../../../../shared/styles";
 import {useZoneHelper} from "../../../../../hooks/useZoneHelper";
 import {Loader} from "../../../../../components/Loader";
 import {useApiService} from "../../../../../services/api.service";
-import {ID} from "../../../../../utils/detector-utils";
 
 export const AllDevices = () => {
 

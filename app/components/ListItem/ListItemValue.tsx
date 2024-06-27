@@ -1,14 +1,19 @@
-import {Text, ViewStyle} from "react-native";
-import {$listItemValue} from "../../shared/styles";
+import {Text, View, ViewStyle} from "react-native";
+import {$disabled, $grayedOut, $listItemValue} from "../../shared/styles";
 
 export interface ItemValueElement {
-  value: any;
-  style?: ViewStyle
+    value: any;
+    style?: ViewStyle;
+    disabled?: boolean;
 }
 
 
-export const ListItemValue = ({value, style}: ItemValueElement) => {
-  return (<Text style={[$listItemValue, style]}>{value ? value : <Text style={$listItemValue}></Text>}</Text>)
+export const ListItemValue = ({value, style, disabled}: ItemValueElement) => {
+    return (<View style={disabled ? $disabled : {}}>
+        <Text style={[$listItemValue]}>
+            {value ? value : <Text style={$listItemValue}></Text>}
+        </Text>
+    </View>)
 }
 
 

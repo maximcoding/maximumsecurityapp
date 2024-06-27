@@ -4,7 +4,7 @@ import {useEffect, useState} from "react";
 import {useApiService} from "../services/api.service.ts";
 import {Zone} from "../types/zone.ts";
 import {useStore} from "../store/app.store.ts";
-import {ShabbatMode, ShabbatModeText} from "../screens/Settings/Hub/ShabbatMode.tsx";
+import {ShabbatMode, ShabbatModeText} from "../screens/UserMenu/HubSettings/ShabbatMode.tsx";
 
 export const useShabbatStatus = () => {
 

@@ -39,6 +39,7 @@ import {Loader} from "../../components/Loader";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import debounce from "../../utils/debounce";
 import throttle from "../../utils/throttle";
+import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 
 interface PartitionModalRoute {
     params: any
@@ -82,15 +83,29 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
             if (p.zones.includes(zone.id.toString())) {
                 return p.name;
             }
-        }).join(', ');
+        }).filter(el => !!el).join(', ');
     }, [partitions]);
 
     const hideModal = () => setModalVisible(false);
 
     const confirmRemove = async () => {
-        handleRemove(itemToRemove);
+        removeItem();
         hideModal();
     }
+    const removeItem = () => {
+        if (selectedPartition.zones.includes(itemToRemove.id)) {
+            let zones = selectedPartition.zones.split(',');
+            zones = zones.filter(zoneId => zoneId !== itemToRemove.id).join(',');
+            const obj = {...selectedPartition, zones};
+            updatePartition(obj);
+            setSelectedPartition(obj);
+        }
+    }
+
+    const handleRemove = (zone: Zone) => {
+        setItemToRemove(zone);
+        setModalVisible(true);
+    };
 
     const isLinked = useCallback((zone: Zone) => selectedPartition?.zones?.includes(zone.id), [selectedPartition]);
 
@@ -98,15 +113,6 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
         return {opacity: isLinked(zone) ? 0.9 : 0.2};
     }, [selectedPartition, partitions]);
 
-    const handleRemove = useCallback((zone: Zone) => {
-        if (selectedPartition.zones.includes(zone.id)) {
-            let zones = selectedPartition.zones.split(',');
-            zones = zones.filter(zoneId => zoneId !== zone.id).join(',');
-            const obj = {...selectedPartition, zones};
-            updatePartition(obj);
-            setSelectedPartition(obj);
-        }
-    }, [selectedPartition]);
 
     const handleLink = useCallback((zone: Zone) => {
         selectedPartition?.zones?.split(',')?.push(zone.id);
@@ -129,7 +135,6 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
     };
 
     const $partitionInput: TextStyle = useMemo(() => {
-        console.log('isEditable', isEditable);
         return {
             ...$flex1,
             ...$textSmallWhite,
@@ -149,14 +154,14 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
                     </View>
                     <View style={dynamicOpacity(zone)}>
                         <View style={$flex1}>
-                            <Text style={$textWhite}>{zone.name}</Text>
+                            <ListItemValue value={zone.name} style={$textWhite}/>
                             <Text style={$textSmallWhite}>{zonePartitionsNames(zone)}</Text>
                         </View>
                     </View>
 
                     <View style={$flexEnd}>
                         {isLinked(zone) && <RedButton disabled={zoneHasOnePartition(partitions)} title={t('remove')}
-                                                      onPress={() => setItemToRemove(zone)}/>}
+                                                      onPress={() => handleRemove(zone)}/>}
                         {!isLinked(zone) && <GreenButton title={t('link')} onPress={() => handleLink(zone)}/>}
                     </View>
                 </View>
@@ -165,13 +170,14 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
         </View>)
     }
 
+
     return (<ScreenModal style={{height}}>
 
-        <ConfirmModal isVisible={isModalVisible} title={'partitionRemoval'}
+        <ConfirmModal isVisible={isModalVisible} title={'unlinkingZone'}
                       onConfirm={confirmRemove}
                       onDismiss={hideModal}>
 
-            <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToRemove')}
+            <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToUnlink')}
                 <Text style={$removeItemStyle}> {itemToRemove?.name}<Text> ? </Text></Text>
             </Text>
 

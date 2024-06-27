@@ -5,7 +5,8 @@ import {
     $headerTitle,
     $listItem,
     $screenWithPadding,
-    $textBold, $textSemiBold,
+    $textBold,
+    $textSemiBold,
     $textWhite
 } from "../../shared/styles";
 import {ListItem} from "@rneui/base";
@@ -15,37 +16,51 @@ import {Button, IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {DividerGradient} from "../../components/DividerGradient";
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {useApiService} from "../../services/api.service";
 import {useStore} from "../../store/app.store";
-import {Alert, StyleSheet, TextStyle} from "react-native";
+import {Alert, StyleSheet, Text, TextStyle, View} from "react-native";
 import {useTranslation} from "react-i18next";
 import {spacing} from "../../theme";
-import {View, Text} from 'react-native';
 import SwipeableListItem from "../../components/SwipeableListItem";
-import {Divider} from "../../components/Divider";
+import {useUserAcl} from "../../hooks/useUserAcl.tsx";
+import {UserRole} from "../../types";
+import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
+import {useFocusEffect} from "@react-navigation/native";
 
 export const UsersScreen = () => {
 
+    const {role} = useUserAcl();
     const {t} = useTranslation();
-    const {selectedHubId, isLoading, setIsLoading} = useStore();
+    const {selectedHubId, isLoading, setIsLoading, uid} = useStore();
     const {getDeviceUsers} = useApiService();
     const [UIDS, setUIDS] = useState([]);
     const [res, setRes] = useState(null);
     const {removeUserFromHub} = useApiService();
 
+    const filterSelectedUID = (uids, uid) => uids.filter(key => key !== uid);
+    const filterOnlyUIDs = (uids) => uids?.filter(key => key.length > 20);
+    const addTechnician = (uids) => [...uids, t('installer')];
     const loadData = async () => {
         setIsLoading(true);
         const res = await getDeviceUsers(selectedHubId);
         setRes(res);
-        const userIds = Object.keys(res).filter(key => key.length > 20);
-        setUIDS(userIds);
+        let uids = Object.keys(res);
+        uids = filterSelectedUID(uids, uid);
+        uids = filterOnlyUIDs(uids);
+        if (role === UserRole.Owner) {
+            setUIDS(addTechnician(uids));
+        } else {
+            setUIDS(uids);
+        }
         setIsLoading(false);
     }
 
-    useEffect(() => {
-        loadData();
-    }, [selectedHubId]);
+    useFocusEffect(
+        useCallback(() => {
+            loadData();
+        }, [selectedHubId, role])
+    );
 
 
     const handleAddUser = () => navigate(SCREENS.UserDetails, {isNew: true})
@@ -85,10 +100,12 @@ export const UsersScreen = () => {
                     containerStyle={$listItem}>
                     <IconSvg name={IconName.User} width={30} height={30}/>
                     <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={item.slice(0, 10) + '...'}/></ListItem.Title>
+                        <ListItem.Title><ListItemValue
+                            value={item.length > 10 ? item.slice(0, 10) + '...' : item}/></ListItem.Title>
                     </ListItem.Content>
                     <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={res[item]?.role}/></ListItem.Title>
+                        <ListItem.Title><ListItemValue
+                            value={t(res[item]?.role || UserRole.Technician)}/></ListItem.Title>
                     </ListItem.Content>
                     <ListItem.Chevron size={30}/>
                 </ListItem>

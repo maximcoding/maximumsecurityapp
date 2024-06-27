@@ -6,9 +6,9 @@ import {
     TouchableOpacity,
     ScrollView, ViewStyle, TextStyle, Alert
 } from "react-native";
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import {ScreenModal} from "../../components/Screen/ScreenModal";
-import {IconSvg} from "../../components";
+import {IconSvg, TextInput} from "../../components";
 import {IconName, ImagePng} from "../../assets";
 import {responsiveSize} from "../../utils/responsive";
 import {fontSize, palette} from "../../theme";
@@ -29,26 +29,27 @@ import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {HubUnit} from "../../store/devices.store";
 import {useApiService} from "../../services/api.service.ts";
 import {SystemParams} from "../../types/systemParams.ts";
-import {ShabbatMode, ShabbatModeText} from "../Settings/Hub/ShabbatMode.tsx";
-import {HUB_SETTINGS_NAVIGATIONS} from "../Settings/Hub/Settings.tsx";
-import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
+import {ShabbatMode, ShabbatModeText} from "../HubSettings/ShabbatMode.tsx";
+import {HUB_SETTINGS_NAVIGATIONS} from "../HubSettings/HubSettingsScreen.tsx";
+import {showLast4Digits} from "../../utils";
 
 export const HubModalList = ({navigation}) => {
 
     const {t} = useTranslation();
-    const hubName = useHubName();
+    const {hubName, setDeviceName} = useHubName();
+    const hubNameRef = useRef(null);
     const {getSysParams} = useApiService();
-    const {hubs, removeHubDevice, selectHub, selectedHubId} = useStore();
+    const {hubs, removeHubDevice, selectHub, selectedHubId, uid, updateHubName} = useStore();
     const [downloadUrl, setDownloadUrl] = useState('');
     const [list, setList] = useState<any>([]);
     const [isModalVisible, setModalVisible] = useState(false);
     const [itemToRemove, setItemToRemove] = useState<HubUnit>();
     const [shabbatModeMap, setShabbatModeMap] = useState<{ [key: string]: string }>();
-
+    const [selectedHubName, setSelectedHubName] = useState(hubName);
     const shabbatMap: { [key: string]: string } = {};
     const fetchShabbatModes = async () => {
         const promises = list.map(async (hub: HubUnit) => {
-            const hubId = hub.id;
+            const hubId = hub?.id;
             if (hubId) {
                 const sysParams: SystemParams = await getSysParams(hubId);
                 if (sysParams?.shabbat) {
@@ -64,7 +65,7 @@ export const HubModalList = ({navigation}) => {
     const hideConfirmModal = () => setModalVisible(false);
 
     const confirmRemove = async () => {
-        removeHubDevice(itemToRemove.id);
+        removeHubDevice(itemToRemove?.id);
         hideConfirmModal();
     }
 
@@ -107,11 +108,27 @@ export const HubModalList = ({navigation}) => {
         }
     }, [hubs]);
 
+    const changeHubName = async (value: string) => {
+        let trimmed = value?.trim();
+        setSelectedHubName(trimmed);
+        try {
+            await setDeviceName(uid, selectedHubId, trimmed);
+        } catch (e) {
+        }
+        updateHubName(selectedHubId, trimmed)
+        selectHub(selectedHubId);
+    }
+
+
     useEffect(() => {
         if (list) {
             fetchShabbatModes().then().catch(e => Alert.alert(e.message));
         }
     }, [list]);
+
+    const [isEditable, setIsEditable] = useState(false);
+
+    const togglePencilClick = () => setIsEditable(!isEditable);
 
 
     return (<ScreenModal>
@@ -121,7 +138,7 @@ export const HubModalList = ({navigation}) => {
                       onDismiss={hideConfirmModal}>
 
             <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToRemove')}
-                <Text style={$removeItemStyle}> {hubName || itemToRemove?.id}<Text> ? </Text></Text>
+                <Text style={$removeItemStyle}> {selectedHubName || itemToRemove?.id}<Text> ? </Text></Text>
             </Text>
 
         </ConfirmModal>
@@ -131,8 +148,16 @@ export const HubModalList = ({navigation}) => {
                 <CameraImage downloadUrl={downloadUrl}/>
             </View>
             <View style={{flex: 1}}>
-                <View style={$rowCenter}>
-                    <Text style={[$textWhite, {fontSize: fontSize.small, flex: 1}]}>{hubName}</Text>
+                <View style={[$rowCenter]}>
+                    <TextInput editable={isEditable} onChange={value => changeHubName(value)}
+                               value={selectedHubName}
+                               shouldFocusInput={isEditable}
+                               style={[$textWhite, {bottom: 6, width: 100}]}/>
+
+                    <TouchableOpacity onPress={() => togglePencilClick()} style={{paddingHorizontal: 6, flex: 1}}>
+                        <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
+                    </TouchableOpacity>
+
                     <TouchableOpacity
                         onPress={handleOnPressNewHub}
                         style={$rowCenter}>
@@ -151,20 +176,20 @@ export const HubModalList = ({navigation}) => {
                 <View style={[$rowCenter, {paddingVertical: spacing.md}]}>
                     <TouchableOpacity
                         onPress={() => handleOnPressHub(obj.id)}
-                        style={[$rowCenter, {flexDirection: 'row'}]}>
+                        style={[$rowCenter, {flexDirection: 'row', flex: 1}]}>
                         <Image source={ImagePng.HubBlack} style={$image}/>
                         <Text style={[$textSmallWhite, {paddingHorizontal: spacing.xs}, $textBold]}>
-                            {obj?.name || obj.id}
+                            {obj?.name || '...' + showLast4Digits(obj.id)}
                         </Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={[$rowCenter, {flex: 1, paddingHorizontal: spacing.md}]}
-                                      onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.ShabbatMode, {hubId: obj.id})}>
-                        <View style={{paddingHorizontal: spacing.xs}}>
-                            <IconSvg style={{right: 4}} name={IconName.Shabbat} size={IconSize.Button}/>
-                        </View>
-                        <Text style={$textWhite}>{t(shabbatModeMap[obj?.id])}</Text>
-                    </TouchableOpacity>
-                    <View style={$rowCenter}>
+                    {/*{shabbatModeMap && <TouchableOpacity style={[$rowCenter, {flex: 1, paddingHorizontal: spacing.md}]}*/}
+                    {/*                                     onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.ShabbatMode, {hubId: obj.id})}>*/}
+                    {/*    <View style={{paddingHorizontal: spacing.xs}}>*/}
+                    {/*        <IconSvg style={{right: 4}} name={IconName.Shabbat} size={IconSize.Button}/>*/}
+                    {/*    </View>*/}
+                    {/*    <Text style={$textWhite}>{t(shabbatModeMap[obj?.id])}</Text>*/}
+                    {/*</TouchableOpacity>}*/}
+                    <View style={[$rowCenter]}>
                         <View style={{paddingHorizontal: spacing.xs}}>
                             <IconSvg name={IconName.File} size={IconSize.Button}/>
                         </View>

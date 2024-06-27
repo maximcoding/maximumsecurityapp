@@ -1,16 +1,5 @@
-import {
-    ScrollView,
-    Text, TextStyle,
-    TouchableOpacity,
-    View,
-} from "react-native";
-import {
-    $flex1,
-    $rowCenter,
-    $screenPadding,
-    $textGray, $textSmall,
-    $textWhite
-} from "../../../../shared/styles";
+import {ScrollView, Text, TextStyle, TouchableOpacity, View,} from "react-native";
+import {$flex1, $rowCenter, $screenPadding, $textGray, $textSmall, $textWhite} from "../../../../shared/styles";
 import {IconSvg} from "../../../../components";
 import React, {useEffect, useState} from "react";
 import {palette, spacing} from "../../../../theme";
@@ -29,9 +18,13 @@ import {ConfirmModal} from "../../../../components/Modal/ConfirmModal";
 import {navigate} from "../../../../navigators";
 import {SCREENS} from "../../../index";
 import {Loader} from "../../../../components/Loader";
+import {useUserAcl} from "../../../../hooks/useUserAcl.tsx";
+import {UserRole} from "../../../../types";
+import {DividerGradient} from "../../../../components/DividerGradient.tsx";
 
 export const Partitions = () => {
 
+    const {role} = useUserAcl();
     const {t} = useTranslation();
     const {partitions, removePartition, addPartition, selectedHubId} = useStore();
 
@@ -84,7 +77,7 @@ export const Partitions = () => {
 
     useEffect(() => {
         setIsLoading(!partitions);
-        const newPartition = defaultPartition(incrementId(partitions));
+        const newPartition = defaultPartition(incrementId(partitions) as any);
         setPartitionToAdd(newPartition);
         setList(partitions);
     }, [partitions]);
@@ -119,7 +112,7 @@ export const Partitions = () => {
             return (<View key={partitions?.length} style={$flexPadding}>
                 <View style={$addItem}>
                     {renderLeft(partitionToAdd, true)}
-                    {renderRight(partitionToAdd, false, true)}
+                    {role !== UserRole.Operator && renderRight(partitionToAdd, false, true)}
                 </View>
             </View>)
         }
@@ -146,8 +139,9 @@ export const Partitions = () => {
                     <View key={index} style={$flexPadding}>
                         <View style={$rowItem}>
                             {renderLeft(item)}
-                            {renderRight(item, index === 0, index === partitions.length)}
+                            {role !== UserRole.Operator && renderRight(item, index === 0, index === partitions.length)}
                         </View>
+                        <DividerGradient/>
                     </View>
                 )
             )}

@@ -6,6 +6,12 @@ import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
 import {ShabbatStatusEnum} from "../screens/Hubs/ZoneFeatures/ShabbatStatusModal.tsx";
 
+export type UserAcl = {
+    code: number;
+    expirationTime: number;
+    role?: UserRole | null;
+}
+
 export type HubUnit = {
     id?: string;
     code: number;
@@ -32,6 +38,7 @@ type State = {
 
 type Actions = {
     registerHubDevice: (hubDeviceId: string, hub: HubUnit, hubName?: string, userUID?: string, onSuccess?: any) => Promise<any>;
+    updateHubName: (hubId: string, hubName: string) => any;
     checkHubDeviceExist: (hubId: string) => any;
     removeHubDevice: (id: string) => any;
     removePartition: (id: string) => any;
@@ -82,7 +89,7 @@ const {
     updateZone,
     addPartition,
     updatePartition,
-    getDeviceInfo,
+    getDeviceName,
     logDevice,
 } = useApiService();
 
@@ -121,7 +128,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
                 if (hubs?.length) {
                     for (const hub of hubs) {
                         try {
-                            hub.name = await getDeviceInfo(hub.id);
+                            hub.name = hub.name || hub.id;
                         } catch (e) {
                         }
                     }
@@ -161,13 +168,13 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         }
     },
     selectHub: async (selectedHubId: string) => {
-        const {setError, userProfile} = useStore.getState();
+        const {setError, userProfile, uid} = useStore.getState();
         try {
             let selectedHubName = '';
             if (selectedHubId) {
                 try {
                     await logDevice(selectedHubId, userProfile?.name);
-                    selectedHubName = await getDeviceInfo(selectedHubId);
+                    selectedHubName = await getDeviceName(uid, selectedHubId);
                 } catch (e) {
                 }
             }
@@ -189,7 +196,6 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             setIsLoading(true);
             if (uid && newHubId && hub) {
                 const onResponse = (data: HubUnit, error?: any) => {
-                    console.log('registerHubDevice onResponse error', error);
                     if (error) {
                         setError(error);
                     }
@@ -197,22 +203,33 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
                 get().selectHub(newHubId);
                 await registerDevice(uid, newHubId, hub, hubName, userUID, onResponse);
                 let updatedHubs = hubs?.length ? [...hubs] : [];
-                updatedHubs.push({id: newHubId, ...hub});
+                updatedHubs.push({id: newHubId, ...hub, name: hubName});
                 set(state => {
+                    state.selectedHubId = newHubId;
+                    state.selectedHubName = hubName;
                     state.hubs = updatedHubs;
                     return state;
                 });
-                const partitions = await getPartitions(newHubId);
-                // if (!partitions?.length) {
-                // create first default Partitions
-                // await get().addPartition();
-                // }
                 onSuccess();
             }
         } catch (error) {
             throw error;
         } finally {
             setIsLoading(false);
+        }
+    },
+    updateHubName: (hubId: string, name: string) => {
+        const {hubs} = useStore.getState();
+        const index = hubs?.findIndex(h => h.id === hubId);
+        const updated = [...hubs];
+        if (index > -1) {
+            const hub = updated[index];
+            updated[index] = {...hub, name};
+            set(state => {
+                state.selectedHubName = state.selectedHubId === hubId ? name : state.selectedHubName;
+                state.hubs = updated;
+                return state;
+            });
         }
     },
     setShabbatStatus: async (value: ShabbatStatusEnum) => {

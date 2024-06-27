@@ -394,6 +394,6 @@ export const AppIcon = {
     [IconName.JoinSystem]: JoinSystem,
     [IconName.ShabbatStatus]: ShabbatStatus,
     [IconName.Shabbat]: Shabbat,
-    [IconName.Ring]: Ring
-
+    [IconName.Ring]: Ring,
+    [IconName.Mail]: Mail
 }

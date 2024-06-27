@@ -4,9 +4,8 @@ import {ShabbatStatusModal} from "./Hubs/ZoneFeatures/ShabbatStatusModal";
 
 export * from "./Auth/Login"
 export * from "./Auth/Signup"
-export * from "./Hubs/ControlMenu/AccessSettings/PinCodeScreen"
-export * from "./Hubs/ControlMenu/HubControlMenuScreen"
-export * from "./Settings/UserMenuScreen"
+export * from "./Hubs/ControlMenu/HubDetailsScreen.tsx"
+export * from "./UserMenu/UserMenuScreen"
 export * from "./Hubs/ControlMenu/Reports/ReportsScreen"
 export * from "./Hubs/ControlMenu/Zones/ZonesScreen"
 
@@ -17,7 +16,7 @@ export enum NAVIGATIONS {
     //
     HomeTabs = "homeTabsNavigation",
     RoomsStack = "roomsStackNavigation",
-    // Hub navigation
+    // HubSettings navigation
     OnBoarding = 'onBoardingNavigation',
     HubsStack = "hubsStackNavigation",
     AddHubStack = "addHubStackNavigation",
@@ -26,7 +25,7 @@ export enum NAVIGATIONS {
     //
     YoutubeStack = "youtubeStackNavigation",
     //
-    NotificationStack = "notificationStackNavigation",
+    AlertsStack = "alertsNavigation",
     ControlMenuTabs = "controlMenuTabsNavigation",
     ZonesStack = "zonesStackNavigation",
     ReportsStack = "reportsStackNavigation",
@@ -50,7 +49,7 @@ export enum SCREENS {
     Wifi = 'wifi',
     AddBattery = 'addBattery',
     EthernetCable = 'ethernetCable',
-    // Hub screens
+    // HubSettings screens
     AddHubPagesView = 'addHubPagesView',
     AddHubScanQR = 'hubScanQR',
     AddHubUseCamera = 'hubAddNewUseCamera',
@@ -60,7 +59,7 @@ export enum SCREENS {
     Partitions = 'partitions',
     PartitionModal = 'partitionModal',
     AllDevices = 'allDevices',
-    // Hub Detectors ( Devices in UI )
+    // HubSettings Detectors ( Devices in UI )
     AddDetectorDevicePagesView = 'addDetectorPagesView',
     AddDetectorDevice = 'addDevice',
     AddDetectorDeviceScanSN = 'addDeviceScanQR',
@@ -76,7 +75,7 @@ export enum SCREENS {
     SelectRole = 'selectRole',
     Rooms = "rooms",
     UserMenu = "menu",
-    Notifications = "notifications",
+    Alerts = "alerts",
     Users = "users",
     UserDetails = 'userDetails',
     Reports = "reports",

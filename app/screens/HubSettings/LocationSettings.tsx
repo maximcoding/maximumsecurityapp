@@ -2,20 +2,20 @@ import {ListItem} from "@rneui/base";
 import {
     $accordionListItemIcon, $columnCenter,
     $listItem, $textSemiBold, $textWhite,
-} from "../../../shared/styles";
-import {Button, IconSvg} from "../../../components";
-import {IconName} from "../../../assets";
-import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
-import {DividerGradient} from "../../../components/DividerGradient";
+} from "../../shared/styles.ts";
+import {Button, IconSvg} from "../../components";
+import {IconName} from "../../assets";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
 import React, {useEffect, useState} from "react";
-import {HUB_SETTINGS_NAVIGATIONS} from "./Settings";
-import {palette, spacing} from "../../../theme";
-import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIcon";
-import {IconSize} from "../../../theme/sizing";
-import {ListItemInput} from "../../../components/ListItem/ListItemInput";
-import {useStore} from "../../../store/app.store";
-import {readFirebase, updateFirebase} from "../../../services/api.service";
-import debounce from "../../../utils/debounce";
+import {HUB_SETTINGS_NAVIGATIONS} from "./HubSettingsScreen.tsx";
+import {palette, spacing} from "../../theme";
+import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
+import {IconSize} from "../../theme/sizing.ts";
+import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import {useStore} from "../../store/app.store.ts";
+import {readFirebase, updateFirebase} from "../../services/api.service.ts";
+import debounce from "../../utils/debounce.ts";
 import GetLocation from 'react-native-get-location'
 import {Alert} from "react-native";
 import {useTranslation} from "react-i18next";

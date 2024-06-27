@@ -1,7 +1,7 @@
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {
-  HubControlMenuScreen,
+  HubDetailsScreen,
   ControlMenuScreenProps,
   NAVIGATIONS,
 } from "../../../screens";
@@ -83,7 +83,7 @@ export const InnerBottomTabsExample = ({route}: any) => {
       <Tab.Screen name={NAVIGATIONS.RoomsStack}
                   options={HubControlMenuScreenOptions}
                   initialParams={{...params}}
-                  component={HubControlMenuScreen}/>
+                  component={HubDetailsScreen}/>
       <Tab.Screen name={NAVIGATIONS.ZonesStack}
                   initialParams={{...params}}
                   options={InnerBottomTabsOptions}

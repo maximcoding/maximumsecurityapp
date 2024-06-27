@@ -18,7 +18,7 @@ const BottomTabIcon = (route: any, focused: boolean, defaultColor: string, size:
     case NAVIGATIONS.HubsStack:
       iconName = IconName.Plus;
       break;
-    case NAVIGATIONS.NotificationStack:
+    case NAVIGATIONS.AlertsStack:
       iconName = IconName.Bell;
       break;
     case NAVIGATIONS.YoutubeStack:

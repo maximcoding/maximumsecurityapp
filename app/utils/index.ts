@@ -57,3 +57,11 @@ export function convertTimeStrToDate(timeStr: string) {
 
 export const isIOS = Platform.OS === "ios";
 
+
+export const showLast4Digits = (number) => {
+  // Convert number to string
+  let numberStr = number.toString();
+  // Get the last 4 digits
+  let last4Digits = numberStr.slice(-6);
+  return last4Digits;
+}

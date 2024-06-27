@@ -1,25 +1,25 @@
 import React, {useCallback, useState} from 'react';
 import {StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
-import {palette} from "../../../../theme";
-import {PhoneDial} from "../../../../components/PhoneDial/PhoneDial";
+import {palette} from "../../../theme";
+import {PhoneDial} from "../../../components/PhoneDial/PhoneDial";
 import {useTranslation} from "react-i18next";
-import {Screen} from "../../../../components/Screen/Screen";
+import {Screen} from "../../../components/Screen/Screen";
 import {
   $pageTitle,
   $screenCenter,
   $textError,
   $titleStyle
-} from "../../../../shared/styles";
-import {HubStackScreenList, HubStackScreenProps, navigate} from "../../../../navigators";
-import {NAVIGATIONS, SCREENS} from "../../../index";
-import {useStore} from "../../../../store/app.store";
-import {HubUnit} from "../../../../store/devices.store";
-import {ListItemTitle} from "../../../../components/ListItem/ListItemTitle";
-import {spacing} from "../../../../theme";
-import {onNavigationLeave} from "../../../../hooks/onNavigationLeave";
+} from "../../../shared/styles";
+import {HubStackScreenList, HubStackScreenProps, navigate} from "../../../navigators";
+import {NAVIGATIONS, SCREENS} from "../../index";
+import {useStore} from "../../../store/app.store";
+import {HubUnit} from "../../../store/devices.store";
+import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
+import {spacing} from "../../../theme";
+import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {RouteProp} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
-import {ValidationMessage} from "../../../../types/error";
+import {ValidationMessage} from "../../../types/error";
 
 
 export enum PicCodeMode {

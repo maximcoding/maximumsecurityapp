@@ -1,6 +1,8 @@
 import {useStore} from "../store/app.store";
+import {useApiService} from "../services/api.service.ts";
 
 export const useHubName = () => {
-  const {selectedHubId, selectedHubName} = useStore();
-  return selectedHubName || selectedHubId;
+    const {setDeviceName, getDeviceName} = useApiService();
+    const {selectedHubId, selectedHubName} = useStore();
+    return {hubName: selectedHubName || selectedHubId, getDeviceName, setDeviceName};
 }

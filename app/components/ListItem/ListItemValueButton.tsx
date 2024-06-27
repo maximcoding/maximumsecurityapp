@@ -23,8 +23,7 @@ export const ListItemValueButton = ({style, title, iconName, disabled, onPress, 
     onPress();
   }
   return (<TouchableOpacity style={[$button, style]} onPress={handleOnPress}>
-    <ListItemSubtitle style={[disabled ? $textDisabled : {...$text, color: color || $text.color}]}
-                      title={t(title)}/>
+    <ListItemSubtitle style={[disabled ? $textDisabled : {...$text, color: color || $text.color}]} title={t(title)}/>
     <SimpleLineIcon name={iconName} color={disabled ? palette.gray2 : color || palette.green}
                     size={IconSize.Button}/>
   </TouchableOpacity>)

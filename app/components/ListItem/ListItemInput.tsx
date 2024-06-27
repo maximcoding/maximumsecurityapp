@@ -1,5 +1,5 @@
 import {KeyboardType, SafeAreaView, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
-import {$flex1, $rowCenter, $textSmallGray, $textSmallWhite, $textWhite} from "../../shared/styles";
+import {$flex1, $rowCenter, $screenWithPadding, $textSmallGray, $textSmallWhite, $textWhite} from "../../shared/styles";
 import {TextInput} from "../TextInput/TextInput";
 import {palette, spacing} from "../../theme";
 import React from "react";
@@ -10,30 +10,41 @@ export interface ListItemInputProps {
     disabled?: boolean;
     value: string;
     style?: TextStyle;
+    inputStyle?: TextStyle;
     placeholder?: string;
     isPassword?: boolean;
     keyboardType?: KeyboardType;
     title: string;
     valueButton?: boolean;
     onValuePress?: any;
+    maxLength?: number;
     onChange?: any;
 }
 
 export const ListItemInput = (props: ListItemInputProps) => {
 
     const {t} = useTranslation();
-    const {value, style, keyboardType, valueButton, title, onValuePress, onChange, placeholder, isPassword} = props;
+    const {
+        value,
+        style,
+        inputStyle,
+        keyboardType,
+        valueButton,
+        title,
+        onValuePress,
+        onChange,
+        placeholder,
+        isPassword
+    } = props;
 
-    return <View style={{flexDirection: 'row', alignItems: 'center'}}>
-        {title && <Text style={$text}>{t(title)}</Text>}
+    return <View style={[{flexDirection: 'row', alignItems: 'center'}, {paddingRight: 33}]}>
+        {title && <Text style={$text} numberOfLines={1}>{t(title)}</Text>}
 
         {valueButton && <TouchableOpacity onPress={onValuePress}>
             <Text style={$value}>{value}</Text>
         </TouchableOpacity>}
 
-        {!valueButton && <View style={{
-            flex: 1
-        }}>
+        {!valueButton && <View style={{flex: props.inputStyle ? 0 : 1}}>
             {isPassword && <PasswordInput
                 value={value}
                 iconColor={palette.transparent}
@@ -44,11 +55,12 @@ export const ListItemInput = (props: ListItemInputProps) => {
                 error={''}
             />}
             {!isPassword && <TextInput
+                maxLength={props?.maxLength}
                 editable={!props.disabled}
                 placeholder={placeholder}
                 keyboardType={keyboardType || 'default'}
                 value={value}
-                style={$input} onChange={onChange}/>}
+                style={[$input, props.inputStyle]} onChange={onChange}/>}
         </View>}
     </View>
 }
@@ -61,7 +73,7 @@ const $text: TextStyle = {
 const $input: TextStyle = {
     color: palette.white,
     borderBottomWidth: 0,
-    bottom: 4
+    bottom: 5
 }
 
 const $value: TextStyle = {

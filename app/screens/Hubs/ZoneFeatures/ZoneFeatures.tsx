@@ -142,7 +142,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             <DividerGradient/>
 
             <ListItem containerStyle={$listItem}>
-                {/*<IconSvg color={iconColor} name={IconName.Settings}/>*/}
+                {/*<IconSvg color={iconColor} name={IconName.UserMenu}/>*/}
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={'autoBypass'}/></ListItem.Title>
                 </ListItem.Content>

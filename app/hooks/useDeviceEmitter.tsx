@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {DeviceEventEmitter} from "react-native";
-import {PinCodeScreenParams} from "../screens";
 import {ScanHubQRRouteParams} from "../screens/Hubs/AddHub/ScanHubQR";
+import {PinCodeScreenParams} from "../screens/UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";
 
 
 export enum DeviceEventName {

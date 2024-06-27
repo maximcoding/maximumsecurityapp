@@ -1,26 +1,26 @@
 import {Alert, Platform, TextStyle, View} from "react-native";
-import {getTimeFormatted, parseTimeToDate} from "../../../utils/formatDate.ts";
+import {getTimeFormatted, parseTimeToDate} from "../../utils/formatDate.ts";
 import React, {useEffect, useState} from "react";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import {
     $borderRadius, $disabled,
     $listItem,
     $screenPadding
-} from "../../../shared/styles.ts";
-import {useApiService} from "../../../services/api.service.ts";
-import {AutoArmSet, SystemParams} from "../../../types/systemParams.ts";
+} from "../../shared/styles.ts";
+import {useApiService} from "../../services/api.service.ts";
+import {AutoArmSet, SystemParams} from "../../types/systemParams.ts";
 import {ListItem} from "@rneui/base";
-import {SwitchRow} from "../../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
-import {DividerGradient} from "../../../components/DividerGradient.tsx";
-import {palette, spacing} from "../../../theme";
-import {ListItemInput} from "../../../components/ListItem/ListItemInput.tsx";
-import {IconSize} from "../../../theme/sizing.ts";
-import {ListItemTitle} from "../../../components/ListItem/ListItemTitle.tsx";
+import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
+import {palette, spacing} from "../../theme";
+import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import {IconSize} from "../../theme/sizing.ts";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {Picker} from "@react-native-picker/picker";
 import {useTranslation} from "react-i18next";
-import {Screen} from "../../../components/Screen/Screen.tsx";
-import {useStore} from "../../../store/app.store.ts";
+import {Screen} from "../../components/Screen/Screen.tsx";
+import {useStore} from "../../store/app.store.ts";
 
 
 export enum ShabbatMode {
