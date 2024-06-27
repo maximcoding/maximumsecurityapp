@@ -1,8 +1,17 @@
 import React, {useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 
-export const SegmentedControl = ({options}) => {
-    const [selectedOption, setSelectedOption] = useState(options[0]);
+
+export interface SegmentedControlProps {
+    options: string[];
+    selected: string;
+    onSelect: (value: string) => any;
+}
+export const SegmentedControl = ({options, selected, onSelect}: SegmentedControlProps) => {
+
+    const handleSelected = (value: string) => {
+        onSelect && onSelect(value);
+    }
 
     return (
         <View style={styles.container}>
@@ -12,16 +21,16 @@ export const SegmentedControl = ({options}) => {
                     style={[
                         styles.option,
                         // Add the selectedOptionStyle if this option is selected
-                        selectedOption === option && styles.selectedOption
+                        selected === option && styles.selectedOption
                     ]}
-                    onPress={() => setSelectedOption(option)}
+                    onPress={() => handleSelected(option)}
                     activeOpacity={0.7}
                 >
                     <Text
                         style={[
                             styles.optionText,
                             // Add the selectedOptionText style if this option is selected
-                            selectedOption === option && styles.selectedOptionText
+                            selected === option && styles.selectedOptionText
                         ]}
                     >
                         {option}

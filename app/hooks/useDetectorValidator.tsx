@@ -22,7 +22,6 @@ export const useDetectorValidator = () => {
     const {getZones, addZone, updateZone} = useApiService();
     const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
     const [error, setErrorState] = useState<string>();
-
     // @ts-ignore
     const setError = (errorMessage: ValidationMessage | ErrorMessage, params?: any) => setErrorState(t(errorMessage, params))
 
@@ -109,10 +108,12 @@ export const useDetectorValidator = () => {
     return {
         inputValid,
         maxLength,
+        _alreadyExist,
         validate,
         validateValue,
         validateAndSave,
         error,
+        parseValue,
         setError
     }
 }

@@ -21,6 +21,7 @@ import {Button, ScreenX} from "../../../../components";
 import {InfoMessage} from "../../../../types/error";
 import {zoneLearnStart} from "../../../../services/commands";
 import CountdownTimer from "../../../../components/Countdown/Countdown.tsx";
+import {goBack, navigate} from "../../../../navigators";
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.InstructionsPressTamper> {
     navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.InstructionsPressTamper>,
@@ -31,16 +32,11 @@ interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.Instr
 export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     const {t} = useTranslation();
+    const {uid, selectedHubId, loadZones} = useStore();
 
-    const {uid, selectedHubId} = useStore();
-
-    const {
-        removeReportedDetectors,
-    } = useApiService();
-
+    const {removeReportedDetectors} = useApiService();
     const {showToast} = useAndroidToast();
-    const {validateValue, validateAndSave, error, inputValid} = useDetectorValidator();
-
+    const {validateValue, validateAndSave, error, inputValid, _alreadyExist, parseValue} = useDetectorValidator();
 
     const [showPressTamper, setShowPressTamper] = useState(false);
     const [serialNumber, setSerialNumber] = useState<string>();
@@ -49,11 +45,15 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     const [commandListener, setCommandListener] = useState();
     const [reportedDetectorRef, setReportedDetectorRef] = useState<any>();
     const [reportedDetectorCmdRef, setReportedDetectorCmdRef] = useState<any>();
-
+    const [learning, setLearning] = useState(false);
+    const handleDone = () => {
+        loadZones();
+        navigate(SCREENS.AddDetectorDeviceAllProducts);
+    }
     const [commandTime, setCommandTime] = useState<string>();
     const saveData = async (serialNumber: string) => {
         validateAndSave(serialNumber)
-            .then(succeed => {
+            .then((succeed) => {
                 if (succeed) {
                     // @ts-ignore
                     const {zone, partition} = succeed;
@@ -61,12 +61,18 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
                     onContinue && onContinue(zone, partition);
                     unListenReportedDetector();
                     unListenReportedCommand();
+                } else {
+                    const [hexType, hexId] = parseValue(serialNumber);
+                    _alreadyExist(hexId);
                 }
             }).catch(e => {
-                console.log(e);
-            // Alert.alert('could not add ' + serialNumber, e);
+            Alert.alert('could not add ' + serialNumber, e);
         });
     }
+
+    useEffect(() => {
+
+    }, []);
 
     const parseReportedDetector = (res) => {
         const keys = Object.keys(res || {});
@@ -93,9 +99,10 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     useEffect(() => {
         if (error) {
-            // Alert.alert(t(error), serialNumber);
+            Alert.alert(error);
+            handleDone()
         }
-    }, [error])
+    }, [error]);
 
     const listenReportedCommand = () => {
         if (commandListener) {
@@ -144,8 +151,9 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     }
 
     const zoneCommand = async () => {
+        setLearning(true);
         await removeReportedDetectors(selectedHubId);
-        await zoneLearnStart( uid, selectedHubId, commandResponse)
+        await zoneLearnStart(uid, selectedHubId, commandResponse);
         showToast('learn start');
         const time = new Date().getTime().toString();
         setCommandTime(time);
@@ -165,11 +173,22 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     }, [selectedHubId]);
 
     useEffect(() => {
-        if (!showPressTamper && selectedHubId) {
+        if (!selectedHubId) {
+            return;
+        }
+        if (!showPressTamper) {
             setShowPressTamper(true);
-            zoneCommand();
         }
     }, []);
+
+    useEffect(() => {
+        if (learning) {
+            return;
+        }
+        if (!showPressTamper) {
+            zoneCommand();
+        }
+    }, [showPressTamper]);
 
     useEffect(() => {
         listenReportedCommand();
@@ -187,13 +206,22 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         }
     }, [inputValid, serialNumber]);
 
+    useEffect(() => {
+        if (error) {
+        }
+    }, [error]);
+
     const [showResend, setShowResend] = useState(false);
     const onTimeout = () => {
+        setLearning(false)
         setShowResend(true);
     }
 
     const onRetryPress = () => {
         setShowResend(false);
+        if (learning) {
+            return;
+        }
         zoneCommand();
     }
 

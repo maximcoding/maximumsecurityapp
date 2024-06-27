@@ -16,7 +16,6 @@ export const Instructions = (props: any) => {
   const [pages, setPages] = useState([]);
   const [zone, setZone] = useState<Zone>(null);
   const [partition, setPartition] = useState<SystemParamPartition>(null);
-
   const onContinue = (zone: Zone, partition: SystemParamPartition, goForward?: number) => {
     setZone(zone);
     setPartition(partition);

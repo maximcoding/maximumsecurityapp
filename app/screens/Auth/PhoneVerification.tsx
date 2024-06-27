@@ -37,6 +37,7 @@ export default function PhoneVerification() {
             let userData = await auth().currentUser.linkWithCredential(credential);
             setUser(userData?.user);
         } catch (error) {
+            console.log(error)
             if (error.code == 'auth/invalid-verification-code') {
                 console.log('Invalid code.');
             } else {

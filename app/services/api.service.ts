@@ -12,6 +12,7 @@ import {flatMap} from "../utils";
 import {ID, ID_SMALL, incrementId} from "../utils/detector-utils";
 import {ShabbatMode} from "../screens/HubSettings/ShabbatMode.tsx";
 import {CentralStation} from "../types/centralStations.ts";
+import {Alert} from "react-native";
 
 export enum DBEventType {
     value = "value",
@@ -261,7 +262,7 @@ class ApiService implements IApiService {
         }
     }
 
-    getHubAlerts = async (uid: string, deviceId: string): Promise<HubUnit> => {
+    getHubAlerts = async (uid: string, deviceId: string): Promise<any> => {
         try {
             return await readFirebase(`users/${uid}/alerts/${deviceId}`);
         } catch (err) {

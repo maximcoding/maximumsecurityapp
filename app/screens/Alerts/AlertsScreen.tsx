@@ -23,126 +23,61 @@ import {SegmentedControl} from "../../components/SegmentedControl/SegmentedContr
 import {useApiService} from "../../services/api.service.ts";
 import {useStore} from "../../store/app.store.ts";
 import {useUserAcl} from "../../hooks/useUserAcl.tsx";
+import {flatMap} from "../../utils";
+import {Colors} from "react-native/Libraries/NewAppScreen";
+import {useTranslation} from "react-i18next";
+import {formatDate, parseTimeToDate} from "../../utils/formatDate.ts";
 
 export const AlertsScreen: FC<any> = ({route}) => {
 
+    const {t} = useTranslation();
     const {getHubAlerts} = useApiService();
     const body = route?.params?.body;
     const {selectedHubId, uid} = useStore();
     const [expanded, setExpanded] = useState(false);
-    const [message, setMessage] = useState<string>();
     const iconColor = expanded ? palette.green : palette.gray1;
     const [isLoading, setIsLoading] = useState(false);
-    useEffect(() => {
-        if (body) {
-            setMessage(body)
-        }
-    }, [body]);
+    const [alerts, setAlerts] = useState([]);
+    const segments = [
+        t('allActivity'),
+        t('motion'),
+        t('alarm')];
 
+    const [selectedSegment, setSelectedSegment] = useState(segments[0])
+
+    const getData = async () => getHubAlerts(uid, selectedHubId);
     useEffect(() => {
-        getHubAlerts(selectedHubId, uid).then(res => {
+        getData().then(res => {
+            console.log(flatMap(res));
+            setAlerts(flatMap(res));
             setIsLoading(true);
         });
     }, [selectedHubId]);
 
+    const handleSelectSegment = (value: string) => setSelectedSegment(value);
+
     return (<Screen style={{}}>
             <View style={{paddingHorizontal: spacing.xl}}>
-                <SegmentedControl options={['All activity', 'Motion', 'Alarm']}/>
+                <SegmentedControl onSelect={value => handleSelectSegment(value)} selected={selectedSegment}
+                                  options={segments}/>
             </View>
-
-            <Text style={[$rowCenter, $textWhite]}>{body?.msgRaw}</Text>
-            {/*<Text style={$textWhite}>{params?.msg?.title}</Text>*/}
-            {/*<Text style={$textWhite}>{new Date(params?.msg?.time)}</Text>*/}
-            {/*<Text style={$textWhite}>{params?.msg?.body}</Text>*/}
-
-            {/*<ListItem.Accordion*/}
-            {/*    icon={<ChevronIcon direction={ChevronIconDir.right} size={IconSize.RoundButton}/>}*/}
-            {/*    containerStyle={$listItem}*/}
-            {/*    content={*/}
-            {/*        <><IconSvg*/}
-            {/*            color={iconColor}*/}
-            {/*            style={[$accordionListItemIcon]} name={IconName.Motion}/>*/}
-            {/*            <ListItem.Content>*/}
-            {/*                <ListItem.Title>*/}
-            {/*                    <ListItemTitle title={"Side | 10:52AM"}/>*/}
-            {/*                </ListItem.Title>*/}
-            {/*                <ListItem.Subtitle><ListItemSubtitle title={'Motion detected | Salon'}/></ListItem.Subtitle>*/}
-            {/*            </ListItem.Content>*/}
-            {/*        </>*/}
-            {/*    }*/}
-            {/*    isExpanded={expanded}*/}
-            {/*    onPress={() => setExpanded(!expanded)}>*/}
-            {/*    <DividerGradient/>*/}
-            {/*    <ListItem containerStyle={$listItem} topDivider={false}>*/}
-            {/*        <IconSvg color={iconColor} name={IconName.Motion}/>*/}
-            {/*        <ListItem.Content>*/}
-            {/*            <ListItem.Title><ListItemTitle title={'hardwareVersion'}/></ListItem.Title>*/}
-            {/*        </ListItem.Content>*/}
-            {/*        <TouchableOpacity onPress={() => {*/}
-            {/*        }}>*/}
-            {/*            <ListItem.Title><ListItemValue value={''}/></ListItem.Title>*/}
-            {/*        </TouchableOpacity>*/}
-            {/*    </ListItem>*/}
-            {/*    <DividerGradient/>*/}
-            {/*    <ListItem containerStyle={$listItem} topDivider={false}>*/}
-            {/*        <IconSvg color={iconColor} name={IconName.Settings}/>*/}
-            {/*        <ListItem.Content>*/}
-            {/*            <ListItem.Title><ListItemTitle title={'cloudRegistrationDate'}/></ListItem.Title>*/}
-            {/*        </ListItem.Content>*/}
-            {/*        <TouchableOpacity onPress={() => {*/}
-            {/*        }}>*/}
-            {/*            <ListItem.Title><ListItemValue value={''}/></ListItem.Title>*/}
-            {/*        </TouchableOpacity>*/}
-            {/*    </ListItem>*/}
-            {/*    <DividerGradient/>*/}
-            {/*    <ListItem containerStyle={$listItem} topDivider={false}>*/}
-            {/*        /!*<IconSvg color={iconColor} name={IconName.UserMenu}/>*!/*/}
-            {/*        <ListItem.Content>*/}
-            {/*            <ListItem.Title><ListItemTitle title={'receiverVersion'}/></ListItem.Title>*/}
-            {/*        </ListItem.Content>*/}
-            {/*        <TouchableOpacity onPress={() => {*/}
-            {/*        }}>*/}
-            {/*            <ListItem.Title><ListItemValue value={''}/></ListItem.Title>*/}
-            {/*        </TouchableOpacity>*/}
-            {/*    </ListItem>*/}
-            {/*    <DividerGradient/>*/}
-            {/*    <ListItem containerStyle={$listItem} topDivider={false}>*/}
-            {/*        /!*<IconSvg color={iconColor} name={IconName.UserMenu}/>*!/*/}
-            {/*        <ListItem.Content>*/}
-            {/*            <ListItem.Title><ListItemTitle title={'areaTime'}/></ListItem.Title>*/}
-            {/*        </ListItem.Content>*/}
-            {/*        <TouchableOpacity onPress={() => {*/}
-            {/*        }}>*/}
-            {/*            <ListItem.Title><ListItemValue value={''}/></ListItem.Title>*/}
-            {/*        </TouchableOpacity>*/}
-            {/*    </ListItem>*/}
-            {/*    <DividerGradient/>*/}
-            {/*    <ListItem containerStyle={$listItem} topDivider={false}>*/}
-            {/*        /!*<IconSvg color={iconColor} name={IconName.UserMenu}/>*!/*/}
-            {/*        <ListItem.Content>*/}
-            {/*            <ListItem.Title><ListItemTitle title={'imei'}/></ListItem.Title>*/}
-            {/*        </ListItem.Content>*/}
-            {/*        <TouchableOpacity onPress={() => {*/}
-            {/*        }}>*/}
-            {/*            <ListItem.Title><ListItemValue value={''}/></ListItem.Title>*/}
-            {/*        </TouchableOpacity>*/}
-            {/*    </ListItem>*/}
-            {/*    <DividerGradient/>*/}
-            {/*    <ListItem containerStyle={$listItem} topDivider={false}>*/}
-            {/*        /!*<IconSvg color={iconColor} name={IconName.UserMenu}/>*!/*/}
-            {/*        <ListItem.Content>*/}
-            {/*            <ListItem.Title><ListItemTitle title={'systemSoftwareVersion'}/></ListItem.Title>*/}
-            {/*        </ListItem.Content>*/}
-            {/*        <TouchableOpacity onPress={() => {*/}
-            {/*        }}>*/}
-            {/*            <ListItem.Title><ListItemValue value={''}/></ListItem.Title>*/}
-            {/*        </TouchableOpacity>*/}
-            {/*    </ListItem>*/}
-            {/*    <DividerGradient/>*/}
-            {/*</ListItem.Accordion>*/}
-            {/*<DividerGradient/>*/}
-
-
+            <View>
+                {alerts?.map(alert => {
+                    return <View>
+                        <ListItem containerStyle={$listItem} topDivider={false}>
+                            <IconSvg color={palette.orange} name={IconName.Ring}/>
+                            <ListItem.Content>
+                                {/*<ListItem.Title><ListItemTitle title={new Date(alert.timestamp).toUTCString()}/></ListItem.Title>*/}
+                                <ListItem.Subtitle><ListItemSubtitle title={alert?.message}/></ListItem.Subtitle>
+                            </ListItem.Content>
+                            {/*<TouchableOpacity onPress={() => {}}>*/}
+                            {/*    <ListItem.Title><ListItemValue value={alert?.message}/></ListItem.Title>*/}
+                            {/*</TouchableOpacity>*/}
+                        </ListItem>
+                        <DividerGradient/>
+                    </View>
+                })}
+            </View>
         </Screen>
     )
 }

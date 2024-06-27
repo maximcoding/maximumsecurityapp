@@ -132,10 +132,14 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
                         } catch (e) {
                         }
                     }
-                    selected = hubs.find(h => h.id === selectedHubId) ? selectedHubId : hubs[0]?.id;
+                    let selected = hubs.find(h => h.id === selectedHubId);
+                    if (!selected) {
+                        selected = hubs[0];
+                    }
                 }
-                get().selectHub(selected);
                 set(state => {
+                    state.selectedHubId = hubs[0].id
+                    state.selectedHubName = hubs[0].name;
                     state.hubs = hubs;
                     return state;
                 });

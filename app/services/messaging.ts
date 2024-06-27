@@ -218,7 +218,7 @@ export const setupFirebaseMessaging = async () => {
 
     messaging().onNotificationOpenedApp(remoteMessage => {
         console.log('remoteMessage:', remoteMessage.data);
-        navigate(NAVIGATIONS.AlertsStack,{message: 'Hello!'});
+        navigate(NAVIGATIONS.AlertsStack,{message: remoteMessage});
     });
 };
 
