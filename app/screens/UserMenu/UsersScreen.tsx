@@ -35,8 +35,12 @@ export const UsersScreen = () => {
     const {selectedHubId, isLoading, setIsLoading, uid} = useStore();
     const {getDeviceUsers} = useApiService();
     const [UIDS, setUIDS] = useState([]);
+    const [users, setUsers] = useState([]);
+
+    const [emails, setEmails] = useState([]);
     const [res, setRes] = useState(null);
-    const {removeUserFromHub} = useApiService();
+    const {removeUserFromHub, getUsersByHubID} = useApiService();
+
 
     const filterSelectedUID = (uids, uid) => uids.filter(key => key !== uid);
     const filterOnlyUIDs = (uids) => uids?.filter(key => key.length > 20);
@@ -56,8 +60,19 @@ export const UsersScreen = () => {
         setIsLoading(false);
     }
 
+
     useFocusEffect(
         useCallback(() => {
+
+            if (selectedHubId) {
+                getUsersByHubID(selectedHubId)
+                    .then((res: any) => {
+                        console.log('getUsersByHubID response', res);
+                        setUsers(res);
+                    })
+                    .catch(err => console.log('getUsersByHubID', err));
+            }
+
             loadData();
         }, [selectedHubId, role])
     );
@@ -79,12 +94,12 @@ export const UsersScreen = () => {
         <ListItem containerStyle={$listItem}>
             <ListItem.Content>
                 <ListItem.Title>
-                    <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? 'UID' : ''}/>
+                    <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? t('UID') : ''}/>
                 </ListItem.Title>
             </ListItem.Content>
             <ListItem.Content style={{paddingRight: 10}}>
                 <ListItem.Title>
-                    <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? 'role' : ''}/>
+                    <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? t('role') : ''}/>
                 </ListItem.Title>
             </ListItem.Content>
         </ListItem>

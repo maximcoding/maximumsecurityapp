@@ -40,7 +40,7 @@ export const Instructions = (props: any) => {
     });
     steps.push({});
     setPages(steps);
-  });
+  }).catch(err => console.log('showInstructions init' , err));
 
 
   if (!pages.length) {

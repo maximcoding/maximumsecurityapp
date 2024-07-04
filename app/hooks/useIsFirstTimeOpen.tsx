@@ -26,7 +26,7 @@ export const useIsFirstTimeOpen = () => {
   useEffect(() => {
     init().then(res => {
       setIsLoading(false);
-    });
+    }).catch(err => console.log('isFirstTimeOpen init' , err));
   }, []);
 
   return {

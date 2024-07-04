@@ -1,4 +1,4 @@
-import {auth, database, storage} from "../../firebase.config";
+import {auth, database, storage, functions} from "../../firebase.config";
 
 import {UserProfile} from "../types/userProfile";
 import {HubUnit} from "../store/devices.store";
@@ -11,7 +11,6 @@ import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
 import {ID, ID_SMALL, incrementId} from "../utils/detector-utils";
 import {ShabbatMode} from "../screens/HubSettings/ShabbatMode.tsx";
-import {CentralStation} from "../types/centralStations.ts";
 import {Alert} from "react-native";
 
 export enum DBEventType {
@@ -45,22 +44,18 @@ const hub_shabbat = (hubId: string) => `devices/${hubId}/desired/configs/sysPara
 // One-time read
 // https://rnfirebase.io/database/usage
 export const readFirebase = async (path: string) => {
-    // console.info(`[req][read] ${path}`);
-    return databaseRef(path)
-        .once('value')
-        .then((response) => {
-            // console.info(`[res][read] ${path} ${JSON.stringify(response.val())}`);
-            return response.val();
-        })
-        .catch((err) => {
-            throw err
-        });
-
+    console.info(`[req][read] ${path}`);
+    try {
+        const res = await databaseRef(path).once('value');
+        return res.val();
+    } catch (e) {
+        throw e
+    }
 };
 export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
 
     const dbRef = databaseRef(path);
-    console.info(`[req][write] ${path}`);
+    // console.info(`[req][write] ${path}`);
     if (onResponse) {
         const onValueAdd = dbRef.on(DBEventType.value, snapshot => {
             console.info(`[res][write] ${path}`, JSON.stringify(snapshot.val()));
@@ -166,7 +161,7 @@ class ApiService implements IApiService {
         try {
             await writeFirebase(`devices/${devide_id}/desired/_logged`, userName);
         } catch (e) {
-            console.log('_logged:', e);
+            throw e;
         }
     }
 
@@ -225,6 +220,31 @@ class ApiService implements IApiService {
         } finally {
         }
     }
+
+    searchUserByEmail = async (email: string) => {
+        try {
+            if (!auth().currentUser) {
+                throw new Error('User must be authenticated to perform this action');
+            }
+            const result = await functions().httpsCallable('findUserByEmail')({email});
+            return result.data['user'];
+        } catch (error) {
+            console.error('searchUserByEmail err: ', error);
+            throw error;
+        }
+    }
+
+    getUsersByHubID = async (hubId: string) => {
+        try {
+            if (!auth().currentUser) {
+                throw new Error('User must be authenticated to perform this action');
+            }
+            return await functions().httpsCallable('getUsersByHubID')({hubId});
+        } catch (error) {
+            Alert.alert('getUsersByHubID' ,error.message);
+            throw error;
+        }
+    }
     createUser = async (uid: string, userProfile: UserProfile) => {
         try {
             return await writeFirebase(users_uid(uid), userProfile)
@@ -243,7 +263,7 @@ class ApiService implements IApiService {
     }
     getUserDevices = async (uid: string) => {
         try {
-            const userDevices = await readFirebase(`/users/${uid}/acl/`);
+            const userDevices = await readFirebase(`users/${uid}/acl/`);
             if (!userDevices || !Object.keys(userDevices)?.length) {
                 return [];
             }

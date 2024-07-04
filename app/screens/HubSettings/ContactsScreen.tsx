@@ -66,7 +66,7 @@ export const ContactsScreen = () => {
             setContacts(res);
             setContact(res[objectId]);
             setIsLoading(false);
-        });
+        }).catch(err => console.log('Contact[]', err));
     }, [selectedHubId]);
 
     if (isLoading) {

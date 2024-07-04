@@ -3,10 +3,9 @@ import {useApiService} from "../../services/api.service";
 import React, {useEffect, useState} from "react";
 import {
     $borderRadius,
-    $bottomButton, $disabled,
+    $bottomButton,
     $grayedOut,
     $listItem,
-    $listItemTitle,
     $listItemValue,
     $screenWithPadding,
     $textSmallGray,
@@ -14,7 +13,7 @@ import {
 import {Screen} from "../../components/Screen/Screen";
 import {ListItem} from "@rneui/base";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
-import {$buttonStyle, IconSvg} from "../../components";
+import {$buttonStyle} from "../../components";
 import {palette, spacing} from "../../theme";
 import {Loader} from "../../components/Loader";
 import {Alert, Clipboard, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
@@ -34,6 +33,7 @@ import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import DatePicker from "react-native-date-picker";
 import {minimumDate} from "../../utils/minimumDate.ts";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
+import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 
 
 export interface IUserDetailsScreenProps {
@@ -48,12 +48,20 @@ export const UserDetailsScreen = ({route}) => {
     const {t} = useTranslation();
     const {isKeyboardOpen} = useKeyboardListener();
     const [isLoading, setIsLoading] = useState(false);
-    const {addUserToHub, getUserFromHub, updateUserExpiration, updateTechExpiration} = useApiService();
+    const {
+        addUserToHub,
+        getUserFromHub,
+        updateUserExpiration,
+        updateTechExpiration,
+        searchUserByEmail
+    } = useApiService();
 
     const {selectedHubId} = useStore();
 
+
     const [displayTime, setDisplayTime] = useState('');
     const [userUID, setUserUID] = useState<string>();
+    const [userEmail, setUserEmail] = useState<string>();
     const [userCode, setUserCode] = useState<number>();
     const [userRole, setUserRole] = useState(UserRole.Operator);
     const [disableRole, setDisableRole] = useState(false);
@@ -63,7 +71,8 @@ export const UserDetailsScreen = ({route}) => {
     const handleLongPress = async () => {
         if (!userUID) {
             const text = await Clipboard.getString();
-            setUserUID(text);
+            // setUserUID(text);
+            setUserEmail(text);
         }
     };
 
@@ -72,6 +81,15 @@ export const UserDetailsScreen = ({route}) => {
         setUserExpiration(d.getTime());
         setOpenDatePicker(false);
     };
+
+
+    useEffect(() => {
+        if (userUID) {
+            // searchByEmail()
+        }
+    }, [userUID]);
+
+    const searchByEmail = (email) => searchUserByEmail(email).then(res => res).catch(err => console.log('searchUserByEmail err', err));
 
     const handleCancelDate = () => {
         if (!displayTime) {
@@ -165,23 +183,36 @@ export const UserDetailsScreen = ({route}) => {
         setIsLoading(false);
     }
     const handleSave = async () => {
+        let found = null;
         try {
             setIsLoading(true);
             const code = createRandom4DigitPinCode();
-            await addUserToHub(selectedHubId, userRole, userUID, code);
+            found = await searchByEmail(userEmail?.trim());
+            console.log('found', found);
+            if (!found) {
+                Alert.alert(t('wrongEmailAddress'), userEmail?.trim());
+                return;
+            }
+            setUserUID(found.uid);
+            setUserEmail(found.email);
+            await addUserToHub(selectedHubId, userRole, found.uid, code);
             await changeExpiration(userExpiration);
         } catch (err) {
             Alert.alert('failedToAddUser');
         } finally {
             setIsLoading(false);
-            if (params.userUID) {
-                Alert.alert('', t('userHasBeenUpdated'));
-            } else {
+            if (found && params.isNew) {
                 Alert.alert('', t('userHasBeenAdded'));
+            }
+            if (found && !params.isNew) {
+                Alert.alert('', t('userHasBeenUpdated'));
             }
         }
     }
 
+    const showEmail = !!userEmail || params?.isNew;
+
+    const handleEmailChange = (value) => setUserEmail(value);
 
     useEffect(() => {
         if (userExpiration) {
@@ -204,7 +235,7 @@ export const UserDetailsScreen = ({route}) => {
 
     return (<Screen style={$screenWithPadding}>
 
-        <ListItem containerStyle={$listItem}>
+        {userUID && <ListItem containerStyle={$listItem}>
             <Icon type={IconType.Feather} name={'hash'} size={IconSize.Button} color={palette.white}/>
             <ListItem.Content>
                 <ListItem.Title><ListItemTitle title={'userUID'}/></ListItem.Title>
@@ -214,10 +245,24 @@ export const UserDetailsScreen = ({route}) => {
                 {userUID && <Text numberOfLines={1}
                                   lineBreakMode='tail'
                                   style={[$listItemValue, {right: 100, width: 200}]}>{userUID}</Text>}
-                {!userUID && <Text numberOfLines={1} style={[$textSmallGray, {width: 160, right: 60}]}>{t('pastFromClipboard')}</Text>}
+                {!userUID && <Text numberOfLines={1}
+                                   style={[$textSmallGray, {
+                                       width: 160,
+                                       right: 60
+                                   }]}>{t('pastFromClipboard')}</Text>}
             </TouchableOpacity>
-        </ListItem>
-        <DividerGradient/>
+        </ListItem>}
+        {userUID && <DividerGradient/>}
+
+        {showEmail && <ListItem containerStyle={$listItem}>
+            {<ListItemInput maxLength={50}
+                            inputStyle={{width: 230, right: 10}}
+                            placeholder={'enterUserEmail'}
+                            value={userEmail}
+                            onChange={value => handleEmailChange(value)}
+                            title={'email'}/>}
+        </ListItem>}
+        {showEmail && <DividerGradient/>}
 
         <ListItem containerStyle={$listItem} topDivider={false}>
             <Icon
@@ -235,7 +280,8 @@ export const UserDetailsScreen = ({route}) => {
                     onValueChange={(itemValue) => setUserRole(itemValue)}>
                 {role === UserRole.Owner && <Picker.Item enabled={false}
                                                          style={userRole === UserRole.Technician ? $selectedPicker : $pickerItem}
-                                                         label={t(UserRole.Technician)} value={UserRole.Technician}/>}
+                                                         label={t(UserRole.Technician)}
+                                                         value={UserRole.Technician}/>}
                 <Picker.Item style={userRole === UserRole.Owner ? $selectedPicker : $pickerItem}
                              label={t(UserRole.Owner)} value={UserRole.Owner}/>
                 <Picker.Item style={userRole === UserRole.Operator ? $selectedPicker : $pickerItem}
@@ -244,7 +290,7 @@ export const UserDetailsScreen = ({route}) => {
         </ListItem>
         <DividerGradient/>
 
-        <UsersPinCode userUID={userUID} userCode={userCode} userRole={userRole}/>
+        <UsersPinCode userUID={userUID} userCode={userCode} userRole={userRole} showCode={!!userUID}/>
 
 
         {!params?.isNew && <ListItem containerStyle={$listItem} topDivider={false}>
@@ -264,7 +310,7 @@ export const UserDetailsScreen = ({route}) => {
             {/*                color={role === UserRole.Technician ? palette.gray3 : palette.white}*/}
             {/*                size={IconSize.ListItem}/>*/}
         </ListItem>}
-        <DividerGradient/>
+        {!params?.isNew && <DividerGradient/>}
 
         <DatePicker
             modal
@@ -290,8 +336,8 @@ export const UserDetailsScreen = ({route}) => {
         <View style={isKeyboardOpen ? {} : $bottomButton}>
             <MyButton
                 style={$buttonStyle}
-                disabled={!userUID || !userRole}
-                title={!!params.userUID ? 'update' : 'save'}
+                disabled={!userEmail || !userRole}
+                title={!!userUID ? 'update' : 'save'}
                 onPress={handleSave}/>
         </View>
 

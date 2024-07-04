@@ -52,7 +52,7 @@ export const Partitions = () => {
         addPartition(partitionToAdd)
             .then(() => {
                 setIsLoading(false)
-            });
+            }).catch(err => console.log('addPartition', err));
     }
 
     const handlePress = (id: string) => {

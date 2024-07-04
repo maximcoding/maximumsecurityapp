@@ -74,7 +74,7 @@ export const getDateTimeFormatted = (value?: Date) => {
     return `${day}-${month}-${year} ${hours}:${minutes}`;
 }
 
-export const parseDateTime  = (dateTimeString: string) => {
+export const parseDateTime = (dateTimeString: string) => {
     // Split the date and time parts
     const [datePart, timePart] = dateTimeString.split(' ');
 
@@ -88,6 +88,33 @@ export const parseDateTime  = (dateTimeString: string) => {
     const date = new Date(year, month - 1, day, hours, minutes, 0, 0);
 
     return date;
+}
+
+export const categorizeDate = (timestamp) => {
+    const date = new Date(timestamp);
+    const today = new Date();
+
+    // Set time part of today to 00:00:00 for accurate day comparison
+    today.setHours(0, 0, 0, 0);
+
+    // Calculate the difference in days
+    // @ts-ignore
+    const diffTime = today - date;
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    if (diffDays === 0) return "today";
+    if (diffDays === 1) return "yesterday";
+    return `${diffDays} days ago`;
+}
+
+export const sortDates = (data) => {
+    return data.map(item => ({...item, category: categorizeDate(item.timestamp)}))
+        .sort((a, b) => {
+            const order = ["today", "yesterday"];
+            const aCategory = order.includes(a.category) ? order.indexOf(a.category) : parseInt(a.category);
+            const bCategory = order.includes(b.category) ? order.indexOf(b.category) : parseInt(b.category);
+            return aCategory - bCategory;
+        });
 }
 
 

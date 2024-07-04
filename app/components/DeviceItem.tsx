@@ -15,7 +15,7 @@ import {DividerGradient} from "./DividerGradient";
 import {ListItemSubtitle} from "./ListItem/ListItemSubTitle";
 import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
 import {SystemParamPartition} from "../types/systemParams";
-import {getDetectorImage, ID} from "../utils/detector-utils";
+import {calculateBattery, getDetectorImage, ID} from "../utils/detector-utils";
 import {Divider} from "./Divider";
 
 export interface DeviceItemProps {
@@ -44,15 +44,8 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
     const partitionNames = item?.partitions?.map(p => p.name).join(',');
 
     const renderBattery = () => {
-        if (battery >= 3950 && battery <= 4300) {
-            return <IconSvg name={IconName.Battery100}/>;
-        } else if (battery >= 3650 && battery < 3950) {
-            return <IconSvg name={IconName.Battery50}/>;
-        } else if (battery >= 3000 && battery < 3650) {
-            return <IconSvg name={IconName.Battery20}/>;
-        } else {
-            return <IconSvg name={IconName.Battery0}/>;
-        }
+        const res = calculateBattery(battery);
+        return <IconSvg name={IconName['Battery' + res]}/>
     }
 
     const renderSignal = () => {

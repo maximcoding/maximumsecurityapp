@@ -64,7 +64,7 @@ export const WifiSettings = () => {
         fetch(selectedHubId).then((res: NetworkWifi) => {
             setWifiSettings(res);
             setIsLoading(false);
-        });
+        }).catch(err => console.log('NetworkWifi', err));
     }, [selectedHubId]);
 
     return <ListItem.Accordion

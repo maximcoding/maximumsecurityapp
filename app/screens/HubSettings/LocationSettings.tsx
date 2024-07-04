@@ -65,7 +65,7 @@ export const LocationSettings = () => {
             })
             .catch(error => {
                 const {code, message} = error;
-                console.warn(code, message);
+                console.warn('getCurrentPosition', code, message);
             });
     }
 
@@ -80,7 +80,7 @@ export const LocationSettings = () => {
                 }
             }
             setIsLoading(false);
-        });
+        }).catch(err => console.log('getLocation', err));
     }, [selectedHubId]);
 
     const iconColor = expanded ? palette.green : palette.gray1;

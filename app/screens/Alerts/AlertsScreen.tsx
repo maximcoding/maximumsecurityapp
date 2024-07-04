@@ -1,32 +1,19 @@
 import React, {FC, useEffect, useState} from "react";
-import {
-    $accordionListItemIcon,
-    $background,
-    $listItem,
-    $rowCenter,
-    $screenWithPadding,
-    $textWhite
-} from "../../shared/styles";
+import {$listItem, $rowCenter, $textGray} from "../../shared/styles";
 import {Screen} from "../../components/Screen/Screen";
 import {palette, spacing} from "../../theme";
 import {ListItem} from "@rneui/base";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
-import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {DividerGradient} from "../../components/DividerGradient";
-import {Text, TouchableOpacity, View} from "react-native";
-import {ListItemValue} from "../../components/ListItem/ListItemValue";
-import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon";
-import {IconSize} from "../../theme/sizing";
+import {Text, View} from "react-native";
 import {ListItemSubtitle} from "../../components/ListItem/ListItemSubTitle";
 import {SegmentedControl} from "../../components/SegmentedControl/SegmentedControl";
 import {useApiService} from "../../services/api.service.ts";
 import {useStore} from "../../store/app.store.ts";
-import {useUserAcl} from "../../hooks/useUserAcl.tsx";
 import {flatMap} from "../../utils";
-import {Colors} from "react-native/Libraries/NewAppScreen";
 import {useTranslation} from "react-i18next";
-import {formatDate, parseTimeToDate} from "../../utils/formatDate.ts";
+import {sortDates} from "../../utils/formatDate.ts";
 
 export const AlertsScreen: FC<any> = ({route}) => {
 
@@ -45,13 +32,15 @@ export const AlertsScreen: FC<any> = ({route}) => {
 
     const [selectedSegment, setSelectedSegment] = useState(segments[0])
 
-    const getData = async () => getHubAlerts(uid, selectedHubId);
     useEffect(() => {
-        getData().then(res => {
-            console.log(flatMap(res));
-            setAlerts(flatMap(res));
-            setIsLoading(true);
-        });
+        getHubAlerts(uid, selectedHubId).then(res => {
+            if (res) {
+                const flatted = flatMap(res);
+                const sorted = sortDates(flatted.map(obj => obj.timestamp))
+                setAlerts(sorted);
+                setIsLoading(true);
+            }
+        }).catch(err => console.log('getHubAlerts', err));
     }, [selectedHubId]);
 
     const handleSelectSegment = (value: string) => setSelectedSegment(value);
@@ -63,7 +52,10 @@ export const AlertsScreen: FC<any> = ({route}) => {
             </View>
             <View>
                 {alerts?.map(alert => {
-                    return <View>
+                    return <View key={alert?.timestamp}>
+                        <View style={$rowCenter}><Text style={[$textGray, $rowCenter]}>
+                            {t(alert.category)}</Text>
+                        </View>
                         <ListItem containerStyle={$listItem} topDivider={false}>
                             <IconSvg color={palette.orange} name={IconName.Ring}/>
                             <ListItem.Content>

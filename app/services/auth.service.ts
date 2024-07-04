@@ -127,7 +127,7 @@ class AuthService implements IAuthService {
 
     signOut = async () => {
         try {
-            auth().signOut().then(() => console.log('User signed out!'));
+            auth().signOut().then(() => console.log('User signed out!')).catch(err => console.log('signOut', err));
             await messaging().unregisterDeviceForRemoteMessages();
         } catch (e) {
             throw e;

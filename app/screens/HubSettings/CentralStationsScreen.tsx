@@ -123,7 +123,7 @@ export const CentralStationsScreen = () => {
             //     expanded: false
             // })).sort();
             // setList(filtered);
-        });
+        }).catch(err => console.log('CentralStations', err));
     }, [selectedHubId]);
 
     if (isLoading) {

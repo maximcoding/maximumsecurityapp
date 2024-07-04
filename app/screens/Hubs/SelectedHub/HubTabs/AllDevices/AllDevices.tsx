@@ -41,7 +41,7 @@ export const AllDevices = () => {
 
     useEffect(() => {
         if (selectedHubId) {
-            getReportedZones(selectedHubId).then(res => setReportedZones(res))
+            getReportedZones(selectedHubId).then(res => setReportedZones(res)).catch(err => console.log('setReportedZones', err));
         }
     }, [selectedHubId]);
 

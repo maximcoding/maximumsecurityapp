@@ -52,3 +52,16 @@ export const ID_SMALL = (index: number) => {
     return index?.toString().padStart(2, '0');
 }
 
+
+
+export const calculateBattery = (battery: number) => {
+    if (battery >= 3950 && battery <= 4300) {
+        return 100;
+    } else if (battery >= 3650 && battery < 3950) {
+        return 50;
+    } else if (battery >= 3000 && battery < 3650) {
+        return 20;
+    } else {
+        return 0;
+    }
+}

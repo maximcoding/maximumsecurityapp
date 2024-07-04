@@ -20,6 +20,7 @@ export interface PasswordErrorProps {
     placeholderTextColor?: string;
     iconColor?: string;
     value: string;
+    autoComplete?: string,
     setValue: (value: string) => void;
     error: string;
 }
@@ -34,6 +35,7 @@ export const PasswordInput = ({
                                   iconStyle,
                                   keyboardType,
                                   maxLength,
+                                  autoComplete,
                                   error
                               }: PasswordErrorProps) => {
     const {t} = useTranslation()
@@ -68,7 +70,7 @@ export const PasswordInput = ({
                 autoCorrect={false}
                 textContentType={'password'}
                 autoCapitalize='none'
-                autoComplete={'current-password'}
+                autoComplete={autoComplete}
                 placeholder={placeholder}
                 placeholderTextColor={placeholderTextColor || palette.gray0}
                 value={value}

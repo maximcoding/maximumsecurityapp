@@ -58,7 +58,7 @@ export const LanSettings = () => {
         fetch(selectedHubId).then((res: NetworkLan) => {
             setLanSettings(res);
             setIsLoading(false);
-        });
+        }).catch(err => console.log('NetworkLan', err));
     }, [selectedHubId]);
 
     return <ListItem.Accordion

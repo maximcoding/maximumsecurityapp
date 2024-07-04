@@ -157,7 +157,9 @@ export const Login: FC<any> = (props) => {
     return (<Grid style={$screenWithPadding}>
         <Row size={2} style={styles.login}>
             <EmailInput error={emailError} value={email} setValue={handleEmail}/>
-            <PasswordInput placeholder={'password'} value={password} setValue={handlePassword} error={passwordError}/>
+            <PasswordInput placeholder={'password'}
+                           autoComplete={'current-password'}
+                           value={password} setValue={handlePassword} error={passwordError}/>
             <View style={styles.underInput}>
                 {/*{!isFirstTimeOpen && <CheckboxText title={'rememberMe'}*/}
                 {/*                                   checked={userSettings.rememberLogin}*/}

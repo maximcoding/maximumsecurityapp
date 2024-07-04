@@ -15,7 +15,7 @@ import {
     $borderRadius, $columnCenter, $flex1,
     $rowCenter,
     $screenWithPadding, $textBold,
-    $textCenter, $textSemiBold,
+    $textCenter, $textSemiBold, $textSmall,
     $textSmallWhite,
     $textWhite
 } from "../../shared/styles";
@@ -33,6 +33,7 @@ import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {fullArm, fullDisarm, partArm, partDisarm} from "../../services/commands";
 import {useApiService} from "../../services/api.service";
+import {calculateBattery} from "../../utils/detector-utils.ts";
 
 interface RoomsScreenProps {
 }
@@ -53,6 +54,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
     const [pinCode, setPinCode] = useState(null);
     const [partitionId, setPartitionId] = useState(null);
     const {getArmedData} = useApiService();
+    const {getHubsReported} = useApiService();
     let countArmed = partitions?.filter(p => p.arm === 1)?.length;
     let maxArmed = partitions?.length;
     let minArmed = 0;
@@ -63,6 +65,10 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
     const [disarmed, setDisarmed] = useState(false);
     const [partial, setPartial] = useState(countArmed !== minArmed && countArmed !== maxArmed);
 
+    const [isBatteryCharging, setIsBatteryCharging] = useState<number>();
+    const [batteryPercentage, setBatteryPercentage] = useState<number>();
+    const [batteryIcon, setBatteryIcon] = useState<IconName>();
+    const [battery, setBattery] = useState<{ charging: number, mVolt: number }>();
     const {t} = useTranslation();
     const [loadingText, setLoadingText] = useState("");
     const [isColumn, setIsColumn] = useState(false);
@@ -110,7 +116,6 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
             setLoadingText('disarming');
         }
     }
-
 
 
     const renderItem = ({item}) => <RoomImage
@@ -191,7 +196,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
             }
             setTimeout(() => {
                 loadPartitions();
-            }, 3000);
+            }, 2000);
         } catch (err) {
             setError(err.code);
         }
@@ -205,14 +210,9 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const handlePinCode = (value) => setPinCode(value)
 
-    useEffect(() => {
-        getArmedData(selectedHubId).then(res => {
-            setArmed(res);
-            setDisarmed(!res);
-            setPartial(countArmed !== minArmed && countArmed !== maxArmed);
-        });
-        setError(null);
-    }, [partitions]);
+    const getBattery = () => getHubsReported(selectedHubId)
+        .then(res => setBattery(res.info?.battery))
+        .catch(err => console.log('renderBattery', err));
 
     if (!selectedHubId) {
         return <View style={$columnCenter}>
@@ -226,20 +226,60 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         </View>
     }
 
+    useEffect(() => {
+        if (selectedHubId && !battery) {
+            getBattery();
+        }
+        setError(null);
+    }, [selectedHubId]);
+
+    useEffect(() => {
+        if (battery) {
+            const percentage = calculateBattery(battery?.mVolt);
+            setBatteryPercentage(percentage);
+            if (!!battery.charging) {
+                animateCharging(0);
+            } else {
+                setBatteryIcon(IconName['Battery' + percentage]);
+            }
+        }
+    }, [battery]);
+
+    let timers = [];
+    const animateCharging = (percentage: number) => {
+        timers.push(setTimeout(() => {
+            percentage += 10;
+            const icon = IconName['Battery' + percentage];
+            if (!!icon) {
+                setBatteryIcon(icon);
+            }
+            if (percentage <= batteryPercentage) {
+                animateCharging(percentage);
+            } else {
+                animateCharging(0);
+                timers?.forEach(timer => {
+                    clearTimeout(timer);
+                })
+                getBattery();
+            }
+        }, 800));
+    }
+
+
     return (<Screen
         loaderText={loadingText}
         style={$screenWithPadding}>
         <View style={$container}>
-            {isColumn && <View style={styles.rowContainer}>
-                <Text style={[styles.hubName, $showWhenColumn]}>{t(hubName)}</Text>
+            <View style={styles.rowContainer}>
+                <Text style={[styles.hubName]}>{t(hubName)}</Text>
                 {/*<TouchableOpacity style={styles.pencil} onPress={() => {}}>*/}
                 {/*    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>*/}
                 {/*</TouchableOpacity>*/}
-            </View>}
+            </View>
             <Animated.View style={[isColumn ? styles.gridContainer : styles.rowContainer, animatedStyle]}>
                 <TouchableOpacity onPress={handleArm} style={$iconStyle}>
                     <View style={styles.icon}>
-                        <IconSvg name={IconName.Arm} color={armed ? palette.green : palette.disabled}/>
+                        <IconSvg name={IconName.Arm} color={armed ? palette.orange : palette.disabled}/>
                     </View>
                     <Text style={$labelStyle}>{t('arm')}</Text>
                 </TouchableOpacity>
@@ -270,25 +310,24 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
             </Animated.View>
         </View>
         <View style={$chevronContainer}>
-            {/*{isColumn && <View style={{...$flex1, marginTop: spacing.md}}>*/}
-            {/*    <View style={$widget}>*/}
-            {/*        <View style={$rowCenter}>*/}
-            {/*            <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>*/}
-            {/*            <Text style={[$textSmallWhite]}>23</Text>*/}
-            {/*        </View>*/}
-            {/*        <View style={$rowCenter}>*/}
-            {/*            <IconSvg name={IconName.Humidity} fillColor={palette.transparent}/>*/}
-            {/*            <Text style={[$textSmallWhite]}>28%</Text>*/}
-            {/*        </View>*/}
-            {/*        <View style={$rowCenter}>*/}
-            {/*            <IconSvg name={IconName.Battery}*/}
-            {/*                     fillColor={palette.transparent}/>*/}
-            {/*            <Text style={[$textSmallWhite, {*/}
-            {/*                paddingHorizontal: spacing.xxs,*/}
-            {/*            }]}>100%</Text>*/}
-            {/*        </View>*/}
-            {/*    </View>*/}
-            {/*</View>}*/}
+            {isColumn && <View style={{...$flex1, marginTop: spacing.md}}>
+                <View style={styles.widget}>
+                    <View style={$rowCenter}>
+                        <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>
+                        <Text style={[$textSmallWhite]}>0</Text>
+                    </View>
+                    <View style={$rowCenter}>
+                        <IconSvg
+                            name={IconName.Humidity} fillColor={palette.transparent}/>
+                        <Text style={[$textSmallWhite]}>0</Text>
+                    </View>
+                    <View style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'row'}}>
+                        <IconSvg style={{paddingTop: 5}} name={batteryIcon} fillColor={palette.transparent}/>
+                        <Text
+                            style={[$textSmallWhite, {paddingHorizontal: spacing.xxs}]}>{batteryPercentage + '%'}</Text>
+                    </View>
+                </View>
+            </View>}
             <TouchableOpacity
                 style={$chevron}
                 onPress={onPressChevron}>
@@ -319,6 +358,7 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                 <PasswordInput
                     keyboardType={'numeric'}
                     maxLength={4}
+                    autoComplete={'password-new'}
                     inputStyle={styles.input}
                     placeholderTextColor={palette.gray4}
                     placeholder={'pinCode'}
@@ -375,7 +415,7 @@ const styles = StyleSheet.create({
         flexWrap: "wrap"
     },
     hubName: {
-        paddingVertical: spacing.sm,
+        // paddingVertical: spacing.sm,
         ...$textWhite,
         ...$textCenter,
         ...$textBold,

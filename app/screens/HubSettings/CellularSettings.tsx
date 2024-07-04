@@ -64,7 +64,7 @@ export const CellularSettings = ({cellularId}) => {
         fetch(selectedHubId).then((res: NetworkCellular) => {
             setCellularSettings(res);
             setIsLoading(false);
-        });
+        }).catch(err => console.log('networkCellular e', err));
     }, [selectedHubId]);
 
     return <ListItem.Accordion

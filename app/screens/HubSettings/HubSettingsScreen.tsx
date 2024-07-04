@@ -6,16 +6,14 @@ import {ScrollView} from 'react-native-gesture-handler';
 import {SystemInformation} from "./SystemInformation.tsx";
 import {AccessSettingsScreen} from "../UserDetails/AccessSettingsScreen/AccessSettingsScreen.tsx";
 import {useStore} from "../../store/app.store.ts";
-import {palette, spacing} from "../../theme";
-import {$listItem, $listItemTitle, $screenWithPadding} from "../../shared/styles.ts";
+import {palette} from "../../theme";
+import {$listItem, $screenWithPadding} from "../../shared/styles.ts";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {navigate} from "../../navigators";
 import {IconName} from "../../assets";
 import {IconSvg} from "../../components";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import {IconSize} from "../../theme/sizing.ts";
-import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
-import {useHubName} from "../../hooks/useHubName.tsx";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     Users = 'users',

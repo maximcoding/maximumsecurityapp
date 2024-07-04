@@ -118,7 +118,7 @@ export const ShabbatModeScreen = ({route}) => {
             settings[id] = obj;
             updateShabbatAutoArm(selectedHubId, id, obj).then(() => {
                 fetchData();
-            });
+            }).catch(err => console.log('updateShabbatAutoArm', err));
         } catch (e) {
             Alert.alert(e.message);
         }

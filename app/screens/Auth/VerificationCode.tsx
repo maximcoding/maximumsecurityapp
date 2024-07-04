@@ -127,14 +127,17 @@ export const VerificationCode = () => {
 
     const opacity = {opacity: isLoading ? 0.1 : 1};
 
-    const onSuccess = () => {
-        setIsLoading(false);
-        showToast(t(VerificationMessage.PhoneVerified));
+    const onContinue = () => {
         if (isFirstTimeOpen) {
             navigate(SCREENS.SignupSuccess);
         } else {
             setIsAuthenticated(true);
         }
+    }
+    const onSuccess = () => {
+        setIsLoading(false);
+        showToast(t(VerificationMessage.PhoneVerified));
+        onContinue();
     }
 
     const verifyCode = async () => {
@@ -153,7 +156,8 @@ export const VerificationCode = () => {
                 if (error.code == 'auth/invalid-verification-code') {
                     Alert.alert(t('Invalid code.'))
                 } else {
-                    Alert.alert(t('Account linking error'))
+                    console.log('invalid verification code', error.code);
+                    onSuccess();
                 }
             } finally {
                 setIsLoading(false);
@@ -273,6 +277,7 @@ export const VerificationCode = () => {
             {!showResend && <CountdownTimer initialSeconds={60} onTimeout={onTimeout}/>}
             {!hasCode && showResend && <Button onPress={resendCode} title={t('resendCode')}/>}
             {!isLoading && hasCode && <Button onPress={onPressOk} title={t('ok')}/>}
+            {!showResend && <Button title={t('verifyLater')} onPress={() => onContinue()}/>}
         </View>
     </Screen>
 

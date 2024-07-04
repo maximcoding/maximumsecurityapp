@@ -43,8 +43,13 @@ export const QRCamera = ({navigation, route}) => {
         onCodeScanned: (codes) => {
             const value = codes[0]?.value;
             if (isHub) {
-                setIsValid(validateHub(value));
+                const isHubValid = validateHub(value);
+                setIsValid(isHubValid);
+                if (!isHubValid) {
+                    Alert.alert('Hub QR code is not recognized', scannedValue);
+                }
             } else {
+                // detectors
                 validateValue(value);
             }
             setScannerValue(value);
@@ -61,7 +66,7 @@ export const QRCamera = ({navigation, route}) => {
         camera.current.takePhoto()
             .then(photo => {
                 closeCamera();
-            })
+            }).catch(err => console.log('takePhoto' , err))
     };
 
     const gesture = Gesture.Tap()
@@ -91,12 +96,15 @@ export const QRCamera = ({navigation, route}) => {
     useEffect(() => {
         if (inputValid) {
             setIsValid(inputValid);
+        } else {
+            if (!isHub && scannedValue) {
+                Alert.alert('QR code is not recognized', scannedValue);
+            }
         }
-    }, [inputValid]);
+    }, [inputValid, scannedValue]);
 
     useEffect(() => {
         if (!inputValid && scannedValue) {
-            Alert.alert('QR code is not recognized', scannedValue);
             return;
         }
         if (inputValid && scannedValue) {
@@ -120,7 +128,7 @@ export const QRCamera = ({navigation, route}) => {
         requestAndroidCameraPermission().then(() => {
             setHasPermissions(true);
             setIsCameraInitialized(true);
-        });
+        }).catch(err => console.log('requestAndroidCameraPermission' , err));
     }, []);
 
     if (device == null) {

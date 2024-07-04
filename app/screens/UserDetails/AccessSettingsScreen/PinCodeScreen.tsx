@@ -156,7 +156,7 @@ export const PinCodeScreen = (props?: any) => {
           if (device.isLocked) {
             setError({message: ValidationMessage.DeviceLocked});
           }
-        });
+        }).catch(err => console.log('getHubDevice', err));
     }
   }, []);
 

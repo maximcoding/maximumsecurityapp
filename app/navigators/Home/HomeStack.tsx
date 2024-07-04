@@ -54,6 +54,7 @@ const HomeTabs = () => {
                     showToast('FCM is ' + status)
                     updateFcmTokens();
                 }).catch(e => {
+                console.log('getMessagingPermissionsToken', e);
                 setError(e);
             });
         }

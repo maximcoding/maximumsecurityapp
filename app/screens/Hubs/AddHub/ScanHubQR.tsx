@@ -124,7 +124,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
 
     useEffect(() => {
         getUserFromUsers(uid).then(res => {
-        });
+        }).catch(err => console.log('getUserFromUsers', err));
     }, []);
 
 

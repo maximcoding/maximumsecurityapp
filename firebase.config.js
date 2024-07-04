@@ -3,6 +3,7 @@ import database from '@react-native-firebase/database';
 import firebase from '@react-native-firebase/app';
 import messaging from "@react-native-firebase/messaging";
 import storage from "@react-native-firebase/storage";
+import functions from "@react-native-firebase/functions";
 
 const firebaseConfig = {
   apiKey: 'AIzaSyDgYSWmS9LRK0cAcq4xrgsNAyolxiwoCJU',
@@ -17,4 +18,4 @@ if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
 }
 
-export {firebase, database, messaging, auth, storage};
+export {firebase, database, messaging, auth, storage, functions};

@@ -1,6 +1,6 @@
 import React, {FC, useCallback, useEffect, useState} from "react";
 import {HomeTabsParamList} from "../../../navigators/Home/HomeStack";
-import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Alert, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {useStore} from "../../../store/app.store";
 import {IconSvg} from "../../../components";
 import {
@@ -44,12 +44,14 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
 
 
     useEffect(() => {
-        getUser(uid).then(res => {
-            if (res.role) {
-                console.log('updating user profile', res);
-                setUserProfile(res)
-            }
-        });
+        if (uid) {
+            getUser(uid).then(res => {
+                if (res.role) {
+                    console.log('updating user profile', res);
+                    setUserProfile(res)
+                }
+            }).catch(err => console.log('getUser', err));
+        }
     }, [uid]);
 
     const {t} = useTranslation();
@@ -97,7 +99,7 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
     return (
         <Screen style={$background}>
             <View style={styles.hubAndPlus}>
-                <Text style={styles.hubName}>{t(selectedHubName || 'addHub')}</Text>
+                <Text style={styles.hubName}>{t(selectedHubName || 'registerHub')}</Text>
                 <View style={styles.orangeIndicator}></View>
 
                 {<TouchableOpacity onPress={handleOnHubAdd}>
@@ -113,7 +115,7 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
                         </AnimatedGlowingShadow>
                     </View>}
                 </TouchableOpacity>}
-                {!selectedHubId && <AnimatedArrow style={{left: 300}}/>}
+                {!selectedHubId && <AnimatedArrow style={{left: 315, top: 10}}/>}
             </View>
             {showScanDeviceQR && <AddHubState/>}
             {!showScanDeviceQR && <HubTabs {...props}/>}

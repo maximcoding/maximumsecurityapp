@@ -51,6 +51,10 @@ export const RoomImage = (props: ObjectPictureProps) => {
         }
     }
 
+    useEffect(() => {
+        setArmed(!!partition.arm);
+    }, [partition]);
+
     const cameraIcon = (styles?: any) => {
         return (<View style={styles}>
             <IconSvg name={IconName.Camera}

@@ -214,7 +214,7 @@ export const setupFirebaseMessaging = async () => {
             );
             navigate('Details', {data: remoteMessage.data});
         }
-    });
+    }).catch(err => console.log('getInitialNotification', err));
 
     messaging().onNotificationOpenedApp(remoteMessage => {
         console.log('remoteMessage:', remoteMessage.data);
