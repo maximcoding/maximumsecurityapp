@@ -1,8 +1,8 @@
 import React, {Ref, useCallback, useEffect, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import {TextInput as ReactTextInput, TextStyle} from "react-native";
-import {palette} from "../../theme";
-import {$borderRadius} from "../../shared/styles";
+import {fontFamily, palette, typography} from "../../theme";
+import {$borderRadius, $listItemValue} from "../../shared/styles";
 import {isRTL} from "../../i18n";
 import {spacing} from "../../theme";
 import {useRegexValidator} from "../../hooks/useRegexValidator";
@@ -79,7 +79,6 @@ export const TextInput = (props: TextInputProps) => {
 }
 
 const $style: TextStyle = {
-    opacity: 0.8,
     ...$textInput,
     minHeight: 54,
     paddingTop: spacing.md,
@@ -89,4 +88,6 @@ const $style: TextStyle = {
     borderColor: palette.gray4,
     borderBottomWidth: 0.7,
     borderRadius: $borderRadius,
+    fontFamily: fontFamily.proRoundedRegular,
+    fontSize: typography.fontSize.small,
 }

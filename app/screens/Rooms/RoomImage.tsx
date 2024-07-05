@@ -5,7 +5,7 @@ import {
 } from "react-native";
 import React, {useEffect, useState} from "react";
 import {palette, spacing} from "../../theme";
-import {$borderRadius, $textBold, $textSemiBold, $textSmall, $textSmallWhite, $textWhite} from "../../shared/styles";
+import {$borderRadius, $textSemiBold, $textSmallWhite} from "../../shared/styles";
 import useCameraImage from "../../hooks/useCameraImage";
 import {Spinner} from "../../components/Spinner";
 import {IconSvg} from "../../components";

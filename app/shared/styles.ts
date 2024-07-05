@@ -1,5 +1,5 @@
 import {TextStyle, ViewStyle} from "react-native";
-import {fontSize, spacing, typography} from "../theme";
+import {fontFamily, fontSize, spacing, typography} from "../theme";
 import {palette} from "../theme";
 import {responsiveSize} from "../utils/responsive";
 
@@ -167,11 +167,12 @@ export const $listItemSubtitleDisabled: TextStyle = {
 }
 export const $listItemValue: TextStyle = {
     fontSize: typography.fontSize.small,
-    color: palette.white
+    color: palette.white,
+    ...$textSmallWhite,
 }
 export const $listItemValueDisabled: TextStyle = {
     ...$listItemValue,
-    color: palette.gray2
+    ...$textSmall,
 }
 
 export const $tabBarLabelStyle: TextStyle = {

@@ -239,9 +239,10 @@ class ApiService implements IApiService {
             if (!auth().currentUser) {
                 throw new Error('User must be authenticated to perform this action');
             }
-            return await functions().httpsCallable('getUsersByHubID')({hubId});
+            const res = await functions().httpsCallable('getUsersByHubID')({devID: hubId});
+            return res.data['users'];
         } catch (error) {
-            Alert.alert('getUsersByHubID' ,error.message);
+            Alert.alert('getUsersByHubID', error.message);
             throw error;
         }
     }
@@ -268,6 +269,24 @@ class ApiService implements IApiService {
                 return [];
             }
             return flatMap(userDevices);
+        } catch (err) {
+            throw err;
+        } finally {
+        }
+    }
+
+    saveUserName = async (uid: string, hubId: string, selectedUid: string, username: string) => {
+        try {
+            await writeFirebase(`users/${uid}/acl/${hubId}/usernames/${selectedUid}/username`, username);
+        } catch (err) {
+            throw err;
+        } finally {
+        }
+    }
+
+    getUserName = async (uid: string, hubId: string, selectedUid: string) => {
+        try {
+            return await readFirebase(`users/${uid}/acl/${hubId}/usernames/${selectedUid}`);
         } catch (err) {
             throw err;
         } finally {
@@ -372,9 +391,9 @@ class ApiService implements IApiService {
         }
     };
 
-    updateUserExpiration = async (hubId: string, userUID: string, code: number) => {
+    updateUserExpiration = async (hubId: string, userUID: string, expirationTime: number) => {
         try {
-            await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime`, code);
+            await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime`, expirationTime);
         } catch (err) {
             throw err
         } finally {
@@ -390,9 +409,9 @@ class ApiService implements IApiService {
         }
     };
 
-    updateTechExpiration = async (hubId: string, code: number) => {
+    updateTechExpiration = async (hubId: string, expirationTime: number) => {
         try {
-            await writeFirebase(`devices/${hubId}/acl/tech/expirationTime`, code);
+            await writeFirebase(`devices/${hubId}/acl/tech/expirationTime`, expirationTime);
         } catch (err) {
             throw err
         } finally {

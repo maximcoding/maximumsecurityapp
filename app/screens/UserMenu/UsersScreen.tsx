@@ -27,6 +27,7 @@ import {useUserAcl} from "../../hooks/useUserAcl.tsx";
 import {UserRole} from "../../types";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import {useFocusEffect} from "@react-navigation/native";
+import {flatMap} from "../../utils";
 
 export const UsersScreen = () => {
 
@@ -45,18 +46,15 @@ export const UsersScreen = () => {
     const filterSelectedUID = (uids, uid) => uids.filter(key => key !== uid);
     const filterOnlyUIDs = (uids) => uids?.filter(key => key.length > 20);
     const addTechnician = (uids) => [...uids, t('installer')];
-    const loadData = async () => {
+    const loadUsersFromHub = async () => {
         setIsLoading(true);
         const res = await getDeviceUsers(selectedHubId);
         setRes(res);
         let uids = Object.keys(res);
-        uids = filterSelectedUID(uids, uid);
+        // uids = filterSelectedUID(uids, uid);
         uids = filterOnlyUIDs(uids);
-        if (role === UserRole.Owner) {
-            setUIDS(addTechnician(uids));
-        } else {
-            setUIDS(uids);
-        }
+        uids = addTechnician(uids);
+        setUIDS(uids);
         setIsLoading(false);
     }
 
@@ -67,13 +65,14 @@ export const UsersScreen = () => {
             if (selectedHubId) {
                 getUsersByHubID(selectedHubId)
                     .then((res: any) => {
-                        console.log('getUsersByHubID response', res);
-                        setUsers(res);
+                        if (res) {
+                            setUsers(res);
+                        }
                     })
                     .catch(err => console.log('getUsersByHubID', err));
             }
 
-            loadData();
+            loadUsersFromHub();
         }, [selectedHubId, role])
     );
 
@@ -90,14 +89,14 @@ export const UsersScreen = () => {
     };
 
 
-    return <Screen style={$screenWithPadding}>
-        <ListItem containerStyle={$listItem}>
+    return <Screen style={{}}>
+        <ListItem containerStyle={[$listItem, {padding: 0, margin: 0, paddingLeft: 20}]}>
             <ListItem.Content>
                 <ListItem.Title>
-                    <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? t('UID') : ''}/>
+                    <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? t('email') : ''}/>
                 </ListItem.Title>
             </ListItem.Content>
-            <ListItem.Content style={{paddingRight: 10}}>
+            <ListItem.Content style={{left: 18}}>
                 <ListItem.Title>
                     <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? t('role') : ''}/>
                 </ListItem.Title>
@@ -106,28 +105,31 @@ export const UsersScreen = () => {
         {!UIDS?.length && !isLoading && <View style={$columnCenter}>
             <Text style={[$textWhite, $textSemiBold]}>{t('noUsers')}</Text>
         </View>}
-        {UIDS?.map(item => {
-            return <SwipeableListItem key={item} item={item}
-                                      onSwipeFromLeft={() => handleRemove(item)}>
+        {UIDS?.map(uid => {
+            return <SwipeableListItem key={uid} item={uid}
+                                      onSwipeFromLeft={() => handleRemove(uid)}>
                 <ListItem
-                    key={item}
-                    onPress={() => navigate(SCREENS.UserDetails, {userUID: item})}
+                    key={uid}
+                    onPress={() => navigate(SCREENS.UserDetails, {user: {...users[uid], uid}})}
                     containerStyle={$listItem}>
-                    <IconSvg name={IconName.User} width={30} height={30}/>
+                    <IconSvg name={IconName.User}/>
                     <ListItem.Content>
-                        <ListItem.Title><ListItemValue
-                            value={item.length > 10 ? item.slice(0, 10) + '...' : item}/></ListItem.Title>
+                        <ListItem.Title>
+                            <ListItemValue
+                                value={users[uid]?.email?.length > 18 ? users[uid]?.email.slice(0, 18) + '...' : users[uid]?.email}/>
+                        </ListItem.Title>
                     </ListItem.Content>
-                    <ListItem.Content>
+
+                    <ListItem.Content style={{left: 30}}>
                         <ListItem.Title><ListItemValue
-                            value={t(res[item]?.role || UserRole.Technician)}/></ListItem.Title>
+                            value={t(users[uid]?.deviceInfo?.role || UserRole.Technician)}/></ListItem.Title>
                     </ListItem.Content>
                     <ListItem.Chevron size={30}/>
                 </ListItem>
                 <DividerGradient/>
             </SwipeableListItem>
         })}
-        <View style={$bottomButton}>
+        <View style={[$bottomButton, $screenWithPadding]}>
             <Button onPress={handleAddUser} title={'addUserPlus'}/>
         </View>
         <DividerGradient/>

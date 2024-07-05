@@ -1,8 +1,8 @@
 import {ListItem} from "@rneui/base";
-import {$borderRadius, $listItem, $listItemValue, $textSmallGray} from "../../shared/styles";
+import {$borderRadius, $listItem, $listItemValue, $textSmallGray, $textSmallWhite} from "../../shared/styles";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {IconSize} from "../../theme/sizing";
-import {palette, spacing} from "../../theme";
+import {fontSize, palette, spacing} from "../../theme";
 import {Alert, Share, Text, TouchableOpacity, View, ViewStyle} from "react-native";
 import {DividerGradient} from "../../components/DividerGradient";
 import React, {useEffect, useState} from "react";
@@ -136,7 +136,7 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode}: IHubPinCod
             <Icon type={IconType.Feather} name={'lock'} size={IconSize.Button} color={palette.white}/>
             <ListItemInput keyboardType={'numeric'}
                            value={code + ""}
-                           inputStyle={{width: 80}}
+                           inputStyle={{paddingVertical: spacing.md, width: 134}}
                            maxLength={4}
                            onChange={changeUserCode}
                            title={'pinCodeLow'}/>

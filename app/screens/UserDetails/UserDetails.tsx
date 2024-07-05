@@ -1,22 +1,21 @@
 import {useStore} from "../../store/app.store";
 import {useApiService} from "../../services/api.service";
-import React, {useEffect, useState} from "react";
+import React, {useEffect, useLayoutEffect, useState} from "react";
 import {
     $borderRadius,
     $bottomButton,
     $grayedOut,
     $listItem,
-    $listItemValue,
-    $screenWithPadding,
-    $textSmallGray,
+    $listItemValue, $screenPadding,
+    $screenWithPadding, $textSmall,
+    $textSmallGray, $textSmallWhite, $textWhite,
 } from "../../shared/styles";
-import {Screen} from "../../components/Screen/Screen";
 import {ListItem} from "@rneui/base";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
-import {$buttonStyle} from "../../components";
-import {palette, spacing} from "../../theme";
+import {$buttonStyle, IconSvg} from "../../components";
+import {fontSize, palette, spacing} from "../../theme";
 import {Loader} from "../../components/Loader";
-import {Alert, Clipboard, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {Alert, Clipboard, Linking, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {UserRole} from "../../types";
 import {useTranslation} from "react-i18next";
@@ -34,16 +33,21 @@ import DatePicker from "react-native-date-picker";
 import {minimumDate} from "../../utils/minimumDate.ts";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import {Avatar} from "../../components/Avatar/Avatar.tsx";
+import {ScrollView} from 'react-native-gesture-handler';
+import {IconName} from "../../assets";
+import formatPhoneNumber from "../../utils/formatPhone.ts";
 
 
 export interface IUserDetailsScreenProps {
     isNew: boolean;
-    userUID: string;
+    user: any;
 }
 
-export const UserDetailsScreen = ({route}) => {
+export const UserDetailsScreen = ({route, navigation}) => {
 
     const params = route.params as IUserDetailsScreenProps;
+
     const {role} = useUserAcl();
     const {t} = useTranslation();
     const {isKeyboardOpen} = useKeyboardListener();
@@ -53,73 +57,184 @@ export const UserDetailsScreen = ({route}) => {
         getUserFromHub,
         updateUserExpiration,
         updateTechExpiration,
-        searchUserByEmail
+        searchUserByEmail,
+        downloadImage,
+        saveUserName,
+        getUserName,
     } = useApiService();
 
-    const {selectedHubId} = useStore();
+    const {selectedHubId, uid, addToCacheImage, getCachedImage} = useStore();
 
 
     const [displayTime, setDisplayTime] = useState('');
+
+    const [userDetails, setUserDetails] = useState(route.params.user);
+
+    const [username, setUsername] = useState<string>(params.user.name);
+    const [userEmail, setUserEmail] = useState<string>(params.user.email);
     const [userUID, setUserUID] = useState<string>();
-    const [userEmail, setUserEmail] = useState<string>();
-    const [userCode, setUserCode] = useState<number>();
+    const [userImage, setUserImage] = useState<string>();
+    const [userCode, setUserCode] = useState<number>(params.user.deviceInfo?.code);
     const [userRole, setUserRole] = useState(UserRole.Operator);
     const [disableRole, setDisableRole] = useState(false);
     const [openDatePicker, setOpenDatePicker] = useState(false);
     const [userExpiration, setUserExpiration] = useState<any>(''); // don't set expiration !!!
     const [isEnabled, setIsEnabled] = useState(false);
-    const handleLongPress = async () => {
-        if (!userUID) {
-            const text = await Clipboard.getString();
-            // setUserUID(text);
-            setUserEmail(text);
-        }
+    const [isModalVisible, setModalVisible] = useState(false);
+    const [isDirty, setIsDirty] = useState(false);
+
+    const existingUser = !params?.isNew;
+    const showEmail = !!userEmail || !existingUser;
+
+
+    const sendEmail = () => {
+        const email = 'example@example.com';
+        const subject = 'Hello!';
+        const body = 'I wanted to reach out to you regarding...';
+        const emailUrl = `mailto:${userEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        Linking.openURL(emailUrl).catch(err =>
+            Alert.alert('Error', 'An error occurred while trying to send the email')
+        );
     };
-
-    const handleConfirmDate = async (value: Date) => {
-        const d = new Date(value);
-        setUserExpiration(d.getTime());
-        setOpenDatePicker(false);
+    const makeCall = () => {
+        Linking.openURL(`tel:${userDetails?.phone}`)
+            .catch(err => Alert.alert('Error', 'An error occurred while trying to make the call'));
     };
+    const markAsDirty = () => setIsDirty(true);
 
+    const hideModal = () => setModalVisible(false);
 
-    useEffect(() => {
-        if (userUID) {
-            // searchByEmail()
+    const searchByEmail = async (text: string) => await searchUserByEmail(text);
+    const saveExpiration = async () => {
+        const isTechnician = !userRole && userUID;
+        if (isTechnician) {
+            await updateTechExpiration(selectedHubId, userExpiration);
+        } else {
+            await updateUserExpiration(selectedHubId, userUID, userExpiration);
         }
-    }, [userUID]);
-
-    const searchByEmail = (email) => searchUserByEmail(email).then(res => res).catch(err => console.log('searchUserByEmail err', err));
-
-    const handleCancelDate = () => {
-        if (!displayTime) {
-            setUserExpiration(0);
-        }
-        setOpenDatePicker(false)
-    };
-
-    const getSelectedUser = async (selectedUID: string) => {
-        setIsLoading(true);
+    }
+    const getUserAccess = async (selectedUID: string) => {
         try {
             if (selectedUID === 'Installer') {
                 selectedUID = UserRole.Technician;
             }
-            if (!params?.isNew) {
+            if (existingUser) {
                 const res = await getUserFromHub(selectedHubId, selectedUID);
                 if (res) {
                     if (!res?.code) {
                         setUserRole(UserRole.Technician);
                     }
+                    console.log('userDetails', userDetails);
                     if (res?.expirationTime) {
                         setUserExpiration(res?.expirationTime);
                     }
                 }
             }
         } catch (e) {
-            console.log('UserDetails -> getSelectedUser', e);
+            console.log('getUserAccess err: ', e);
         }
-        setIsLoading(false);
     };
+
+    const handleLongPress = async () => {
+        markAsDirty();
+        if (!userUID) {
+            const text = await Clipboard.getString();
+            // setUserUID(text);
+            setUserEmail(text);
+        }
+    };
+    const handleConfirmDate = async (value: Date) => {
+        markAsDirty();
+        const d = new Date(value);
+        setUserExpiration(d.getTime());
+        setOpenDatePicker(false);
+    };
+    const handleCancelDate = () => {
+        markAsDirty();
+        if (!displayTime) {
+            setUserExpiration(0);
+        }
+        setOpenDatePicker(false)
+    };
+    const handleExpirationTimePress = () => {
+        markAsDirty();
+        setOpenDatePicker(true);
+        if (!displayTime) {
+            setUserExpiration(new Date(Date.now()))
+        }
+    }
+
+    const handleEnable = async (value: boolean) => {
+        setIsEnabled(value);
+        markAsDirty();
+        if (!userUID) {
+            return;
+        }
+        let expiredDate = null;
+        if (!value) {
+            expiredDate = Date.now() / 60;
+        } else {
+            expiredDate = Date.now() + 2000000;
+        }
+        setUserExpiration(Math.round(expiredDate));
+    }
+
+    const handleEmailChange = (value) => {
+        markAsDirty();
+        setUserEmail(value);
+    }
+    const handleNameChange = (value) => {
+        markAsDirty();
+        setUsername(value);
+    }
+
+    const handleSave = async () => {
+        let found = null;
+        try {
+            setIsLoading(true);
+            const code = createRandom4DigitPinCode();
+            found = await searchByEmail(userEmail?.trim());
+            if (!found) {
+                Alert.alert(t('wrongEmailAddress'), userEmail?.trim());
+                return;
+            }
+            setUserUID(found.uid);
+            setUserEmail(found.email);
+            setUsername(found.name);
+            // setIsEnabled(userUID && (!displayTime || new Date(userExpiration) > new Date()));
+            if (username !== params?.user?.user) {
+                await saveUserName(uid, selectedHubId, found.uid, username);
+                setUsername(username);
+            }
+            await addUserToHub(selectedHubId, userRole, found.uid, code);
+            await saveExpiration();
+        } catch (err) {
+            Alert.alert('failedToAddUser');
+        } finally {
+            setIsLoading(false);
+            if (found && !existingUser) {
+                Alert.alert('', t('userHasBeenAdded'));
+            }
+            if (found && existingUser) {
+                Alert.prompt('', t('userHasBeenUpdated'));
+            }
+        }
+    }
+
+    useEffect(() => {
+        if (userUID) {
+            const image = getCachedImage(userUID);
+            if (!image) {
+                downloadImage(`images/users/${userUID}`)
+                    .then(res => {
+                        setUserImage(res);
+                        addToCacheImage(userUID, res);
+                    })
+                    .catch(err => console.log('downloadImage', err));
+            }
+        }
+    }, [userUID]);
 
     useEffect(() => {
         if (userUID === "Installer") {
@@ -127,92 +242,19 @@ export const UserDetailsScreen = ({route}) => {
         }
     }, [userUID]);
 
-
     useEffect(() => {
-        // if (role) {
-        //     setUserRole(role);
-        // }
-    }, [role]);
-
-    useEffect(() => {
-        const selectedUID = params?.userUID;
+        const selectedUID = params?.user.uid;
         if (!!selectedUID && selectedHubId) {
             setUserUID(selectedUID);
-            getSelectedUser(selectedUID);
+            getUserAccess(selectedUID);
+            getUserName(uid, selectedHubId, selectedUID)
+                .then(res => {
+                    if (res) {
+                        setUsername(res.username);
+                    }
+                }).catch(err => console.log('getUserName err: ', err));
         }
     }, [params, selectedHubId]);
-
-    const handleExpirationTimePress = () => {
-        // updateAccess(selectedHubId, {code, expirationTime, role});
-        setOpenDatePicker(true);
-        if (!displayTime) {
-            setUserExpiration(new Date(Date.now()))
-        }
-    }
-
-    const changeExpiration = async (value: string) => {
-        if (value.length === 4) {
-            setIsLoading(true);
-            if (!userRole) {
-                await updateTechExpiration(selectedHubId, +value);
-            } else {
-                await updateUserExpiration(selectedHubId, userUID, +value);
-            }
-            setIsLoading(false);
-            Alert.alert('', t('userHasBeenUpdated'))
-        }
-    }
-
-    const handleEnableUser = async (value: boolean) => {
-        if (!userUID) {
-            return;
-        }
-        setIsLoading(true);
-        let expiredDate = null;
-        if (!value) {
-            expiredDate = Date.now() / 60;
-        } else {
-            expiredDate = Date.now() + 2000000;
-        }
-        setUserExpiration(expiredDate);
-        if (!userRole && userUID) {
-            await updateTechExpiration(selectedHubId, +expiredDate);
-        } else {
-            await updateUserExpiration(selectedHubId, userUID, +expiredDate);
-        }
-        setIsLoading(false);
-    }
-    const handleSave = async () => {
-        let found = null;
-        try {
-            setIsLoading(true);
-            const code = createRandom4DigitPinCode();
-            found = await searchByEmail(userEmail?.trim());
-            console.log('found', found);
-            if (!found) {
-                Alert.alert(t('wrongEmailAddress'), userEmail?.trim());
-                return;
-            }
-            setUserUID(found.uid);
-            setUserEmail(found.email);
-            await addUserToHub(selectedHubId, userRole, found.uid, code);
-            await changeExpiration(userExpiration);
-        } catch (err) {
-            Alert.alert('failedToAddUser');
-        } finally {
-            setIsLoading(false);
-            if (found && params.isNew) {
-                Alert.alert('', t('userHasBeenAdded'));
-            }
-            if (found && !params.isNew) {
-                Alert.alert('', t('userHasBeenUpdated'));
-            }
-        }
-    }
-
-    const showEmail = !!userEmail || params?.isNew;
-
-    const handleEmailChange = (value) => setUserEmail(value);
 
     useEffect(() => {
         if (userExpiration) {
@@ -221,96 +263,161 @@ export const UserDetailsScreen = ({route}) => {
         }
     }, [userExpiration]);
 
-    useEffect(() => {
-        const value = userUID && (!displayTime || new Date(userExpiration) > new Date());
-        if (!params.isNew) {
-            setIsEnabled(value);
+    useLayoutEffect(() => {
+        if (isDirty) {
+            navigation.setOptions({
+                headerRight: () => (
+                    <TouchableOpacity
+                        style={{right: 10}}
+                        onPress={handleSave}>
+                        <IconSvg name={IconName.Selected} color={palette.green} fillColor={palette.green}/>
+                    </TouchableOpacity>
+                ),
+            })
         }
-    }, [userUID, displayTime, userExpiration]);
-
+    }, [navigation, isDirty]);
 
     if (isLoading) {
         return <Loader/>
     }
 
-    return (<Screen style={$screenWithPadding}>
 
-        {userUID && <ListItem containerStyle={$listItem}>
+    return (<ScrollView style={$screenWithPadding}>
+
+        {/*<MyButton*/}
+        {/*    style={{top: 0, position: 'absolute', zIndex: 1, width: 100}}*/}
+        {/*    disabled={!userEmail || !userRole}*/}
+        {/*    title={!!userUID ? 'update' : 'save'}*/}
+        {/*    onPress={handleSave}/>*/}
+        {/*<ConfirmModal isVisible={isModalVisible} title={'partitionRemoval'}*/}
+        {/*              onConfirm={handleEnableUser}*/}
+        {/*              onDismiss={hideModal}>*/}
+
+        {/*    <Text style={styles.areYouSureTextStyle}>{t('areYouSure')}*/}
+        {/*        <Text style={styles.disableItemStyle}> {userEmail}<Text> ? </Text></Text>*/}
+        {/*    </Text>*/}
+
+        {/*</ConfirmModal>*/}
+
+        <View style={styles.avatarContainer}>
+            <View style={styles.avatarInnerContainer}>
+                <Avatar disableUpload={true} userUrl={userImage}
+                        placeholderTop={-26}
+                        placeholderHeight={195}
+                        placeholderWidth={195}
+                        style={styles.avatar}/>
+            </View>
+        </View>
+
+
+        {userDetails && <ListItem containerStyle={styles.inputContainer} topDivider={false}>
+            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}
+                  style={{paddingBottom: 2}}/>
+            {<ListItemInput maxLength={50}
+                            placeholder={'enterName'}
+                            inputStyle={{width: 220}}
+                            value={username}
+                            onChange={value => handleNameChange(value)}
+                            title={''}/>}
+        </ListItem>}
+        {userDetails && <DividerGradient/>}
+
+        {showEmail && <ListItem containerStyle={styles.inputContainer}>
+            <Icon type={IconType.Feather} name={'mail'} size={IconSize.Button} color={palette.white}/>
+            <ListItemInput maxLength={50}
+                           inputStyle={styles.input}
+                           placeholder={''}
+                           value={userEmail}
+                           onChange={value => handleEmailChange(value)}
+                           title={''}/>
+        </ListItem>}
+        {showEmail && <DividerGradient/>}
+
+
+        {userDetails && <ListItem containerStyle={styles.uidRow} topDivider={false}>
+            <Icon type={IconType.Feather} name={'phone'} size={IconSize.Button} color={palette.white}/>
+            <ListItem.Content style={styles.phoneContainer}>
+                <TouchableOpacity onLongPress={makeCall}>
+                    <ListItem.Title style={styles.phone} numberOfLines={1}>
+                        <ListItemValue style={{fontSize: fontSize.mini}}
+                                       value={formatPhoneNumber(userDetails.phone)}/></ListItem.Title>
+                    {!userDetails.phoneVerified && <Text style={styles.unverified}>( {t('unverified')} )</Text>}
+                </TouchableOpacity>
+            </ListItem.Content>
+        </ListItem>}
+        {userDetails && <DividerGradient/>}
+
+        {userUID && <ListItem containerStyle={styles.uidRow} topDivider={false}>
             <Icon type={IconType.Feather} name={'hash'} size={IconSize.Button} color={palette.white}/>
             <ListItem.Content>
-                <ListItem.Title><ListItemTitle title={'userUID'}/></ListItem.Title>
+                <ListItemValue value={'uid'}/>
             </ListItem.Content>
-            <TouchableOpacity
-                onLongPress={handleLongPress} style={$userUID}>
-                {userUID && <Text numberOfLines={1}
-                                  lineBreakMode='tail'
-                                  style={[$listItemValue, {right: 100, width: 200}]}>{userUID}</Text>}
-                {!userUID && <Text numberOfLines={1}
-                                   style={[$textSmallGray, {
-                                       width: 160,
-                                       right: 60
-                                   }]}>{t('pastFromClipboard')}</Text>}
+            <TouchableOpacity onLongPress={handleLongPress} style={{right: 48, paddingTop: 2}}>
+                <ListItem.Title numberOfLines={1}>
+                    <ListItemValue style={{fontSize: fontSize.mini}}
+                                   value={!userUID ? t('pastFromClipboard') : userUID}/>
+                </ListItem.Title>
             </TouchableOpacity>
         </ListItem>}
         {userUID && <DividerGradient/>}
 
-        {showEmail && <ListItem containerStyle={$listItem}>
-            {<ListItemInput maxLength={50}
-                            inputStyle={{width: 230, right: 10}}
-                            placeholder={'enterUserEmail'}
-                            value={userEmail}
-                            onChange={value => handleEmailChange(value)}
-                            title={'email'}/>}
-        </ListItem>}
-        {showEmail && <DividerGradient/>}
-
-        <ListItem containerStyle={$listItem} topDivider={false}>
-            <Icon
-                type={IconType.Feather}
-                name={'user'}
-                size={IconSize.Button}
-                color={palette.white}
-            />
+        {existingUser && <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <Icon type={IconType.Feather} name={isEnabled ? 'unlock' : 'lock'} size={IconSize.Button}
+                  color={palette.green}/>
+            <ListItem.Title style={{flex: 1}}><ListItemTitle title={t('accessSettings')}/></ListItem.Title>
             <ListItem.Content>
-                <ListItem.Title><ListItemTitle title={'role'}/></ListItem.Title>
+                <View style={styles.enabledContainer}>
+                    <Text style={styles.enabled}>{t(isEnabled ? 'enabled' : 'disabled')}</Text>
+                    <SwitchRow labelText={' '}
+                               styles={[styles.switch]}
+                               showExclamation={false} isEnabled={isEnabled}
+                               onValueChange={value => handleEnable(value)}/>
+                </View>
             </ListItem.Content>
-            <Picker mode={'dialog'}
-                    enabled={!params?.isNew || !disableRole}
-                    style={[$picker, (disableRole || !params?.isNew) && $grayedOut]} selectedValue={userRole}
-                    onValueChange={(itemValue) => setUserRole(itemValue)}>
-                {role === UserRole.Owner && <Picker.Item enabled={false}
-                                                         style={userRole === UserRole.Technician ? $selectedPicker : $pickerItem}
-                                                         label={t(UserRole.Technician)}
-                                                         value={UserRole.Technician}/>}
-                <Picker.Item style={userRole === UserRole.Owner ? $selectedPicker : $pickerItem}
-                             label={t(UserRole.Owner)} value={UserRole.Owner}/>
-                <Picker.Item style={userRole === UserRole.Operator ? $selectedPicker : $pickerItem}
-                             label={t(UserRole.Operator)} value={UserRole.Operator}/>
-            </Picker>
-        </ListItem>
-        <DividerGradient/>
-
-        <UsersPinCode userUID={userUID} userCode={userCode} userRole={userRole} showCode={!!userUID}/>
-
-
-        {!params?.isNew && <ListItem containerStyle={$listItem} topDivider={false}>
-            <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
-            <ListItem.Content>
-                <ListItem.Title><ListItemTitle title={'expiration'}/></ListItem.Title>
-            </ListItem.Content>
-            <TouchableOpacity
-                disabled={!params?.isNew}
-                onPress={handleExpirationTimePress}>
-                <ListItem.Title><ListItemValue
-                    disabled={role === UserRole.Technician}
-                    style={$listItemValue}
-                    value={displayTime || t('nonExpiring')}/></ListItem.Title>
-            </TouchableOpacity>
-            {/*<SimpleLineIcon name={'lock'}*/}
-            {/*                color={role === UserRole.Technician ? palette.gray3 : palette.white}*/}
-            {/*                size={IconSize.ListItem}/>*/}
         </ListItem>}
-        {!params?.isNew && <DividerGradient/>}
+        {existingUser && <DividerGradient/>}
+
+        {isEnabled && <View>
+            <ListItem containerStyle={[{padding: 0}, $listItem, $screenPadding]} topDivider={false}>
+                <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={'role'}/></ListItem.Title>
+                </ListItem.Content>
+                <Picker mode={'dialog'}
+                        enabled={existingUser || !disableRole}
+                        style={[styles.picker, (disableRole || existingUser) && $grayedOut]}
+                        selectedValue={userRole}
+                        onValueChange={(itemValue) => setUserRole(itemValue)}>
+                    {role === UserRole.Owner && <Picker.Item enabled={false}
+                                                             style={userRole === UserRole.Technician ? styles.selectedPicker : styles.pickerItem}
+                                                             label={t(UserRole.Technician)}
+                                                             value={UserRole.Technician}/>}
+                    <Picker.Item style={userRole === UserRole.Owner ? styles.selectedPicker : styles.pickerItem}
+                                 label={t(UserRole.Owner)} value={UserRole.Owner}/>
+                    <Picker.Item
+                        style={userRole === UserRole.Operator ? styles.selectedPicker : styles.pickerItem}
+                        label={t(UserRole.Operator)} value={UserRole.Operator}/>
+                </Picker>
+            </ListItem>
+            <DividerGradient/>
+
+            <UsersPinCode userUID={userUID} userCode={userCode} userRole={userRole} showCode={!!params.user}/>
+            {existingUser && <ListItem containerStyle={$listItem} topDivider={false}>
+                <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={'expiration'}/></ListItem.Title>
+                </ListItem.Content>
+                <TouchableOpacity
+                    disabled={existingUser}
+                    onPress={handleExpirationTimePress}>
+                    <ListItem.Title><ListItemValue
+                        disabled={role === UserRole.Technician}
+                        style={$listItemValue}
+                        value={displayTime || t('nonExpiring')}/></ListItem.Title>
+                </TouchableOpacity>
+            </ListItem>}
+            {existingUser && <DividerGradient/>}
+        </View>}
 
         <DatePicker
             modal
@@ -323,59 +430,92 @@ export const UserDetailsScreen = ({route}) => {
             onConfirm={(value) => handleConfirmDate(value)}
             onCancel={handleCancelDate}
         />
-        {!params?.isNew && <DividerGradient/>}
-
-        {!params?.isNew && <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <SwitchRow
-                labelText={'enable'} showExclamation={false}
-                isEnabled={isEnabled}
-                onValueChange={value => handleEnableUser(value)}/>
-        </ListItem>}
-        {!params?.isNew && <DividerGradient/>}
-
-        <View style={isKeyboardOpen ? {} : $bottomButton}>
-            <MyButton
-                style={$buttonStyle}
-                disabled={!userEmail || !userRole}
-                title={!!userUID ? 'update' : 'save'}
-                onPress={handleSave}/>
-        </View>
-
-    </Screen>)
+        {existingUser && <DividerGradient/>}
+    </ScrollView>)
 
 }
 
 
-const $picker: TextStyle = {
-    paddingHorizontal: 0,
-    marginHorizontal: 0,
-    marginVertical: 0,
-    paddingVertical: 0,
-    maxHeight: 30,
-    left: 20,
-    width: 155,
-    color: palette.white,
-    backgroundColor: palette.black,
-    borderRadius: $borderRadius
-};
+const styles = StyleSheet.create({
+    uidContainer: {
+        width: 120,
+        left: 0,
+    },
+    uidText: {...$listItemValue, right: 150, width: 300},
+    pastFromClip: {...$textSmallGray, width: 160, right: 60},
+    switch: {
+        padding: 0,
+        top: 0,
+        margin: 0,
+        left: 20,
+        paddingVertical: spacing.xs,
+        ...$screenPadding
+    },
+    phoneContainer: {flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', alignContent: 'center'},
+    phone: {
+        paddingRight: spacing.xs,
+        // paddingHorizontal: spacing.xxs
+    },
+    enabledContainer: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignContent: 'center'
+    },
+    enabled: {
+        ...$textSmallWhite,
+        top: 10,
+        minWidth: 64,
+        left: 20
+    },
+    unverified: {padding: 0, ...$textSmallGray},
+    uidRow: {backgroundColor: palette.black, paddingVertical: 10},
+    nameRow: {paddingVertical: 0, ...$listItem},
+    inputContainer: {paddingVertical: 0, ...$listItem},
+    input: {paddingTop: 2, top: 0},
+    picker: {
+        paddingHorizontal: 0,
+        marginHorizontal: 0,
+        marginVertical: 0,
+        paddingVertical: 0,
+        maxHeight: 30,
+        left: 20,
+        width: 155,
+        color: palette.white,
+        borderRadius: $borderRadius,
+    },
+    selectedPicker: {
+        backgroundColor: palette.black,
+        color: palette.white,
+        ...$textSmall
+    },
+    pickerItem: {
+        backgroundColor: palette.black,
+        color: palette.gray3,
+        ...$textSmall,
+    },
+    areYouSureTextStyle: {
+        ...$textSmall,
+        flex: 1,
+        lineHeight: 20,
+        justifyContent: 'center',
+        paddingTop: spacing.xs,
+        fontWeight: '500'
+    },
+    disableItemStyle: {
+        ...$textSmall,
+        fontWeight: 'bold',
+    },
+    avatarContainer: {
+        zIndex: 1,
+        height: 200,
+    },
+    avatarInnerContainer: {paddingVertical: spacing.md},
+    avatar: {
+        height: 150,
+        width: 150,
+        alignSelf: 'center'
+    },
+})
 
-const $userUID: TextStyle = {
-    width: 120,
-    left: 0,
-};
 
-const $selectedPicker: TextStyle = {
-    backgroundColor: palette.black,
-    color: palette.white
-}
-
-const $pickerItem: TextStyle = {
-    backgroundColor: palette.black,
-    color: palette.gray3
-}
-
-const $generateButton: ViewStyle = {
-    backgroundColor: palette.black,
-    flex: 1,
-}
 

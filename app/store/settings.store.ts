@@ -9,6 +9,7 @@ import {LanguageKey} from "../i18n";
 type State = {
     userProfile: UserProfile,
     userSettings: UserSettings,
+    cacheImages: Record<string, string>,
 };
 
 type Actions = {
@@ -23,6 +24,8 @@ type Actions = {
     uploadUserImage: (uid, imageData: ImageData) => Promise<any>;
     getUserProfile: () => UserProfile,
     resetSettings: () => void;
+    addToCacheImage: (uid: string, imageUri: string) => void;
+    getCachedImage: (uid: string) => string
 }
 
 export type SettingsState = State & Actions;
@@ -44,7 +47,8 @@ const InitialState: State = {
         enableMasterPinCode: false,
         enableDeviceLock: false,
         enablePinVisibility: false
-    }
+    },
+    cacheImages: {}
 }
 
 
@@ -57,6 +61,13 @@ const {
 
 export const createSettingsState: StateCreator<SettingsState> = (set, get, api) => ({
     ...InitialState,
+    addToCacheImage: (uid: string, imageUri: string) => {
+        set(state => {
+            state.cacheImages[uid] = imageUri;
+            return state;
+        })
+    },
+    getCachedImage: (uid: string) => get().cacheImages[uid],
     createUser: async (uid: string, profile: UserProfile) => {
         if (uid) {
             delete profile.password;

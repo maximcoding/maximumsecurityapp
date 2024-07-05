@@ -3,7 +3,7 @@ import {
     StyleSheet,
     TouchableOpacity, View,
 } from "react-native";
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {BorderGradient} from "../BorderGradient";
 import {IconName, ImageSvg} from "../../assets";
 import useCameraForUser from "../../hooks/useCameraForUser";
@@ -16,6 +16,7 @@ import {palette} from "../../theme";
 
 export type AvatarProps = {
     style?: any;
+    userUrl?: string;
     disableUpload?: boolean;
     placeholderHeight?: number;
     placeholderWidth?: number;
@@ -29,7 +30,7 @@ const WIDTH = 70;
 export const Avatar = (props: AvatarProps) => {
 
     const {handleCameraShot, uri, isLoading} = useCameraForUser();
-
+    const [imageUri, setImageUri] = useState(uri || props.userUrl);
     const handleOnPress = () => {
         if (props.disableUpload) {
             return;
@@ -37,13 +38,17 @@ export const Avatar = (props: AvatarProps) => {
         handleCameraShot();
     }
 
+    useEffect(() => {
+        setImageUri(uri);
+    }, [uri]);
+
     return (<TouchableOpacity
         style={styles.container}
         onPress={handleOnPress}>
         <BorderGradient style={[styles.gradientBorder, props.style]}>
-            {uri && <Image style={styles.image} source={{uri}}/>}
-            {props.showCircle && uri && <StatusCircle/>}
-            {!uri && !isLoading && <ImageSvg.Photo
+            {imageUri && <Image style={styles.image} source={{uri: imageUri}}/>}
+            {props.showCircle && imageUri && <StatusCircle/>}
+            {!imageUri && !isLoading && <ImageSvg.Photo
                 style={[styles.uploadAvatar, props.placeholderTop && {top: props.placeholderTop}]}
                 height={props.placeholderHeight || 100}
                 width={props.placeholderWidth || 100}
@@ -56,32 +61,32 @@ export const Avatar = (props: AvatarProps) => {
 
 
 const styles = StyleSheet.create({
-  container: {
-    minWidth: WIDTH,
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row'
-  },
-  uploadAvatar: {
-    position: 'absolute',
-    top: -10,
-    alignContent: 'center',
-    alignSelf: 'center',
-  },
-  gradientBorder: {
-    height: 55,
-    width: 55,
-    borderRadius: 100
-  },
-  loader: {
-    position: 'absolute',
-    alignSelf: 'center',
-    minWidth: WIDTH,
-    minHeight: WIDTH
-  },
-  image: {
-    height: '100%',
-    width: '100%',
-    borderRadius: 100,
-  }
+    container: {
+        minWidth: WIDTH,
+        justifyContent: 'center',
+        alignItems: 'center',
+        flexDirection: 'row'
+    },
+    uploadAvatar: {
+        position: 'absolute',
+        top: -10,
+        alignContent: 'center',
+        alignSelf: 'center',
+    },
+    gradientBorder: {
+        height: 55,
+        width: 55,
+        borderRadius: 100
+    },
+    loader: {
+        position: 'absolute',
+        alignSelf: 'center',
+        minWidth: WIDTH,
+        minHeight: WIDTH
+    },
+    image: {
+        height: '100%',
+        width: '100%',
+        borderRadius: 100,
+    }
 });

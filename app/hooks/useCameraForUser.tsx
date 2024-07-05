@@ -5,7 +5,7 @@ import useCamera from "./useCamera";
 
 const useCameraForUser = () => {
 
-    const {uid, uploadUserImage} = useStore();
+    const {uid, uploadUserImage, getCachedImage, addToCacheImage} = useStore();
 
     const {openCamera} = useCamera({cameraType: 'back', mediaType: 'photo'});
     const {downloadImage, getUser} = useApiService();
@@ -17,8 +17,10 @@ const useCameraForUser = () => {
         try {
             setIsLoading(true);
             const user = await getUser(uid);
+            const cachedImage = getCachedImage(uid);
             if (user && uid) {
-                const uri = await downloadImage(`images/users/${uid}`);
+                const uri = !!cachedImage ? cachedImage : await downloadImage(`images/users/${uid}`);
+                addToCacheImage(uid, uri);
                 setUri(uri);
             }
         } catch (e) {

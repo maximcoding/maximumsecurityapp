@@ -1,5 +1,13 @@
 import {KeyboardType, SafeAreaView, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
-import {$flex1, $rowCenter, $screenWithPadding, $textSmallGray, $textSmallWhite, $textWhite} from "../../shared/styles";
+import {
+    $flex1,
+    $listItemValue,
+    $rowCenter,
+    $screenWithPadding,
+    $textSmallGray,
+    $textSmallWhite,
+    $textWhite
+} from "../../shared/styles";
 import {TextInput} from "../TextInput/TextInput";
 import {palette, spacing} from "../../theme";
 import React from "react";
@@ -44,7 +52,7 @@ export const ListItemInput = (props: ListItemInputProps) => {
             <Text style={$value}>{value}</Text>
         </TouchableOpacity>}
 
-        {!valueButton && <View style={{flex: props.inputStyle ? 0 : 1}}>
+        {!valueButton && <View style={{flex: props.inputStyle ? 0 : 0}}>
             {isPassword && <PasswordInput
                 value={value}
                 iconColor={palette.transparent}
@@ -73,7 +81,7 @@ const $text: TextStyle = {
 const $input: TextStyle = {
     color: palette.white,
     borderBottomWidth: 0,
-    bottom: 5
+    bottom: 5,
 }
 
 const $value: TextStyle = {
