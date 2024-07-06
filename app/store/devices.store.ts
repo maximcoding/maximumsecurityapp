@@ -24,6 +24,11 @@ export type HubUnit = {
 
 export type HubsRecords = Record<string, HubUnit>;
 
+export interface DeviceUser {
+    email: string;
+    deviceInfo: { role: UserRole };
+}
+
 type State = {
     error: any;
     hubs?: HubUnit[];
@@ -34,6 +39,8 @@ type State = {
     zones?: Zone[];
     scannedItems?: string[];
     scannedQR: any;
+    deviceUIds: Record<number, number[]>;
+    deviceUsers: Record<number, Record<number, DeviceUser>>;
 }
 
 type Actions = {
@@ -60,6 +67,10 @@ type Actions = {
     resetScannedProducts: () => void;
     setScannedQR: (value: string) => void;
     setShabbatStatus: (value: ShabbatStatusEnum) => void;
+    setDeviceUIds: (hubId: string, deviceUIds: string[]) => void;
+    getDeviceUIds: (hubId: string) => string[];
+    setDeviceUsers: (hubId: string, deviceUsers: DeviceUser[]) => void;
+    getDeviceUsers: (hubId: string) => DeviceUser[];
 }
 
 export type DevicesState = State & Actions;
@@ -73,7 +84,9 @@ const InitialState: State = {
     selectedHubId: null,
     selectedHubName: null,
     error: '',
-    scannedItems: []
+    scannedItems: [],
+    deviceUIds: {},
+    deviceUsers: {},
 };
 
 const {
@@ -95,6 +108,27 @@ const {
 
 export const createDevicesState: StateCreator<DevicesState> = (set, get, api) => ({
     ...InitialState,
+    getDeviceUIds: (hubId: string) => {
+        return get().deviceUIds[hubId];
+    },
+    setDeviceUIds: (hubId: string, deviceUIds) => {
+        set(state => {
+            state.deviceUIds[hubId] = deviceUIds
+            return state;
+        })
+    },
+    setDeviceUsers: (hubId: string, users: DeviceUser[]) => {
+        set(state => {
+            if (!state.deviceUsers[hubId]) {
+                state.deviceUsers[hubId] = {};
+            }
+            state.deviceUsers[hubId] = users;
+            return state;
+        })
+    },
+    getDeviceUsers: (hubId: string) => {
+        return get().deviceUsers[hubId] as DeviceUser[];
+    },
     loadZones: async () => {
         const {setIsLoading, setError, selectedHubId} = useStore.getState();
         try {

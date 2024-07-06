@@ -1,4 +1,22 @@
+import React, {useCallback, useLayoutEffect, useMemo, useState} from "react";
+import {View, Text, StyleSheet, Alert, FlatList, TouchableOpacity} from "react-native";
 import {Screen} from "../../components/Screen/Screen";
+import {ListItem} from "@rneui/base";
+import {navigate} from "../../navigators";
+import {SCREENS} from "../index";
+import {Button, IconSvg} from "../../components";
+import {IconName} from "../../assets";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
+import {DividerGradient} from "../../components/DividerGradient";
+import {useApiService} from "../../services/api.service";
+import {useStore} from "../../store/app.store";
+import {useTranslation} from "react-i18next";
+import SwipeableListItem from "../../components/SwipeableListItem";
+import {useUserAcl} from "../../hooks/useUserAcl.tsx";
+import {UserRole} from "../../types";
+import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
+import {useFocusEffect} from "@react-navigation/native";
+
 import {
     $bottomButton,
     $columnCenter,
@@ -7,165 +25,217 @@ import {
     $screenWithPadding,
     $textBold,
     $textSemiBold,
-    $textWhite
+    $textWhite,
 } from "../../shared/styles";
-import {ListItem} from "@rneui/base";
-import {navigate} from "../../navigators";
-import {SCREENS} from "../index";
-import {Button, IconSvg} from "../../components";
-import {IconName} from "../../assets";
-import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
-import {DividerGradient} from "../../components/DividerGradient";
-import React, {useCallback, useEffect, useState} from "react";
-import {useApiService} from "../../services/api.service";
-import {useStore} from "../../store/app.store";
-import {Alert, StyleSheet, Text, TextStyle, View} from "react-native";
-import {useTranslation} from "react-i18next";
-import {spacing} from "../../theme";
-import SwipeableListItem from "../../components/SwipeableListItem";
-import {useUserAcl} from "../../hooks/useUserAcl.tsx";
-import {UserRole} from "../../types";
-import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
-import {useFocusEffect} from "@react-navigation/native";
-import {flatMap} from "../../utils";
+import {palette, spacing} from "../../theme";
+import {Loader} from "../../components/Loader.tsx";
 
-export const UsersScreen = () => {
-
+export const UsersScreen = ({navigation}) => {
     const {role} = useUserAcl();
+
     const {t} = useTranslation();
-    const {selectedHubId, isLoading, setIsLoading, uid} = useStore();
-    const {getDeviceUsers} = useApiService();
-    const [UIDS, setUIDS] = useState([]);
+    const {
+        selectedHubId,
+        isLoading,
+        setIsLoading,
+        getDeviceUsers,
+        setDeviceUsers,
+        setDeviceUIds,
+        getDeviceUIds,
+        uid
+    } = useStore();
+    const {getDeviceAcl, removeUserFromHub, getUsersByHubID, saveUserName} = useApiService();
+
+    const [UIDS, setUIDS] = useState<string[]>();
     const [users, setUsers] = useState([]);
 
-    const [emails, setEmails] = useState([]);
-    const [res, setRes] = useState(null);
-    const {removeUserFromHub, getUsersByHubID} = useApiService();
+    const navigateUserDetails = (uid: string) => navigate(SCREENS.UserDetails, {user: {...users[uid], uid}});
 
+    const navigateAddNewUser = useCallback(() => navigate(SCREENS.UserDetails, {isNew: true}), []);
 
-    const filterSelectedUID = (uids, uid) => uids.filter(key => key !== uid);
-    const filterOnlyUIDs = (uids) => uids?.filter(key => key.length > 20);
-    const addTechnician = (uids) => [...uids, t('installer')];
-    const loadUsersFromHub = async () => {
-        setIsLoading(true);
-        const res = await getDeviceUsers(selectedHubId);
-        setRes(res);
-        let uids = Object.keys(res);
-        // uids = filterSelectedUID(uids, uid);
-        uids = filterOnlyUIDs(uids);
-        uids = addTechnician(uids);
-        setUIDS(uids);
+    const filterSelectedUID = useCallback((uids, uid) => uids.filter((key) => key !== uid), []);
+    const filterOnlyUIDs = useCallback((uids) => uids?.filter((key) => key.length > 20), []);
+    const addTechnician = useCallback((uids) => [...uids, t("installer")], [t]);
+
+    const loadUsersFromHub = useCallback(async () => {
+        const cachedUids = getDeviceUIds(selectedHubId);
+        setUIDS(cachedUids);
+        const res = await getDeviceAcl(selectedHubId);
         setIsLoading(false);
-    }
+        let uids = Object.keys(res);
+        uids = filterOnlyUIDs(uids);
+        // uids = addTechnician(uids);
+        setDeviceUIds(selectedHubId, uids);
+        if (uids.join('') === cachedUids.join('')) {
+            return;
+        }
+        setUIDS(uids);
+    }, [selectedHubId, getDeviceAcl, filterOnlyUIDs, addTechnician]);
 
-
-    useFocusEffect(
-        useCallback(() => {
-
-            if (selectedHubId) {
-                getUsersByHubID(selectedHubId)
-                    .then((res: any) => {
-                        if (res) {
-                            setUsers(res);
-                        }
-                    })
-                    .catch(err => console.log('getUsersByHubID', err));
+    useFocusEffect(useCallback(() => {
+        setIsLoading(true);
+        if (selectedHubId) {
+            const users = getDeviceUsers(selectedHubId);
+            if (users) {
+                setUsers(users);
             }
+            getUsersByHubID(selectedHubId)
+                .then((res) => {
+                    if (res) {
+                        setDeviceUsers(selectedHubId, res);
+                        setUsers(res);
+                    }
+                })
+                .catch((err) => console.log("getUsersByHubID", err))
+                .finally(() => setIsLoading(false));
+        }
+        loadUsersFromHub();
+    }, [selectedHubId, getDeviceUsers, getUsersByHubID, setDeviceUsers, loadUsersFromHub]));
 
-            loadUsersFromHub();
-        }, [selectedHubId, role])
+    const handleRemove = useCallback(
+        async (currentUID: string) => {
+            try {
+                await removeUserFromHub(selectedHubId, currentUID);
+                const newUIDS = UIDS.filter((item) => item !== currentUID);
+                setUIDS(newUIDS);
+                await saveUserName(uid, selectedHubId, uid, '');
+            } catch (err) {
+                Alert.alert("Could not remove user", err?.message);
+            }
+        },
+        [selectedHubId, removeUserFromHub, UIDS, setUIDS]
     );
 
+    useLayoutEffect(() => {
+        navigation.setOptions({
+            headerRight: () => (
+                <TouchableOpacity
+                    style={{padding: spacing.sm}}
+                    onPress={navigateAddNewUser}>
+                    <IconSvg name={IconName.Plus} color={palette.green}/>
+                </TouchableOpacity>
+            ),
+        })
 
-    const handleAddUser = () => navigate(SCREENS.UserDetails, {isNew: true})
+    }, [navigation]);
 
-    const handleRemove = async (uid: string) => {
-        try {
-            await removeUserFromHub(selectedHubId, uid);
-        } catch (e) {
-            Alert.alert('could not removed user');
+    const formatEmail = useCallback((email) => {
+        if (email?.length > 18) {
+            return email.slice(0, 18) + "...";
         }
-        setUIDS(UIDS.filter(item => item !== uid));
-    };
+        return email;
+    }, []);
 
 
-    return <Screen style={{}}>
-        <ListItem containerStyle={[$listItem, {padding: 0, margin: 0, paddingLeft: 20}]}>
-            <ListItem.Content>
-                <ListItem.Title>
-                    <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? t('email') : ''}/>
-                </ListItem.Title>
-            </ListItem.Content>
-            <ListItem.Content style={{left: 18}}>
-                <ListItem.Title>
-                    <ListItemTitle style={[$textWhite, $textBold]} title={UIDS?.length ? t('role') : ''}/>
-                </ListItem.Title>
-            </ListItem.Content>
-        </ListItem>
-        {!UIDS?.length && !isLoading && <View style={$columnCenter}>
-            <Text style={[$textWhite, $textSemiBold]}>{t('noUsers')}</Text>
-        </View>}
-        {UIDS?.map(uid => {
-            return <SwipeableListItem key={uid} item={uid}
-                                      onSwipeFromLeft={() => handleRemove(uid)}>
-                <ListItem
-                    key={uid}
-                    onPress={() => navigate(SCREENS.UserDetails, {user: {...users[uid], uid}})}
-                    containerStyle={$listItem}>
-                    <IconSvg name={IconName.User}/>
-                    <ListItem.Content>
-                        <ListItem.Title>
-                            <ListItemValue
-                                value={users[uid]?.email?.length > 18 ? users[uid]?.email.slice(0, 18) + '...' : users[uid]?.email}/>
-                        </ListItem.Title>
-                    </ListItem.Content>
+    const renderUserItem = useCallback(
+        ({item: uid}) => {
+            return (
+                <SwipeableListItem key={uid} item={uid} onSwipeFromLeft={() => handleRemove(uid)}>
+                    <ListItem
+                        onPress={() => navigateUserDetails(uid)}
+                        containerStyle={styles.listItem}
+                    >
+                        <IconSvg name={IconName.User}/>
+                        <ListItem.Content>
+                            <ListItem.Title>
+                                <ListItemValue value={formatEmail(users[uid]?.email)}/>
+                            </ListItem.Title>
+                        </ListItem.Content>
+                        <ListItem.Content style={styles.listItemContentLeft}>
+                            <ListItem.Title>
+                                <ListItemValue value={t(users[uid]?.deviceInfo?.role || UserRole.Technician)}/>
+                            </ListItem.Title>
+                        </ListItem.Content>
+                        <ListItem.Chevron size={30}/>
+                    </ListItem>
+                    <DividerGradient/>
+                </SwipeableListItem>
+            );
+        },
+        [users, handleRemove, t, formatEmail]
+    );
 
-                    <ListItem.Content style={{left: 30}}>
-                        <ListItem.Title><ListItemValue
-                            value={t(users[uid]?.deviceInfo?.role || UserRole.Technician)}/></ListItem.Title>
-                    </ListItem.Content>
-                    <ListItem.Chevron size={30}/>
-                </ListItem>
-                <DividerGradient/>
-            </SwipeableListItem>
-        })}
-        <View style={[$bottomButton, $screenWithPadding]}>
-            <Button onPress={handleAddUser} title={'addUserPlus'}/>
-        </View>
-        <DividerGradient/>
-    </Screen>
-}
+    const keyExtractor = useCallback((item) => item, []);
 
-const $dropdown = {
-    paddingTop: spacing.lg
-}
 
-const $noDataText: TextStyle = {
-    ...$headerTitle,
-    backgroundColor: 'red',
-    flexDirection: 'column',
-    flex: 1,
-    alignSelf: 'center',
-    textAlign: 'center',
-    justifyContent: 'center',
-    alignContent: 'center'
-}
+    return (
+        <Screen style={styles.screen}>
+            {isLoading && <Loader/>}
+            <ListItem containerStyle={[styles.listItem, styles.listItemContainer]}>
+                <ListItem.Content>
+                    <ListItem.Title>
+                        <ListItemTitle style={[styles.textWhite, styles.textBold]}
+                                       title={UIDS?.length ? t("email") : ""}/>
+                    </ListItem.Title>
+                </ListItem.Content>
+                <ListItem.Content style={styles.listItemContent}>
+                    <ListItem.Title>
+                        <ListItemTitle style={[styles.textWhite, styles.textBold]}
+                                       title={UIDS?.length ? t("role") : ""}/>
+                    </ListItem.Title>
+                </ListItem.Content>
+            </ListItem>
+            {UIDS?.length === 0 && !isLoading && (
+                <View style={styles.columnCenter}>
+                    <Text style={[styles.textWhite, styles.textSemiBold]}>{t("noUsers")}</Text>
+                </View>
+            )}
+            <FlatList
+                data={UIDS}
+                renderItem={renderUserItem}
+                keyExtractor={keyExtractor}
+            />
+            {/*<View style={[styles.bottomButton, styles.screenWithPadding]}>*/}
+            {/*    <Button onPress={navigateAddNewUser} title={"addUserPlus"}/>*/}
+            {/*</View>*/}
+        </Screen>
+    );
+};
+
 
 const styles = StyleSheet.create({
+    screen: {},
+    listItem: $listItem,
+    listItemContainer: {
+        padding: 0,
+        margin: 0,
+        paddingLeft: 20,
+    },
+    listItemContent: {
+        left: 18,
+    },
+    listItemContentLeft: {
+        left: 30,
+    },
+    columnCenter: $columnCenter,
+    textWhite: $textWhite,
+    textBold: $textBold,
+    textSemiBold: $textSemiBold,
+    bottomButton: $bottomButton,
+    screenWithPadding: $screenWithPadding,
     container: {
         flex: 1,
         marginTop: 50,
     },
     rightAction: {
-        backgroundColor: 'red',
-        // justifyContent: 'center',
-        // flex: 1,
-        // alignItems: 'flex-end',
-        // paddingRight: 20,
+        backgroundColor: "red",
     },
     actionText: {
-        color: 'white',
-        fontWeight: '600',
+        color: "white",
+        fontWeight: "600",
         padding: 20,
+    },
+    dropdown: {
+        paddingTop: spacing.lg,
+    },
+    noDataText: {
+        ...$headerTitle,
+        backgroundColor: "red",
+        flexDirection: "column",
+        flex: 1,
+        alignSelf: "center",
+        textAlign: "center",
+        justifyContent: "center",
+        alignContent: "center",
     },
 });

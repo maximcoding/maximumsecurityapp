@@ -54,7 +54,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     const [userRole, setUserRole] = useState(UserRole.Owner);
     const [passcodeValid, setPasscodeValid] = useState(false);
     const [hubIdValid, setHubIdValid] = useState(false);
-    const {addUserToHub, getUserFromHub, getUserFromUsers} = useApiService();
+    const {getUserFromUsers} = useApiService();
     const MAX_LENGTH = 4
 
     const handleHubNameChange = (value: string) => {

@@ -1,12 +1,11 @@
 import {ListItem} from "@rneui/base";
-import {$borderRadius, $listItem, $listItemValue, $textSmallGray, $textSmallWhite} from "../../shared/styles";
+import {$borderRadius, $listItem} from "../../shared/styles";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {IconSize} from "../../theme/sizing";
-import {fontSize, palette, spacing} from "../../theme";
-import {Alert, Share, Text, TouchableOpacity, View, ViewStyle} from "react-native";
+import {palette, spacing} from "../../theme";
+import {Alert, Clipboard, Share, View, ViewStyle} from "react-native";
 import {DividerGradient} from "../../components/DividerGradient";
 import React, {useEffect, useState} from "react";
-import {Clipboard} from 'react-native';
 import {createRandom4DigitPinCode} from "../../utils/expirationTime";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {useTranslation} from "react-i18next";
@@ -29,7 +28,7 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode}: IHubPinCod
 
     const {addUserToHub, updateTechCode, updateUserCode} = useApiService();
     const [isLoading, setIsLoading] = useState(false);
-    const {selectedHubId} = useStore();
+    const {selectedHubId, uid} = useStore();
     const {showToast} = useAndroidToast();
     const {t} = useTranslation();
     const [code, setUserCode] = useState<any>(userCode);
@@ -90,10 +89,10 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode}: IHubPinCod
     const changeUserCode = async (value: string) => {
         setUserCode(value);
         if (value.length === 4) {
-            if (!userRole) {
-                await updateTechCode(selectedHubId, +value);
+            if (userRole === UserRole.Technician) {
+                await updateTechCode(uid, selectedHubId, +value);
             } else {
-                await updateUserCode(role, selectedHubId, userUID, +value);
+                await updateUserCode(uid, role, selectedHubId, userUID, +value);
             }
             Alert.alert('', t('userHasBeenUpdated'))
         }

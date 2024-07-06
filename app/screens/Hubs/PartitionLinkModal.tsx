@@ -183,7 +183,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
 
         </ConfirmModal>
 
-        <View style={$rightContent}>
+        <View style={$inputWithPencil}>
             <TextInput
                 editable={isEditable}
                 onChange={handleInputChange}
@@ -208,7 +208,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
 
 const $flexEnd: ViewStyle = {justifyContent: 'flex-end'};
 const $containerDivider = [$rowCenter, {paddingVertical: spacing.md}];
-const $rightContent = [$rowCenter, {paddingTop: spacing.xxl, ...$screenPadding}];
+export const $inputWithPencil = [$rowCenter, {paddingTop: spacing.xxl, ...$screenPadding}];
 const $item = [$screenPadding, $flex1];
 
 const $imageContainer: ViewStyle = {paddingRight: spacing.md};

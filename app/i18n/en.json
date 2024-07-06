@@ -414,7 +414,7 @@
   "messages.validation.deviceLocked": "Device is locked",
   "messages.validation.invalidSerialNumber": "Invalid Serial Number",
   "messages.validation.serialNumberAlreadyScanned": "Serial Number already scanned",
-  "messages.validation.userAlreadyExist": "Already exist",
+  "messages.validation.userAlreadyExist": "User already exist",
   "messages.validation.deviceAlreadyExist": "Device already exists in {{zoneName}}",
   "messages.validation.unrecognizedDeviceType": "Unrecognized device type",
   "messages.info.retryZoneLearn": "Retry zone learn..",

@@ -1,4 +1,7 @@
 function formatPhoneNumber(phoneNumber) {
+    if (!phoneNumber) {
+        return '';
+    }
     // Extract the country code
     const countryCode = phoneNumber.slice(0, 4); // +972
     const restOfNumber = phoneNumber.slice(4); // 540001122

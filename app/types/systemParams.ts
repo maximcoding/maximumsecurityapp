@@ -27,7 +27,7 @@ export type InputRecord = Record<number, {
 }>;
 
 export type SystemParamPartition = {
-    id?: string;
+    id?: string | number;
     arm: BooleanType;
     name: string;
     zones: string;

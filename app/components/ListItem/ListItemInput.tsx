@@ -26,6 +26,7 @@ export interface ListItemInputProps {
     valueButton?: boolean;
     onValuePress?: any;
     maxLength?: number;
+    isEditable?: boolean;
     onChange?: any;
 }
 
@@ -36,6 +37,7 @@ export const ListItemInput = (props: ListItemInputProps) => {
         value,
         style,
         inputStyle,
+        isEditable,
         keyboardType,
         valueButton,
         title,
@@ -64,7 +66,7 @@ export const ListItemInput = (props: ListItemInputProps) => {
             />}
             {!isPassword && <TextInput
                 maxLength={props?.maxLength}
-                editable={!props.disabled}
+                editable={!props.disabled || isEditable}
                 placeholder={placeholder}
                 keyboardType={keyboardType || 'default'}
                 value={value}
