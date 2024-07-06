@@ -36,7 +36,7 @@ import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {Avatar} from "../../components/Avatar/Avatar.tsx";
 import {ScrollView} from 'react-native-gesture-handler';
-import {IconName} from "../../assets";
+import {IconName, ImageSvg} from "../../assets";
 import formatPhoneNumber from "../../utils/formatPhone.ts";
 import {useAndroidToast} from "../../hooks/useAndroidToast.tsx";
 
@@ -121,10 +121,11 @@ export const UserDetailsScreen = ({route, navigation}) => {
         setIsLoading(true);
         const isTechnician = (!userRole || userRole === UserRole.Technician) && userUID;
         try {
+            const expiration = userExpiration === '' ? userExpiration : 0;
             if (isTechnician) {
-                await updateTechExpiration(selectedHubId, userUID,userExpiration);
+                await updateTechExpiration(selectedHubId, userUID, expiration);
             } else {
-                await updateUserExpiration(selectedHubId, userUID, userExpiration);
+                await updateUserExpiration(selectedHubId, userUID, expiration);
             }
         } catch (e) {
             console.log('saveExpiration err :', e);
@@ -329,15 +330,17 @@ export const UserDetailsScreen = ({route, navigation}) => {
 
         {/*</ConfirmModal>*/}
 
-        {userImage && <View style={styles.avatarContainer}>
+        <View style={[styles.avatarContainer, {opacity: userImage ? 1 : 0.1}]}>
             <View style={styles.avatarInnerContainer}>
-                <Avatar disableUpload={true} userUrl={userImage}
-                        placeholderTop={-26}
-                        placeholderHeight={195}
-                        placeholderWidth={195}
-                        style={styles.avatar}/>
+                {userImage && <Avatar disableUpload={true}
+                                      userUrl={userImage}
+                                      placeholderTop={-26}
+                                      placeholderHeight={195}
+                                      placeholderWidth={195}
+                                      style={styles.avatar}/>}
+                {!userImage && <ImageSvg.Brand style={{alignSelf: 'center', top: 40}}/>}
             </View>
-        </View>}
+        </View>
 
         <ListItem containerStyle={[styles.inputContainer]} topDivider={false}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}

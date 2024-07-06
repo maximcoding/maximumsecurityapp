@@ -405,7 +405,7 @@ class ApiService implements IApiService {
 
     updateTechCode = async (hubId: string, techUID: string, code: number) => {
         try {
-            await updateFirebase(`devices/${hubId}/acl/tech/code`, code);
+            await writeFirebase(`devices/${hubId}/acl/tech/code`, code);
             // await updateFirebase(`users/${techUID}/acl/${hubId}/code`, code);
         } catch (err) {
             throw err

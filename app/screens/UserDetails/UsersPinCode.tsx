@@ -89,12 +89,17 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode}: IHubPinCod
     const changeUserCode = async (value: string) => {
         setUserCode(value);
         if (value.length === 4) {
-            if (userRole === UserRole.Technician) {
-                await updateTechCode(uid, selectedHubId, +value);
-            } else {
-                await updateUserCode(uid, role, selectedHubId, userUID, +value);
+            console.log('userRole', userRole);
+            try {
+                if (userRole === UserRole.Technician) {
+                    await updateTechCode(uid, selectedHubId, +value);
+                } else {
+                    await updateUserCode(uid, role, selectedHubId, userUID, +value);
+                }
+            } catch (e) {
+                Alert.alert('', e.message)
             }
-            Alert.alert('', t('userHasBeenUpdated'))
+            showToast(t('userHasBeenUpdated'))
         }
     }
 
