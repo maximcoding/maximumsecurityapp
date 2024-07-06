@@ -17,7 +17,6 @@ import {spacing} from "../../theme";
 import {ImageSvg} from "../../assets";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {goBack, navigate} from "../../navigators";
-import {SCREENS} from "../index";
 import {useStore} from "../../store/app.store";
 
 

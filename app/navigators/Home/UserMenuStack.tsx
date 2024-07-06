@@ -4,7 +4,7 @@ import {USER_MENU_SCREENS, UserMenuScreen} from "../../screens"
 import {StackScreenWithBackButtonHeaderTitleOptions} from "../options/StackScreenOptions";
 import {HubStackScreenList} from "./HubsStack";
 import {$headerTitle} from "../../shared/styles";
-import {palette} from "../../theme";
+import {palette, spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
@@ -109,7 +109,8 @@ const ScreenOptions = (props, hubName, t) => {
         headerTitleAlign: 'center',
         headerTitleStyle: $headerTitle,
         headerTintColor: palette.white,
-        headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
+        headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}
+                                      style={{paddingLeft: 0, padding: spacing.sm}}/>,
         headerTitle: (p) => <HeaderTitle title={title}/>,
     }
 }
