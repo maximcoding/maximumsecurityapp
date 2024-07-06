@@ -101,19 +101,18 @@ export const categorizeDate = (timestamp) => {
     // @ts-ignore
     const diffTime = today - date;
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
     if (diffDays === 0) return "today";
     if (diffDays === 1) return "yesterday";
     return `${diffDays} days ago`;
 }
 
 export const sortDates = (data) => {
-    return data.map(item => ({...item, category: categorizeDate(item.timestamp)}))
+    return data.map(item => ({...item, day: categorizeDate(item.timestamp)}))
         .sort((a, b) => {
             const order = ["today", "yesterday"];
-            const aCategory = order.includes(a.category) ? order.indexOf(a.category) : parseInt(a.category);
-            const bCategory = order.includes(b.category) ? order.indexOf(b.category) : parseInt(b.category);
-            return aCategory - bCategory;
+            const aDay = order.includes(a.day) ? order.indexOf(a.day) : parseInt(a.day);
+            const bDay = order.includes(b.day) ? order.indexOf(b.day) : parseInt(b.day);
+            return aDay - bDay;
         });
 }
 
