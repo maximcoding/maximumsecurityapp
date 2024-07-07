@@ -7,6 +7,7 @@ import differenceInBusinessDays from 'date-fns/differenceInBusinessDays';
 import differenceInDays from 'date-fns/differenceInDays';
 
 import {currentLocale} from "../i18n";
+import moment from "moment";
 
 type Options = Parameters<typeof format>[2]
 
@@ -90,30 +91,17 @@ export const parseDateTime = (dateTimeString: string) => {
     return date;
 }
 
-export const categorizeDate = (timestamp) => {
-    const date = new Date(timestamp);
-    const today = new Date();
+export const getDaysAgoLabel = (date) => {
+    const mDate = moment(date);
+    const today = moment().startOf('day');
+    const daysDiff = today.diff(mDate.startOf('day'), 'days');
 
-    // Set time part of today to 00:00:00 for accurate day comparison
-    today.setHours(0, 0, 0, 0);
-
-    // Calculate the difference in days
-    // @ts-ignore
-    const diffTime = today - date;
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    if (diffDays === 0) return "today";
-    if (diffDays === 1) return "yesterday";
-    return `${diffDays} days ago`;
+    if (daysDiff === 0) {
+        return 'Today';
+    } else if (daysDiff === 1) {
+        return 'Yesterday';
+    } else {
+        return `${daysDiff} Days Ago`;
+    }
 }
-
-export const sortDates = (data) => {
-    return data.map(item => ({...item, day: categorizeDate(item.timestamp)}))
-        .sort((a, b) => {
-            const order = ["today", "yesterday"];
-            const aDay = order.includes(a.day) ? order.indexOf(a.day) : parseInt(a.day);
-            const bDay = order.includes(b.day) ? order.indexOf(b.day) : parseInt(b.day);
-            return aDay - bDay;
-        });
-}
-
 

@@ -1,7 +1,11 @@
 import React from "react"
 import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack"
-import {USER_MENU_SCREENS, UserMenuScreen} from "../../screens"
-import {StackScreenWithBackButtonHeaderTitleOptions} from "../options/StackScreenOptions";
+import {SCREENS, USER_MENU_SCREENS, UserMenuScreen} from "../../screens"
+import {
+    HalfStackModalScreenOptions,
+    StackModalScreenOptions,
+    StackScreenWithBackButtonHeaderTitleOptions
+} from "../options/StackScreenOptions";
 import {HubStackScreenList} from "./HubsStack";
 import {$headerTitle} from "../../shared/styles";
 import {palette, spacing} from "../../theme";
@@ -21,6 +25,8 @@ import {CentralStationsScreen} from "../../screens/HubSettings/CentralStationsSc
 import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
 import {AutoArmScreen} from "../../screens/HubSettings/AutoArmScreen.tsx";
 import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
+import {HubModalList} from "../../screens/Hubs/HubModalList.tsx";
+import {SwitchAccountModal} from "../../screens/SwitchAccount/SwitchAccount.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
@@ -28,6 +34,7 @@ export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserDetails]: undefined
     [USER_MENU_SCREENS.AddNewHub]: undefined
     [USER_MENU_SCREENS.Preferences]: undefined
+    [USER_MENU_SCREENS.SwitchAccount]: undefined
     [HUB_SETTINGS_NAVIGATIONS.Users]: undefined
     [HUB_SETTINGS_NAVIGATIONS.PinCode]: undefined
     [HUB_SETTINGS_NAVIGATIONS.AdvancedSettings]: undefined
@@ -91,6 +98,11 @@ export const UserMenuStack = (props) => {
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.ShabbatMode} component={ShabbatModeScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
+
+
+            <Stack.Group screenOptions={StackModalScreenOptions}>
+                <Stack.Screen name={USER_MENU_SCREENS.SwitchAccount} component={SwitchAccountModal}/>
+            </Stack.Group>
 
         </Stack.Navigator>
     )

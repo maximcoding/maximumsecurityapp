@@ -4,7 +4,6 @@ import React, {useEffect, useLayoutEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
     HalfStackModalScreenOptions,
-    StackModalScreenOptions,
     StackScreenOptions, StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";

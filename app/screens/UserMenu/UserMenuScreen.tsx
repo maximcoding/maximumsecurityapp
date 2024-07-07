@@ -1,4 +1,4 @@
-import React, {FC} from "react";
+import React, {FC, useLayoutEffect} from "react";
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {ListItem} from "@rneui/base";
 import {useTranslation} from "react-i18next";
@@ -8,7 +8,7 @@ import {useStore} from "../../store/app.store";
 import {Avatar} from "../../components/Avatar/Avatar";
 import {
     $bottomButton,
-    $screenWithPadding, $textSmallGray, $textSmallWhite, $textWhite
+    $screenWithPadding, $textGray, $textSmallGray, $textSmallWhite, $textWhite
 } from "../../shared/styles";
 import {Button, IconSvg, ScreenX} from "../../components";
 import {UserName} from "../../components/Avatar/AvatarUserName";
@@ -19,8 +19,11 @@ import {Screen} from "../../components/Screen/Screen";
 import {NAVIGATIONS} from "../index";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing.ts";
+import Icon, {IconType} from "react-native-dynamic-vector-icons";
 
 interface UserMenuScreenProps {
+    navigation: any;
+    route?: any;
 }
 
 
@@ -33,12 +36,13 @@ export enum USER_MENU_SCREENS {
     UserDetails = 'userDetails',
     AddAccount = 'addAccount',
     AddNewHub = 'addNewHub',
-    JoinToSystem = 'joinToSystem'
+    JoinToSystem = 'joinToSystem',
+    SwitchAccount = "switchAccount"
 }
 
-export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
+export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
 
-    const {uid, logout, userProfile, selectedHubId, loadHubs, hubs} = useStore();
+    const {uid, logout, selectedHubId, loadHubs} = useStore();
     const {t} = useTranslation();
 
     const handleLogout = async () => logout();
@@ -53,12 +57,21 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
         }
     }
 
+    useLayoutEffect(() => {
+        navigation.setOptions({
+            headerRight: () => (
+                <TouchableOpacity
+                    style={{padding: spacing.sm}}
+                    onPress={syncHubs}>
+                    <SimpleLineIcon name={'cloud-download'} color={palette.green} size={IconSize.RoundButton}/>
+                    <Text style={[$textSmallGray, {fontSize: fontSize.tiny}]}>Sync</Text>
+                </TouchableOpacity>
+            ),
+        })
+    }, [navigation]);
+
     return (<Screen style={$screenWithPadding}>
 
-            <TouchableOpacity onPress={() => syncHubs()} style={{position: 'absolute', right: 30}}>
-                <SimpleLineIcon name={'cloud-download'} color={palette.green} size={IconSize.RoundButton}/>
-                <Text style={[{fontSize: fontSize.tiny}]}>Sync</Text>
-            </TouchableOpacity>
 
             <View style={styles.avatarContainer}>
                 <View style={styles.avatarInnerContainer}>
@@ -110,6 +123,14 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = () => {
                 <IconSvg name={IconName.PlusSmall} width={30} height={30}/>
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddNewHub}/></ListItem.Title>
+                </ListItem.Content>
+            </ListItem>
+            <DividerGradient/>
+
+            <ListItem onPress={() => navigate(USER_MENU_SCREENS.SwitchAccount)} containerStyle={styles.listItem}>
+                <Icon type={IconType.Feather} name={'refresh-cw'} size={IconSize.Button} color={palette.white}/>
+                <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.SwitchAccount}/></ListItem.Title>
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>

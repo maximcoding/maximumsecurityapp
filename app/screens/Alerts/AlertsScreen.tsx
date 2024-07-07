@@ -1,7 +1,7 @@
 import React, {FC, useEffect, useState} from "react";
-import {$listItem, $rowCenter, $textBold, $textGray, $textSmallWhite, $textWhite} from "../../shared/styles";
+import {$listItem, $rowCenter, $textBold, $textSmallWhite, $textWhite} from "../../shared/styles";
 import {Screen} from "../../components/Screen/Screen";
-import {fontSize, palette, spacing} from "../../theme";
+import {palette, spacing} from "../../theme";
 import {ListItem} from "@rneui/base";
 import {IconSvg} from "../../components";
 import {IconName, ImagePng} from "../../assets";
@@ -11,16 +11,19 @@ import {ListItemSubtitle} from "../../components/ListItem/ListItemSubTitle";
 import {SegmentedControl} from "../../components/SegmentedControl/SegmentedControl";
 import {useApiService} from "../../services/api.service.ts";
 import {useStore} from "../../store/app.store.ts";
-import {flatMap, showLast4Digits} from "../../utils";
+import {flatMap} from "../../utils";
 import {useTranslation} from "react-i18next";
-import {sortDates} from "../../utils/formatDate.ts";
-import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
+import {getDaysAgoLabel} from "../../utils/formatDate.ts";
 import {responsiveSize} from "../../utils/responsive.ts";
 import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
 import {IconSize} from "../../theme/sizing.ts";
+import {useUserAcl} from "../../hooks/useUserAcl.tsx";
+import {UserRole} from "../../types";
+import {Loader} from "../../components/Loader.tsx";
 
 export const AlertsScreen: FC<any> = ({route}) => {
 
+    const {role} = useUserAcl();
     const {t} = useTranslation();
     const {getHubAlerts} = useApiService();
     const body = route?.params?.body;
@@ -53,8 +56,7 @@ export const AlertsScreen: FC<any> = ({route}) => {
         getHubAlerts(uid, selectedHubId).then(res => {
             if (res) {
                 const flatted = flatMap(res);
-                const sorted = sortDates(flatted.map(obj => obj))
-                setAlerts(sorted)
+                setAlerts(flatted)
                 setIsLoading(true);
             }
         }).catch(err => console.log('getHubAlerts', err));
@@ -64,6 +66,20 @@ export const AlertsScreen: FC<any> = ({route}) => {
     const handleOnPressHub = (hubId) => {
         // selectHub(hubId);
         // navigation.goBack();
+    }
+
+    if (!role) {
+        return <Loader/>
+    }
+    if (role === UserRole.Technician) {
+        return <Screen style={{
+            flex: 1, alignItems: 'center',
+            alignContent: 'center',
+            justifyContent: 'center'
+        }}>
+            <Image source={ImagePng.HubBlack} style={$imageLarge}/>
+            <Text style={[$textBold, $textWhite]}>{t('userNotSupported')}</Text>
+        </Screen>
     }
 
     const handleSelectSegment = (value: string) => setSelectedSegment(value);
@@ -85,7 +101,8 @@ export const AlertsScreen: FC<any> = ({route}) => {
                 <ChevronIcon direction={ChevronIconDir.down} size={IconSize.RoundButton}/>
             </TouchableOpacity>
             <View style={{paddingHorizontal: spacing.xl}}>
-                <SegmentedControl onSelect={value => handleSelectSegment(value)} selected={selectedSegment}
+                <SegmentedControl onSelect={value => handleSelectSegment(value)}
+                                  selected={selectedSegment}
                                   options={segments}/>
             </View>
             <ScrollView>
@@ -94,7 +111,9 @@ export const AlertsScreen: FC<any> = ({route}) => {
                         <View style={{
                             alignSelf: 'center',
                             paddingTop: spacing.md,
-                        }}><Text style={[$textWhite, $rowCenter, $textBold]}>{t(alert.day)}</Text></View>
+                        }}><Text style={[$textWhite, $rowCenter, $textBold]}>{t(getDaysAgoLabel(alert.timestamp))}
+                        </Text>
+                        </View>
                         <ListItem containerStyle={$listItem} topDivider={false}>
                             <IconSvg color={palette.orange} name={IconName.Ring}/>
                             <ListItem.Content>
@@ -117,4 +136,10 @@ export const AlertsScreen: FC<any> = ({route}) => {
 const $image: ImageStyle = {
     height: responsiveSize(30),
     width: responsiveSize(30),
+}
+
+
+const $imageLarge: ImageStyle = {
+    height: responsiveSize(110),
+    width: responsiveSize(110),
 }

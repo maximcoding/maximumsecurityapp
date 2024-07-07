@@ -390,6 +390,8 @@
   "transferSystem": "Transfer System",
   "sensors": "Sensors",
   "allActivity": "All Activity",
+  "userNotSupported": "User not supported",
+  "switchAccount": "Switch Accounts",
   "motion": "Motion",
   "alarm": "Alarm",
   "email": "Email",

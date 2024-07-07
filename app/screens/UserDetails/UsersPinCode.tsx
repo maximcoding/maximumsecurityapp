@@ -89,7 +89,6 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode}: IHubPinCod
     const changeUserCode = async (value: string) => {
         setUserCode(value);
         if (value.length === 4) {
-            console.log('userRole', userRole);
             try {
                 if (userRole === UserRole.Technician) {
                     await updateTechCode(uid, selectedHubId, +value);
@@ -98,6 +97,7 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode}: IHubPinCod
                 }
             } catch (e) {
                 Alert.alert('', e.message)
+                setUserCode(userCode);
             }
             showToast(t('userHasBeenUpdated'))
         }
