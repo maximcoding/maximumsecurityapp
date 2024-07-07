@@ -10,106 +10,112 @@ import {spacing} from "../../theme";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
+import {useAsyncStorage} from "../../hooks/useAsyncStorage.tsx";
 
 export const ContactsScreen = () => {
-
     const objectId = '001';
-    const fetch = async (hubId: string) => readFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`);
-
-    const updateData = (hubId: string, data: any) => updateFirebase(`devices/${hubId}/desired/configs/contacts`, data);
-    const updateObject = (hubId: string, objectId: string, obj: Contact) => updateFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`, obj);
-
     const {selectedHubId, setIsLoading, isLoading} = useStore();
 
     const [contacts, setContacts] = useState<Contact[]>();
     const [contact, setContact] = useState<Contact>();
-    // Central Station
-
-    const handleCallOut = async (callOut) => {
-        const obj: Contact = {...contact, callOut};
-        contacts[objectId] = obj;
-        setContact(obj);
-        setContacts(contacts)
-        await updateObject(selectedHubId, objectId, obj);
-    }
-
-    const handleSmsOut = async (smsOut) => {
-        const obj: Contact = {...contact, smsOut};
-        contacts[objectId] = obj;
-        setContact(obj);
-        setContacts(contacts)
-        await updateObject(selectedHubId, objectId, obj);
-    }
-
-    const handleName = async (name: string) => {
-        const obj = {...contacts[objectId], name};
-        setContact(obj);
-        await updateObject(selectedHubId, objectId, obj);
-    }
-
-    const handleTelCall = async (telCall: string) => {
-        const obj = {...contacts[objectId], telCall};
-        setContact(obj);
-        await updateObject(selectedHubId, objectId, obj);
-    }
-
-    const handleSMS = async (telSMS: string) => {
-        const obj = {...contacts[objectId], telSMS};
-        setContact(obj);
-        await updateObject(selectedHubId, objectId, obj);
-    }
-
+    const [contactsCache, setContactsCache] = useAsyncStorage('contactsCache', {});
+    const fetchContacts = async (hubId: string) => {
+        if (contactsCache[hubId]) {
+            setContacts(contactsCache[hubId]);
+            setContact(contactsCache[hubId][objectId]);
+            setIsLoading(false);
+        } else {
+            try {
+                const contactsData = await readFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`);
+                await setContactsCache({...contactsCache, [hubId]: contactsData});
+                setContacts(contactsData);
+                setContact(contactsData[objectId]);
+                setIsLoading(false);
+            } catch (error) {
+                console.error('Error fetching contacts:', error);
+                setIsLoading(false);
+            }
+        }
+    };
 
     useEffect(() => {
-        setIsLoading(true);
-        fetch(selectedHubId).then((res: Contact[]) => {
-            setContacts(res);
-            setContact(res[objectId]);
-            setIsLoading(false);
-        }).catch(err => console.log('Contact[]', err));
+        fetchContacts(selectedHubId);
     }, [selectedHubId]);
 
-    if (isLoading) {
-        return <Loader/>
-    }
 
-    return (<Screen>
+    const updateContact = async (hubId: string, updatedContact: Contact) => {
+        try {
+            const updatedContacts = {...contacts, [objectId]: updatedContact};
+            setContacts(updatedContacts);
+            setContact(updatedContact);
+            console.log('updatedContact', updatedContact);
+            await updateFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`, updatedContact);
+        } catch (error) {
+            console.error('Error updating contact:', error);
+        }
+    };
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <SwitchRow labelText={'callOut'} showExclamation={false}
-                       isEnabled={contact?.callOut === 1}
-                       onValueChange={value => handleCallOut(+value)}/>
-        </ListItem>
-        <DividerGradient/>
+    const handleUpdate = async (field: keyof Contact, value: any) => {
+        try {
+            const updatedContact = {...contact, [field]: value};
+            await updateContact(selectedHubId, updatedContact);
+        } catch (error) {
+            console.error(`Error updating ${field}:`, error);
+        }
+    };
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput placeholder={'contactName'} value={contact?.name ? contact?.name + '' : ''}
-                           onChange={value => handleName(value)}
-                           title={'contactName'}/>
-        </ListItem>
-        <DividerGradient/>
+    return (
+        <Screen>
+            {isLoading && <Loader/>}
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <SwitchRow
+                    labelText={'callOut'}
+                    showExclamation={false}
+                    isEnabled={contact?.callOut === 1}
+                    onValueChange={(value) => handleUpdate('callOut', +value)}
+                />
+            </ListItem>
+            <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <SwitchRow labelText={'smsOut'} showExclamation={false}
-                       isEnabled={contact?.smsOut === 1}
-                       onValueChange={value => handleSmsOut(+value)}/>
-        </ListItem>
-        <DividerGradient/>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput
+                    placeholder={'contactName'}
+                    value={contact?.name || ''}
+                    onChange={(value) => handleUpdate('name', value)}
+                    title={'contactName'}
+                />
+            </ListItem>
+            <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput placeholder={'phoneToCall'} value={contact?.telCall ? contact?.telCall + '' : ''}
-                           onChange={value => handleTelCall(value)}
-                           title={'telCall'}/>
-        </ListItem>
-        <DividerGradient/>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <SwitchRow
+                    labelText={'smsOut'}
+                    showExclamation={false}
+                    isEnabled={contact?.smsOut === 1}
+                    onValueChange={(value) => handleUpdate('smsOut', +value)}
+                />
+            </ListItem>
+            <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput placeholder={'phoneToSMS'}
-                           value={contact?.telSMS ? contact?.telSMS + '' : ''}
-                           onChange={value => handleSMS(value)}
-                           title={'telSMS'}/>
-        </ListItem>
-        <DividerGradient/>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput
+                    placeholder={'phoneToCall'}
+                    value={contact?.telCall || ''}
+                    onChange={(value) => handleUpdate('telCall', value)}
+                    title={'telCall'}
+                />
+            </ListItem>
+            <DividerGradient/>
 
-    </Screen>)
-}
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput
+                    placeholder={'phoneToSMS'}
+                    value={contact?.telSMS || ''}
+                    onChange={(value) => handleUpdate('telSMS', value)}
+                    title={'telSMS'}
+                />
+            </ListItem>
+            <DividerGradient/>
+        </Screen>
+    );
+};

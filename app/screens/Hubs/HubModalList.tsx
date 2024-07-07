@@ -30,14 +30,12 @@ import {HubUnit} from "../../store/devices.store";
 import {useApiService} from "../../services/api.service.ts";
 import {SystemParams} from "../../types/systemParams.ts";
 import {ShabbatMode, ShabbatModeText} from "../HubSettings/ShabbatMode.tsx";
-import {HUB_SETTINGS_NAVIGATIONS} from "../HubSettings/HubSettingsScreen.tsx";
 import {showLast4Digits} from "../../utils";
 
 export const HubModalList = ({navigation}) => {
 
     const {t} = useTranslation();
     const {hubName, setDeviceName} = useHubName();
-    const hubNameRef = useRef(null);
     const {getSysParams} = useApiService();
     const {hubs, removeHubDevice, selectHub, selectedHubId, uid, updateHubName} = useStore();
     const [downloadUrl, setDownloadUrl] = useState('');
@@ -113,7 +111,8 @@ export const HubModalList = ({navigation}) => {
         setSelectedHubName(trimmed);
         try {
             await setDeviceName(uid, selectedHubId, trimmed);
-        } catch (e) {
+        } catch (err) {
+            console.log('setDeviceName err: ', err.message)
         }
         updateHubName(selectedHubId, trimmed)
         selectHub(selectedHubId);

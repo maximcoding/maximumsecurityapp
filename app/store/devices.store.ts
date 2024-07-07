@@ -208,7 +208,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     selectHub: async (selectedHubId: string) => {
         const {setError, userProfile, uid} = useStore.getState();
         try {
-            let selectedHubName = '';
+            let selectedHubName = get().selectedHubName;
             if (selectedHubId) {
                 try {
                     await logDevice(selectedHubId, userProfile?.name);
@@ -261,10 +261,10 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         const index = hubs?.findIndex(h => h.id === hubId);
         const updated = [...hubs];
         if (index > -1) {
-            const hub = updated[index];
-            updated[index] = {...hub, name};
             set(state => {
-                state.selectedHubName = state.selectedHubId === hubId ? name : state.selectedHubName;
+                const updateName = state.selectedHubId === hubId ? name : state.selectedHubName;
+                state.selectedHubName = updateName;
+                updated[index].name = updateName;
                 state.hubs = updated;
                 return state;
             });

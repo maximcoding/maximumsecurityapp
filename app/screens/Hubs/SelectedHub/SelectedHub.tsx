@@ -20,6 +20,7 @@ import {AddHubState} from "./HubTabs/AllDevices/AddHubState";
 import {useFocusEffect} from "@react-navigation/native";
 import {useApiService} from "../../../services/api.service";
 import {PicCodeMode, PinCodeScreenParams} from "../../UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";
+import {useHubName} from "../../../hooks/useHubName.tsx";
 
 interface SelectedHubScreenProps extends HomeTabsParamList {
     navigation: any;
@@ -32,7 +33,6 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
         loadPartitions,
         loadZones,
         selectedHubId,
-        selectedHubName,
         setScannedItems,
         setScannedQR,
         hubs,
@@ -40,6 +40,8 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
         setUserProfile,
         uid
     } = useStore();
+
+    const {hubName} = useHubName();
     const {getUser} = useApiService();
 
 
@@ -96,10 +98,11 @@ export const SelectedHub: FC<SelectedHubScreenProps> = function SelectedHubScree
         }
     }, [selectedHubId]);
 
+
     return (
         <Screen style={$background}>
             <View style={styles.hubAndPlus}>
-                <Text style={styles.hubName}>{t(selectedHubName || 'registerHub')}</Text>
+                <Text style={styles.hubName}>{t(hubName || 'registerHub')}</Text>
                 <View style={styles.orangeIndicator}></View>
 
                 {<TouchableOpacity onPress={handleOnHubAdd}>
