@@ -96,7 +96,7 @@ export const UsersScreen = ({navigation}) => {
         async (currentUID: string) => {
             try {
                 await removeUserFromHub(selectedHubId, currentUID);
-                const newUIDS = UIDS.filter((item) => item !== currentUID);
+                const newUIDS = UIDS?.filter((item) => item !== currentUID);
                 setUIDS(newUIDS);
                 await saveUserName(uid, selectedHubId, uid, '');
             } catch (err) {
