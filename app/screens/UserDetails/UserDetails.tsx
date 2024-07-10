@@ -109,7 +109,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
     const hideModal = () => setModalVisible(false);
 
     const getUserImage = async (userUID: string) => await downloadImage(`images/users/${userUID}`);
-    const searchByEmail = async (text: string) => await searchUserByEmail(text);
+    const searchByEmail = async (selectedHubId: string, text: string) => await searchUserByEmail(selectedHubId, text);
 
     const loadUsername = async (uid, hubId, userUID) => {
         const res = await getUserName(uid, hubId, userUID)
@@ -221,7 +221,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
             setUserEmail(email);
             const code = createRandom4DigitPinCode();
 
-            found = await searchByEmail(email);
+            found = await searchByEmail(selectedHubId, email);
             if (!found) {
                 Alert.alert(t('wrongEmailAddress'), email);
                 return;

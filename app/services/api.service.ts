@@ -221,12 +221,12 @@ class ApiService implements IApiService {
         }
     }
 
-    searchUserByEmail = async (email: string) => {
+    searchUserByEmail = async (selectedHubId: string, email: string) => {
         try {
             if (!auth().currentUser) {
                 throw new Error('User must be authenticated to perform this action');
             }
-            const result = await functions().httpsCallable('findUserByEmail')({email});
+            const result = await functions().httpsCallable('findUserByEmail')({devID: selectedHubId, email: email});
             return result.data['user'];
         } catch (error) {
             console.error('searchUserByEmail err: ', error);

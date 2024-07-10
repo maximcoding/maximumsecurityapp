@@ -6,12 +6,12 @@ import {
     TouchableOpacity,
     ScrollView, ViewStyle, TextStyle, Alert
 } from "react-native";
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {ScreenModal} from "../../components/Screen/ScreenModal";
 import {IconSvg, TextInput} from "../../components";
 import {IconName, ImagePng} from "../../assets";
 import {responsiveSize} from "../../utils/responsive";
-import {fontSize, palette} from "../../theme";
+import {palette} from "../../theme";
 import {spacing} from "../../theme";
 import {normalize} from "@rneui/themed";
 import {useTranslation} from "react-i18next";
