@@ -20,6 +20,8 @@ import {IconSize} from "../../theme/sizing.ts";
 import {useUserAcl} from "../../hooks/useUserAcl.tsx";
 import {UserRole} from "../../types";
 import {Loader} from "../../components/Loader.tsx";
+import {navigate} from "../../navigators";
+import {SCREENS} from "../index.ts";
 
 export const AlertsScreen: FC<any> = ({route}) => {
 
@@ -66,6 +68,7 @@ export const AlertsScreen: FC<any> = ({route}) => {
     const handleOnPressHub = (hubId) => {
         // selectHub(hubId);
         // navigation.goBack();
+        navigate(SCREENS.HubsModal);
     }
 
     if (!role) {

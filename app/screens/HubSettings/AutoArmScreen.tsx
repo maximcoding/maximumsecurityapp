@@ -24,6 +24,7 @@ import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 interface Daily {
     enable: number;
@@ -35,6 +36,8 @@ interface OneTime {
     enable: number;
     startDateTime: string;
 }
+
+const CONFIG_CACHE_KEY = "config_autoArm";
 
 export const AutoArmScreen = () => {
 
@@ -49,18 +52,34 @@ export const AutoArmScreen = () => {
     const {t} = useTranslation();
     const {selectedHubId, setIsLoading, isLoading} = useStore();
 
-
-    const fetchConfig = async () => {
-        setIsLoading(true);
-        const res = await readFirebase(`devices/${selectedHubId}/desired/configs/autoArm`);
+    const setConfigState = (res: any) => {
         setStartTime(res?.daily?.startTime || getTimeFormatted(new Date()));
         setStartDateTime(res?.oneTime?.startDateTime || getDateTimeFormatted(new Date()));
         setDaily(res?.daily);
-        setSelectedDays(res?.daily?.days?.split(','));
+        setSelectedDays(res?.daily?.days?.split(","));
         if (res?.oneTime) {
             setOneTime(res?.oneTime);
         }
-        setIsLoading(false);
+    };
+    const fetchConfig = async () => {
+        const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
+        try {
+            setIsLoading(true);
+            const cachedData = await AsyncStorage.getItem(cacheKey);
+
+            if (cachedData) {
+                const res = JSON.parse(cachedData);
+                setConfigState(res);
+            } else {
+                const res = await readFirebase(`devices/${selectedHubId}/desired/configs/autoArm`);
+                await AsyncStorage.setItem(cacheKey, JSON.stringify(res));
+                setConfigState(res);
+            }
+        } catch (error) {
+            console.error("Error fetching config:", error.message);
+        } finally {
+            setIsLoading(false);
+        }
     };
     const updateDaily = (hubId: string, data: any) => updateFirebase(`devices/${hubId}/desired/configs/autoArm/daily`, data);
     const updateOneTime = (hubId: string, data: any) => updateFirebase(`devices/${hubId}/desired/configs/autoArm/oneTime`, data);

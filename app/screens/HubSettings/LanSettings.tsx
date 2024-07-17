@@ -24,7 +24,7 @@ export const LanSettings = () => {
 
     const {selectedHubId, setIsLoading} = useStore();
 
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(false);
     const iconColor = expanded ? palette.green : palette.gray1;
 
     const [lanSettings, setLanSettings] = useState<NetworkLan>(null);

@@ -1,33 +1,52 @@
 import {readFirebase, updateFirebase} from "../../services/api.service.ts";
 import {BooleanType} from "../../types/device.ts";
 import {useStore} from "../../store/app.store.ts";
-import React, {useEffect, useState} from "react";
+import React, {useCallback, useEffect, useState} from "react";
 import {spacing} from "../../theme";
 import {ListItem} from "@rneui/base";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
-import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {CentralStation, CentralStations} from "../../types/centralStations.ts";
-import {StyleSheet, View} from "react-native";
-import {Screen} from "../../components/Screen/Screen.tsx";
+import {KeyboardType, StyleSheet, View} from "react-native";
 import {Loader} from "../../components/Loader.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {$listItem} from "../../shared/styles.ts";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {ScrollView} from "react-native-gesture-handler";
+
+import {ListItemInput as UnmemoizedListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+
+
+const CACHE_KEY_PREFIX = "centralStations_";
 
 export const CentralStationsScreen = () => {
-    const objectId = '01';
+
+    // Memoize ListItemInput to avoid unnecessary re-renders
+    const ListItemInput = React.memo(UnmemoizedListItemInput);
+
+
+    const objectId = "01";
     const {selectedHubId, setIsLoading, isLoading} = useStore();
 
     const [data, setData] = useState<CentralStations>();
     const [object, setObject] = useState<CentralStation>();
 
     const fetchCentralStations = async (hubId: string) => {
+        const cacheKey = `${CACHE_KEY_PREFIX}${hubId}`;
         try {
             setIsLoading(true);
-            const centralStationsData = await readFirebase(`devices/${hubId}/desired/configs/centralStations`);
-            setData(centralStationsData);
-            setObject(centralStationsData[objectId]);
+            const cachedData = await AsyncStorage.getItem(cacheKey);
+            if (cachedData) {
+                const centralStationsData = JSON.parse(cachedData);
+                setData(centralStationsData);
+                setObject(centralStationsData[objectId]);
+            } else {
+                const centralStationsData = await readFirebase(`devices/${hubId}/desired/configs/centralStations`);
+                await AsyncStorage.setItem(cacheKey, JSON.stringify(centralStationsData));
+                setData(centralStationsData);
+                setObject(centralStationsData[objectId]);
+            }
         } catch (error) {
-            console.error('Error fetching central stations:', error.message);
+            console.error("Error fetching central stations:", error.message);
         } finally {
             setIsLoading(false);
         }
@@ -36,9 +55,12 @@ export const CentralStationsScreen = () => {
     const updateCentralStations = async (updatedData: CentralStations) => {
         try {
             setData(updatedData);
-            await updateFirebase(`devices/${selectedHubId}/desired/configs/centralStations`, updatedData);
+            await updateFirebase(
+                `devices/${selectedHubId}/desired/configs/centralStations`,
+                updatedData
+            );
         } catch (error) {
-            console.error('Error updating central stations:', error.message);
+            console.error("Error updating central stations:", error.message);
         }
     };
 
@@ -47,9 +69,12 @@ export const CentralStationsScreen = () => {
             const updatedData = {...data, [objectId]: updatedStation};
             setData(updatedData);
             setObject(updatedStation);
-            await updateFirebase(`devices/${selectedHubId}/desired/configs/centralStations/${objectId}`, updatedStation);
+            await updateFirebase(
+                `devices/${selectedHubId}/desired/configs/centralStations/${objectId}`,
+                updatedStation
+            );
         } catch (error) {
-            console.error('Error updating central station:', error.message);
+            console.error("Error updating central station:", error.message);
         }
     };
 
@@ -75,134 +100,77 @@ export const CentralStationsScreen = () => {
         fetchCentralStations(selectedHubId);
     }, [selectedHubId]);
 
+    const renderListItemInput = useCallback(
+        (
+            title: string,
+            field: keyof CentralStations | keyof CentralStation,
+            keyboardType: KeyboardType = "default",
+            maxLength: number = 0,
+            isPassword: boolean = false,
+            placeholder: string = "",
+            value: any,
+            updateHandler: (
+                field: keyof CentralStations | keyof CentralStation,
+                value: any
+            ) => Promise<void>
+        ) => (
+            <ListItem containerStyle={styles.listItem}>
+                <ListItemInput
+                    keyboardType={keyboardType}
+                    maxLength={maxLength}
+                    placeholder={placeholder}
+                    value={value + ""}
+                    onChange={(value) =>
+                        updateHandler(field, keyboardType === "numeric" ? Number(value) : value)
+                    }
+                    title={title}
+                    isPassword={isPassword}
+                />
+                <DividerGradient/>
+            </ListItem>
+        ),
+        [data, object]
+    );
 
-    return (<Screen>
+    const renderSwitchRow = (labelText: string, field: keyof CentralStation) => (
+        <ListItem containerStyle={styles.listItem}>
+            <SwitchRow
+                labelText={labelText}
+                showExclamation={false}
+                isEnabled={object?.[field] === 1}
+                onValueChange={(value) => handleFieldUpdate(field, value ? 1 : 0 as BooleanType)}
+            />
+        </ListItem>
+    );
+
+    return (<ScrollView>
             {isLoading && <Loader/>}
-            <View>
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItemInput
-                        keyboardType={'numeric'}
-                        maxLength={3}
-                        placeholder={''}
-                        value={data?.eventCloseTime + ''}
-                        onChange={(value) => handleStationsFieldUpdate('eventCloseTime', Number(value))}
-                        title={'eventCloseTime'}
-                    />
-                </ListItem>
-                <DividerGradient/>
-
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItemInput
-                        keyboardType={'numeric'}
-                        maxLength={3}
-                        placeholder={''}
-                        value={data?.retryCount + ''}
-                        onChange={(value) => handleStationsFieldUpdate('retryCount', Number(value))}
-                        title={'retryCount'}
-                    />
-                </ListItem>
-                <DividerGradient/>
-
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItemInput
-                        keyboardType={'numeric'}
-                        maxLength={3}
-                        placeholder={''}
-                        value={data?.retryInterval ? data?.retryInterval + '' : ''}
-                        onChange={(value) => handleStationsFieldUpdate('retryInterval', Number(value))}
-                        title={'retryInterval'}
-                    />
-                </ListItem>
-                <DividerGradient/>
-            </View>
-
-            <ListItem containerStyle={styles.listItem}>
-                <SwitchRow
-                    labelText={'enabled'}
-                    showExclamation={false}
-                    isEnabled={object?.enabled === 1}
-                    onValueChange={(value) => handleFieldUpdate('enabled', value ? 1 : 0 as BooleanType)}
-                />
-            </ListItem>
+            {renderListItemInput('eventCloseTime', 'eventCloseTime', 'numeric', 3, false, '', data?.eventCloseTime, handleStationsFieldUpdate)}
             <DividerGradient/>
-
-            <ListItem containerStyle={styles.listItem}>
-                <ListItemInput
-                    placeholder={'account'}
-                    value={object?.account}
-                    onChange={(value) => handleFieldUpdate('account', value)}
-                    title={'account'}
-                />
-            </ListItem>
+            {renderListItemInput('retryCount', 'retryCount', 'numeric', 3, false, '', data?.retryCount, handleStationsFieldUpdate)}
             <DividerGradient/>
-
-            <ListItem containerStyle={styles.listItem}>
-                <SwitchRow
-                    labelText={'encryptedAES'}
-                    showExclamation={false}
-                    isEnabled={object?.encryptedAES === 1}
-                    onValueChange={(value) => handleFieldUpdate('encryptedAES', value ? 1 : 0 as BooleanType)}
-                />
-            </ListItem>
+            {renderListItemInput('retryInterval', 'retryInterval', 'numeric', 3, false, '', data?.retryInterval, handleStationsFieldUpdate)}
             <DividerGradient/>
-
-            <ListItem containerStyle={styles.listItem}>
-                <SwitchRow
-                    labelText={'incTimeStamp'}
-                    showExclamation={false}
-                    isEnabled={object?.incTimeStamp === 1}
-                    onValueChange={(value) => handleFieldUpdate('incTimeStamp', value ? 1 : 0 as BooleanType)}
-                />
-            </ListItem>
+            {renderSwitchRow('enabled', 'enabled')}
             <DividerGradient/>
-
-            <ListItem containerStyle={styles.listItem}>
-                <ListItemInput
-                    placeholder={'ipAddr'}
-                    value={object?.ipAddr}
-                    onChange={(value) => handleFieldUpdate('ipAddr', value)}
-                    title={'address'}
-                />
-            </ListItem>
+            {renderListItemInput('account', 'account', 'default', 0, false, 'account', object?.account, handleFieldUpdate)}
             <DividerGradient/>
-
-            <ListItem containerStyle={styles.listItem}>
-                <ListItemInput
-                    placeholder={'nameLow'}
-                    value={object?.name || ''}
-                    onChange={(value) => handleFieldUpdate('name', value)}
-                    title={'nameLow'}
-                />
-            </ListItem>
+            {renderSwitchRow('encryptedAES', 'encryptedAES')}
             <DividerGradient/>
-
-            <ListItem containerStyle={styles.listItem}>
-                <ListItemInput
-                    keyboardType={'numeric'}
-                    placeholder={'port'}
-                    value={object?.port ? object?.port + '' : ''}
-                    onChange={(value) => handleFieldUpdate('port', Number(value))}
-                    title={'port'}
-                />
-            </ListItem>
+            {renderSwitchRow('incTimeStamp', 'incTimeStamp')}
             <DividerGradient/>
-
-            <ListItem containerStyle={styles.listItem}>
-                <ListItemInput
-                    placeholder={'****'}
-                    isPassword={true}
-                    keyboardType={'numeric'}
-                    value={object?.pswAES}
-                    onChange={(value) => handleFieldUpdate('pswAES', value)}
-                    title={'pswAES'}
-                />
-            </ListItem>
+            {renderListItemInput('address', 'ipAddr', 'default', 0, false, 'ipAddr', object?.ipAddr, handleFieldUpdate)}
             <DividerGradient/>
-        </Screen>
+            {renderListItemInput('nameLow', 'name', 'default', 0, false, 'nameLow', object?.name, handleFieldUpdate)}
+            <DividerGradient/>
+            {renderListItemInput('port', 'port', 'numeric', 0, false, 'port', object?.port, handleFieldUpdate)}
+            <DividerGradient/>
+            {renderListItemInput('pswAES', 'pswAES', 'numeric', 0, true, '****', object?.pswAES, handleFieldUpdate)}
+            <DividerGradient/>
+        </ScrollView>
     );
 };
 
-
 const styles = StyleSheet.create({
-    listItem: {...$listItem, paddingVertical: spacing.xxs}
-})
+    listItem: {...$listItem, paddingVertical: spacing.xxs},
+});
