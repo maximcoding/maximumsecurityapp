@@ -23,10 +23,9 @@ import {AdvancedSettings} from "../../screens/HubSettings/AdvancedSettings.tsx";
 import {NetworkSettings} from "../../screens/HubSettings/NetworkSettings.tsx";
 import {CentralStationsScreen} from "../../screens/HubSettings/CentralStationsScreen.tsx";
 import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
-import {AutoArmScreen} from "../../screens/HubSettings/AutoArmScreen.tsx";
-import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
-import {HubModalList} from "../../screens/Hubs/HubModalList.tsx";
 import {SwitchAccountModal} from "../../screens/SwitchAccount/SwitchAccount.tsx";
+import AutoArmScreen from "../../screens/HubSettings/AutoArmScreen.tsx";
+import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined

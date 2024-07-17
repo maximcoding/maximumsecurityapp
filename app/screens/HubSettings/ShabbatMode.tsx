@@ -1,6 +1,6 @@
 import {Alert, Platform, TextStyle, View} from "react-native";
 import {getTimeFormatted, parseTimeToDate} from "../../utils/formatDate.ts";
-import React, {useEffect, useState} from "react";
+import React, {useEffect, useMemo, useState} from "react";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import {
     $borderRadius, $disabled,
@@ -21,6 +21,8 @@ import {Picker} from "@react-native-picker/picker";
 import {useTranslation} from "react-i18next";
 import {Screen} from "../../components/Screen/Screen.tsx";
 import {useStore} from "../../store/app.store.ts";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {Loader} from "../../components/Loader.tsx";
 
 
 export enum ShabbatMode {
@@ -42,16 +44,18 @@ const enum ArmDisarm {
     disarm = 'disarm'
 }
 
+const CONFIG_CACHE_KEY = "shabbatModeConfig";
+
 export const ShabbatModeScreen = ({route}) => {
 
     const selectedHubId = route?.params?.hubId;
 
+    const [isLoading, setIsLoading] = useState(false);
     const [mode, setMode] = useState<ShabbatMode>();
     const [showTime, setShowTime] = useState(false);
     const [armDisarm, setArmDisarm] = useState<ArmDisarm>();
     const [activeID, setActiveID] = useState<string>();
     const [calenderTime, setCalendarTime] = useState<any>();
-    const {setIsLoading} = useStore()
     const [autoArmSetsIds, setAutoArmSetsIds] = useState<string[]>();
     const [autoArmSets, setAutoArmSets] = useState<{ [key: string]: AutoArmSet }>();
 
@@ -66,18 +70,32 @@ export const ShabbatModeScreen = ({route}) => {
         setCalendarTime(value);
     }
 
+    const setConfigState = (shabbatConfig: any) => {
+        setMode(shabbatConfig.mode);
+        setAutoArmSets(shabbatConfig.autoArmSets);
+        const ids = Object.keys(shabbatConfig.autoArmSets)?.filter((key) => +key !== 0);
+        setAutoArmSetsIds(ids);
+    };
+
     const fetchData = async () => {
-        setIsLoading(true);
-        const sysParams: SystemParams = await getSysParams(selectedHubId);
-        const res = sysParams.shabbat;
-        if (res) {
-            setMode(res.mode);
-            setAutoArmSets(res.autoArmSets);
-            const ids = Object.keys(res.autoArmSets)?.filter(key => +key !== 0);
-            setAutoArmSetsIds(ids);
+        const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
+        try {
+            setIsLoading(true);
+            const cachedData = await AsyncStorage.getItem(cacheKey);
+            if (cachedData) {
+                const sysParams: SystemParams = JSON.parse(cachedData);
+                setConfigState(sysParams.shabbat);
+            } else {
+                const sysParams: SystemParams = await getSysParams(selectedHubId);
+                await AsyncStorage.setItem(cacheKey, JSON.stringify(sysParams));
+                setConfigState(sysParams.shabbat);
+            }
+        } catch (error) {
+            Alert.alert("Error fetching config:", error.message);
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
-    }
+    };
 
     useEffect(() => {
         if (selectedHubId) {
@@ -114,14 +132,16 @@ export const ShabbatModeScreen = ({route}) => {
         try {
             let obj = autoArmSets[id];
             obj = {...obj, enabled: value ? 1 : 0}
-            let settings = autoArmSets;
+            let settings = {...autoArmSets};
             settings[id] = obj;
-            updateShabbatAutoArm(selectedHubId, id, obj).then(() => {
-                fetchData();
-            }).catch(err => console.log('updateShabbatAutoArm', err));
+            setIsLoading(true);
+            updateShabbatAutoArm(selectedHubId, id, obj)
+                .then(() => setAutoArmSets(settings))
+                .catch(err => console.log('updateShabbatAutoArm', err));
         } catch (e) {
             Alert.alert(e.message);
         }
+        setIsLoading(false);
     }
 
     const isAutoArmEnabled = (value: number) => value === 1;
@@ -129,30 +149,28 @@ export const ShabbatModeScreen = ({route}) => {
     const labelText = (id: string) => t('autoArm') + ' ' + id;
 
 
+    const memoizedPickerItems = useMemo(() => {
+        return Object.values(ShabbatMode).map((modeValue) => (
+            <Picker.Item
+                key={modeValue}
+                style={mode === modeValue ? $selectedPicker : $pickerItem}
+                label={t(ShabbatModeText[modeValue])}
+                value={modeValue}
+            />
+        ));
+    }, [mode, t]);
+
     return (<Screen style={$screenPadding}>
+        {isLoading && <Loader/>}
         <ListItem containerStyle={$listItem} topDivider={false}>
             <Icon type={IconType.Feather} name={'calendar'} size={IconSize.Button} color={'yellow'}/>
             <ListItem.Content>
                 <ListItem.Title><ListItemTitle title={t('mode')}/></ListItem.Title>
             </ListItem.Content>
-            <Picker style={$picker}
-                    selectedValue={mode}
-                    onValueChange={(itemValue, itemIndex) => handleMode(itemValue)}>
-                <Picker.Item style={mode === ShabbatMode.Disabled ? $selectedPicker : $pickerItem}
-                             label={t(ShabbatModeText[ShabbatMode.Disabled])}
-                             value={ShabbatMode.Disabled}/>
-
-                <Picker.Item style={mode === ShabbatMode.AutoAlwaysOn ? $selectedPicker : $pickerItem}
-                             label={t(ShabbatModeText[ShabbatMode.AutoAlwaysOn])}
-                             value={ShabbatMode.AutoAlwaysOn}/>
-
-                <Picker.Item style={mode === ShabbatMode.ManualOnly ? $selectedPicker : $pickerItem}
-                             label={t(ShabbatModeText[ShabbatMode.ManualOnly])}
-                             value={ShabbatMode.ManualOnly}/>
-
-                <Picker.Item style={mode === ShabbatMode.AutoManual ? $selectedPicker : $pickerItem}
-                             label={t(ShabbatModeText[ShabbatMode.AutoManual])}
-                             value={ShabbatMode.AutoManual}/>
+            <Picker
+                mode={'dropdown'}
+                style={$picker} selectedValue={mode} onValueChange={(itemValue) => handleMode(itemValue)}>
+                {memoizedPickerItems}
             </Picker>
         </ListItem>
         <DividerGradient/>
