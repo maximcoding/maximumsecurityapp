@@ -68,7 +68,6 @@ export const AlertsScreen: FC<any> = ({route}) => {
     const handleOnPressHub = (hubId) => {
         // selectHub(hubId);
         // navigation.goBack();
-        navigate(SCREENS.HubsModal);
     }
 
     if (!role) {

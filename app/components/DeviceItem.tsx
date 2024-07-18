@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
+import React, {useCallback, useEffect, useState} from 'react';
+import {Alert, Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {$listItem, $screenPadding} from "../shared/styles";
 import {palette, spacing} from "../theme";
 import {DeviceStatus} from "../types/device";
@@ -17,6 +17,9 @@ import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
 import {SystemParamPartition} from "../types/systemParams";
 import {calculateBattery, getDetectorImage, ID} from "../utils/detector-utils";
 import {Divider} from "./Divider";
+import SwipeableListItem from "./SwipeableListItem.tsx";
+import {useApiService} from "../services/api.service.ts";
+import {useStore} from "../store/app.store.ts";
 
 export interface DeviceItemProps {
     reportedZones: any;
@@ -36,6 +39,8 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
     const [zoneId, setZoneId] = useState(ID(item.zone.id));
     const [battery, setBattery] = useState<number>(null);
     const [signal, setSignal] = useState<number>(null);
+    const {removeZone} = useApiService();
+    const {loadZones, selectedHubId} = useStore();
     const handleZoneFeatures = (zoneId: string) => {
         navigate(SCREENS.ZoneFeatures, {zoneId});
     }
@@ -70,27 +75,38 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
         }
     }, [reportedZones, zoneId]);
 
+    const handleRemove = async (zoneId: string) => {
+        try {
+            await removeZone(selectedHubId, zoneId);
+            await loadZones();
+        } catch (err) {
+            Alert.alert("Could not remove zone from device", err?.message);
+        }
+    }
+
     return (<>
-        <TouchableOpacity onPress={() => handleZoneFeatures(item?.zone?.id)}>
-            <ListItem containerStyle={[$listItem]}>
-                <Image source={detectorImage || ImagePng.HubBlack} style={styles.image}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={item?.zone?.name}/></ListItem.Title>
-                    {!!partitionNames &&
-                        <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
-                    <View style={styles.icons}>
-                        <View style={styles.battery}>
-                            {renderBattery()}
+        <SwipeableListItem key={item?.zone?.id} item={item.zone} onSwipeFromLeft={() => handleRemove(item?.zone?.id)}>
+            <TouchableOpacity onPress={() => handleZoneFeatures(item?.zone?.id)}>
+                <ListItem containerStyle={[$listItem]}>
+                    <Image source={detectorImage || ImagePng.HubBlack} style={styles.image}/>
+                    <ListItem.Content>
+                        <ListItem.Title><ListItemTitle title={item?.zone?.name}/></ListItem.Title>
+                        {!!partitionNames &&
+                            <ListItem.Subtitle><ListItemSubtitle title={partitionNames}/></ListItem.Subtitle>}
+                        <View style={styles.icons}>
+                            <View style={styles.battery}>
+                                {renderBattery()}
+                            </View>
+                            <View>
+                                {renderSignal()}
+                            </View>
                         </View>
-                        <View>
-                            {renderSignal()}
-                        </View>
-                    </View>
-                </ListItem.Content>
-                <ChevronIcon direction={ChevronIconDir.right} size={24} disabled={true}/>
-            </ListItem>
-        </TouchableOpacity>
-        <View style={[$screenPadding]}><Divider/></View>
+                    </ListItem.Content>
+                    <ChevronIcon direction={ChevronIconDir.right} size={24} disabled={true}/>
+                </ListItem>
+            </TouchableOpacity>
+            <View style={[$screenPadding]}><Divider/></View>
+        </SwipeableListItem>
     </>);
 };
 

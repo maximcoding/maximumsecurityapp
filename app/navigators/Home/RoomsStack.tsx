@@ -2,7 +2,7 @@ import React from "react"
 import {createNativeStackNavigator} from "@react-navigation/native-stack"
 import {SCREENS} from "../../screens"
 import {StackScreenOptions} from "../options/StackScreenOptions";
-import {RoomsScreen} from "../../screens/Rooms/RoomsScreen";
+import RoomsScreen from "../../screens/Rooms/RoomsScreen.tsx";
 
 export type RoomsNavigatorParamList = {
   [SCREENS.Rooms]: undefined

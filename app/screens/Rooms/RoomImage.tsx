@@ -1,20 +1,24 @@
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import {
-    Image, ImageStyle,
-    StyleSheet, Text,
-    TouchableOpacity, View, ViewStyle,
+    ImageStyle,
+    StyleSheet,
+    Text,
+    TextStyle,
+    TouchableOpacity,
+    View,
+    ViewStyle,
 } from "react-native";
-import React, {useEffect, useState} from "react";
-import {palette, spacing} from "../../theme";
-import {$borderRadius, $textSemiBold, $textSmallWhite} from "../../shared/styles";
+import FastImage from 'react-native-fast-image';
+import { palette, spacing } from "../../theme";
+import { $borderRadius, $textSemiBold, $textSmallWhite } from "../../shared/styles";
 import useCameraImage from "../../hooks/useCameraImage";
-import {Spinner} from "../../components/Spinner";
-import {IconSvg} from "../../components";
-import {IconName} from "../../assets";
-import {IconSize} from "../../theme/sizing";
-import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow";
-import {useTranslation} from "react-i18next";
-import {useStore} from "../../store/app.store";
-
+import { Spinner } from "../../components/Spinner";
+import { IconSvg } from "../../components";
+import { IconName } from "../../assets";
+import { IconSize } from "../../theme/sizing";
+import { SwitchRow } from "../Hubs/ZoneFeatures/components/shared/SwitchRow";
+import { useTranslation } from "react-i18next";
+import { useStore } from "../../store/app.store";
 
 export type ObjectPictureProps = {
     selectedHubId: string;
@@ -32,137 +36,144 @@ export type ObjectPictureProps = {
 
 const WIDTH = 130;
 
-export const RoomImage = (props: ObjectPictureProps) => {
+const RoomImage: React.FC<ObjectPictureProps> = React.memo((props) => {
 
-    const {t} = useTranslation();
-    const {disableUpload, selectedHubId, partition, isColumn} = props;
+    const { t } = useTranslation();
+    const { disableUpload, selectedHubId, partition, isColumn } = props;
 
-    const [downloadUrl, setDownloadUrl] = useState(`images/devices/${selectedHubId}/partitions/${partition?.id}`);
-
-    const camera = useCameraImage(`images/devices/${selectedHubId}/partitions/${partition.id}`);
-
+    const downloadUrl = useMemo(() => `images/devices/${selectedHubId}/partitions/${partition?.id}`, [selectedHubId, partition]);
+    const camera = useCameraImage(downloadUrl);
     const [armed, setArmed] = useState(partition.arm === 1);
-    const {updatePartition} = useStore();
-    const handleOnPress = () => {
-        if (!disableUpload) {
-            if (camera.shotAndUpload) {
-                downloadUrl && camera.shotAndUpload(downloadUrl);
-            }
-        }
-    }
+    const { updatePartition } = useStore();
 
     useEffect(() => {
-        setArmed(!!partition.arm);
+        setArmed(partition.arm === 1);
     }, [partition]);
 
-    const cameraIcon = (styles?: any) => {
-        return (<View style={styles}>
-            <IconSvg name={IconName.Camera}
-                     size={IconSize.Button}
-                     fillColor={palette.black}/>
-        </View>)
-    }
-
-    const showPlaceHolder = () => {
-        if (!camera?.uri) {
-            return <View style={[$placeholder, props.placeholderStyle,
-                camera?.isLoading ? {backgroundColor: palette.transparent} : {}]}>
-                {camera?.isLoading && <Spinner/>}
-                {!camera?.isLoading && cameraIcon($topLeft)}
-                {switchButton()}
-            </View>;
+    const handleOnPress = useCallback(() => {
+        if (!disableUpload && camera.shotAndUpload) {
+            camera.shotAndUpload(downloadUrl);
         }
-    }
+    }, [disableUpload, camera, downloadUrl]);
 
-    const handleSwitch = () => {
+    const handleSwitch = useCallback(() => {
         const arm = Number(!partition.arm);
         props.onSwitch(partition.id, arm);
-    }
+    }, [partition, props]);
 
+    const cameraIcon = useMemo(() => (
+        <View style={$topLeft}>
+            <IconSvg name={IconName.Camera} size={IconSize.Button} fillColor={palette.black} />
+        </View>
+    ), []);
 
-    const $image = {
-        height: isColumn ? WIDTH - 10 : WIDTH + 10,
-        width: isColumn ? WIDTH - 10 : WIDTH + 10,
-        borderRadius: $borderRadius + 10,
-        borderColor: partition.arm ? palette.orange : palette.green,
-        borderWidth: 1,
-    } as ImageStyle;
+    const switchButton = useMemo(() => (
+        <View style={$bottomRight}>
+            <SwitchRow
+                labelText={''}
+                showExclamation={false}
+                isEnabled={armed}
+                onValueChange={handleSwitch}
+            />
+        </View>
+    ), [armed, handleSwitch]);
 
-    const $placeholder: ViewStyle = {
-        height: isColumn ? WIDTH - 10 : WIDTH + 10,
-        width: isColumn ? WIDTH - 10 : WIDTH + 10,
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderRadius: $borderRadius + 10,
-        backgroundColor: palette.transparent,
-        borderWidth: 1,
-        borderColor: partition.arm ? palette.orange : palette.green
-    }
-
-    const renderImage = () => {
+    const renderImage = useMemo(() => {
         if (camera?.uri) {
-            const {uri} = camera;
-            return <View style={[styles.imageShadow]}>
-                <Image style={[$image, props.style]} source={{uri}}/>
-                {switchButton()}
-            </View>;
+            return (
+                <View style={styles.imageShadow}>
+                    <FastImage
+                        style={[$image, props.style]}
+                        source={{
+                            uri: camera.uri,
+                            priority: FastImage.priority.normal,
+                        }}
+                        resizeMode={FastImage.resizeMode.cover}
+                    />
+                    {switchButton}
+                </View>
+            );
         }
-    }
+    }, [camera?.uri, props.style, switchButton]);
 
-    const switchButton = () => (<View style={$bottomRight}>
-        <SwitchRow
-            labelText={''}
-            showExclamation={false}
-            isEnabled={armed}
-            onValueChange={handleSwitch}/>
-    </View>)
+    const showPlaceHolder = useMemo(() => {
+        if (!camera?.uri) {
+            return (
+                <View style={[$placeholder, props.placeholderStyle]}>
+                    {/*{camera?.isLoading && <Spinner />}*/}
+                    {/*{!camera?.isLoading && cameraIcon}*/}
+                    {cameraIcon}
+                    {switchButton}
+                </View>
+            );
+        }
+    }, [camera?.uri, camera?.isLoading, props.placeholderStyle, cameraIcon, switchButton]);
 
-    return (<View
-        style={[styles.container, !isColumn && {paddingHorizontal: spacing.lg, paddingBottom: spacing.lg}]}>
-        <Text numberOfLines={1}
-              ellipsizeMode='tail'
-              style={$title}>
-            {t(partition?.name)}
-        </Text>
-        <TouchableOpacity onPress={handleOnPress}>
-            {renderImage()}
-            {showPlaceHolder()}
-        </TouchableOpacity>
-    </View>)
-}
+    return (
+        <View style={[styles.container, !isColumn && { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }]}>
+            <Text numberOfLines={1} ellipsizeMode='tail' style={$title}>
+                {t(partition?.name)}
+            </Text>
+            <TouchableOpacity onPress={handleOnPress}>
+                {renderImage}
+                {showPlaceHolder}
+            </TouchableOpacity>
+        </View>
+    );
+});
 
-const $title: ViewStyle = {
+const $title: TextStyle = {
     ...$textSmallWhite,
     ...$textSemiBold,
     padding: spacing.xxs,
-    // width: WIDTH - 10,
-}
+};
 
-
-const $topLeft = {
-    position: 'absolute',
-    top: spacing.sm, left: spacing.sm
+const $topLeft: ViewStyle = {
+    position: "absolute",
+    top: spacing.sm,
+    left: spacing.sm,
 };
 
 const $bottomRight: ViewStyle = {
-    position: 'absolute',
+    position: "absolute",
     bottom: 0,
-    right: 10
+    right: 10,
+};
+
+const $image: ImageStyle = {
+    height: WIDTH + 10,
+    width: WIDTH + 10,
+    borderRadius: $borderRadius + 10,
+    borderColor: palette.orange,
+    borderWidth: 1,
+};
+
+const $placeholder: ViewStyle = {
+    height: WIDTH + 10,
+    width: WIDTH + 10,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: $borderRadius + 10,
+    backgroundColor: palette.transparent,
+    borderWidth: 1,
+    borderColor: palette.orange,
 };
 
 const styles = StyleSheet.create({
     container: {
         minWidth: WIDTH,
         paddingHorizontal: spacing.xs,
-        justifyContent: 'center',
-        flexDirection: 'column'
+        justifyContent: "center",
+        flexDirection: "column",
     },
     imageShadow: {
         backgroundColor: palette.black,
-        shadowColor: palette.black, // Black shadow
-        shadowOffset: {width: 0, height: -10}, // Offset shadow slightly downwards
-        shadowOpacity: 0.5, // Set shadow opacity
-        shadowRadius: 4, // Soften the shadow
-        elevation: 5, // For Android API 28 and above
-    }
+        shadowColor: palette.black,
+        shadowOffset: { width: 0, height: -10 },
+        shadowOpacity: 0.5,
+        shadowRadius: 4,
+        elevation: 5,
+    },
 });
+
+export default RoomImage;

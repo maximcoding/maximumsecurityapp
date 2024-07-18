@@ -52,6 +52,7 @@ export const TabsView = ({
     return (
         <TabView
             animationEnabled={true}
+            swipeEnabled={false}
             renderTabBar={renderTabBar}
             renderScene={SceneMap(createScene(tabScreens))}
             onIndexChange={onIndexChange}

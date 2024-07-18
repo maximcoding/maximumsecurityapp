@@ -1,6 +1,6 @@
 import {IconSvg, ScreenX} from "../../../components";
 import {ImageStyle, StyleSheet, TextInput, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
-import {$borderRadius, $listItem, $screenWithPadding} from "../../../shared/styles";
+import {$borderRadius, $listItem, $screenWithPadding, $textSmall} from "../../../shared/styles";
 import {RouteProp} from "@react-navigation/native";
 import {goBack, HubStackScreenList, navigate} from "../../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
@@ -249,14 +249,13 @@ const $placeholderStyle: TextStyle = {
 };
 
 const $selectedPicker: TextStyle = {
+    ...$textSmall,
     color: palette.white,
-    backgroundColor: palette.black,
-
 }
 
 const $pickerItem: TextStyle = {
+    ...$textSmall,
     color: palette.gray3,
-    backgroundColor: palette.black,
 }
 
 const $picker: TextStyle = {

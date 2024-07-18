@@ -492,14 +492,12 @@ const styles = StyleSheet.create({
         borderRadius: $borderRadius,
     },
     selectedPicker: {
-        backgroundColor: palette.black,
+        ...$textSmall,
         color: palette.white,
-        ...$textSmall
     },
     pickerItem: {
-        backgroundColor: palette.black,
-        color: palette.gray3,
         ...$textSmall,
+        color: palette.gray3,
     },
     areYouSureTextStyle: {
         ...$textSmall,

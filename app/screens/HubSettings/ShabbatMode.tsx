@@ -5,7 +5,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import {
     $borderRadius, $disabled,
     $listItem,
-    $screenPadding
+    $screenPadding, $textSmall
 } from "../../shared/styles.ts";
 import {useApiService} from "../../services/api.service.ts";
 import {AutoArmSet, SystemParams} from "../../types/systemParams.ts";
@@ -232,11 +232,11 @@ const $picker: TextStyle = {
 
 
 const $selectedPicker: TextStyle = {
-    backgroundColor: palette.black,
+    ...$textSmall,
     color: palette.white
 }
 
 const $pickerItem: TextStyle = {
-    backgroundColor: palette.black,
+    ...$textSmall,
     color: palette.gray3
 }

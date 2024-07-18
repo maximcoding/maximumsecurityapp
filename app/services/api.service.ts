@@ -221,12 +221,13 @@ class ApiService implements IApiService {
         }
     }
 
-    searchUserByEmail = async (selectedHubId: string, email: string) => {
+    searchUserByEmail = async (hubID: string, email: string) => {
         try {
             if (!auth().currentUser) {
                 throw new Error('User must be authenticated to perform this action');
             }
-            const result = await functions().httpsCallable('findUserByEmail')({devID: selectedHubId, email: email});
+            const result = await functions().httpsCallable('findUserByEmail')({hubID, email: email?.trim()?.toLowerCase()});
+            console.log('result',result);
             return result.data['user'];
         } catch (error) {
             console.error('searchUserByEmail err: ', error);
@@ -568,6 +569,15 @@ class ApiService implements IApiService {
         } finally {
         }
     }
+
+    removeZone = async (deviceId: string, zoneId: string) => {
+        try {
+            return await removeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
     getReportedZones = async (deviceId: string) => {
         try {
             return await readFirebase(`devices/${deviceId}/reported/zones`);
@@ -599,7 +609,7 @@ class ApiService implements IApiService {
     }
     deleteZone = async (deviceId: string, zoneId: string) => {
         try {
-            return await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`, null);
+            return await removeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`, null);
         } catch (err) {
             throw err
         } finally {

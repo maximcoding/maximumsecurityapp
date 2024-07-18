@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from "react";
+import React, {FC, useCallback, useEffect, useState} from "react";
 import {
     Animated,
     Dimensions,
@@ -22,18 +22,21 @@ import {
 import {IconName} from "../../assets";
 import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon";
 import {useStore} from "../../store/app.store";
-import {RoomImage} from "./RoomImage";
 import {Screen} from "../../components/Screen/Screen";
 import {fontSize, palette, spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
-import {IconSize} from "../../theme/sizing";
 import {responsiveSize} from "../../utils/responsive";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {fullArm, fullDisarm, partArm, partDisarm} from "../../services/commands";
 import {useApiService} from "../../services/api.service";
 import {calculateBattery} from "../../utils/detector-utils.ts";
+import RoomImage from "./RoomImage.tsx";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
+import {Divider} from "../../components/Divider.tsx";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {Loader} from "../../components/Loader.tsx";
 
 interface RoomsScreenProps {
 }
@@ -47,7 +50,10 @@ enum ModalOperationType {
 
 
 const WIDTH = 34;
-export const RoomsScreen: FC<RoomsScreenProps> = () => {
+
+const DIRECTION_CACHE_KEY = 'directionState';
+
+const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const {selectedHubId, partitions, isLoading, setError, error, updatePartition, loadPartitions, uid} = useStore();
     const [modalOperation, setModalOperation] = useState(null);
@@ -60,38 +66,63 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
     let minArmed = 0;
 
     const {hubName} = useHubName();
-    const [direction, setDirection] = useState(ChevronIconDir.down);
     const [armed, setArmed] = useState(false);
     const [disarmed, setDisarmed] = useState(false);
     const [partial, setPartial] = useState(countArmed !== minArmed && countArmed !== maxArmed);
 
     const [isBatteryCharging, setIsBatteryCharging] = useState<number>();
     const [batteryPercentage, setBatteryPercentage] = useState<number>();
-    const [batteryIcon, setBatteryIcon] = useState<IconName>();
+    const [batteryIcon, setBatteryIcon] = useState<IconName>(null);
     const [battery, setBattery] = useState<{ charging: number, mVolt: number }>();
     const {t} = useTranslation();
     const [loadingText, setLoadingText] = useState("");
-    const [isColumn, setIsColumn] = useState(false);
+    const [isColumn, setIsColumn] = useState<boolean>(true);
 
-    const onPressChevron = () => {
-        setIsColumn(!isColumn);
-        setDirection(direction === ChevronIconDir.down ? ChevronIconDir.up : ChevronIconDir.down);
+    const [direction, setDirection] = useState();
+
+    useEffect(() => {
+        const loadDirection = async () => {
+            try {
+                const cachedDirection = await AsyncStorage.getItem(DIRECTION_CACHE_KEY);
+                if (cachedDirection) {
+                    const dir = JSON.parse(cachedDirection);
+                    setIsColumn(dir === ChevronIconDir.down);
+                    setDirection(dir);
+                }
+            } catch (error) {
+                console.log('Error loading direction from cache:', error);
+            }
+        };
+        loadDirection();
+    }, []);
+
+    const onPressChevron = useCallback(() => {
+        const newDirection = direction === ChevronIconDir.down ? ChevronIconDir.up : ChevronIconDir.down;
+        const newIsColumn = !isColumn;
+
+        setIsColumn(newIsColumn);
+        setDirection(newDirection);
+
+        AsyncStorage.setItem(DIRECTION_CACHE_KEY, JSON.stringify(newDirection))
+            .catch(err => console.log('Error caching direction:', err));
+
         Animated.timing(animation, {
             toValue: 1,
             duration: 500,
             useNativeDriver: true,
         }).start(() => {
             setIsColumn(!isColumn);
-            setDirection(direction === ChevronIconDir.down ? ChevronIconDir.up : ChevronIconDir.down);
+            setDirection(newDirection);
             animation.setValue(0);
         });
-    }
+    }, [direction, isColumn, animation]);
+
 
     const $iconStyle: ViewStyle = {
         alignSelf: 'center',
         alignItems: 'center',
-        height: isColumn ? 130 : 64,
-        width: isColumn ? 130 : 64,
+        height: isColumn ? 120 : 64,
+        width: isColumn ? 120 : 64,
         transform: [{scale: isColumn ? 1.2 : 0.6}],
         marginBottom: 10,
     };
@@ -134,15 +165,17 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const $chevronContainer: ViewStyle = {
         flex: 1,
-        paddingVertical: spacing.xxs
+        paddingVertical: spacing.xxs,
     }
-    const $chevron: ViewStyle = {
-        // paddingBottom: isColumn ? 0 : spacing.md,
+    const $chevronButton: ViewStyle = {
+        borderRadius: 50,
         alignSelf: 'center',
-        justifyContent: 'center',
-        // top: isColumn ? 60 : 0,
-        flex: isColumn ? 1 : 0,
-        // flex: isColumn ? 1 : 0,
+        top: isColumn ? 20 : 5,
+    };
+    const $chevron: ViewStyle = {
+        padding: spacing.md,
+        borderRadius: 100,
+        alignSelf: 'center'
     };
 
     const handleDisarm = () => {
@@ -311,7 +344,8 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
         </View>
         <View style={$chevronContainer}>
             {isColumn && <View style={{...$flex1, marginTop: spacing.md}}>
-                <View style={styles.widget}>
+                {!batteryIcon && <Loader style={{top: 30}}/>}
+                {batteryIcon && <View style={styles.widget}>
                     <View style={$rowCenter}>
                         <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>
                         <Text style={[$textSmallWhite]}>0</Text>
@@ -326,12 +360,15 @@ export const RoomsScreen: FC<RoomsScreenProps> = () => {
                         <Text
                             style={[$textSmallWhite, {paddingHorizontal: spacing.xxs}]}>{batteryPercentage + '%'}</Text>
                     </View>
-                </View>
+                </View>}
             </View>}
+            {!isColumn && <DividerGradient/>}
             <TouchableOpacity
-                style={$chevron}
+                style={$chevronButton}
                 onPress={onPressChevron}>
-                <ChevronIcon direction={direction} size={30} disabled={true}/>
+                <View style={$chevron}>
+                    <ChevronIcon direction={direction} size={30} disabled={true}/>
+                </View>
             </TouchableOpacity>
             <FlatList style={isColumn ? {} : styles.scroll}
                       key={isColumn ? 'v' : 'h'}
@@ -391,7 +428,7 @@ const styles = StyleSheet.create({
         flexWrap: 'wrap',
         alignSelf: 'center',
         marginVertical: spacing.md,
-        width: 360,
+        width: 250,
     },
     rightButtonTextStyle: {
         color: palette.black
@@ -409,13 +446,11 @@ const styles = StyleSheet.create({
     input: {color: palette.black, height: 50},
     enterPin: {width: '80%', alignSelf: 'center'},
     scroll: {
-        // flex: 1,
         alignSelf: 'center',
         height: '100%',
         flexWrap: "wrap"
     },
     hubName: {
-        // paddingVertical: spacing.sm,
         ...$textWhite,
         ...$textCenter,
         ...$textBold,
@@ -433,3 +468,4 @@ const styles = StyleSheet.create({
     }
 })
 
+export default React.memo(RoomsScreen);

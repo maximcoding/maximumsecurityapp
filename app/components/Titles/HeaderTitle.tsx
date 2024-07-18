@@ -44,11 +44,11 @@ export const HeaderTitle = (props: HeaderTitleProps) => {
         justifyContent: 'center'
     }}>
         <Text adjustsFontSizeToFit style={[$headerTitle, {letterSpacing: 0.2}]}>{t(title)}</Text>
-        {showShared && <ListItemValueButton color={palette.orange}
-                             style={$sharedButton}
-                             title={'shareUID'}
-                             iconName={'share-alt'}
-                             onPress={handleShareButton}/>}
+        {/*{showShared && <ListItemValueButton color={palette.orange}*/}
+        {/*                     style={$sharedButton}*/}
+        {/*                     title={'shareUID'}*/}
+        {/*                     iconName={'share-alt'}*/}
+        {/*                     onPress={handleShareButton}/>}*/}
     </SafeAreaView>
 }
 
