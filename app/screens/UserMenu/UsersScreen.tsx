@@ -1,10 +1,10 @@
-import React, {useCallback, useLayoutEffect, useMemo, useState} from "react";
-import {View, Text, StyleSheet, Alert, FlatList, TouchableOpacity} from "react-native";
+import React, {useCallback, useLayoutEffect, useState} from "react";
+import {Alert, FlatList, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {Screen} from "../../components/Screen/Screen";
 import {ListItem} from "@rneui/base";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../index";
-import {Button, IconSvg} from "../../components";
+import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {DividerGradient} from "../../components/DividerGradient";
@@ -29,6 +29,9 @@ import {
 } from "../../shared/styles";
 import {palette, spacing} from "../../theme";
 import {Loader} from "../../components/Loader.tsx";
+import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
+import {isRTL} from "../../i18n";
+import {IconSize} from "../../theme/sizing.ts";
 
 export const UsersScreen = ({navigation}) => {
     const {role} = useUserAcl();
@@ -51,7 +54,10 @@ export const UsersScreen = ({navigation}) => {
 
     const navigateUserDetails = (uid: string) => navigate(SCREENS.UserDetails, {user: {...users[uid], uid}});
 
-    const navigateAddNewUser = useCallback(() => navigate(SCREENS.UserDetails, {isNew: true}), []);
+    const navigateAddNewUser = useCallback(() => navigate(SCREENS.UserDetails, {
+        isNew: true,
+        user: {role: UserRole.Operator}
+    }), []);
 
     const filterSelectedUID = useCallback((uids, uid) => uids.filter((key) => key !== uid), []);
     const filterOnlyUIDs = useCallback((uids) => uids?.filter((key) => key.length > 20), []);
@@ -66,7 +72,7 @@ export const UsersScreen = ({navigation}) => {
         uids = filterOnlyUIDs(uids);
         // uids = addTechnician(uids);
         setDeviceUIds(selectedHubId, uids);
-        if (uids.join('') === cachedUids.join('')) {
+        if (uids?.length && uids.join('') === cachedUids.join('')) {
             return;
         }
         setUIDS(uids);
@@ -146,7 +152,9 @@ export const UsersScreen = ({navigation}) => {
                                 <ListItemValue value={t(users[uid]?.deviceInfo?.role || UserRole.Technician)}/>
                             </ListItem.Title>
                         </ListItem.Content>
-                        <ListItem.Chevron size={30}/>
+                        <ChevronIcon
+                            direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}
+                            size={IconSize.Button}/>
                     </ListItem>
                     <DividerGradient/>
                 </SwipeableListItem>
@@ -162,16 +170,18 @@ export const UsersScreen = ({navigation}) => {
         <Screen style={styles.screen}>
             {isLoading && <Loader/>}
             <ListItem containerStyle={[styles.listItem, styles.listItemContainer]}>
-                <ListItem.Content>
+                <ListItem.Content style={styles.listItemContent}>
                     <ListItem.Title>
-                        <ListItemTitle style={[styles.textWhite, styles.textBold]}
-                                       title={UIDS?.length ? t("email") : ""}/>
+                        <ListItemTitle
+                            style={[styles.textWhite, styles.textBold]}
+                            title={UIDS?.length ? t("email") : ""}/>
                     </ListItem.Title>
                 </ListItem.Content>
                 <ListItem.Content style={styles.listItemContent}>
                     <ListItem.Title>
-                        <ListItemTitle style={[styles.textWhite, styles.textBold]}
-                                       title={UIDS?.length ? t("role") : ""}/>
+                        <ListItemTitle
+                            style={[styles.textWhite, styles.textBold]}
+                            title={UIDS?.length ? t("role") : ""}/>
                     </ListItem.Title>
                 </ListItem.Content>
             </ListItem>
@@ -202,10 +212,10 @@ const styles = StyleSheet.create({
         paddingLeft: 20,
     },
     listItemContent: {
-        left: 18,
+        left: isRTL ? 50 : 18,
     },
     listItemContentLeft: {
-        left: 30,
+        left: isRTL ? 60 : 30,
     },
     columnCenter: $columnCenter,
     textWhite: $textWhite,

@@ -1,4 +1,4 @@
-import {StateCreator} from "zustand/esm";
+import {StateCreator} from "zustand";
 
 export const ReportsStore: StateCreator<any> = set => ({
   isLoaded: false,

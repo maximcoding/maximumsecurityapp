@@ -1,7 +1,7 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Alert, Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import {$listItem, $screenPadding} from "../shared/styles";
-import {palette, spacing} from "../theme";
+import {spacing} from "../theme";
 import {DeviceStatus} from "../types/device";
 import {Zone} from "../types/zone";
 import {IconName, ImagePng} from "../assets";
@@ -11,7 +11,6 @@ import {ListItemTitle} from "./ListItem/ListItemTitle";
 import {ListItem} from "@rneui/base";
 import {navigate} from "../navigators";
 import {SCREENS} from "../screens";
-import {DividerGradient} from "./DividerGradient";
 import {ListItemSubtitle} from "./ListItem/ListItemSubTitle";
 import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
 import {SystemParamPartition} from "../types/systemParams";
@@ -20,6 +19,7 @@ import {Divider} from "./Divider";
 import SwipeableListItem from "./SwipeableListItem.tsx";
 import {useApiService} from "../services/api.service.ts";
 import {useStore} from "../store/app.store.ts";
+import {isRTL} from "../i18n";
 
 export interface DeviceItemProps {
     reportedZones: any;
@@ -102,7 +102,7 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
                             </View>
                         </View>
                     </ListItem.Content>
-                    <ChevronIcon direction={ChevronIconDir.right} size={24} disabled={true}/>
+                    <ChevronIcon direction={isRTL ? ChevronIconDir.left: ChevronIconDir.right} size={24} disabled={true}/>
                 </ListItem>
             </TouchableOpacity>
             <View style={[$screenPadding]}><Divider/></View>

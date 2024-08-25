@@ -5,6 +5,7 @@ import {UserRole} from "../types";
 import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
 import {ShabbatStatusEnum} from "../screens/Hubs/ZoneFeatures/ShabbatStatusModal.tsx";
+import {ID} from "../utils/detector-utils.ts";
 
 export type UserAcl = {
     code: number;
@@ -166,17 +167,17 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
                         } catch (e) {
                         }
                     }
-                    let selected = hubs.find(h => h.id === selectedHubId);
-                    if (!selected) {
+                    selected = hubs.find(h => h.id === selectedHubId);
+                    if (selected == null) {
                         selected = hubs[0];
                     }
+                    set(state => {
+                        state.selectedHubId = selected?.id || hubs[0].id
+                        state.selectedHubName = selected?.name || hubs[0].name;
+                        state.hubs = hubs;
+                        return state;
+                    });
                 }
-                set(state => {
-                    state.selectedHubId = hubs[0].id
-                    state.selectedHubName = hubs[0].name;
-                    state.hubs = hubs;
-                    return state;
-                });
             }
             return hubs;
         } catch (error) {
@@ -360,12 +361,12 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     removePartition: async (partitionId: string) => {
         const {setError, selectedHubId, partitions, setIsLoading} = useStore.getState();
         try {
-            setIsLoading(true)
+            setIsLoading(true);
             await deletePartition(selectedHubId, partitionId);
             if (partitions) {
-                const updatedPartitions = partitions.filter(obj => obj.id !== partitionId);
+                const updated = [...partitions.filter(obj => +obj.id !== +partitionId)];
                 set(state => {
-                    state.partitions = updatedPartitions;
+                    state.partitions = updated;
                     return state;
                 })
             }

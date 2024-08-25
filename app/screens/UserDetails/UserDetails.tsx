@@ -78,9 +78,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
     const [userEmail, setUserEmail] = useState<string>(params?.user?.email);
     const [userUID, setUserUID] = useState<string>(params?.user?.uid);
     const [userImage, setUserImage] = useState<string>();
-    const [userCode, setUserCode] = useState<number>(params?.user?.deviceInfo?.code);
-    const [userRole, setUserRole] = useState(UserRole.Operator);
-    const [disableRole, setDisableRole] = useState(false);
+    const [userCode, setUserCode] = useState<number>(params?.user?.deviceInfo?.code || '');
+    const [userRole, setUserRole] = useState<UserRole>(params?.user?.role);
+    const [disableRole, setDisableRole] = useState(!params.isNew);
     const [openDatePicker, setOpenDatePicker] = useState(false);
     const [userExpiration, setUserExpiration] = useState<any>(''); // don't set expiration !!!
     const [isModalVisible, setModalVisible] = useState(false);
@@ -210,7 +210,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         setUsername(value);
     }
 
-    const handleSave = async () => {
+    const handleSave = async (userRole) => {
         let found = null;
         try {
             if (!userEmail) {
@@ -228,7 +228,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
             }
             const foundUID = found?.uid;
             const res = await getUserFromHub(selectedHubId, foundUID);
-            if (res) {
+            if (res && params.isNew) {
                 Alert.alert('', t('messages.validation.userAlreadyExist'))
                 return;
             }
@@ -243,6 +243,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
             if (isNewUser) {
                 showToast(t('userHasBeenAdded'))
                 setIsNewUser(false);
+                setDisableRole(true);
             } else {
                 showToast(t('userHasBeenUpdated'))
             }
@@ -293,7 +294,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 headerRight: () => (
                     <TouchableOpacity
                         style={{padding: spacing.sm}}
-                        onPress={handleSave}>
+                        onPress={() => handleSave(userRole)}>
                         <IconSvg name={IconName.Selected} color={palette.green} fillColor={palette.green}/>
                     </TouchableOpacity>
                 ),
@@ -303,13 +304,17 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 headerRight: () => <></>,
             })
         }
-    }, [navigation, isDirty, userEmail, userAccess, username]);
+    }, [navigation, isDirty, userEmail, userAccess, username, userRole]);
 
 
     const [isEditable, setIsEditable] = useState(false);
     const togglePencilClick = useCallback(() => {
         setIsEditable(!isEditable);
     }, [isEditable]);
+
+    const handleRoleChange = (role) => {
+        setUserRole(role);
+    }
 
 
     return (<ScrollView style={$screenWithPadding}>
@@ -416,20 +421,24 @@ export const UserDetailsScreen = ({route, navigation}) => {
                         enabled={!disableRole}
                         style={[styles.picker, (disableRole) && $grayedOut]}
                         selectedValue={userRole}
-                        onValueChange={(itemValue) => setUserRole(itemValue)}>
-                    {role === UserRole.Owner && <Picker.Item enabled={false}
-                                                             style={userRole === UserRole.Technician ? styles.selectedPicker : styles.pickerItem}
-                                                             label={t(UserRole.Technician)}
-                                                             value={UserRole.Technician}/>}
+                        onValueChange={handleRoleChange}>
+                    {role === UserRole.Owner && <Picker.Item
+                        enabled={false}
+                        style={userRole === UserRole.Technician ? styles.selectedPicker : styles.pickerItem}
+                        label={t(UserRole.Technician)}
+                        value={UserRole.Technician}/>}
                     <Picker.Item style={userRole === UserRole.Owner ? styles.selectedPicker : styles.pickerItem}
-                                 label={t(UserRole.Owner)} value={UserRole.Owner}/>
-                    <Picker.Item
-                        style={userRole === UserRole.Operator ? styles.selectedPicker : styles.pickerItem}
-                        label={t(UserRole.Operator)} value={UserRole.Operator}/>
+                                 label={t(UserRole.Owner)}
+                                 value={UserRole.Owner}/>
+                    <Picker.Item style={userRole === UserRole.Operator ? styles.selectedPicker : styles.pickerItem}
+                                 label={t(UserRole.Operator)}
+                                 value={UserRole.Operator}/>
                 </Picker>
             </ListItem>
             <DividerGradient/>
-            <UsersPinCode userUID={userUID} userCode={userCode} userRole={userRole} showCode={!!params.user}/>
+            <UsersPinCode
+                showCode={!params.isNew}
+                userUID={userUID} userCode={userCode} userRole={userRole}/>
             <ListItem containerStyle={$listItem} topDivider={false}>
                 <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
                 <ListItem.Content>
@@ -437,6 +446,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 </ListItem.Content>
                 <TouchableOpacity
                     disabled={false}
+                    style={{width: 126}}
                     onPress={handleExpirationTimePress}>
                     <ListItem.Title><ListItemValue
                         disabled={role === UserRole.Technician}
@@ -494,10 +504,12 @@ const styles = StyleSheet.create({
     selectedPicker: {
         ...$textSmall,
         color: palette.white,
+        backgroundColor: palette.black,
     },
     pickerItem: {
         ...$textSmall,
         color: palette.gray3,
+        backgroundColor: palette.black,
     },
     areYouSureTextStyle: {
         ...$textSmall,

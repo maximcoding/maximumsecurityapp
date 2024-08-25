@@ -1,4 +1,4 @@
-import {StateCreator} from "zustand/esm";
+import {StateCreator} from "zustand";
 import {UserProfile} from "../types/userProfile";
 import {useApiService} from "../services/api.service";
 import {useStore} from "./app.store";

@@ -50,11 +50,11 @@ const ForgotPassword = () => {
             <View style={[$screenWithPadding]}>
                 <EmailInput error={emailError} value={email} setValue={setEmail}/>
             </View>
-            {!isKeyboardOpen && <View style={[$bottomButton, {flex: 1}]}>
+            <View style={[$bottomButton, {flex: 1}]}>
                 <Button disabled={!email}
                         onPress={handleResetPassword}
                         title={'ok'}/>
-            </View>}
+            </View>
         </Screen>
     );
 };

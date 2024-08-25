@@ -654,7 +654,7 @@ class ApiService implements IApiService {
 
     deletePartition = async (deviceId: string, partitionId: string) => {
         try {
-            await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${partitionId}`, null);
+            await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${ID(+partitionId)}`, null);
         } catch (err) {
             throw err
         } finally {

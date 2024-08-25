@@ -21,6 +21,7 @@ import {Loader} from "../../../../components/Loader";
 import {useUserAcl} from "../../../../hooks/useUserAcl.tsx";
 import {UserRole} from "../../../../types";
 import {DividerGradient} from "../../../../components/DividerGradient.tsx";
+import {isRTL} from "../../../../i18n";
 
 export const Partitions = () => {
     const {role} = useUserAcl();
@@ -65,10 +66,10 @@ export const Partitions = () => {
         setPartitionToRemove(null);
     }, []);
 
-    const confirmRemove = useCallback(async () => {
+    const confirmRemove = async () => {
         await removePartition(partitionToRemove.id);
         hideModal();
-    }, [partitionToRemove, removePartition, hideModal]);
+    }
 
     useEffect(() => {
         setIsLoading(!partitions);
@@ -81,17 +82,22 @@ export const Partitions = () => {
     }
 
     const renderLeft = useCallback((item: SystemParamPartition, isLast?: boolean) => (
-        <TouchableOpacity style={$flex1} onPress={() => handlePress(item?.id)}>
-            <Text style={isLast ? $textGray : $textWhite}>{item?.name}</Text>
+        <TouchableOpacity style={[$flex1, $rowCenter]} onPress={() => handleEdit(item?.id)}>
+            <Text style={[isLast ? $textGray : $textWhite]}>{item?.name}</Text>
+            {!isRTL && !isLast && (
+                <View style={[$pencil]}>
+                    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
+                </View>
+            )}
         </TouchableOpacity>
     ), []);
 
     const renderRight = useCallback((item?: SystemParamPartition, isFirst?: boolean, isLast?: boolean) => (
         <View style={[$rowCenter, {paddingRight: spacing.md}]}>
-            {!isLast && (
-                <TouchableOpacity onPress={() => handleEdit(item?.id)} style={$pencil}>
+            {isRTL && !isLast && (
+                <View style={[$pencil]}>
                     <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
-                </TouchableOpacity>
+                </View>
             )}
             {item && !isLast && (
                 <RedButton

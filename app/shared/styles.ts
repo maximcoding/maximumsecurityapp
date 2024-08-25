@@ -2,6 +2,7 @@ import {TextStyle, ViewStyle} from "react-native";
 import {fontFamily, fontSize, spacing, typography} from "../theme";
 import {palette} from "../theme";
 import {responsiveSize} from "../utils/responsive";
+import {isRTL} from "../i18n";
 
 
 export const $flex1 = {flex: 1};
@@ -215,7 +216,7 @@ export const $listValueButton: ViewStyle = {
 }
 
 export const $accordionListItemIcon: ViewStyle = {
-    paddingRight: spacing.md
+    paddingRight: spacing.md,
 }
 
 export const $underLine: TextStyle = {

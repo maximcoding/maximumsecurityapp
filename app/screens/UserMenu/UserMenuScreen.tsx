@@ -6,11 +6,8 @@ import {fontSize, palette, spacing} from "../../theme";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {useStore} from "../../store/app.store";
 import {Avatar} from "../../components/Avatar/Avatar";
-import {
-    $bottomButton,
-    $screenWithPadding, $textGray, $textSmallGray, $textSmallWhite, $textWhite
-} from "../../shared/styles";
-import {Button, IconSvg, ScreenX} from "../../components";
+import {$bottomButton, $screenWithPadding, $textSmallGray,} from "../../shared/styles";
+import {Button, IconSvg} from "../../components";
 import {UserName} from "../../components/Avatar/AvatarUserName";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
@@ -20,6 +17,8 @@ import {NAVIGATIONS} from "../index";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing.ts";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
+import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
+import {isRTL} from "../../i18n";
 
 interface UserMenuScreenProps {
     navigation: any;
@@ -87,7 +86,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Preferences}/></ListItem.Title>
                 </ListItem.Content>
-                <ListItem.Chevron/>
+                <ChevronIcon direction={isRTL ? ChevronIconDir.left: ChevronIconDir.right} size={IconSize.Button}/>
             </ListItem>}
             {selectedHubId && <DividerGradient/>}
 

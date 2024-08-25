@@ -34,7 +34,6 @@ import {useApiService} from "../../services/api.service";
 import {calculateBattery} from "../../utils/detector-utils.ts";
 import RoomImage from "./RoomImage.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
-import {Divider} from "../../components/Divider.tsx";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {Loader} from "../../components/Loader.tsx";
 
@@ -151,6 +150,7 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const renderItem = ({item}) => <RoomImage
         onSwitch={onSwitch}
+        disableUpload={true}
         isColumn={isColumn}
         selectedHubId={selectedHubId} partition={item}/>
 

@@ -68,7 +68,7 @@ export const Login: FC<any> = (props) => {
 
     useFocusEffect(
         useCallback(() => {
-            showToast('Clearing data ..');
+            // showToast('Clearing data ..');
             reset();
         }, [])
     );

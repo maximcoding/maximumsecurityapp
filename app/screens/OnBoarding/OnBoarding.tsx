@@ -68,10 +68,7 @@ const OnBoardingPages = (props) => {
 
     const pages = [{
         header: <Header
-            containerStyle={{
-                minHeight: $headerHeight,
-                borderBottomWidth: 0
-            }}
+            containerStyle={{minHeight: $headerHeight, borderBottomWidth: 0}}
             leftComponent={<BackButton onPress={goBack}/>}
             centerComponent={<PageTitle title={'quick'} style={{
                 top: spacing.md,
@@ -85,68 +82,63 @@ const OnBoardingPages = (props) => {
                 borderBottomWidth: 0
             }}
             leftComponent={<BackButton onPress={handlePageBack}/>}
-                        centerComponent={<PageTitle title={'convenient'} style={{
-                            top: spacing.md,
-                            fontSize: fontSize.xxlarge
-                        }}/>}/>,
+            centerComponent={<PageTitle title={'convenient'} style={{
+                top: spacing.md,
+                fontSize: fontSize.xxlarge
+            }}/>}/>,
         component: <Convenient/>,
-    },
-        {
-            header: <Header
-                containerStyle={{
-                    minHeight: $headerHeight,
-                    borderBottomWidth: 0
+    }, {
+        header: <Header
+            containerStyle={{
+                minHeight: $headerHeight,
+                borderBottomWidth: 0
+            }}
+            leftComponent={<BackButton onPress={handlePageBack}/>}
+            centerComponent={<PageTitle title={'realTime'} style={{
+                top: spacing.md,
+                fontSize: fontSize.xxlarge
+            }}/>}/>,
+        component: <Realtime/>
+    }, {
+        header: <Header
+            containerStyle={{
+                minHeight: $headerHeight,
+                borderBottomWidth: 0,
+            }}
+            leftComponent={<BackButton onPress={handlePageBack}/>}
+            centerComponent={<PageTitle
+                style={{
+                    fontSize: fontSize.large
                 }}
-                leftComponent={<BackButton onPress={handlePageBack}/>}
-                centerComponent={<PageTitle title={'realTime'} style={{
-                    top: spacing.md,
-                    fontSize: fontSize.xxlarge
-                }}/>}/>,
-            component: <Realtime/>
-        },
-        {
-            header: <Header
-                containerStyle={{
-                    minHeight: $headerHeight,
-                    borderBottomWidth: 0,
+                title={'wifiConnection'}/>}/>,
+        component: <Wifi/>
+    }, {
+        header: <Header
+            containerStyle={{
+                minHeight: $headerHeight,
+                borderBottomWidth: 0
+            }}
+            leftComponent={<BackButton onPress={handlePageBack}/>}
+            centerComponent={<PageTitle
+                style={{
+                    fontSize: fontSize.large
                 }}
-                leftComponent={<BackButton onPress={handlePageBack}/>}
-                centerComponent={<PageTitle
-                    style={{
-                        fontSize: fontSize.large
-                    }}
-                    title={'wifiConnection'}/>}/>,
-            component: <Wifi/>
-        },
-        {
-            header: <Header
-                containerStyle={{
-                    minHeight: $headerHeight,
-                    borderBottomWidth: 0
+                title={'addBattery'}/>}/>,
+        component: <AddBattery/>
+    }, {
+        header: <Header
+            containerStyle={{
+                minHeight: $headerHeight,
+                borderBottomWidth: 0
+            }}
+            leftComponent={<BackButton onPress={handlePageBack}/>}
+            centerComponent={<PageTitle
+                style={{
+                    fontSize: fontSize.large
                 }}
-                leftComponent={<BackButton onPress={handlePageBack}/>}
-                centerComponent={<PageTitle
-                    style={{
-                        fontSize: fontSize.large
-                    }}
-                    title={'addBattery'}/>}/>,
-            component: <AddBattery/>
-        },
-        {
-            header: <Header
-                containerStyle={{
-                    minHeight: $headerHeight,
-                    borderBottomWidth: 0
-                }}
-                leftComponent={<BackButton onPress={handlePageBack}/>}
-                centerComponent={<PageTitle
-                    style={{
-                        fontSize: fontSize.large
-                    }}
-                    title={'ethernetCable'}/>}/>,
-            component: <EthernetCable/>
-        },
-    ];
+                title={'ethernetCable'}/>}/>,
+        component: <EthernetCable/>
+    }];
     return (<PagesView
         goBack={count}
         showScrollIndicator={false}

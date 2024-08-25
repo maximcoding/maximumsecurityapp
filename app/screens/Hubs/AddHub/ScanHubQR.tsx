@@ -184,7 +184,7 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
                     selectTextOnFocus={false}
                     value={hubId}
                     placeholderTextColor={palette.white}
-                    placeholder={'enterID'}
+                    placeholder={'enterIMEI'}
                     onChange={handleIdChange}/>
                 <Text style={$error}>{error}</Text>
             </View>

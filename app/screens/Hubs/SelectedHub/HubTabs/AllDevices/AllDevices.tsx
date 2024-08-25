@@ -6,7 +6,6 @@ import {Alert, FlatList, SafeAreaView, StyleSheet, View} from "react-native";
 import {spacing} from "../../../../../theme";
 import {$screenPadding} from "../../../../../shared/styles";
 import {useZoneHelper} from "../../../../../hooks/useZoneHelper";
-import {Loader} from "../../../../../components/Loader";
 import {useApiService} from "../../../../../services/api.service";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 

@@ -1,6 +1,6 @@
 import {ListItem} from "@rneui/base";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
-import {palette} from "../../../theme";
+import {palette, spacing} from "../../../theme";
 import {$accordionListItemIcon, $listItem, $listItemTitle, $listItemValue,} from "../../../shared/styles";
 import {IconSize} from "../../../theme/sizing";
 import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
@@ -17,6 +17,7 @@ import {ChevronIcon, ChevronIconDir} from "../../../components/Header/ChevronIco
 import {DividerGradient} from "../../../components/DividerGradient.tsx";
 import {UserRole} from "../../../types";
 import {UsersPinCode} from "../UsersPinCode.tsx";
+import {isRTL} from "../../../i18n";
 
 export interface AccessSettingsProps {
     hubId: string;
@@ -74,7 +75,8 @@ export const AccessSettingsScreen = ({hubId}: AccessSettingsProps) => {
                 containerStyle={$listItem}
                 content={
                     <>
-                        <SimpleLineIcon style={$accordionListItemIcon} name={'shield'} color={palette.green}
+                        <SimpleLineIcon style={isRTL ? {paddingLeft: spacing.md} : $accordionListItemIcon}
+                                        name={'shield'} color={palette.green}
                                         size={IconSize.ListItem}/>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle title={'accessSettings'}/></ListItem.Title>

@@ -64,7 +64,7 @@ export const HorizontalFlatList = ({data, renderItem}: HorizontalFlatListProps) 
       flexDirection: 'row',
       justifyContent: 'center'
     }}>
-      <LeftChevron onPress={scrollLeft}/>
+      {<LeftChevron onPress={scrollLeft}/>}
       <FlatList
         style={{
           flex: 1,
