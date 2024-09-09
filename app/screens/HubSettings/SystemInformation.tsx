@@ -14,6 +14,7 @@ import {palette, spacing} from "../../theme";
 import {useStore} from "../../store/app.store.ts";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {useHubName} from "../../hooks/useHubName.tsx";
+import {REACT_APP_VERSION} from "../../../App.tsx";
 
 export const SystemInformation = () => {
 
@@ -122,7 +123,7 @@ export const SystemInformation = () => {
                       topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
-                               value={''} onChange={() => {
+                               value={REACT_APP_VERSION} onChange={() => {
                 }}
                                title={'systemSoftwareVersion'}/>
             </ListItem>

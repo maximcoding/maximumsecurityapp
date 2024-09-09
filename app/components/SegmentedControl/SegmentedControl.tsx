@@ -1,68 +1,122 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import {fontSize, palette, spacing} from "../../theme";
+import {$borderRadius, $textSmallWhite, $textWhite} from "../../shared/styles.ts";
+import {ChevronIcon, ChevronIconDir} from "../Header/ChevronIcon.tsx";
+import {IconSize} from "../../theme/sizing.ts";
 
 
 export interface SegmentedControlProps {
-    options: string[];
+    options: { title: string, value: string }[];
     selected: string;
     onSelect: (value: string) => any;
 }
+
+const LEFT_EDGE = 0;
+const RIGHT_EDGE = 3
 export const SegmentedControl = ({options, selected, onSelect}: SegmentedControlProps) => {
 
-    const handleSelected = (value: string) => {
-        onSelect && onSelect(value);
-    }
+        const [selectedSegment, setSelectedSegment] = useState(selected);
+        const handleSelected = (value: string) => {
+            setSelectedSegment(value);
+            setTimeout(() => {
+                onSelect && onSelect(value);
+            }, {})
+        }
+        const [minSlice, setMinSlice] = useState(LEFT_EDGE);
+        const [maxSlice, setMaxSlice] = useState(RIGHT_EDGE);
 
-    return (
-        <View style={styles.container}>
-            {options.map((option) => (
-                <TouchableOpacity
-                    key={option}
-                    style={[
-                        styles.option,
-                        // Add the selectedOptionStyle if this option is selected
-                        selected === option && styles.selectedOption
-                    ]}
-                    onPress={() => handleSelected(option)}
-                    activeOpacity={0.7}
-                >
-                    <Text
-                        style={[
-                            styles.optionText,
-                            // Add the selectedOptionText style if this option is selected
-                            selected === option && styles.selectedOptionText
-                        ]}
-                    >
-                        {option}
-                    </Text>
+        const [showLeft, setShowLeft] = useState(minSlice > LEFT_EDGE);
+        const [showRight, setShowRight] = useState(maxSlice < options.length);
+
+        const [visibleOptions, setVisibleOptions] = useState(options.slice(minSlice, maxSlice));
+
+        const handleLeft = () => {
+            if (showLeft) {
+                setMinSlice(minSlice - 1);
+                setMaxSlice(maxSlice - 1);
+            }
+        }
+        const handleRight = () => {
+            if (showRight) {
+                setMinSlice(minSlice + 1);
+                setMaxSlice(maxSlice + 1);
+            }
+        }
+
+        useEffect(() => {
+            setVisibleOptions(options.slice(minSlice, maxSlice));
+        }, [minSlice, maxSlice]);
+
+        useEffect(() => {
+            setShowLeft(minSlice > LEFT_EDGE);
+        }, [minSlice]);
+
+        useEffect(() => {
+            setShowRight(maxSlice < options.length);
+        }, [maxSlice])
+
+
+        return (
+            <View style={styles.container}>
+                {showLeft && <TouchableOpacity onPress={handleLeft}
+                                               style={{paddingLeft: 5, width: 30}}>
+                    <ChevronIcon direction={ChevronIconDir.left} size={IconSize.RoundButton}/>
+                </TouchableOpacity>}
+                {
+                    visibleOptions.map((option, index) => (
+                        <View key={index}
+                              style={[styles.option, selectedSegment === option.value && styles.selectedOption]}>
+                            <TouchableOpacity
+                                key={option?.value}
+                                style={[]}
+                                onPress={() => handleSelected(option?.value)}
+                                activeOpacity={0.3}
+                            >
+                                <Text
+                                    style={[
+                                        styles.optionText,
+                                        selectedSegment === option?.value && styles.selectedOptionText
+                                    ]}
+                                >
+                                    {option?.title}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    ))
+                }
+                {showRight && <TouchableOpacity onPress={handleRight}
+                                                style={{paddingLeft: 5, width: 30}}>
+                    <ChevronIcon direction={ChevronIconDir.right} size={IconSize.RoundButton}/>
                 </TouchableOpacity>
-            ))}
-        </View>
-    );
-};
+                }
+            </View>
+        )
+
+    }
+;
 
 const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
-        backgroundColor: '#333',
-        borderRadius: 5,
-        padding: 2,
+        backgroundColor: palette.blackLight,
+        borderRadius: $borderRadius,
+        alignItems: 'center',
+        padding: spacing.xxs,
     },
     option: {
         flex: 1,
-        paddingVertical: 8,
-        paddingHorizontal: 12,
+        padding: spacing.xs,
         borderRadius: 5,
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: 'transparent',
     },
     selectedOption: {
-        backgroundColor: '#555',
+        backgroundColor: palette.gray3,
     },
     optionText: {
-        color: 'white',
-        fontSize: 16,
+        ...$textSmallWhite,
     },
     selectedOptionText: {
         fontWeight: '600',

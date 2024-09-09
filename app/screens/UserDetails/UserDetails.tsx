@@ -90,6 +90,8 @@ export const UserDetailsScreen = ({route, navigation}) => {
     const [isNewUser, setIsNewUser] = useState(params?.isNew);
     const [isLoading, setIsLoading] = useState(false);
 
+    const [isEditable, setIsEditable] = useState(false);
+
     const sendEmail = () => {
         const email = 'example@example.com';
         const subject = 'Hello!';
@@ -306,8 +308,6 @@ export const UserDetailsScreen = ({route, navigation}) => {
         }
     }, [navigation, isDirty, userEmail, userAccess, username, userRole]);
 
-
-    const [isEditable, setIsEditable] = useState(false);
     const togglePencilClick = useCallback(() => {
         setIsEditable(!isEditable);
     }, [isEditable]);
@@ -315,6 +315,13 @@ export const UserDetailsScreen = ({route, navigation}) => {
     const handleRoleChange = (role) => {
         setUserRole(role);
     }
+
+    useEffect(() => {
+        if (role) {
+            const value = role !== UserRole.Operator;
+            setIsEditable(value);
+        }
+    }, [role]);
 
 
     return (<ScrollView style={$screenWithPadding}>
@@ -351,7 +358,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}
                   style={{paddingBottom: 2}}/>
             {<ListItemInput maxLength={20}
-                            isEditable={isEditable}
+                            disabled={!isEditable}
                             placeholder={'enterName'}
                             value={username}
                             onChange={value => handleNameChange(value)}
@@ -402,10 +409,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
             <ListItem.Content>
                 <View style={styles.enabledContainer}>
                     <Text style={styles.enabled}>{t(isEnabled ? 'enabled' : 'disabled')}</Text>
-                    <SwitchRow labelText={' '}
-                               styles={[styles.switch]}
-                               showExclamation={false} isEnabled={isEnabled}
-                               onValueChange={value => handleEnable(value)}/>
+                    {isEditable && <SwitchRow labelText={' '}
+                                              styles={[styles.switch]}
+                                              showExclamation={false} isEnabled={isEnabled}
+                                              onValueChange={value => handleEnable(value)}/>}
                 </View>
             </ListItem.Content>
         </ListItem>

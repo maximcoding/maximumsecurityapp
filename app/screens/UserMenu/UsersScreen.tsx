@@ -72,7 +72,7 @@ export const UsersScreen = ({navigation}) => {
         uids = filterOnlyUIDs(uids);
         // uids = addTechnician(uids);
         setDeviceUIds(selectedHubId, uids);
-        if (uids?.length && uids.join('') === cachedUids.join('')) {
+        if (uids?.length && uids?.join('') === cachedUids?.join('')) {
             return;
         }
         setUIDS(uids);
@@ -113,17 +113,21 @@ export const UsersScreen = ({navigation}) => {
     );
 
     useLayoutEffect(() => {
+        if (role === UserRole.Operator) {
+            return;
+        }
         navigation.setOptions({
             headerRight: () => (
                 <TouchableOpacity
                     style={{padding: spacing.sm}}
                     onPress={navigateAddNewUser}>
-                    <IconSvg name={IconName.Plus} color={palette.green}/>
+                    <IconSvg name={IconName.Plus}
+                             color={palette.green}/>
                 </TouchableOpacity>
             ),
         })
 
-    }, [navigation]);
+    }, [navigation, role]);
 
     const formatEmail = useCallback((email) => {
         if (email?.length > 18) {
