@@ -1,21 +1,12 @@
-import React, {FC, useCallback, useEffect, useState} from "react";
-import {
-    Animated,
-    Dimensions,
-    FlatList,
-    StyleSheet,
-    Text,
-    TextStyle,
-    TouchableOpacity,
-    View,
-    ViewStyle
-} from 'react-native';
+import React, {FC, useCallback, useState} from "react";
+import {Animated, FlatList, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
 import {IconSvg} from "../../components";
 import {
-    $borderRadius, $columnCenter, $flex1,
-    $rowCenter,
-    $screenWithPadding, $textBold,
-    $textCenter, $textSemiBold, $textSmall,
+    $columnCenter,
+    $screenWithPadding,
+    $textBold,
+    $textCenter,
+    $textSemiBold,
     $textSmallWhite,
     $textWhite
 } from "../../shared/styles";
@@ -30,12 +21,9 @@ import {responsiveSize} from "../../utils/responsive";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {fullArm, fullDisarm, partArm, partDisarm} from "../../services/commands";
-import {useApiService} from "../../services/api.service";
-import {calculateBattery} from "../../utils/detector-utils.ts";
 import RoomImage from "./RoomImage.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import {Loader} from "../../components/Loader.tsx";
+import {BatteryWidget} from "./BatteryWidget.tsx";
 
 interface RoomsScreenProps {
 }
@@ -50,16 +38,24 @@ enum ModalOperationType {
 
 const WIDTH = 34;
 
-const DIRECTION_CACHE_KEY = 'directionState';
-
 const RoomsScreen: FC<RoomsScreenProps> = () => {
 
-    const {selectedHubId, partitions, isLoading, setError, error, updatePartition, loadPartitions, uid} = useStore();
+    const {
+        selectedHubId,
+        partitions,
+        setError,
+        error,
+        loadPartitions,
+        uid,
+        isRoomsViewGrid,
+        setIsRoomsViewGrid,
+    } = useStore();
+
+    const [direction, setDirection] = useState(isRoomsViewGrid ? ChevronIconDir.down : ChevronIconDir.up);
     const [modalOperation, setModalOperation] = useState(null);
     const [pinCode, setPinCode] = useState(null);
     const [partitionId, setPartitionId] = useState(null);
-    const {getArmedData} = useApiService();
-    const {getHubsReported} = useApiService();
+
     let countArmed = partitions?.filter(p => p.arm === 1)?.length;
     let maxArmed = partitions?.length;
     let minArmed = 0;
@@ -69,65 +65,37 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
     const [disarmed, setDisarmed] = useState(false);
     const [partial, setPartial] = useState(countArmed !== minArmed && countArmed !== maxArmed);
 
-    const [isBatteryCharging, setIsBatteryCharging] = useState<number>();
-    const [batteryPercentage, setBatteryPercentage] = useState<number>();
-    const [batteryIcon, setBatteryIcon] = useState<IconName>(null);
-    const [battery, setBattery] = useState<{ charging: number, mVolt: number }>();
     const {t} = useTranslation();
     const [loadingText, setLoadingText] = useState("");
-    const [isColumn, setIsColumn] = useState<boolean>(true);
 
-    const [direction, setDirection] = useState();
 
-    useEffect(() => {
-        const loadDirection = async () => {
-            try {
-                const cachedDirection = await AsyncStorage.getItem(DIRECTION_CACHE_KEY);
-                if (cachedDirection) {
-                    const dir = JSON.parse(cachedDirection);
-                    setIsColumn(dir === ChevronIconDir.down);
-                    setDirection(dir);
-                }
-            } catch (error) {
-                console.log('Error loading direction from cache:', error);
-            }
-        };
-        loadDirection();
-    }, []);
-
-    const onPressChevron = useCallback(() => {
+    const onPressChevron = () => {
         const newDirection = direction === ChevronIconDir.down ? ChevronIconDir.up : ChevronIconDir.down;
-        const newIsColumn = !isColumn;
-
-        setIsColumn(newIsColumn);
+        setIsRoomsViewGrid(newDirection === ChevronIconDir.down);
         setDirection(newDirection);
-
-        AsyncStorage.setItem(DIRECTION_CACHE_KEY, JSON.stringify(newDirection))
-            .catch(err => console.log('Error caching direction:', err));
-
-        Animated.timing(animation, {
-            toValue: 1,
-            duration: 500,
-            useNativeDriver: true,
-        }).start(() => {
-            setIsColumn(!isColumn);
-            setDirection(newDirection);
-            animation.setValue(0);
-        });
-    }, [direction, isColumn, animation]);
+        // Animated.timing(animation, {
+        //     toValue: 1,
+        //     duration: 500,
+        //     useNativeDriver: true,
+        // }).start(() => {
+        //     updateRoomsScreenState(!viewRoomsScreenGrid);
+        //     setDirection(newDirection);
+        //     animation.setValue(0);
+        // });
+    };
 
 
     const $iconStyle: ViewStyle = {
         alignSelf: 'center',
         alignItems: 'center',
-        height: isColumn ? 120 : 64,
-        width: isColumn ? 120 : 64,
-        transform: [{scale: isColumn ? 1.2 : 0.6}],
+        height: isRoomsViewGrid ? 120 : 64,
+        width: isRoomsViewGrid ? 120 : 64,
+        transform: [{scale: isRoomsViewGrid ? 1.2 : 0.6}],
         marginBottom: 10,
     };
 
     const $labelStyle: TextStyle = {
-        opacity: Number(isColumn),
+        opacity: Number(isRoomsViewGrid),
         ...$textSmallWhite,
         ...$textSemiBold,
     }
@@ -147,20 +115,19 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
         }
     }
 
-
     const renderItem = ({item}) => <RoomImage
         onSwitch={onSwitch}
         disableUpload={true}
-        isColumn={isColumn}
+        isColumn={isRoomsViewGrid}
         selectedHubId={selectedHubId} partition={item}/>
 
     const $showWhenColumn = {
-        opacity: Number(isColumn)
+        opacity: Number(isRoomsViewGrid)
     }
 
     const $container: ViewStyle = {
         alignContent: 'center',
-        flex: isColumn ? 1 : 0,
+        flex: isRoomsViewGrid ? 1 : 0,
     };
 
     const $chevronContainer: ViewStyle = {
@@ -170,10 +137,11 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
     const $chevronButton: ViewStyle = {
         borderRadius: 50,
         alignSelf: 'center',
-        top: isColumn ? 20 : 5,
+        top: isRoomsViewGrid ? 20 : 5,
     };
     const $chevron: ViewStyle = {
         padding: spacing.md,
+        bottom: isRoomsViewGrid ? 0 : spacing.xs,
         borderRadius: 100,
         alignSelf: 'center'
     };
@@ -243,10 +211,6 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const handlePinCode = (value) => setPinCode(value)
 
-    const getBattery = () => getHubsReported(selectedHubId)
-        .then(res => setBattery(res.info?.battery))
-        .catch(err => console.log('renderBattery', err));
-
     if (!selectedHubId) {
         return <View style={$columnCenter}>
             <Text style={[$textWhite, $textSemiBold]}>{!partitions.length ? 'No hub data' : ''}</Text>
@@ -259,46 +223,6 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
         </View>
     }
 
-    useEffect(() => {
-        if (selectedHubId && !battery) {
-            getBattery();
-        }
-        setError(null);
-    }, [selectedHubId]);
-
-    useEffect(() => {
-        if (battery) {
-            const percentage = calculateBattery(battery?.mVolt);
-            setBatteryPercentage(percentage);
-            if (!!battery.charging) {
-                animateCharging(0);
-            } else {
-                setBatteryIcon(IconName['Battery' + percentage]);
-            }
-        }
-    }, [battery]);
-
-    let timers = [];
-    const animateCharging = (percentage: number) => {
-        timers.push(setTimeout(() => {
-            percentage += 10;
-            const icon = IconName['Battery' + percentage];
-            if (!!icon) {
-                setBatteryIcon(icon);
-            }
-            if (percentage <= batteryPercentage) {
-                animateCharging(percentage);
-            } else {
-                animateCharging(0);
-                timers?.forEach(timer => {
-                    clearTimeout(timer);
-                })
-                getBattery();
-            }
-        }, 800));
-    }
-
-
     return (<Screen
         loaderText={loadingText}
         style={$screenWithPadding}>
@@ -309,7 +233,7 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
                 {/*    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>*/}
                 {/*</TouchableOpacity>*/}
             </View>
-            <Animated.View style={[isColumn ? styles.gridContainer : styles.rowContainer, animatedStyle]}>
+            <Animated.View style={[isRoomsViewGrid ? styles.gridContainer : styles.rowContainer, animatedStyle]}>
                 <TouchableOpacity onPress={handleArm} style={$iconStyle}>
                     <View style={styles.icon}>
                         <IconSvg name={IconName.Arm} color={armed ? palette.orange : palette.disabled}/>
@@ -343,26 +267,8 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
             </Animated.View>
         </View>
         <View style={$chevronContainer}>
-            {isColumn && <View style={{...$flex1, marginTop: spacing.md}}>
-                {!batteryIcon && <Loader style={{top: 30}}/>}
-                {batteryIcon && <View style={styles.widget}>
-                    <View style={$rowCenter}>
-                        <IconSvg name={IconName.Temperature} fillColor={palette.transparent}/>
-                        <Text style={[$textSmallWhite]}>0</Text>
-                    </View>
-                    <View style={$rowCenter}>
-                        <IconSvg
-                            name={IconName.Humidity} fillColor={palette.transparent}/>
-                        <Text style={[$textSmallWhite]}>0</Text>
-                    </View>
-                    <View style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'row'}}>
-                        <IconSvg style={{paddingTop: 5}} name={batteryIcon} fillColor={palette.transparent}/>
-                        <Text
-                            style={[$textSmallWhite, {paddingHorizontal: spacing.xxs}]}>{batteryPercentage + '%'}</Text>
-                    </View>
-                </View>}
-            </View>}
-            {!isColumn && <DividerGradient/>}
+            {isRoomsViewGrid && <BatteryWidget/>}
+            {!isRoomsViewGrid && <DividerGradient/>}
             <TouchableOpacity
                 style={$chevronButton}
                 onPress={onPressChevron}>
@@ -370,11 +276,11 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
                     <ChevronIcon direction={direction} size={30} disabled={true}/>
                 </View>
             </TouchableOpacity>
-            <FlatList style={isColumn ? {} : styles.scroll}
-                      key={isColumn ? 'v' : 'h'}
+            <FlatList style={isRoomsViewGrid ? {} : styles.scroll}
+                      key={isRoomsViewGrid ? 'v' : 'h'}
                       data={partitions}
-                      horizontal={isColumn}
-                      numColumns={!isColumn ? 2 : undefined}
+                      horizontal={isRoomsViewGrid}
+                      numColumns={!isRoomsViewGrid ? 2 : undefined}
                       renderItem={renderItem}
                       keyExtractor={item => item.id}
             />
@@ -395,7 +301,6 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
                 <PasswordInput
                     keyboardType={'numeric'}
                     maxLength={4}
-                    autoComplete={'password-new'}
                     inputStyle={styles.input}
                     placeholderTextColor={palette.gray4}
                     placeholder={'pinCode'}
@@ -455,16 +360,6 @@ const styles = StyleSheet.create({
         ...$textCenter,
         ...$textBold,
         fontSize: fontSize.large
-    },
-    widget: {
-        zIndex: 1,
-        paddingVertical: spacing.xs,
-        flexDirection: 'row',
-        justifyContent: 'space-evenly',
-        backgroundColor: palette.gray3,
-        borderRadius: $borderRadius,
-        alignSelf: 'center',
-        width: Dimensions.get('window').width / 1.5,
     }
 })
 

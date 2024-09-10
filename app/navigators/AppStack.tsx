@@ -13,7 +13,6 @@ import {Loader} from "../components/Loader";
 import {StatusBar} from "react-native";
 import {useTranslation} from "react-i18next";
 import {palette} from "../theme";
-import {useApiService} from "../services/api.service";
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator

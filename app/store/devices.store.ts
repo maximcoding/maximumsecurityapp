@@ -42,6 +42,7 @@ type State = {
     scannedQR: any;
     deviceUIds: Record<number, number[]>;
     deviceUsers: Record<number, Record<number, DeviceUser>>;
+    isRoomsViewGrid: boolean;
 }
 
 type Actions = {
@@ -72,6 +73,7 @@ type Actions = {
     getDeviceUIds: (hubId: string) => string[];
     setDeviceUsers: (hubId: string, deviceUsers: DeviceUser[]) => void;
     getDeviceUsers: (hubId: string) => DeviceUser[];
+    setIsRoomsViewGrid: (value: boolean) => void;
 }
 
 export type DevicesState = State & Actions;
@@ -88,6 +90,7 @@ const InitialState: State = {
     scannedItems: [],
     deviceUIds: {},
     deviceUsers: {},
+    isRoomsViewGrid: false,
 };
 
 const {
@@ -423,6 +426,12 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         });
     },
     resetDevices: () => set(InitialState),
+    setIsRoomsViewGrid: (value: boolean) => {
+        set(state => {
+            state.isRoomsViewGrid = value;
+            return state;
+        })
+    }
 });
 
 

@@ -122,10 +122,10 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
         }
     };
 
-    useEffect(() => {
-        getUserFromUsers(uid).then(res => {
-        }).catch(err => console.log('getUserFromUsers', err));
-    }, []);
+    console.log('passcodeValid', passcodeValid);
+    console.log('hubIdValid', hubIdValid);
+
+    // isLoading || !passcodeValid || !hubIdValid
 
 
     return (
@@ -134,21 +134,6 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
                     isHub={true}
                     onScan={value => onScan(value)}>
             <View style={$inputs}>
-                {/*<ListItem containerStyle={$roleField} topDivider={true}>*/}
-                {/*    <ListItem.Content>*/}
-                {/*        <ListItem.Title><ListItemTitle*/}
-                {/*            style={$textSmallWhite}*/}
-                {/*            title={t('selectYourRole')}/></ListItem.Title>*/}
-                {/*    </ListItem.Content>*/}
-                {/*    <Picker*/}
-                {/*        style={$picker}*/}
-                {/*        selectedValue={userRole}*/}
-                {/*        onValueChange={(itemValue, itemIndex) => setUserRole(itemValue)}>*/}
-                {/*        <Picker.Item label={t(UserRole.Owner)} value={UserRole.Owner}/>*/}
-                {/*        <Picker.Item label={t(UserRole.Operator)} value={UserRole.Operator}/>*/}
-                {/*    </Picker>*/}
-                {/*</ListItem>*/}
-                {/*<DividerGradient/>*/}
                 <TextInput
                     clearButtonMode={"always"}
                     letterSpacing={1}

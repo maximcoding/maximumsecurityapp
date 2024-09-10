@@ -125,6 +125,7 @@ const RoomImage: React.FC<ObjectPictureProps> = React.memo((props) => {
 const $title: TextStyle = {
     ...$textSmallWhite,
     ...$textSemiBold,
+    maxWidth: WIDTH + 10,
     padding: spacing.xxs,
 };
 

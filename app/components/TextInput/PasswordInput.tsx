@@ -76,8 +76,7 @@ export const PasswordInput = ({
                 value={value}
                 onChangeText={setValue}
             />
-            <TouchableOpacity style={[{...$eyeIcon, opacity: value ? 1 : 0}, iconStyle]}
-                              onPress={toggleShowPassword}>
+            <TouchableOpacity style={[{...$eyeIcon, opacity: value ? 1 : 0}, iconStyle]} onPress={toggleShowPassword}>
                 {passwordIcon}
             </TouchableOpacity>
         </View>

@@ -7,22 +7,12 @@ import {
     ViewStyle
 } from "react-native";
 import DismissableFlatList from "../../components/Dismissable/DismissableFlatList";
-
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {ScreenModal} from "../../components/Screen/ScreenModal";
 import {IconSvg, TextInput} from "../../components";
 import {palette} from "../../theme";
 import {spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
-import {
-    $flex1,
-    $rowCenter,
-    $screenPadding,
-    $screenWithPadding,
-    $textSmall,
-    $textSmallWhite,
-    $textWhite
-} from "../../shared/styles";
 import {useStore} from "../../store/app.store";
 import {CameraImage} from "../../components/CameraImage";
 import {HubStackScreenList} from "../../navigators";
@@ -38,8 +28,8 @@ import {RedButton} from "../../components/Buttons/RedButton";
 import {Loader} from "../../components/Loader";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import debounce from "../../utils/debounce";
-import throttle from "../../utils/throttle";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
+import {$flex1, $rowCenter, $screenPadding, $textSmall, $textSmallWhite, $textWhite} from "../../shared/styles.ts";
 
 interface PartitionModalRoute {
     params: any
@@ -51,7 +41,6 @@ interface PartitionLinkModalProps {
 }
 
 export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
-
     const params = props.route.params;
     const {t} = useTranslation();
     const {height} = useWindowDimensions();
@@ -75,7 +64,6 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
         setZoneList(zonesWithPartitions);
     }, [zonesWithPartitions]);
 
-
     const zoneHasOnePartition = (partitions) => partitions?.length === 1;
 
     const zonePartitionsNames = useCallback((zone: Zone) => {
@@ -91,7 +79,8 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
     const confirmRemove = async () => {
         removeItem();
         hideModal();
-    }
+    };
+
     const removeItem = () => {
         if (selectedPartition.zones.includes(itemToRemove.id)) {
             let zones = selectedPartition.zones.split(',');
@@ -100,7 +89,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
             updatePartition(obj);
             setSelectedPartition(obj);
         }
-    }
+    };
 
     const handleRemove = (zone: Zone) => {
         setItemToRemove(zone);
@@ -112,7 +101,6 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
     const opacityForLinked: Function = useCallback((zone: Zone) => {
         return {opacity: isLinked(zone) ? 0.9 : 0.2};
     }, [selectedPartition, partitions]);
-
 
     const handleLink = useCallback((zone: Zone) => {
         selectedPartition?.zones?.split(',')?.push(zone.id);
@@ -134,97 +122,100 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
         debounce(updatePartition(partition), 1000);
     };
 
-    const $partitionInput: TextStyle = useMemo(() => {
-        return {
+    const $styles = useMemo(() => ({
+        partitionInput: {
             ...$flex1,
             ...$textSmallWhite,
             borderBottomWidth: isEditable ? 1 : 0,
             fontWeight: 'bold',
-        }
-    }, [isEditable]);
+        } as TextStyle,
+        flexEnd: {justifyContent: 'flex-end'} as ViewStyle,
+        containerDivider: [$rowCenter, {paddingVertical: spacing.md}],
+        inputWithPencil: [$rowCenter, {marginTop: spacing.md, ...$screenPadding}],
+        item: [$screenPadding, $flex1],
+        imageContainer: {
+            paddingRight: spacing.md,
+        } as ViewStyle,
+        content: {
+            flexDirection: 'row',
+            ...$flex1,
+        } as ViewStyle,
+        contentText: {
+            paddingRight: spacing.md,
+            ...$flex1,
+        } as ViewStyle,
+        removeItemStyle: {
+            ...$textSmall,
+            fontWeight: 'bold',
+        } as TextStyle,
+        areYouSureTextStyle: {
+            ...$textSmall,
+            flex: 1,
+            lineHeight: 20,
+            justifyContent: 'center',
+            paddingTop: spacing.xs,
+            fontWeight: '500',
+        } as TextStyle,
+        pencilEditable: {
+            width: 60,
+            height: 40,
+            top: 10,
+            alignItems: 'center',
+            justifyContent: 'center',
+        } as TextStyle,
+    }), [isEditable]);
 
-    const dynamicOpacity = (zone) => [$contentText, opacityForLinked(zone)];
+    const dynamicOpacity = (zone) => [$styles.contentText, opacityForLinked(zone)];
     const renderItem = ({item}) => {
         const {zone, partitions} = item as IZoneWithPartitions;
-        return (<View style={$item}>
-            <View style={$containerDivider}>
-                <View style={$content}>
-                    <View style={$imageContainer}>
-                        <CameraImage downloadUrl={downloadUrl(selectedHubId, zone)} style={opacityForLinked(zone)}/>
-                    </View>
-                    <View style={dynamicOpacity(zone)}>
-                        <View style={$flex1}>
-                            <ListItemValue value={zone.name} style={$textWhite}/>
-                            <Text style={$textSmallWhite}>{zonePartitionsNames(zone)}</Text>
+        return (
+            <View style={$styles.item}>
+                <View style={$styles.containerDivider}>
+                    <View style={$styles.content}>
+                        <View style={$styles.imageContainer}>
+                            <CameraImage downloadUrl={downloadUrl(selectedHubId, zone)} style={opacityForLinked(zone)}/>
+                        </View>
+                        <View style={dynamicOpacity(zone)}>
+                            <View style={$flex1}>
+                                <ListItemValue value={zone.name} style={$textWhite}/>
+                                <Text style={$textSmallWhite}>{zonePartitionsNames(zone)}</Text>
+                            </View>
+                        </View>
+                        <View style={$styles.flexEnd}>
+                            {isLinked(zone) && <RedButton disabled={zoneHasOnePartition(partitions)} title={t('remove')}
+                                                          onPress={() => handleRemove(zone)}/>}
+                            {!isLinked(zone) && <GreenButton title={t('link')} onPress={() => handleLink(zone)}/>}
                         </View>
                     </View>
-
-                    <View style={$flexEnd}>
-                        {isLinked(zone) && <RedButton disabled={zoneHasOnePartition(partitions)} title={t('remove')}
-                                                      onPress={() => handleRemove(zone)}/>}
-                        {!isLinked(zone) && <GreenButton title={t('link')} onPress={() => handleLink(zone)}/>}
-                    </View>
                 </View>
+                <Divider/>
             </View>
-            <Divider/>
-        </View>)
-    }
+        );
+    };
 
+    return (
+        <ScreenModal style={{height}}>
+            <ConfirmModal isVisible={isModalVisible} title={'unlinkingZone'} onConfirm={confirmRemove}
+                          onDismiss={hideModal}>
+                <Text style={$styles.areYouSureTextStyle}>
+                    {t('areYouSureYouWantToUnlink')}
+                    <Text style={$styles.removeItemStyle}> {itemToRemove?.name}<Text> ? </Text></Text>
+                </Text>
+            </ConfirmModal>
 
-    return (<ScreenModal style={{height}}>
+            <View style={$styles.inputWithPencil}>
+                <TextInput editable={isEditable} onChange={handleInputChange} value={selectedPartition?.name}
+                           style={$styles.partitionInput}/>
+                <TouchableOpacity onPress={togglePencilClick} style={$styles.pencilEditable}>
+                    <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
+                </TouchableOpacity>
+            </View>
 
-        <ConfirmModal isVisible={isModalVisible} title={'unlinkingZone'}
-                      onConfirm={confirmRemove}
-                      onDismiss={hideModal}>
-
-            <Text style={$areYouSureTextStyle}>{t('areYouSureYouWantToUnlink')}
-                <Text style={$removeItemStyle}> {itemToRemove?.name}<Text> ? </Text></Text>
-            </Text>
-
-        </ConfirmModal>
-
-        <View style={$inputWithPencil}>
-            <TextInput
-                editable={isEditable}
-                onChange={handleInputChange}
-                value={selectedPartition?.name}
-                style={$partitionInput}/>
-            {<TouchableOpacity onPress={togglePencilClick}>
-                <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
-            </TouchableOpacity>}
-        </View>
-
-        {isLoading && <Loader/>}
-        <View style={{flex: 1}}>
-            <DismissableFlatList
-                data={zoneList}
-                showsVerticalScrollIndicator={true}
-                renderItem={renderItem}
-                keyExtractor={(item, index) => index.toString()}
-            />
-        </View>
-    </ScreenModal>)
-}
-
-const $flexEnd: ViewStyle = {justifyContent: 'flex-end'};
-const $containerDivider = [$rowCenter, {paddingVertical: spacing.md}];
-export const $inputWithPencil = [$rowCenter, {paddingTop: spacing.xxl, ...$screenPadding}];
-const $item = [$screenPadding, $flex1];
-
-const $imageContainer: ViewStyle = {paddingRight: spacing.md};
-const $content: ViewStyle = {flexDirection: 'row', ...$flex1};
-const $contentText: ViewStyle = {paddingRight: spacing.md, ...$flex1};
-
-const $removeItemStyle: TextStyle = {
-    ...$textSmall,
-    fontWeight: 'bold',
+            {isLoading && <Loader/>}
+            <View style={{flex: 1}}>
+                <DismissableFlatList data={zoneList} showsVerticalScrollIndicator={true} renderItem={renderItem}
+                                     keyExtractor={(item, index) => index.toString()}/>
+            </View>
+        </ScreenModal>
+    );
 };
-
-const $areYouSureTextStyle: TextStyle = {
-    ...$textSmall,
-    flex: 1,
-    lineHeight: 20,
-    justifyContent: 'center',
-    paddingTop: spacing.xs,
-    fontWeight: '500'
-}
