@@ -1,12 +1,14 @@
 {
   "name": "MaximumSecurityApp",
-  "version": "0.0.2",
+  "version": "0.1.0-alpha.0",
   "private": true,
   "scripts": {
     "release": "standard-version",
     "release:patch": "npm run release -- --release-as patch",
     "release:minor": "npm run release -- --release-as minor",
     "release:major": "npm run release -- --release-as major",
+    "prerelease:minor": "npm run release -- --release-as minor --prerelease alpha",
+    "prerelease:major": "npm run release -- --release-as major --prerelease alpha",
     "android": "react-native run-android",
     "android:prebuild:keytool": "keytool -genkey -v -keystore maxim.keystore -alias android_key -keyalg RSA -keysize 2048 -validity 10000",
     "android:prebuild:move:key": "mv maxim.keystore android/app",
