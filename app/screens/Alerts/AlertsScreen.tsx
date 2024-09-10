@@ -284,9 +284,9 @@ export const AlertsScreen: FC<any> = ({route}) => {
                                                   placeholderWidth={104}/>}
                                     <View>
                                         <View
-                                            style={$rowCenter}><Text>{moment(alert.timestamp).format('hh:mm A')}</Text></View>
+                                            style={$rowCenter}><Text style={$textWhite}>{moment(alert.timestamp).format('hh:mm A')}</Text></View>
                                         <View
-                                            style={$rowCenter}><Text>{alert.eveQual + ' | ' + alert.msgText}</Text></View>
+                                            style={$rowCenter}><Text style={$textWhite}>{alert.eveQual + ' | ' + alert.msgText}</Text></View>
                                     </View>
                                 </View>
                             </ListItem.Content>

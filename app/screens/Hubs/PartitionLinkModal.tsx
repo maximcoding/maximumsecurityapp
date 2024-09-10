@@ -187,7 +187,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
             <TextInput
                 editable={isEditable}
                 onChange={handleInputChange}
-                value={selectedPartition.name}
+                value={selectedPartition?.name}
                 style={$partitionInput}/>
             {<TouchableOpacity onPress={togglePencilClick}>
                 <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>

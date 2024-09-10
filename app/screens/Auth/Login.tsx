@@ -188,7 +188,7 @@ export const Login: FC<any> = (props) => {
             </TouchableOpacity>
         </Row>
         <View style={[$bottomButton, isKeyboardOpen && {bottom: 40}]}>
-            <Button disabled={!email || !password} style={$buttonStyle} title={'signUp'}
+            <Button disabled={!email || !password} style={$buttonStyle} title={'login'}
                     onPress={handleSubmit(onLogin)}/>
         </View>
     </Grid>);

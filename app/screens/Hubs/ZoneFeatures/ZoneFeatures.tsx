@@ -1,5 +1,5 @@
 import {IconSvg, ScreenX} from "../../../components";
-import {ImageStyle, StyleSheet, TextInput, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
+import {ImageStyle, StyleSheet, Text, TextInput, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {$borderRadius, $listItem, $screenWithPadding, $textGray, $textSmall, $textWhite} from "../../../shared/styles";
 import {RouteProp} from "@react-navigation/native";
 import {goBack, HubStackScreenList, navigate} from "../../../navigators";
@@ -28,6 +28,7 @@ import {ListItemValue} from "../../../components/ListItem/ListItemValue";
 import {ScrollView} from 'react-native-gesture-handler';
 import {SCREENS} from "../../index";
 import {useShabbatStatus} from "../../../hooks/useShabbatStatus.tsx";
+import {CheckboxText} from "../../../components/CheckboxText.tsx";
 
 export interface ZoneFeaturesPropsParams {
     zoneId: string;

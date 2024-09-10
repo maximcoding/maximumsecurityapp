@@ -26,8 +26,8 @@ export type OnBoardingParamList = {
     [SCREENS.Quick]: undefined
     [SCREENS.Convenient]: undefined
     [SCREENS.RealTime]: undefined
-    [SCREENS.Wifi]: undefined
-    [SCREENS.AddBattery]: undefined
+    // [SCREENS.Wifi]: undefined
+    // [SCREENS.AddBattery]: undefined
     [SCREENS.EthernetCable]: undefined
 }
 const Stack = createStackNavigator<OnBoardingParamList>();
@@ -99,46 +99,52 @@ const OnBoardingPages = (props) => {
                 fontSize: fontSize.xxlarge
             }}/>}/>,
         component: <Realtime/>
-    }, {
-        header: <Header
-            containerStyle={{
-                minHeight: $headerHeight,
-                borderBottomWidth: 0,
-            }}
-            leftComponent={<BackButton onPress={handlePageBack}/>}
-            centerComponent={<PageTitle
-                style={{
-                    fontSize: fontSize.large
-                }}
-                title={'wifiConnection'}/>}/>,
-        component: <Wifi/>
-    }, {
-        header: <Header
-            containerStyle={{
-                minHeight: $headerHeight,
-                borderBottomWidth: 0
-            }}
-            leftComponent={<BackButton onPress={handlePageBack}/>}
-            centerComponent={<PageTitle
-                style={{
-                    fontSize: fontSize.large
-                }}
-                title={'addBattery'}/>}/>,
-        component: <AddBattery/>
-    }, {
-        header: <Header
-            containerStyle={{
-                minHeight: $headerHeight,
-                borderBottomWidth: 0
-            }}
-            leftComponent={<BackButton onPress={handlePageBack}/>}
-            centerComponent={<PageTitle
-                style={{
-                    fontSize: fontSize.large
-                }}
-                title={'ethernetCable'}/>}/>,
-        component: <EthernetCable/>
-    }];
+    },
+        //     {
+        //     header: <Header
+        //         containerStyle={{
+        //             minHeight: $headerHeight,
+        //             borderBottomWidth: 0,
+        //         }}
+        //         leftComponent={<BackButton onPress={handlePageBack}/>}
+        //         centerComponent={<PageTitle
+        //             style={{
+        //                 fontSize: fontSize.large
+        //             }}
+        //             title={'wifiConnection'}/>}/>,
+        //     component: <Wifi/>
+        // },
+
+        //     {
+        //     header: <Header
+        //         containerStyle={{
+        //             minHeight: $headerHeight,
+        //             borderBottomWidth: 0
+        //         }}
+        //         leftComponent={<BackButton onPress={handlePageBack}/>}
+        //         centerComponent={<PageTitle
+        //             style={{
+        //                 fontSize: fontSize.large
+        //             }}
+        //             title={'addBattery'}/>}/>,
+        //     component: <AddBattery/>
+        // },
+    //
+    //     {
+    //     header: <Header
+    //         containerStyle={{
+    //             minHeight: $headerHeight,
+    //             borderBottomWidth: 0
+    //         }}
+    //         leftComponent={<BackButton onPress={handlePageBack}/>}
+    //         centerComponent={<PageTitle
+    //             style={{
+    //                 fontSize: fontSize.large
+    //             }}
+    //             title={'ethernetCable'}/>}/>,
+    //     component: <EthernetCable/>
+    // }
+    ];
     return (<PagesView
         goBack={count}
         showScrollIndicator={false}
