@@ -1,8 +1,12 @@
 {
   "name": "MaximumSecurityApp",
-  "version": "0.1.1-alpha",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
+    "release": "standard-version",
+    "release:patch": "npm run release -- --release-as patch",
+    "release:minor": "npm run release -- --release-as minor",
+    "release:major": "npm run release -- --release-as major",
     "android": "react-native run-android",
     "android:prebuild:keytool": "keytool -genkey -v -keystore maxim.keystore -alias android_key -keyalg RSA -keysize 2048 -validity 10000",
     "android:prebuild:move:key": "mv maxim.keystore android/app",
@@ -113,6 +117,7 @@
     "@types/testing-library__jest-dom": "^6.0.0",
     "babel-jest": "^29.6.3",
     "eslint": "^8.19.0",
+    "husky": "^9.1.5",
     "jest": "^29.6.3",
     "metro-react-native-babel-preset": "0.76.8",
     "prettier": "2.8.8",
@@ -122,6 +127,7 @@
     "reactotron-core-client": "^2.8.10",
     "reactotron-plugin-zustand": "^1.0.3",
     "reactotron-react-native": "^5.0.3",
+    "standard-version": "^9.5.0",
     "typescript": "5.0.4"
   },
   "engines": {
