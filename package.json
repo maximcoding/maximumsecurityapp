@@ -1,12 +1,13 @@
 {
   "name": "MaximumSecurityApp",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-alpha.1",
   "private": true,
   "scripts": {
     "release": "standard-version",
     "release:patch": "npm run release -- --release-as patch",
     "release:minor": "npm run release -- --release-as minor",
     "release:major": "npm run release -- --release-as major",
+    "prerelease:patch": "npm run release -- --release-as patch --prerelease alpha",
     "prerelease:minor": "npm run release -- --release-as minor --prerelease alpha",
     "prerelease:major": "npm run release -- --release-as major --prerelease alpha",
     "android": "react-native run-android",
