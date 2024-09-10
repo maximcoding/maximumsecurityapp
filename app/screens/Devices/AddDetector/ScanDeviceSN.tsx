@@ -175,10 +175,10 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
                 <Button
                     disabled={isLoading}
                     style={$finish} onPress={handleFinish} title={'finish'}/>
-                <Button
-                    disabled={!serialNumber}
-                    textStyle={$textWhite}
-                    style={$continue} onPress={handleContinue} title={'continue'}/>
+                {/*<Button*/}
+                {/*    disabled={!serialNumber}*/}
+                {/*    textStyle={$textWhite}*/}
+                {/*    style={$continue} onPress={handleContinue} title={'continue'}/>*/}
             </View>
             {isLoading && <Loader showText={false} text={'saving'}/>}
         </ScanScreen>
@@ -189,7 +189,7 @@ const $finish: ViewStyle = {
     marginBottom: spacing.md,
 }
 
-const $continue: TextStyle = {
+export const $continue: TextStyle = {
     borderWidth: 1,
     borderColor: palette.white,
     backgroundColor: 'transparent',
@@ -217,7 +217,7 @@ const $otherOptionsBackIcon: ViewStyle = {
     flex: 1,
 };
 
-const $scanButtons: ViewStyle = {
+export const $scanButtons: ViewStyle = {
     flex: 1,
     justifyContent: 'flex-end',
     bottom: 20

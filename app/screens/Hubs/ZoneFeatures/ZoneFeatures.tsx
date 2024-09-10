@@ -228,10 +228,8 @@ const $scrollList: ViewStyle = {
 }
 const styles = StyleSheet.create({
     container: {
-        ...
-            $screenWithPadding,
-        flex:
-            1,
+        ...$screenWithPadding,
+        flex: 1,
     }
 })
 
@@ -244,18 +242,15 @@ const $row: ViewStyle[] = [$listItem, {
 }];
 const $imageStyle: ImageStyle = {
     width: responsiveSize(210),
-    height:
-        responsiveSize(120),
-    opacity:
-        0.3,
-    borderRadius:
-        0,
+    height: responsiveSize(120),
+    opacity: 0.3,
+    borderRadius: 0,
 };
 
 const $zoneName: TextStyle[] = [$zoneFeaturesRow, {
-    position: 'absolute', bottom:
-        0, left:
-        20
+    position: 'absolute',
+    bottom: 0,
+    left: 20
 }];
 
 const $placeholderStyle: TextStyle = {
@@ -267,33 +262,22 @@ const $placeholderStyle: TextStyle = {
 };
 
 const $selectedPicker: TextStyle = {
-    ...
-        $textSmall,
-    color:
-    palette.white,
+    ...$textSmall,
+    color: palette.white,
 }
 
 const $pickerItem: TextStyle = {
-    ...
-        $textSmall,
-    color:
-    palette.gray3,
+    ...$textSmall,
+    color: palette.gray3,
 }
 
 const $picker: TextStyle = {
     paddingHorizontal: 0,
-    marginHorizontal:
-        0,
-    marginVertical:
-        0,
-    paddingVertical:
-        0,
-    maxHeight:
-        54,
-    width:
-        280,
-    backgroundColor:
-    palette.black,
-    borderRadius:
-    $borderRadius
+    marginHorizontal: 0,
+    marginVertical: 0,
+    paddingVertical: 0,
+    maxHeight: 54,
+    width: 280,
+    backgroundColor: palette.black,
+    borderRadius: $borderRadius
 };

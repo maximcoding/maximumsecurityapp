@@ -21,7 +21,7 @@ export type AddDeviceDetectorSuccessProps = {
   onContinue: () => any;
 }
 
-export const AddDeviceDetectorSuccess = (props: AddDeviceDetectorSuccessProps) => {
+export const AddDetectorSuccess = (props: AddDeviceDetectorSuccessProps) => {
 
   const {selectedHubId, loadZones} = useStore();
   const {zone, partition} = props;

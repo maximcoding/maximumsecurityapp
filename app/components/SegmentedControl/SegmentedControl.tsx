@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-import {fontSize, palette, spacing} from "../../theme";
-import {$borderRadius, $textSmallWhite, $textWhite} from "../../shared/styles.ts";
+import {fontFamily, fontSize, palette, spacing, typography} from "../../theme";
+import {$borderRadius, $textSmallGray, $textSmallWhite, $textWhite} from "../../shared/styles.ts";
 import {ChevronIcon, ChevronIconDir} from "../Header/ChevronIcon.tsx";
 import {IconSize} from "../../theme/sizing.ts";
 
@@ -21,7 +21,7 @@ export const SegmentedControl = ({options, selected, onSelect}: SegmentedControl
             setSelectedSegment(value);
             setTimeout(() => {
                 onSelect && onSelect(value);
-            }, {})
+            }, 0);
         }
         const [minSlice, setMinSlice] = useState(LEFT_EDGE);
         const [maxSlice, setMaxSlice] = useState(RIGHT_EDGE);
@@ -76,7 +76,9 @@ export const SegmentedControl = ({options, selected, onSelect}: SegmentedControl
                                 <Text
                                     style={[
                                         styles.optionText,
-                                        selectedSegment === option?.value && styles.selectedOptionText
+                                        selectedSegment === option?.value ? $textSmallWhite : $textSmallGray,
+                                        selectedSegment === option?.value && styles?.selectedOptionText,
+                                        {letterSpacing: 1.2}
                                     ]}
                                 >
                                     {option?.title}
@@ -106,7 +108,7 @@ const styles = StyleSheet.create({
     },
     option: {
         flex: 1,
-        padding: spacing.xs,
+        padding: spacing.xxs,
         borderRadius: 5,
         justifyContent: 'center',
         alignItems: 'center',

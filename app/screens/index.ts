@@ -60,7 +60,8 @@ export enum SCREENS {
     PartitionModal = 'partitionModal',
     AllDevices = 'allDevices',
     // HubSettings Detectors ( Devices in UI )
-    AddDetectorDevicePagesView = 'addDetectorPagesView',
+    AddDetectorGuidePages = 'addDetectorGuidePages',
+    ScanDetectorPages = 'scanDetectorPages',
     AddDetectorDevice = 'addDevice',
     AddDetectorDeviceScanSN = 'addDeviceScanQR',
     Instructions = 'instructions',

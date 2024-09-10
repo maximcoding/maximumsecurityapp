@@ -1,9 +1,7 @@
-import {Alert, SafeAreaView, Share, Text, View, ViewStyle} from "react-native";
+import {Alert, Share, Text, View, ViewStyle} from "react-native";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
-import {$flex1, $headerHeight, $headerTitle} from "../../shared/styles";
-import {palette, spacing} from "../../theme";
-import {ListItemValueButton} from "../ListItem/ListItemValueButton";
+import {$headerHeight, $headerTitle} from "../../shared/styles";
 import {useStore} from "../../store/app.store";
 
 export type HeaderTitleProps = {
@@ -36,7 +34,7 @@ export const HeaderTitle = (props: HeaderTitleProps) => {
         }
     }
 
-    return <SafeAreaView style={{
+    return <View style={{
         height: $headerHeight,
         flexDirection: 'row',
         alignContent: 'center',
@@ -49,7 +47,7 @@ export const HeaderTitle = (props: HeaderTitleProps) => {
         {/*                     title={'shareUID'}*/}
         {/*                     iconName={'share-alt'}*/}
         {/*                     onPress={handleShareButton}/>}*/}
-    </SafeAreaView>
+    </View>
 }
 
 const $sharedButton: ViewStyle = {

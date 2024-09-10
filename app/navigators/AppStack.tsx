@@ -1,16 +1,15 @@
-import {NavigationContainer, useFocusEffect} from "@react-navigation/native";
+import {NavigationContainer} from "@react-navigation/native";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
-import React, {useCallback, useEffect} from "react";
+import React from "react";
 import Config from "../config";
 import {navigationRef, useBackButtonHandler, useNavigationPersistence} from "./navigationUtilities";
 import {NAVIGATIONS} from "../screens";
 import {HomeStack} from "./Home/HomeStack";
 import {useStore} from "../store/app.store";
-import {SafeAreaProvider} from "react-native-safe-area-context";
 import {AuthStack} from "./AuthStack";
 // import BootSplash from 'react-native-bootsplash';
 import {Loader} from "../components/Loader";
-import {StatusBar} from "react-native";
+import {StatusBar, View, ViewStyle} from "react-native";
 import {useTranslation} from "react-i18next";
 import {palette} from "../theme";
 
@@ -46,6 +45,8 @@ export type AppStackScreenProps<T extends keyof AppStackParamList> = NativeStack
 
 const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
+import {SafeAreaProvider} from 'react-native-safe-area-context';
+
 export const AppStack = (props: AppStackProps) => {
 
     const {t} = useTranslation();
@@ -78,3 +79,5 @@ export const AppStack = (props: AppStackProps) => {
         </SafeAreaProvider>
     );
 };
+
+const root$: ViewStyle = {flex: 1}

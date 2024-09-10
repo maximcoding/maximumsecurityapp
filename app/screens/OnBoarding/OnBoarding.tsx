@@ -3,22 +3,18 @@ import * as React from "react";
 import {Quick} from "./Pages/Quick";
 import {Convenient} from "./Pages/Convenient";
 import {Realtime} from "./Pages/Realtime";
-import {Wifi} from "./Pages/Wifi";
-
 
 import {SCREENS} from "../index";
 import {createStackNavigator} from "@react-navigation/stack";
 import {useEffect, useState} from "react";
-import {DeviceEventEmitter, TextStyle} from "react-native";
+import {DeviceEventEmitter, StyleSheet, TextStyle} from "react-native";
 import {DeviceEventName} from "../../hooks/useDeviceEmitter";
 import {StackScreenOptions} from "../../navigators/options/StackScreenOptions";
 import Header from "../../components/Header/Header";
 import {BackButton} from "../../components/Buttons/BackButton";
 import {PageTitle} from "../../components/Titles/PageTitle";
-import {AddBattery} from "./Pages/AddBattery";
-import {EthernetCable} from "./Pages/EthernetCable";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
-import {fontSize, spacing} from "../../theme";
+import {fontSize} from "../../theme";
 import {$headerHeight} from "../../shared/styles";
 
 export type OnBoardingParamList = {
@@ -26,9 +22,6 @@ export type OnBoardingParamList = {
     [SCREENS.Quick]: undefined
     [SCREENS.Convenient]: undefined
     [SCREENS.RealTime]: undefined
-    // [SCREENS.Wifi]: undefined
-    // [SCREENS.AddBattery]: undefined
-    [SCREENS.EthernetCable]: undefined
 }
 const Stack = createStackNavigator<OnBoardingParamList>();
 
@@ -68,82 +61,23 @@ const OnBoardingPages = (props) => {
 
     const pages = [{
         header: <Header
-            containerStyle={{minHeight: $headerHeight, borderBottomWidth: 0}}
+            containerStyle={styles.container}
             leftComponent={<BackButton onPress={goBack}/>}
-            centerComponent={<PageTitle title={'quick'} style={{
-                top: spacing.md,
-                fontSize: fontSize.xxlarge
-            }}/>}/>,
+            centerComponent={<PageTitle title={'quick'} style={styles.header}/>}/>,
         component: <Quick/>,
     }, {
         header: <Header
-            containerStyle={{
-                minHeight: $headerHeight,
-                borderBottomWidth: 0
-            }}
+            containerStyle={styles.container}
             leftComponent={<BackButton onPress={handlePageBack}/>}
-            centerComponent={<PageTitle title={'convenient'} style={{
-                top: spacing.md,
-                fontSize: fontSize.xxlarge
-            }}/>}/>,
+            centerComponent={<PageTitle title={'convenient'} style={styles.header}/>}/>,
         component: <Convenient/>,
     }, {
         header: <Header
-            containerStyle={{
-                minHeight: $headerHeight,
-                borderBottomWidth: 0
-            }}
+            containerStyle={styles.container}
             leftComponent={<BackButton onPress={handlePageBack}/>}
-            centerComponent={<PageTitle title={'realTime'} style={{
-                top: spacing.md,
-                fontSize: fontSize.xxlarge
-            }}/>}/>,
+            centerComponent={<PageTitle title={'realTime'} style={styles.header}/>}/>,
         component: <Realtime/>
-    },
-        //     {
-        //     header: <Header
-        //         containerStyle={{
-        //             minHeight: $headerHeight,
-        //             borderBottomWidth: 0,
-        //         }}
-        //         leftComponent={<BackButton onPress={handlePageBack}/>}
-        //         centerComponent={<PageTitle
-        //             style={{
-        //                 fontSize: fontSize.large
-        //             }}
-        //             title={'wifiConnection'}/>}/>,
-        //     component: <Wifi/>
-        // },
-
-        //     {
-        //     header: <Header
-        //         containerStyle={{
-        //             minHeight: $headerHeight,
-        //             borderBottomWidth: 0
-        //         }}
-        //         leftComponent={<BackButton onPress={handlePageBack}/>}
-        //         centerComponent={<PageTitle
-        //             style={{
-        //                 fontSize: fontSize.large
-        //             }}
-        //             title={'addBattery'}/>}/>,
-        //     component: <AddBattery/>
-        // },
-    //
-    //     {
-    //     header: <Header
-    //         containerStyle={{
-    //             minHeight: $headerHeight,
-    //             borderBottomWidth: 0
-    //         }}
-    //         leftComponent={<BackButton onPress={handlePageBack}/>}
-    //         centerComponent={<PageTitle
-    //             style={{
-    //                 fontSize: fontSize.large
-    //             }}
-    //             title={'ethernetCable'}/>}/>,
-    //     component: <EthernetCable/>
-    // }
+    }
     ];
     return (<PagesView
         goBack={count}
@@ -174,3 +108,16 @@ export const $backButton: TextStyle = {
     justifyContent: 'flex-end',
     alignItems: 'center',
 }
+
+const styles = StyleSheet.create({
+    container: {
+        minHeight: $headerHeight,
+        borderBottomWidth: 0,
+    },
+    header: {
+        fontSize: fontSize.xxlarge,
+        bottom: 18
+    },
+})
+
+

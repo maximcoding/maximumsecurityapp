@@ -2,6 +2,7 @@ import {SafeAreaView, View, ViewStyle} from "react-native";
 import React from "react";
 import {Loader} from "../Loader";
 import {useStore} from "../../store/app.store";
+import {useSafeAreaInsets} from "react-native-safe-area-context";
 
 export interface ScreenContainerProps {
     style?: ViewStyle | ViewStyle[];
@@ -14,9 +15,17 @@ export const Screen: React.FC<ScreenContainerProps> = ({style, children, title, 
 
     const {isLoading} = useStore();
 
-    const $screen = {flex: 1};
+    const insets = useSafeAreaInsets();
 
-    return (<SafeAreaView style={[$screen]}>
+    const $screen = {
+        flex: 1,
+        paddingTop: insets.top,
+        paddingBottom: insets.bottom,
+        paddingLeft: insets.left,
+        paddingRight: insets.right,
+    };
+
+    return (<SafeAreaView style={$screen}>
         <View pointerEvents={isLoading ? "none" : "box-none"} style={[style$, style]}>
             {isLoading && <Loader text={loaderText}/>}
             {children}</View>

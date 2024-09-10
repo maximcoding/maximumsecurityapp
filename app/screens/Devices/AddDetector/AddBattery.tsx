@@ -1,8 +1,8 @@
 import {Text, TextStyle, ViewStyle} from "react-native";
-import PageWrapper, {$slideDesc} from "../PageWrapper";
 import * as React from "react";
 import {useTranslation} from "react-i18next";
 import {ImageSvg} from "../../../assets";
+import PageWrapper, {$slideDesc} from "../../OnBoarding/PageWrapper.tsx";
 
 export const AddBattery = () => {
 
@@ -22,6 +22,6 @@ const $addBattery: ViewStyle = {
 
 const $desc: TextStyle = {
     ...$slideDesc,
-    width: 160,
+    width: 190,
     top: 55
 }

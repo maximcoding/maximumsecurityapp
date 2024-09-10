@@ -7,7 +7,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {Spinner} from "../../../components/Spinner";
 import {Zone} from "../../../types/zone";
 import {SystemParamPartition} from "../../../types/systemParams";
-import {AddDeviceDetectorSuccess} from "../AddDevice/AddDeviceDetectorSuccess";
+import {AddDetectorSuccess} from "../AddDetector/AddDetectorSuccess.tsx";
 
 
 export const Instructions = (props: any) => {
@@ -34,9 +34,9 @@ export const Instructions = (props: any) => {
       component: <PressTamperScreen {...props} onContinue={onContinue}/>,
     });
     steps.push({
-      component: <AddDeviceDetectorSuccess {...props}
-                                           zone={zone}
-                                           partition={partition}/>
+      component: <AddDetectorSuccess {...props}
+                                     zone={zone}
+                                     partition={partition}/>
     });
     steps.push({});
     setPages(steps);

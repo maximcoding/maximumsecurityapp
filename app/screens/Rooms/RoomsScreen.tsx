@@ -1,5 +1,16 @@
 import React, {FC, useCallback, useState} from "react";
-import {Animated, FlatList, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle} from 'react-native';
+import {
+    Animated,
+    FlatList,
+    Image,
+    ImageStyle,
+    StyleSheet,
+    Text,
+    TextStyle,
+    TouchableOpacity,
+    View,
+    ViewStyle
+} from 'react-native';
 import {IconSvg} from "../../components";
 import {
     $columnCenter,
@@ -10,7 +21,7 @@ import {
     $textSmallWhite,
     $textWhite
 } from "../../shared/styles";
-import {IconName} from "../../assets";
+import {IconName, ImagePng} from "../../assets";
 import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon";
 import {useStore} from "../../store/app.store";
 import {Screen} from "../../components/Screen/Screen";
@@ -212,9 +223,10 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
     const handlePinCode = (value) => setPinCode(value)
 
     if (!selectedHubId) {
-        return <View style={$columnCenter}>
-            <Text style={[$textWhite, $textSemiBold]}>{!partitions.length ? 'No hub data' : ''}</Text>
-        </View>
+        return <Screen style={{flex: 1, alignItems: 'center', alignContent: 'center', justifyContent: 'center'}}>
+            <Image source={ImagePng.HubBlack} style={$imageLarge}/>
+            <Text style={[$textBold, $textWhite]}>{t('No hub data')}</Text>
+        </Screen>
     }
 
     if (!partitions.length) {
@@ -313,6 +325,12 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     </Screen>)
 }
+
+const $imageLarge: ImageStyle = {
+    height: responsiveSize(110),
+    width: responsiveSize(110),
+}
+
 
 const styles = StyleSheet.create({
     icon: {

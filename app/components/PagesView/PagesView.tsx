@@ -24,6 +24,7 @@ export type PagesViewProps = {
     goForward?: number;
     showContinue?: boolean;
     showPrevious?: boolean;
+    onNextChange?: (index: number) => void;
 }
 
 
@@ -35,6 +36,7 @@ const PagesView = (props: PagesViewProps) => {
         goForward = 0,
         showContinue = true,
         showPrevious = true,
+        onNextChange,
     } = props;
 
     const {t} = useTranslation();
@@ -78,6 +80,7 @@ const PagesView = (props: PagesViewProps) => {
         const next = currentIndex + 1;
         setCurrentIndex(next);
         scrollToPage(next);
+        onNextChange && onNextChange(next);
     };
 
     useEffect(() => {
@@ -101,38 +104,35 @@ const PagesView = (props: PagesViewProps) => {
     if (!pages || !pages.length) return null;
 
     const currentIndicator = useRef(Animated.divide(scrollX, width))?.current;
-    return (
-        <ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
+    return (<ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
+        {pages[currentIndex]?.header}
+        <AnimatedScrollView
+            showScrollIndicator={props.showScrollIndicator}
+            scrollEnabled={props.scrollEnabled}
+            ref={scrollViewRef}
+            onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollX}}}], {useNativeDriver: true})}
+            onScrollEnd={scrollEnd}>
+            {pages.map(({component}, index) => (
+                <View key={index} style={{...styles.page, width}}>
+                    {component}
+                </View>
+            ))}
+        </AnimatedScrollView>
 
-            {pages[currentIndex]?.header}
+        <View style={styles.buttons}>
+            {showContinue && <Button onPress={handleNext} title={t('continue')}/>}
+            {showPrevious && <Button onPress={handlePrevious} title="Previous" disabled={currentIndex === 0}/>}
+        </View>
 
-            <AnimatedScrollView
-                showScrollIndicator={props.showScrollIndicator}
-                scrollEnabled={props.scrollEnabled}
-                ref={scrollViewRef}
-                onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollX}}}], {useNativeDriver: true})}
-                onScrollEnd={scrollEnd}>
-                {pages.map(({component}, index) => (
-                    <View key={index} style={{...styles.page, width}}>
-                        {component}
-                    </View>
-                ))}
-            </AnimatedScrollView>
-
-            <View style={styles.buttons}>
-                {showContinue && <Button onPress={handleNext} title={t('continue')}/>}
-                {showPrevious && <Button disabled={currentIndex === 0} onPress={handlePrevious} title="Previous"/>}
-            </View>
-
-            <PageIndicator
-                style={[styles.indicator, isKeyboardOpen && {display: 'none'}]}
-                variant={'beads'}
-                color={palette.white}
-                activeColor={palette.green}
-                count={pages.length}
-                current={currentIndicator}
-            />
-        </ScreenX>);
+        <PageIndicator
+            style={[styles.indicator, isKeyboardOpen && {display: 'none'}]}
+            variant={'beads'}
+            color={palette.white}
+            activeColor={palette.green}
+            count={pages.length}
+            current={currentIndicator}
+        />
+    </ScreenX>);
 };
 
 export const $indicatorStyle = {

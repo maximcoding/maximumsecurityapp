@@ -1,24 +1,21 @@
 import React, {FC, useEffect, useRef, useState} from "react";
 import {
-    $borderRadius,
     $listItem,
     $rowCenter,
     $screenPadding,
-    $text,
-    $textBold,
-    $textSmall,
+    $textBold, $textSemiBold, $textSmallGray, $textSmallWhite,
     $textWhite
 } from "../../shared/styles";
 import {Screen} from "../../components/Screen/Screen";
-import {palette, spacing} from "../../theme";
+import {fontSize, palette, spacing, typography} from "../../theme";
 import {ListItem} from "@rneui/base";
 import {IconName, ImagePng} from "../../assets";
 import {DividerGradient} from "../../components/DividerGradient";
-import {Image, ImageStyle, ScrollView, Text, TextStyle, TouchableOpacity, View} from "react-native";
+import {Image, ImageStyle, ScrollView, Text, View} from "react-native";
 import {SegmentedControl} from "../../components/SegmentedControl/SegmentedControl";
 import {useApiService} from "../../services/api.service.ts";
 import {useStore} from "../../store/app.store.ts";
-import {flatMap} from "../../utils";
+import {flatMap, groupByProperty} from "../../utils";
 import {useTranslation} from "react-i18next";
 import {getDaysAgoLabel} from "../../utils/formatDate.ts";
 import {responsiveSize} from "../../utils/responsive.ts";
@@ -31,8 +28,8 @@ import {IconSvg} from "../../components";
 import {Avatar} from "../../components/Avatar/Avatar.tsx";
 
 import moment from "moment";
-import {Picker} from "@react-native-picker/picker";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
+import HubSelection from "./HubSelection.tsx";
 
 const enum SegmentEnum {
     allActivity = 'allActivity',
@@ -49,7 +46,6 @@ export const AlertsScreen: FC<any> = ({route}) => {
     const {t} = useTranslation();
     const {getHubAlerts} = useApiService();
 
-    const [isArmed, setIsArmed] = useState(false);
     const pickerRef = useRef();
 
     const body = route?.params?.body;
@@ -57,10 +53,10 @@ export const AlertsScreen: FC<any> = ({route}) => {
 
     const [expanded, setExpanded] = useState(false);
     const iconColor = expanded ? palette.green : palette.gray1;
-    const [isLoading, setIsLoading] = useState(false);
     const [users, setUsers] = useState([]);
     const [alerts, setAlerts] = useState([]);
-    const [list, setList] = useState([]);
+    const [groupedList, setGroupedList] = useState([]);
+    const [days, setDays] = useState([]);
     const [initialList, setInitialList] = useState([]);
 
     const [selectedSegment, setSelectedSegment] = useState(SegmentEnum.allActivity);
@@ -121,16 +117,28 @@ export const AlertsScreen: FC<any> = ({route}) => {
         }
     }
 
-    const handleHubChange = (hubId) => {
-        setIsLoading(true);
-        selectHub(hubId);
-        setTimeout(() => {
-            setIsLoading(false);
-        }, 100)
+    const buildSortedList = (alertsData) => {
+        const buildList = alertsData?.map(alert => {
+            const user = users.find(user => user.id.startsWith(alert.message.userName));
+            return {
+                user,
+                selectedHubId: alert.message.userName === selectedHubId ? selectedHubId : null,
+                ...alert.message,
+                daysAgo: getDaysAgoLabel(alert?.message.timeStamp),
+                timestamp: alert?.message.timeStamp,
+            };
+        });
+        const sortedList = buildList.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        setInitialList(sortedList);
+        return sortedList;
+    }
+    const groupByDayList = (sortedData: any[]) => {
+        const groupByDays = groupByProperty(sortedData, 'daysAgo');
+        setGroupedList(groupByDays);
     }
 
     useEffect(() => {
-        if (users.length) {
+        if (users.length || !selectedHubId) {
             return;
         }
         getUsersByHubID(selectedHubId)
@@ -157,33 +165,24 @@ export const AlertsScreen: FC<any> = ({route}) => {
             return;
         }
         getHubAlerts(uid, selectedHubId)
-            .then(res => setAlerts(flatMap(res).map(alert => {
-                alert.message = JSON.parse(alert.message);
-                return alert;
-            })))
+            .then(res => setAlerts(flatMap(res)
+                .map(alert => {
+                    alert.message = JSON.parse(alert.message);
+                    return alert;
+                })))
             .catch(err => console.log('getHubAlerts error ->', err));
     }, [uid, selectedHubId]);
 
     useEffect(() => {
         if (alerts.length && users.length) {
-            const res = alerts?.map(alert => {
-                const user = users.find(user => user.id.startsWith(alert.message.userName));
-                return {
-                    user,
-                    selectedHubId: alert.message.userName === selectedHubId ? selectedHubId : null,
-                    ...alert.message,
-                    timestamp: alert?.message.timeStamp
-                };
-            });
-            setList(res);
-            setInitialList(res);
+            groupByDayList(buildSortedList(alerts));
         }
     }, [users, alerts]);
 
     useEffect(() => {
         switch (selectedSegment) {
             case SegmentEnum.allActivity:
-                setList(initialList);
+                setGroupedList(initialList);
                 break;
             case SegmentEnum.alarm:
                 // setList(list?.filter(alert => alert.eveQual === 'Alarm'));
@@ -192,9 +191,11 @@ export const AlertsScreen: FC<any> = ({route}) => {
     }, [selectedSegment]);
 
 
-    const handleOnPressHub = (hubId) => {
-        // selectHub(hubId);
-        // navigation.goBack();
+    if (!selectedHubId) {
+        return <Screen style={{flex: 1, alignItems: 'center', alignContent: 'center', justifyContent: 'center'}}>
+            <Image source={ImagePng.HubBlack} style={$imageLarge}/>
+            <Text style={[$textBold, $textWhite]}>{t('No hub data')}</Text>
+        </Screen>
     }
 
     if (!role) {
@@ -206,8 +207,27 @@ export const AlertsScreen: FC<any> = ({route}) => {
             <Text style={[$textBold, $textWhite]}>{t('userNotSupported')}</Text>
         </Screen>
     }
+
     const handleSelectSegment = (value: string) => {
         setSelectedSegment(value);
+        let data = [];
+        if (value === SegmentEnum.alarm) {
+            data = initialList.filter(alert => alert.eveQual === 'Alarm');
+        }
+        if (value === SegmentEnum.arm) {
+            data = initialList.filter(alert => alert.eveQual === 'Armed');
+        }
+        if (value === SegmentEnum.disarm) {
+            data = initialList.filter(alert => alert.eveQual === 'DisArmed');
+        }
+        if (value === SegmentEnum.motion) {
+            data = initialList.filter(alert => alert.eveQual === 'Motion');
+        }
+        if (value === SegmentEnum.allActivity) {
+            groupByDayList(buildSortedList(alerts));
+        } else {
+            groupByDayList(data);
+        }
     };
 
     const renderAlertIcon = (alert) => {
@@ -218,45 +238,15 @@ export const AlertsScreen: FC<any> = ({route}) => {
             </View>
         }
         if (alert.eveQual === 'Alarm') {
-            return <SimpleLineIcon name={'exclamation'} color={palette.disabled} size={30}/>;
+            return <SimpleLineIcon name={'exclamation'} color={palette.orange} size={30}/>;
         } else {
-            return <SimpleLineIcon name={'cursor-move'} color={palette.disabled} size={30}/>;
+            return <SimpleLineIcon name={'cursor-move'} color={palette.white} size={30}/>;
         }
     }
 
     return (<Screen style={{}}>
             <View style={{justifyContent: 'center'}}>
-                <TouchableOpacity
-                    onPress={() => handleOnPressHub(selectedHubName)}
-                    style={{...$screenPadding, flexDirection: 'row', alignSelf: 'center'}}>
-                    <Image source={isArmed ? ImagePng.ArmedHub : ImagePng.DisarmedHub} style={$image}/>
-                    <View style={{}}>
-                        <View style={$rowCenter}>
-                            <View style={{paddingHorizontal: spacing.md}}>
-                                <Text style={[$textWhite, $textBold]}>
-                                    {selectedHubName}
-                                </Text>
-                            </View>
-                            <ChevronIcon direction={ChevronIconDir.down} size={IconSize.BackButton}/>
-                        </View>
-                        <Text style={[$rowCenter, $textSmall, {
-                            paddingHorizontal: spacing.md,
-                            color: isArmed ? palette.orange : palette.green,
-                        }]}>
-                            {isArmed ? t('armed') : t('disarmed')}
-                        </Text>
-                    </View>
-                    <Picker
-                        ref={pickerRef}
-                        style={$picker} selectedValue={selectedHubId}
-                        onValueChange={(itemValue) => handleHubChange(itemValue)}>
-                        {hubs.map((hub, index) => (
-                            <Picker.Item style={hub.id === selectedHubId ? $selectedPicker : $pickerItem}
-                                         key={hub.id}
-                                         label={hub.name} value={hub.id}/>
-                        ))}
-                    </Picker>
-                </TouchableOpacity>
+                <HubSelection/>
                 <View style={{paddingTop: 20, ...$screenPadding}}>
                     <SegmentedControl
                         onSelect={value => handleSelectSegment(value)}
@@ -265,47 +255,47 @@ export const AlertsScreen: FC<any> = ({route}) => {
                 </View>
             </View>
             <ScrollView>
-                {list?.map((alert, index) => {
-                    return <View key={index + 'a'}>
+                {Object.keys(groupedList)?.map((daysAgo, index) => {
+                    return <View key={daysAgo}>
                         <View style={{alignSelf: 'center', paddingTop: spacing.md}}>
-                            <Text style={[$textWhite, $rowCenter, $textBold]}>{t(getDaysAgoLabel(alert?.timestamp))}
-                            </Text>
+                            <Text style={[$textSmallWhite, $rowCenter, $textBold]}>{t(daysAgo)}</Text>
                         </View>
-                        <ListItem containerStyle={$listItem} topDivider={false}>
-                            {renderAlertIcon(alert)}
-                            <ListItem.Content>
-                                <View style={$rowCenter}>
-                                    {alert.selectedHubId ? <Image source={ImagePng.HubBlack}
-                                                                  style={$alertImage}/>
-                                        : <Avatar disableUpload={true}
-                                                  userUrl={alert.image}
-                                                  style={$alertImage}
-                                                  placeholderHeight={104}
-                                                  placeholderWidth={104}/>}
-                                    <View>
-                                        <View
-                                            style={$rowCenter}><Text style={$textWhite}>{moment(alert.timestamp).format('hh:mm A')}</Text></View>
-                                        <View
-                                            style={$rowCenter}><Text style={$textWhite}>{alert.eveQual + ' | ' + alert.msgText}</Text></View>
-                                    </View>
-                                </View>
-                            </ListItem.Content>
-                            {/*<TouchableOpacity onPress={() => {}}>*/}
-                            {/*    <ListItem.Title><ListItemValue value={alert?.message}/></ListItem.Title>*/}
-                            {/*</TouchableOpacity>*/}
-                            <ChevronIcon direction={ChevronIconDir.right} size={IconSize.RoundButton}/>
-                        </ListItem>
-                        <DividerGradient/>
+                        {!!groupedList[daysAgo]?.length && groupedList[daysAgo]?.map((alert, index) => {
+                            return <View key={alert.timestamp}>
+                                <ListItem containerStyle={$listItem} topDivider={false}>
+                                    {renderAlertIcon(alert)}
+                                    <ListItem.Content>
+                                        <View style={$rowCenter}>
+                                            {alert.selectedHubId ?
+                                                <Image source={ImagePng.HubBlack} style={$alertImage}/> :
+                                                <Avatar disableUpload={true}
+                                                        userUrl={alert.image}
+                                                        style={$alertImage}
+                                                        placeholderHeight={104}
+                                                        placeholderWidth={104}/>}
+                                            <View>
+                                                <View style={$rowCenter}>
+                                                    <Text
+                                                        style={[$textSmallGray]}>{moment(alert.timestamp).format('hh:mm A')}</Text></View>
+                                                <View style={$rowCenter}>
+                                                    <Text
+                                                        style={$textSmallWhite}>{alert.eveQual + ' | ' + alert.msgText}</Text></View>
+                                            </View>
+                                        </View>
+                                    </ListItem.Content>
+                                    {/*<TouchableOpacity onPress={() => {}}>*/}
+                                    {/*    <ListItem.Title><ListItemValue value={alert?.message}/></ListItem.Title>*/}
+                                    {/*</TouchableOpacity>*/}
+                                    <ChevronIcon direction={ChevronIconDir.right} size={IconSize.RoundButton}/>
+                                </ListItem>
+                                <DividerGradient/>
+                            </View>
+                        })}
                     </View>
                 })}
             </ScrollView>
         </Screen>
     )
-}
-
-const $image: ImageStyle = {
-    height: responsiveSize(30),
-    width: responsiveSize(30),
 }
 
 const $alertImage: ImageStyle = {
@@ -323,27 +313,4 @@ const $icon = {
 const $imageLarge: ImageStyle = {
     height: responsiveSize(110),
     width: responsiveSize(110),
-}
-
-const $picker: TextStyle = {
-    paddingHorizontal: 0,
-    marginHorizontal: 0,
-    marginVertical: 0,
-    paddingVertical: 0,
-    maxHeight: 54,
-    opacity: 0,
-    backgroundColor: 'red',
-    color: palette.white,
-    borderRadius: $borderRadius
-};
-
-
-const $selectedPicker: TextStyle = {
-    ...$text,
-    color: palette.white
-}
-
-const $pickerItem: TextStyle = {
-    ...$text,
-    color: palette.gray2
 }

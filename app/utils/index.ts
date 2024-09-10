@@ -65,3 +65,16 @@ export const showLast4Digits = (number) => {
   let last4Digits = numberStr.slice(-6);
   return last4Digits;
 }
+
+export const groupByProperty = (array, prop: string) => {
+  return array.reduce((acc, obj) => {
+    const date = obj[prop];
+    // Initialize the group if it doesn't exist
+    if (!acc[date]) {
+      acc[date] = [];
+    }
+    // Push the current object into the date's group
+    acc[date].push(obj);
+    return acc;
+  }, {});
+};

@@ -24,6 +24,7 @@ import {$headerHeight} from "../../shared/styles";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
 import {ShabbatStatusModal} from "../../screens/Hubs/ZoneFeatures/ShabbatStatusModal";
+import {StyleSheet} from "react-native";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -61,8 +62,11 @@ const HomeTabs = () => {
 
 
     return (
-        <Tab.Navigator screenOptions={HomeScreenOptions} initialRouteName={NAVIGATIONS.HubsStack}>
-            <Tab.Screen name={NAVIGATIONS.RoomsStack} component={RoomsStack}/>
+        <Tab.Navigator
+            screenOptions={HomeScreenOptions}
+            initialRouteName={NAVIGATIONS.HubsStack}>
+            <Tab.Screen
+                name={NAVIGATIONS.RoomsStack} component={RoomsStack}/>
             <Tab.Screen name={NAVIGATIONS.HubsStack} component={HubsStack}/>
             <Tab.Screen name={NAVIGATIONS.AlertsStack} component={AlertsStack}/>
             <Tab.Screen name={NAVIGATIONS.YoutubeStack} component={YoutubeStack}/>
@@ -75,6 +79,7 @@ const HomeScreenOptions = (props) => {
     return {
         ...TabScreenOptions(props),
         ...StackScreenWithHeaderOptions(props),
+        headerShow: false,
         headerLeft: () => <AvatarUserName/>,
         headerRight: () => <SandwichButton/>,
     }
