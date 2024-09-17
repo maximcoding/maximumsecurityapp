@@ -35,7 +35,7 @@ export enum NAVIGATIONS {
 export enum SCREENS {
     // Auth screens
     Login = "login",
-    Signup = "signUp",
+    Signup = "signup",
     SignupSuccess = "signUpSuccess",
     VerificationCode = 'verificationCode',
     VerificationEmail = 'verificationEmail',

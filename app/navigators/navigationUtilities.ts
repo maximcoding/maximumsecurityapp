@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
-import { BackHandler, Linking, Platform } from "react-native";
-import { NavigationState, createNavigationContainerRef } from "@react-navigation/native";
+import React, {useState, useEffect, useRef} from "react";
+import {BackHandler, Linking, Platform} from "react-native";
+import {NavigationState, createNavigationContainerRef} from "@react-navigation/native";
 import Config from "../config";
-import type { PersistNavigationConfig } from "../config/config.base";
-import { useIsMounted } from "../hooks/useIsMounted";
-import type { AppStackParamList } from "./AppStack";
+import type {PersistNavigationConfig} from "../config/config.base";
+import {useIsMounted} from "../hooks/useIsMounted";
+import type {AppStackParamList} from "./AppStack";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -24,15 +24,15 @@ export const navigationRef = createNavigationContainerRef<AppStackParamList>();
  * Gets the current screen from any navigation state.
  */
 export function getActiveRouteName(
-  state: ReturnType<typeof navigationRef.getRootState>
+    state: ReturnType<typeof navigationRef.getRootState>
 ): keyof AppStackParamList {
-  const route = state?.routes[state?.index];
+    const route = state?.routes[state?.index];
 
-  // Found the active route -- return the name
-  if (!route?.state) return route?.name as keyof AppStackParamList;
+    // Found the active route -- return the name
+    if (!route?.state) return route?.name as keyof AppStackParamList;
 
-  // Recursive call to deal with nested routers
-  return getActiveRouteName(route?.state as NavigationState<AppStackParamList>);
+    // Recursive call to deal with nested routers
+    return getActiveRouteName(route?.state as NavigationState<AppStackParamList>);
 }
 
 /**
@@ -40,49 +40,49 @@ export function getActiveRouteName(
  * the navigation or allows exiting the app.
  */
 export function useBackButtonHandler(canExit: (routeName: string) => boolean) {
-  // ignore if iOS ... no back button!
-  if (Platform.OS === "ios") return;
+    // ignore if iOS ... no back button!
+    if (Platform.OS === "ios") return;
 
-  // The reason we're using a ref here is because we need to be able
-  // to update the canExit function without re-setting up all the listeners
-  const canExitRef = useRef(canExit);
+    // The reason we're using a ref here is because we need to be able
+    // to update the canExit function without re-setting up all the listeners
+    const canExitRef = useRef(canExit);
 
-  useEffect(() => {
-    canExitRef.current = canExit;
-  }, [canExit]);
+    useEffect(() => {
+        canExitRef.current = canExit;
+    }, [canExit]);
 
-  useEffect(() => {
-    // We'll fire this when the back button is pressed on Android.
-    const onBackPress = () => {
-      if (!navigationRef.isReady()) {
-        return false;
-      }
+    useEffect(() => {
+        // We'll fire this when the back button is pressed on Android.
+        const onBackPress = () => {
+            if (!navigationRef.isReady()) {
+                return false;
+            }
 
-      // grab the current route
-      const routeName = getActiveRouteName(navigationRef.getRootState());
+            // grab the current route
+            const routeName = getActiveRouteName(navigationRef.getRootState());
 
-      // are we allowed to exit?
-      if (canExitRef.current(routeName)) {
-        // exit and let the system know we've handled the event
-        BackHandler.exitApp();
-        return true;
-      }
+            // are we allowed to exit?
+            if (canExitRef.current(routeName)) {
+                // exit and let the system know we've handled the event
+                BackHandler.exitApp();
+                return true;
+            }
 
-      // we can't exit, so let's turn this into a back action
-      if (navigationRef.canGoBack()) {
-        navigationRef.goBack();
-        return true;
-      }
+            // we can't exit, so let's turn this into a back action
+            if (navigationRef.canGoBack()) {
+                navigationRef.goBack();
+                return true;
+            }
 
-      return false;
-    };
+            return false;
+        };
 
-    // Subscribe when we come to life
-    BackHandler.addEventListener("hardwareBackPress", onBackPress);
+        // Subscribe when we come to life
+        BackHandler.addEventListener("hardwareBackPress", onBackPress);
 
-    // Unsubscribe when we're done
-    return () => BackHandler.removeEventListener("hardwareBackPress", onBackPress);
-  }, []);
+        // Unsubscribe when we're done
+        return () => BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+    }, []);
 }
 
 /**
@@ -90,57 +90,61 @@ export function useBackButtonHandler(canExit: (routeName: string) => boolean) {
  * based on a config setting and the __DEV__ environment (dev or prod).
  */
 function navigationRestoredDefaultState(persistNavigation: PersistNavigationConfig) {
-  if (persistNavigation === "always") return false;
-  if (persistNavigation === "dev" && __DEV__) return false;
-  if (persistNavigation === "prod" && !__DEV__) return false;
+    if (persistNavigation === "always") return false;
+    if (persistNavigation === "dev" && __DEV__) return false;
+    if (persistNavigation === "prod" && !__DEV__) return false;
 
-  // all other cases, disable restoration by returning true
-  return true;
+    // all other cases, disable restoration by returning true
+    return true;
 }
 
 /**
  * Custom hook for persisting navigation state.
  */
 export function useNavigationPersistence(persistenceKey: string) {
-  const [initialState, setInitialState] = useState<any["initialState"]>();
-  const isMounted = useIsMounted();
-  const initNavState = navigationRestoredDefaultState(Config.persistNavigation);
-  const [isRestored, setIsRestored] = useState(initNavState);
-  const routeNameRef = useRef<keyof AppStackParamList | undefined>();
+    const [initialState, setInitialState] = useState<any["initialState"]>();
+    const isMounted = useIsMounted();
+    const initNavState = navigationRestoredDefaultState(Config.persistNavigation);
+    const [isRestored, setIsRestored] = useState(initNavState);
+    const routeNameRef = useRef<keyof AppStackParamList | undefined>();
 
-  const onStateChange: any["onStateChange"] = (state: any) => {
-    const previousRouteName = routeNameRef.current;
-    // @ts-ignore
-    const currentRouteName = getActiveRouteName(state);
-    if (previousRouteName !== currentRouteName) {
-      // track screens.
-      if (__DEV__) {
+    const onStateChange: any["onStateChange"] = (state: any) => {
+        const previousRouteName = routeNameRef.current;
         // @ts-ignore
-        // console.tron.log(currentRouteName);
-      }
-    }
-    // Save the current route name for later comparison
-    routeNameRef.current = currentRouteName;
-    AsyncStorage.setItem(persistenceKey, JSON.stringify(state));
-  };
+        const currentRouteName = getActiveRouteName(state);
+        if (previousRouteName !== currentRouteName) {
+            // track screens.
+            if (__DEV__) {
+                // @ts-ignore
+                // console.tron.log(currentRouteName);
+            }
+        }
+        // Save the current route name for later comparison
+        routeNameRef.current = currentRouteName;
+        if (persistenceKey && state) {
+            AsyncStorage.setItem(persistenceKey, JSON.stringify(state));
+        } else {
+            AsyncStorage.removeItem(persistenceKey);
+        }
+    };
 
 
-  const restoreState = async () => {
-    try {
-      // Only restore state if there's no deep link and we're not on web
-      const savedStateString = await AsyncStorage.getItem(persistenceKey);
-      const state = savedStateString ? JSON.parse(savedStateString) as any["initialState"] : null;
-      if (state) setInitialState(state);
-    } finally {
-      if (isMounted()) setIsRestored(true);
-    }
-  };
+    const restoreState = async () => {
+        try {
+            // Only restore state if there's no deep link and we're not on web
+            const savedStateString = await AsyncStorage.getItem(persistenceKey);
+            const state = savedStateString ? JSON.parse(savedStateString) as any["initialState"] : null;
+            if (state) setInitialState(state);
+        } finally {
+            if (isMounted()) setIsRestored(true);
+        }
+    };
 
-  useEffect(() => {
-    if (!isRestored) restoreState();
-  }, [isRestored]);
+    useEffect(() => {
+        if (!isRestored) restoreState();
+    }, [isRestored]);
 
-  return { onStateChange, restoreState, isRestored, initialState };
+    return {onStateChange, restoreState, isRestored, initialState};
 }
 
 /**
@@ -149,9 +153,9 @@ export function useNavigationPersistence(persistenceKey: string) {
  * @see https://reactnavigation.org/docs/navigating-without-navigation-prop/
  */
 export function navigate(name: any, params?: any) {
-  if (navigationRef.isReady()) {
-    navigationRef.navigate(name, params);
-  }
+    if (navigationRef.isReady()) {
+        navigationRef.navigate(name, params);
+    }
 }
 
 /**
@@ -161,18 +165,18 @@ export function navigate(name: any, params?: any) {
  * The navigationRef variable is set in the App component.
  */
 export function goBack() {
-  if (navigationRef.isReady() && navigationRef.canGoBack()) {
-    navigationRef.goBack();
-  }
+    if (navigationRef.isReady() && navigationRef.canGoBack()) {
+        navigationRef.goBack();
+    }
 }
 
 /**
  * resetRoot will reset the root navigation state to the given params.
  */
 export function resetRoot(
-  state: Parameters<typeof navigationRef.resetRoot>[0] = { index: 0, routes: [] }
+    state: Parameters<typeof navigationRef.resetRoot>[0] = {index: 0, routes: []}
 ) {
-  if (navigationRef.isReady()) {
-    navigationRef.resetRoot(state);
-  }
+    if (navigationRef.isReady()) {
+        navigationRef.resetRoot(state);
+    }
 }

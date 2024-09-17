@@ -83,7 +83,8 @@ export const Partitions = () => {
 
     const renderLeft = useCallback((item: SystemParamPartition, isLast?: boolean) => (
         <TouchableOpacity style={[$rowCenter, $flex1]} onPress={() => handleEdit(item?.id)}>
-            <Text style={[isLast ? $textGray : $textWhite, $flex1]} numberOfLines={1}>{item?.name}</Text>
+            <Text style={[isLast ? $textGray : $textWhite, $flex1]}
+                  numberOfLines={1}>{item?.name}</Text>
             {!isRTL && !isLast && (
                 <View style={[$pencil]}>
                     <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
@@ -93,7 +94,7 @@ export const Partitions = () => {
     ), []);
 
     const renderRight = useCallback((item?: SystemParamPartition, isFirst?: boolean, isLast?: boolean) => (
-        <View style={[$rowCenter, {paddingRight: spacing.md}]}>
+        <View style={[$rowCenter, {paddingRight: spacing.xxs}, isLast ? {paddingLeft: spacing.lg} : {}]}>
             {isRTL && !isLast && (
                 <View style={[$pencil]}>
                     <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
@@ -154,7 +155,7 @@ export const Partitions = () => {
             <ScrollView style={$flex1}>
                 {list.map((item, index) => (
                     <View key={index} style={$flexPadding}>
-                        <View style={$rowItem}>
+                        <View style={[$rowItem]}>
                             {renderLeft(item)}
                             {role !== UserRole.Operator && renderRight(item, index === 0, index === partitions.length)}
                         </View>
@@ -172,7 +173,7 @@ const $flexPadding = {...$flex1, paddingLeft: spacing.md};
 const $paddingVerticalLg = {paddingVertical: spacing.lg};
 const $paddingVerticalSm = {paddingVertical: spacing.sm};
 
-const $rowItem = {...$rowCenter, ...$paddingVerticalSm};
+const $rowItem = {...$rowCenter, ...$paddingVerticalSm, $flex1};
 const $pencil: TextStyle = {
     justifyContent: "center",
     alignItems: "center",

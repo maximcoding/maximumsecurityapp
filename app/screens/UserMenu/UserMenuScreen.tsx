@@ -44,7 +44,12 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
     const {uid, logout, selectedHubId, loadHubs} = useStore();
     const {t} = useTranslation();
 
-    const handleLogout = async () => logout();
+    const handleLogout = async () => {
+        try {
+            logout();
+        } catch (e) {
+        }
+    }
 
 
     const account = t('userAccount');
@@ -86,7 +91,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Preferences}/></ListItem.Title>
                 </ListItem.Content>
-                <ChevronIcon direction={isRTL ? ChevronIconDir.left: ChevronIconDir.right} size={IconSize.Button}/>
+                <ChevronIcon direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right} size={IconSize.Button}/>
             </ListItem>}
             {selectedHubId && <DividerGradient/>}
 

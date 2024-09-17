@@ -32,6 +32,14 @@ class AuthService implements IAuthService {
         } finally {
         }
     }
+    signInWithToken = async (auth, token: string) => {
+        try {
+            return await auth().signInWithCustomToken(auth, token);
+        } catch (err) {
+            throw err;
+        } finally {
+        }
+    }
 
     // Sign In With Phone Number
     signInWithPhoneNumber = async (phone: string) => {

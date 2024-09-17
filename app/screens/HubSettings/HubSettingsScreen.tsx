@@ -56,9 +56,6 @@ export const HubSettingsScreen = () => {
             {selectedHubId && <SystemInformation/>}
             {selectedHubId && <DividerGradient/>}
 
-            {selectedHubId && <AccessSettingsScreen hubId={selectedHubId} code={'1233'}/>}
-            {selectedHubId && <DividerGradient/>}
-
             {selectedHubId && <ListItem
                 containerStyle={$listItem}
                 onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.Users)}>

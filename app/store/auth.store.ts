@@ -3,7 +3,7 @@ import {useApiService} from "../services/api.service";
 import {useStore} from "./app.store";
 import {UserProfile} from "../types/userProfile";
 import {ImageData} from "../types/imageData";
-import {FirebaseErrorCode, VerificationMessage} from "../types/error";
+import {FirebaseErrorCode} from "../types/error";
 import {useAuthService} from "../services/auth.service";
 import {Alert} from "react-native";
 import {UserRole} from "../types";
@@ -18,6 +18,8 @@ type State = {
     fcmTokens: any;
     isAuthenticated?: boolean;
     uid?: string;
+    email: string;
+    password: string;
     role?: UserRole;
     accessToken?: string;
     refreshToken?: string;
@@ -56,6 +58,8 @@ export type AuthState = State & Actions;
 
 const InitialState: State = {
     authUser: null,
+    email: null,
+    password: null,
     fcmTokens: [],
     isAuthenticated: false,
     accessToken: '',
@@ -99,6 +103,8 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
             const {user} = await signInWithEmailAndPassword(email, password);
             if (user) {
                 setAuthUser(user);
+                set({email});
+                set({password})
                 const savedUser = await getUser(user.uid);
                 savedUser.language = userProfile.language;
                 savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
@@ -137,6 +143,8 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
             if (imageData) {
                 await uploadUserImage(uid, imageData);
             }
+            set({email});
+            set({password});
             onSuccess(email, phone);
         } catch (err: any) {
             get().setAuthError(err);

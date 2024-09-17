@@ -57,6 +57,7 @@ export const HubsStack = () => {
                 {/*<Stack.Screen options={(props) => ({...StackScreenWithBackOptions(props), headerBackImage, headerTitle: t(props.route?.name)})} name={SCREENS.SelectRole} component={SelectRoleScreen as any}/>*/}
             </Stack.Group>
 
+
         </Stack.Navigator>
     )
 }

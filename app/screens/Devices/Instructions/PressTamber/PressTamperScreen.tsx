@@ -154,7 +154,9 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         setLearning(true);
         await removeReportedDetectors(selectedHubId);
         await zoneLearnStart(uid, selectedHubId, commandResponse);
-        showToast('learn start');
+        if (__DEV__) {
+            showToast('learn start');
+        }
         const time = new Date().getTime().toString();
         setCommandTime(time);
     }

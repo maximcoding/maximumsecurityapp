@@ -6,6 +6,8 @@ import React from "react";
 import {TextStyle, View, ViewStyle} from "react-native";
 import {SCREENS} from "../../../index";
 import {TabsView} from "../../../../components/TabsView/TabsView";
+import {Loader} from "../../../../components/Loader.tsx";
+import {useLogin} from "../../../../hooks/useLogin.tsx";
 
 export const HubTabs = (props) => {
 

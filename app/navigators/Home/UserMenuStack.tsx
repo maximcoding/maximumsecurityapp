@@ -23,7 +23,6 @@ import {AdvancedSettings} from "../../screens/HubSettings/AdvancedSettings.tsx";
 import {NetworkSettings} from "../../screens/HubSettings/NetworkSettings.tsx";
 import {CentralStationsScreen} from "../../screens/HubSettings/CentralStationsScreen.tsx";
 import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
-import {SwitchAccountModal} from "../../screens/SwitchAccount/SwitchAccount.tsx";
 import AutoArmScreen from "../../screens/HubSettings/AutoArmScreen.tsx";
 import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
 
@@ -33,7 +32,6 @@ export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserDetails]: undefined
     [USER_MENU_SCREENS.AddNewHub]: undefined
     [USER_MENU_SCREENS.Preferences]: undefined
-    [USER_MENU_SCREENS.SwitchAccount]: undefined
     [HUB_SETTINGS_NAVIGATIONS.Users]: undefined
     [HUB_SETTINGS_NAVIGATIONS.PinCode]: undefined
     [HUB_SETTINGS_NAVIGATIONS.AdvancedSettings]: undefined
@@ -98,10 +96,6 @@ export const UserMenuStack = (props) => {
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.ShabbatMode} component={ShabbatModeScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
 
-
-            <Stack.Group screenOptions={StackModalScreenOptions}>
-                <Stack.Screen name={USER_MENU_SCREENS.SwitchAccount} component={SwitchAccountModal}/>
-            </Stack.Group>
 
         </Stack.Navigator>
     )

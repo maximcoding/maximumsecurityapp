@@ -182,7 +182,7 @@ export const Signup: FC<SignupScreenProps> = () => {
                     <Button
                         disabled={!email || !password || !confirmPassword}
                         style={$buttonStyle}
-                        title={'signUp'}
+                        title={'signup'}
                         onPress={handleSubmit(onSignup)}/>
                 </View>
             </View>

@@ -21,6 +21,7 @@ import {Spinner} from "../components/Spinner";
 import {StackScreenOptions} from "./options/StackScreenOptions";
 import {VerificationEmail} from "../screens/Auth/VerificationEmail";
 import ForgotPassword from "../screens/Auth/ForgotPassword";
+import {useLogin} from "../hooks/useLogin.tsx";
 
 export type AuthTabsScreen = {
     [SCREENS.Languages]: undefined
@@ -38,7 +39,6 @@ export const AuthStack = () => {
     const {t} = useTranslation();
     const {isFirstTimeOpen, isLoading} = useIsFirstTimeOpen();
     const [initialRoute, setInitialRoute] = useState<any>(null);
-
     useEffect(() => {
         setInitialRoute(isFirstTimeOpen ? SCREENS.Languages : NAVIGATIONS.AuthTabsView);
     }, [isFirstTimeOpen]);

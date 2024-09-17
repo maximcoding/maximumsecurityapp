@@ -12,7 +12,6 @@ import {
   minutesAndSecondsToSeconds, secondsToMinutesAndSeconds
 } from "../../../../../utils/formatDate";
 import {Zone} from "../../../../../types/zone";
-import {goBack} from "../../../../../navigators";
 
 const max = 59
 const min = 0;
@@ -55,7 +54,7 @@ export const EntryMinRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<a
       keyboardType={'numeric'}
       maxLength={2}
       onChange={onChange}/>
-    <Text style={styles.underInputLabel}>{t('min')}</Text>
+    <Text style={styles.underInputLabel} numberOfLines={1}>{t('min')}</Text>
   </View>
 });
 export const EntrySecRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) => {
@@ -70,7 +69,7 @@ export const EntrySecRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<a
       keyboardType={'numeric'}
       maxLength={2}
       onChange={onChange}/>
-    <Text style={styles.underInputLabel}>{t('sec')}</Text>
+    <Text style={styles.underInputLabel} numberOfLines={1}>{t('sec')}</Text>
   </View>)
 })
 export const EntryDelay = ({onMinChange, onSecChange, min, sec}: EntryInputProps) => {

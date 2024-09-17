@@ -18,7 +18,7 @@ export const $zoneFeaturesRowInside: ViewStyle = {
 }
 
 export const $inputWidth: ViewStyle = {
-  width: 34
+  width: 40
 }
 
 export const $inputHeight: ViewStyle = {

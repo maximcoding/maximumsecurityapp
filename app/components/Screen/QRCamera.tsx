@@ -3,7 +3,7 @@ import {isIOS} from "../../utils";
 import {Camera, Point, useCameraDevice, useCodeScanner} from "react-native-vision-camera";
 import {useIsFocused} from "@react-navigation/native";
 import {useIsForeground} from "../../hooks/useIsForeground";
-import {Alert, StyleSheet, TouchableOpacity, View} from "react-native";
+import {Alert, SafeAreaView, StyleSheet, TouchableOpacity, View} from "react-native";
 import {useStore} from "../../store/app.store";
 import {useDetectorValidator} from "../../hooks/useDetectorValidator";
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
@@ -66,7 +66,7 @@ export const QRCamera = ({navigation, route}) => {
         camera.current.takePhoto()
             .then(photo => {
                 closeCamera();
-            }).catch(err => console.log('takePhoto' , err))
+            }).catch(err => console.log('takePhoto', err))
     };
 
     const gesture = Gesture.Tap()
@@ -128,7 +128,7 @@ export const QRCamera = ({navigation, route}) => {
         requestAndroidCameraPermission().then(() => {
             setHasPermissions(true);
             setIsCameraInitialized(true);
-        }).catch(err => console.log('requestAndroidCameraPermission' , err));
+        }).catch(err => console.log('requestAndroidCameraPermission', err));
     }, []);
 
     if (device == null) {
@@ -138,7 +138,7 @@ export const QRCamera = ({navigation, route}) => {
 
 
     return (<GestureDetector gesture={gesture}>
-        <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
             <Camera ref={camera}
                     device={device}
                     photo={true}
@@ -147,10 +147,20 @@ export const QRCamera = ({navigation, route}) => {
                     codeScanner={codeScanner}
                     isActive={isActive && isFocused && isForeground && isCameraInitialized}
                     onInitialized={onInitialized}/>
-            <TouchableOpacity onPress={closeCamera} style={{opacity: 0.8}}>
+            <TouchableOpacity onPress={closeCamera} style={{
+                opacity: 0.8,
+                top: 80,
+                right: 40,
+                backgroundColor: palette.blackLight,
+                height: 50,
+                width: 50,
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 40,
+            }}>
                 <SimpleLineIcon name={'close'} color={palette.white} size={IconSize.BackButton}/>
             </TouchableOpacity>
-        </View>
+        </SafeAreaView>
     </GestureDetector>)
 
 }
@@ -159,7 +169,8 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         flexDirection: 'row',
-        padding: spacing.xl,
+        // padding: spacing.xl,
+        backgroundColor: 'red',
         justifyContent: 'flex-end',
     }
 });

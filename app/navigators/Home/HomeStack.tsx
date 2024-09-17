@@ -1,9 +1,9 @@
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
-import {NAVIGATIONS, SCREENS} from "../../screens";
+import {NAVIGATIONS, SCREENS, USER_MENU_SCREENS} from "../../screens";
 import React, {useEffect, useLayoutEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
-    HalfStackModalScreenOptions,
+    HalfStackModalScreenOptions, StackModalScreenOptions,
     StackScreenOptions, StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
@@ -25,6 +25,8 @@ import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
 import {ShabbatStatusModal} from "../../screens/Hubs/ZoneFeatures/ShabbatStatusModal";
 import {StyleSheet} from "react-native";
+import {SwitchAccountModal} from "../../screens/SwitchAccount/SwitchAccount.tsx";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -36,7 +38,7 @@ const Tab = createBottomTabNavigator<HomeTabsParamList>();
 
 const HomeTabs = () => {
 
-    const {setFcmTokens, updateFcmTokens, loadHubs, hubs, uid, error, setError} = useStore();
+    const {setFcmTokens, updateFcmTokens, loadHubs, hubs, uid, error, setError, authUser, email, password} = useStore();
     const {showToast} = useAndroidToast();
 
     useLayoutEffect(() => {
@@ -45,13 +47,31 @@ const HomeTabs = () => {
         }
     }, [uid]);
 
+    const saveLogins = async () => {
+        try {
+            const accounts = await AsyncStorage.getItem('accounts');
+            const all = accounts ? JSON.parse(accounts) : {};
+            const update = {...all, [email]: {password}};
+            await AsyncStorage.setItem('accounts', JSON.stringify(update));
+        } catch (e) {
+            console.log('could not save logins', e);
+        }
+    }
+    useEffect(() => {
+        if (email && password) {
+            saveLogins();
+        }
+    }, [email, password]);
+
     useEffect(() => {
         if (uid) {
             getMessagingPermissionsToken()
                 .then(res => {
                     const {status, newToken} = res;
                     setFcmTokens(newToken);
-                    showToast('FCM is ' + status)
+                    if (__DEV__) {
+                        showToast('FCM is ' + status);
+                    }
                     updateFcmTokens();
                 }).catch(e => {
                 console.log('getMessagingPermissionsToken', e);
@@ -96,6 +116,7 @@ export type HomeStackParamList = {
     [SCREENS.ZoneFeatures]: undefined
     [SCREENS.QRCamera]: undefined
     [SCREENS.ShabbatStatusModal]: undefined;
+    [USER_MENU_SCREENS.SwitchAccount]: undefined;
 }
 const Stack = createStackNavigator<HomeStackParamList>();
 
@@ -110,6 +131,9 @@ export const HomeStack = () => {
         <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={ZoneFeatureOptions}/>
         <Stack.Group screenOptions={HalfStackModalScreenOptions}>
             <Stack.Screen name={SCREENS.ShabbatStatusModal} component={ShabbatStatusModal}/>
+        </Stack.Group>
+        <Stack.Group screenOptions={StackModalScreenOptions}>
+            <Stack.Screen name={USER_MENU_SCREENS.SwitchAccount} component={SwitchAccountModal}/>
         </Stack.Group>
         <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
     </Stack.Navigator>

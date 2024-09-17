@@ -19,14 +19,14 @@ export const AddDetectorGuidePages = (props: any) => {
         props.navigation.goBack();
     }
     const pages = [
-        {
-            header: <Header
-                containerStyle={{minHeight: $headerHeight, borderBottomWidth: 0}}
-                leftComponent={<BackButton onPress={goBack}/>}
-                centerComponent={<PageTitle title={'wifiConnection'}
-                                            style={{fontSize: fontSize.large, bottom: 7}}/>}/>,
-            component: <Wifi {...props}/>
-        },
+        // {
+        //     header: <Header
+        //         containerStyle={{minHeight: $headerHeight, borderBottomWidth: 0}}
+        //         leftComponent={<BackButton onPress={goBack}/>}
+        //         centerComponent={<PageTitle title={'wifiConnection'}
+        //                                     style={{fontSize: fontSize.large, bottom: 7}}/>}/>,
+        //     component: <Wifi {...props}/>
+        // },
         {
             header: <Header
                 containerStyle={{minHeight: $headerHeight, borderBottomWidth: 0}}

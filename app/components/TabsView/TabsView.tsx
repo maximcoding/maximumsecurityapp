@@ -1,15 +1,12 @@
-import {useTranslation} from "react-i18next";
 import React, {useState} from "react";
 import {SceneMap, TabView} from "react-native-tab-view";
 import {Loader} from "../Loader";
 import {$background, $borderRadius, $textSmallGray} from "../../shared/styles";
 import {createScene} from "../../utils/TabsUtils";
 import {TabButtons, TabButtonProps} from "../Buttons/TabButtons";
-import {TextStyle, useWindowDimensions, View, ViewStyle} from "react-native";
+import {TextStyle, ViewStyle} from "react-native";
 import {palette, spacing} from "../../theme";
 import {NavigationState} from "react-native-tab-view/lib/typescript/src/types";
-import useKeyboardListener from "../../hooks/useKeyboardListener";
-import {useStore} from "../../store/app.store";
 
 export type TabScreenProps = {
     key: any,
@@ -28,10 +25,8 @@ export const TabsView = ({
                              tabScreens,
                          }: TabsViewProps) => {
 
-    const {isKeyboardOpen} = useKeyboardListener();
     const [routes] = useState(tabScreens);
     const [index, setIndex] = useState(0);
-
     const onIndexChange = i => setIndex(i);
 
     const renderLazyPlaceholder = ({route}) => <Loader text={'loading'}/>;

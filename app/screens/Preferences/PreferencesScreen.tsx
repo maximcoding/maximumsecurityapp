@@ -25,12 +25,13 @@ import {SCREENS} from "../index.ts";
 import {LANGUAGES, Languages} from "./Languages.tsx";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
+import {AccessSettingsScreen} from "../UserDetails/AccessSettingsScreen/AccessSettingsScreen.tsx";
 
 export const PreferencesScreen = () => {
 
     // const {getUs} =  useApiService();
     const {t} = useTranslation();
-    const {uid, userProfile, userSettings} = useStore();
+    const {uid, userProfile, userSettings, selectedHubId} = useStore();
     const [userUID, setUserUID] = useState<string>();
     const [language, setLanguage] = useState<string>();
     const handleShareButton = async () => {
@@ -65,6 +66,10 @@ export const PreferencesScreen = () => {
     }, [userProfile]);
 
     return (<Screen style={$screenWithPadding}>
+
+
+        {selectedHubId && <AccessSettingsScreen hubId={selectedHubId} code={'1233'}/>}
+        {selectedHubId && <DividerGradient/>}
 
         <ListItem containerStyle={$listItem}>
             <Icon type={IconType.Feather} name={'hash'} size={IconSize.Button} color={palette.white}/>

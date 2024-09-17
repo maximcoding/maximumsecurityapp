@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: palette.green,
     borderColor: palette.green,
-    minWidth: 60,
+    minWidth: 70,
     maxWidth: 80
   },
   title: {
