@@ -1,4 +1,4 @@
-import React, {FC, useCallback, useState} from "react";
+import React, {FC, useCallback, useEffect, useState} from "react";
 import {
     Animated,
     FlatList,
@@ -35,6 +35,7 @@ import {fullArm, fullDisarm, partArm, partDisarm} from "../../services/commands"
 import RoomImage from "./RoomImage.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {BatteryWidget} from "./BatteryWidget.tsx";
+import {databaseRef, DBEventType, readFirebase} from "../../services/api.service.ts";
 
 interface RoomsScreenProps {
 }
@@ -186,11 +187,26 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
         transform: [{scale: animatedScale}]
     };
 
+    const listenArmedResponse = () => {
+        const ref = databaseRef(`/devices/${selectedHubId}/reported/configs/sysParams/arm`);
+        let onValueAdd = ref.on(DBEventType.value, snapshot => {
+            const armed = Boolean(snapshot?.val());
+            setArmed(armed);
+            setDisarmed(!armed);
+
+            return () => ref.off(DBEventType.value, onValueAdd);
+        });
+    }
+
+    useEffect(() => {
+        if (selectedHubId) {
+            listenArmedResponse();
+        }
+    }, [selectedHubId]);
 
     const onModalOk = async () => {
-        const onResponse = (res) => {
-            hideModal(res);
-        }
+        const onResponse = (res) => hideModal(res);
+
         try {
             switch (modalOperation) {
                 case ModalOperationType.arm:
@@ -311,7 +327,6 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
 
             <View style={styles.enterPin}>
                 <PasswordInput
-                    keyboardType={'numeric'}
                     maxLength={4}
                     inputStyle={styles.input}
                     placeholderTextColor={palette.gray4}

@@ -24,9 +24,14 @@ import {$headerHeight} from "../../shared/styles";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
 import {ShabbatStatusModal} from "../../screens/Hubs/ZoneFeatures/ShabbatStatusModal";
-import {StyleSheet} from "react-native";
 import {SwitchAccountModal} from "../../screens/SwitchAccount/SwitchAccount.tsx";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {navigate} from "../navigationUtilities.ts";
+import {
+    onFirebaseMessage,
+    onFirebaseNotificationInit,
+    setupFirebaseMessaging
+} from "../../services/firebase.messaging.ts";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -38,7 +43,19 @@ const Tab = createBottomTabNavigator<HomeTabsParamList>();
 
 const HomeTabs = () => {
 
-    const {setFcmTokens, updateFcmTokens, loadHubs, hubs, uid, error, setError, authUser, email, password} = useStore();
+    const {
+        setFcmTokens,
+        fcmTokens,
+        updateFcmTokens,
+        loadHubs,
+        hubs,
+        uid,
+        error,
+        setError,
+        authUser,
+        email,
+        password
+    } = useStore();
     const {showToast} = useAndroidToast();
 
     useLayoutEffect(() => {
@@ -57,6 +74,29 @@ const HomeTabs = () => {
             console.log('could not save logins', e);
         }
     }
+    const messagePermissions = async () => {
+        getMessagingPermissionsToken().then((res) => {
+            const {status, newToken} = res;
+            setFcmTokens(newToken);
+            if (__DEV__) {
+                showToast('FCM is ' + status);
+            }
+            updateFcmTokens();
+        }).catch(err => {
+            console.log('getMessagingPermissionsToken', err);
+            setError(err);
+        });
+    }
+
+    const onNotificationOpen = (remoteMessage: any) => {
+        if (remoteMessage) {
+            console.log('getInitialNotification:', remoteMessage);
+            navigate(NAVIGATIONS.AlertsStack, {message: remoteMessage})
+        }
+    }
+    const onNotificationOpenError = (err: any) => console.log('getInitialNotification', err);
+
+
     useEffect(() => {
         if (email && password) {
             saveLogins();
@@ -64,22 +104,16 @@ const HomeTabs = () => {
     }, [email, password]);
 
     useEffect(() => {
-        if (uid) {
-            getMessagingPermissionsToken()
-                .then(res => {
-                    const {status, newToken} = res;
-                    setFcmTokens(newToken);
-                    if (__DEV__) {
-                        showToast('FCM is ' + status);
-                    }
-                    updateFcmTokens();
-                }).catch(e => {
-                console.log('getMessagingPermissionsToken', e);
-                setError(e);
-            });
-        }
-    }, [uid]);
+        messagePermissions();
+    }, []);
 
+    useEffect(() => {
+        const hasTokens = Object.keys(fcmTokens)?.length;
+        if (hasTokens) {
+            onFirebaseNotificationInit(onNotificationOpen, onNotificationOpenError);
+            setupFirebaseMessaging();
+        }
+    }, [fcmTokens]);
 
     return (
         <Tab.Navigator

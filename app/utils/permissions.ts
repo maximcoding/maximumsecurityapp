@@ -1,8 +1,15 @@
 import {PermissionsAndroid} from 'react-native';
 import {isIOS} from "./index";
-import {getMessagingToken} from "../services/messaging";
 import {messaging} from "../../firebase.config";
 
+export const getMessagingToken = async () => {
+  try {
+    const res = await messaging().registerDeviceForRemoteMessages();
+    return await messaging().getToken();
+  } catch (e) {
+    throw e
+  }
+}
 export const requestIOSMessagingPermissions = async () => {
   const authStatus = await messaging().requestPermission();
   const enabled = authStatus === messaging.AuthorizationStatus.AUTHORIZED ||

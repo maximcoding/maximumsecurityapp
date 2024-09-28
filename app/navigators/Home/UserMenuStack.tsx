@@ -4,7 +4,7 @@ import {SCREENS, USER_MENU_SCREENS, UserMenuScreen} from "../../screens"
 import {
     HalfStackModalScreenOptions,
     StackModalScreenOptions,
-    StackScreenWithBackButtonHeaderTitleOptions
+    StackScreenWithBackButtonHeaderTitleOptions, StackTransparentScreenWithHeaderOptions
 } from "../options/StackScreenOptions";
 import {HubStackScreenList} from "./HubsStack";
 import {$headerTitle} from "../../shared/styles";
@@ -25,6 +25,7 @@ import {CentralStationsScreen} from "../../screens/HubSettings/CentralStationsSc
 import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
 import AutoArmScreen from "../../screens/HubSettings/AutoArmScreen.tsx";
 import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
+import {UseCameraScreen} from "../../screens/Hubs/AddHub/UseCameraScreen.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
@@ -56,6 +57,11 @@ export const UserMenuStack = (props) => {
         <Stack.Navigator initialRouteName={USER_MENU_SCREENS.UserMenu}
                          screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
 
+            <Stack.Group screenOptions={StackModalScreenOptions}>
+                <Stack.Screen options={StackTransparentScreenWithHeaderOptions}
+                              name={SCREENS.Languages}
+                              component={UseCameraScreen}/>
+            </Stack.Group>
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
 

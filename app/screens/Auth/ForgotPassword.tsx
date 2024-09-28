@@ -1,5 +1,15 @@
 import React, {useState} from 'react';
-import {TextInput, Alert, Text, View, TextStyle, ViewStyle, Dimensions} from 'react-native';
+import {
+    TextInput,
+    Alert,
+    Text,
+    View,
+    TextStyle,
+    ViewStyle,
+    Dimensions,
+    SafeAreaView,
+    KeyboardAvoidingView, Platform, StyleSheet
+} from 'react-native';
 import auth from "@react-native-firebase/auth";
 import {Screen} from "../../components/Screen/Screen";
 import {useTranslation} from "react-i18next";
@@ -18,6 +28,7 @@ import {ImageSvg} from "../../assets";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {goBack, navigate} from "../../navigators";
 import {useStore} from "../../store/app.store";
+import {ScrollView} from "react-native-gesture-handler";
 
 
 const ForgotPassword = () => {
@@ -41,43 +52,46 @@ const ForgotPassword = () => {
         }
     };
 
-    return (
-        <Screen style={$screenWithPadding}>
-            <Text style={[$subTitle]}>{t('pleaseEnterTheEmailYouUseToSignIn')}</Text>
-            {!isKeyboardOpen && <View style={[alignSelfCenter$, {paddingTop: spacing.xl}]}>
-                <ImageSvg.ExclamationMark/>
-            </View>}
-            <View style={[$screenWithPadding]}>
-                <EmailInput error={emailError} value={email} setValue={setEmail}/>
-            </View>
-            <View style={[$bottomButton, {flex: 1}]}>
-                <Button disabled={!email}
-                        onPress={handleResetPassword}
-                        title={'ok'}/>
-            </View>
-        </Screen>
+    return (<SafeAreaView style={styles.container}>
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : null}
+                style={styles.container}
+            >
+                <ScrollView contentContainerStyle={styles.scrollContainer}>
+                    <Text style={styles.subTitle}>{t('pleaseEnterTheEmailYouUseToSignIn')}</Text>
+                    {!isKeyboardOpen && <View style={[alignSelfCenter$, {paddingTop: spacing.xl}]}>
+                        <ImageSvg.ExclamationMark/>
+                    </View>}
+                    <View style={[$screenWithPadding]}>
+                        <EmailInput error={emailError} value={email} setValue={setEmail}/>
+                        <View style={[$bottomButton, {flex: 1}]}>
+                            <Button disabled={!email}
+                                    onPress={handleResetPassword}
+                                    title={'ok'}/>
+                        </View>
+                    </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
     );
 };
 
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
+    scrollContainer: {
+        flexGrow: 1,
+        justifyContent: 'center',
+    },
+    subTitle: {
+        alignSelf: 'center',
+        paddingHorizontal: spacing.lg,
+        letterSpacing: 0.5,
+        ...$textSmallWhite,
+        paddingVertical: spacing.md
+    }
+});
 
-const $subTitle: TextStyle[] = [$textSmallWhite, $textCenter, {
-    alignSelf: 'center',
-    width: 230,
-    letterSpacing: 0.5,
-    paddingVertical: spacing.lg
-}];
-
-const $code: ViewStyle = {
-    ...alignSelfCenter$,
-    flexDirection: 'row',
-};
-
-const $input: TextStyle[] = [$textWhite, {
-    borderBottomWidth: 2,
-    width: Dimensions.get('window').width / 10,
-    marginHorizontal: spacing.xs,
-    fontSize: 30,
-    textAlign: 'center',
-}];
 
 export default ForgotPassword;

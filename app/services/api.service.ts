@@ -24,7 +24,7 @@ export enum DBEventType {
 // Persistence is disabled by default when using Realtime Database
 // database().setPersistenceEnabled(true);
 
-// local persitance size - default is 10MB of disk space to cache data
+// local-notifications persitance size - default is 10MB of disk space to cache data
 // database().setPersistenceCacheSizeBytes(2000000); // 2MB
 
 // force the Realtime Database SDK to go offline, which can be useful for testing

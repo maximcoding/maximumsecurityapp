@@ -20,7 +20,7 @@ import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import {ListItemValueButton} from "../../components/ListItem/ListItemValueButton.tsx";
-import {navigate} from "../../services/messaging.ts";
+import {navigate} from "../../services/firebase.messaging.ts";
 import {SCREENS} from "../index.ts";
 import {LANGUAGES, Languages} from "./Languages.tsx";
 import {IconSvg} from "../../components";
