@@ -127,11 +127,12 @@ export const PreferencesScreen = () => {
         </ListItem>
         <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, $disabled]}>
+        <ListItem containerStyle={[$listItem]}
+                  onPress={() => navigate(SCREENS.ForgotPassword, {isPreferences: true})}>
             <IconSvg name={IconName.HubPassword} width={30} height={30}/>
             <ListItem.Content>
-                <ListItem.Title><ListItemTitle style={[$listItemTitle, $grayedOut]}
-                                               title={t('changePassword')}/></ListItem.Title>
+                <ListItem.Title>
+                    <ListItemTitle style={[$listItemTitle, $grayedOut]} title={t('changePassword')}/></ListItem.Title>
             </ListItem.Content>
             <TouchableOpacity onPress={() => {
             }}>

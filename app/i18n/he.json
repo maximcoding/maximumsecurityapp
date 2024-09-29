@@ -422,6 +422,8 @@
   "messages.validation.unrecognizedDeviceType": "סוג מכשיר לא מוכר",
   "messages.validation.emailIsRequired": "נדרש דוא\"ל",
   "messages.validation.enterValidEmailAddress": "הזן כתובת דוא\"ל תקינה",
+  "messages.error.passwordResetFailed": "איפוס סיסמא נכשל",
+  "messages.validation.enterYourEmailAddress": "הכנס כתובת מייל שלך",
   "messages.validation.passwordIsRequired": "נדרשת סיסמה",
   "messages.validation.passwordMustBeAtLeast": "הסיסמה חייבת להיות באורך של לפחות 6 תווים",
   "messages.validation.configPasswordIsRequired": "נדרשת סיסמה לאימות",

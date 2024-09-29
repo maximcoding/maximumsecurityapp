@@ -83,9 +83,9 @@ export const Languages = (props) => {
                                 data={LANGUAGES}
                                 placeholder={'findYourLanguage'}/>
             </View>
-            <View style={$bottomButton}>
-                <Button onPress={handleContinue} title={isPreferences ? 'change' : 'continue'}/>
-            </View>
+            {!isPreferences && <View style={$bottomButton}>
+                <Button onPress={handleContinue} title={'continue'}/>
+            </View>}
         </ScreenX>)
 }
 
