@@ -34,6 +34,7 @@ export const PreferencesScreen = () => {
     const {uid, userProfile, userSettings, selectedHubId} = useStore();
     const [userUID, setUserUID] = useState<string>();
     const [language, setLanguage] = useState<string>();
+
     const handleShareButton = async () => {
         try {
             const result = await Share.share({
@@ -51,6 +52,13 @@ export const PreferencesScreen = () => {
             }
         } catch (error: any) {
             Alert.alert(error.message);
+        }
+    }
+
+    const handlePhonePress = () => {
+        const {phone, phoneVerified} = userProfile;
+        if (phone && !phoneVerified) {
+            navigate(SCREENS.VerificationCode, {phone});
         }
     }
 
@@ -115,7 +123,7 @@ export const PreferencesScreen = () => {
         </ListItem>
         <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, $disabled]}>
+        <ListItem containerStyle={[$listItem]}>
             <Icon type={IconType.Feather} name={'phone'} size={IconSize.Button} color={palette.white}/>
             <ListItem.Content>
                 <ListItem.Title><ListItemTitle style={$listItemTitle} title={t('phone')}/></ListItem.Title>
