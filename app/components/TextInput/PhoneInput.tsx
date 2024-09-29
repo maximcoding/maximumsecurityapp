@@ -29,9 +29,9 @@ export const PhoneInput = ({error, value, setValue}: PhoneProps) => {
       keyboardType="phone-pad"
       onChangeText={setValue}
     />
-    <View style={$inputLabel}>
-      <InputError text={error}/>
-    </View>
+      <View style={$inputLabel}>
+          <InputError text={error}/>
+      </View>
   </View>)
 }
 

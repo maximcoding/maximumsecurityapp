@@ -188,7 +188,7 @@ export const $tabBarLabelStyle: TextStyle = {
 export const $inputLabel: ViewStyle = {
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    padding: spacing.xs,
+    padding: spacing.xxs,
 };
 
 export const $textError: TextStyle = {

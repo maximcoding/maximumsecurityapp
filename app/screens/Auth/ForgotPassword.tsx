@@ -1,32 +1,25 @@
 import React, {useState} from 'react';
 import {
-    TextInput,
     Alert,
     Text,
     View,
-    TextStyle,
-    ViewStyle,
-    Dimensions,
     SafeAreaView,
     KeyboardAvoidingView, Platform, StyleSheet
 } from 'react-native';
 import auth from "@react-native-firebase/auth";
-import {Screen} from "../../components/Screen/Screen";
 import {useTranslation} from "react-i18next";
 import {Button} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {
     $bottomButton,
     $screenWithPadding,
-    $textCenter,
     $textSmallWhite,
-    $textWhite,
     alignSelfCenter$
 } from "../../shared/styles";
 import {spacing} from "../../theme";
 import {ImageSvg} from "../../assets";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
-import {goBack, navigate} from "../../navigators";
+import {goBack} from "../../navigators";
 import {useStore} from "../../store/app.store";
 import {ScrollView} from "react-native-gesture-handler";
 
@@ -42,13 +35,13 @@ const ForgotPassword = () => {
                 .sendPasswordResetEmail(email)
                 .then(() => {
                     Alert.alert(t('resetPasswordSent'),
-                        t('checkYouEmail'), [{}, {text: 'OK', onPress: () => goBack()}]);
+                        t('checkYouEmail'), [{}, {text: t('ok'), onPress: () => goBack()}]);
                 })
                 .catch((error) => {
-                    Alert.alert('Password Reset Failed', error.message);
+                    Alert.alert(t('messages.error.passwordResetFailed'), error.message);
                 });
         } else {
-            Alert.alert('Email Required', 'Please enter your email address.');
+            Alert.alert(t('messages.validation.emailIsRequired'), t('messages.validation.enterYourEmailAddress'));
         }
     };
 

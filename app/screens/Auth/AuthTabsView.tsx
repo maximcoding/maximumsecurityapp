@@ -1,9 +1,9 @@
-import React, {useState, memo} from 'react';
+import React, {memo} from 'react';
 import {Login, SCREENS, Signup} from '../index';
 import {useTranslation} from 'react-i18next';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
 import {StyleSheet, Text, View, Pressable} from 'react-native';
-import {fontSize, palette, spacing} from '../../theme';
+import {palette, spacing, typography} from '../../theme';
 import {
     $background,
     $rowCenter,
@@ -13,14 +13,17 @@ import {
 } from '../../shared/styles.ts';
 import {useStore} from "../../store/app.store.ts";
 import {Loader} from "../../components/Loader.tsx";
+import useKeyboardListener from "../../hooks/useKeyboardListener.tsx";
 
+// swipeEnabled
 const Tab = createMaterialTopTabNavigator();
 
 const MyTabBar = memo(({state, descriptors, navigation}: any) => {
 
+    const {isKeyboardOpen} = useKeyboardListener();
 
     return (
-        <View style={styles.tabBarContainer}>
+        <View style={[styles.tabBarContainer, isKeyboardOpen ? {height: 0}: {}]}>
             {state.routes.map((route, index) => {
                 const {options} = descriptors[route.key];
                 const label =
@@ -83,7 +86,11 @@ export const AuthTabsView = () => {
     }
 
     return (
-        <Tab.Navigator tabBar={(props) => <MyTabBar {...props} />}>
+        <Tab.Navigator
+            screenOptions={{
+                swipeEnabled: false
+            }}
+            tabBar={(props) => <MyTabBar {...props} />}>
             <Tab.Screen name={t(SCREENS.Login)} component={Login}/>
             <Tab.Screen name={t(SCREENS.Signup)} component={Signup}/>
         </Tab.Navigator>
@@ -108,11 +115,14 @@ const styles = StyleSheet.create({
     },
     tabButtonNotFocused: {},
     tabButtonTextFocused: {
-        ...$text,
+        fontSize: 14,
+        fontFamily: typography.fontFamily.proRoundedRegular,
         ...$textSemiBold,
         color: palette.black,
     },
     tabButtonTextNotFocused: {
-        ...$textGray,
+        fontSize: 14,
+        fontFamily: typography.fontFamily.proRoundedRegular,
+        color: palette.gray4,
     },
 });

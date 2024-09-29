@@ -36,14 +36,14 @@ interface ILogin {
 }
 
 interface IRegister {
-    (email: string, phone: string, password: string, photo: any, firstName: string, onSuccess: any): void
+    (email: string, phone: string, password: string, photo: any, firstName: string, lastName: string, onSuccess: any): void
 }
 
 type Actions = {
     setAuthUser: (authUser: any) => void;
     setFcmTokens: (token: string) => void;
     login: ILogin;
-    register: IRegister;
+    registerUser: IRegister;
     logout: () => any;
     setUserUid: (uid: string) => void;
     setIsAuthenticated: (isAuthenticated: boolean) => void;
@@ -118,12 +118,13 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
             setAuthError(authError);
         }
     },
-    register: async (email: string,
+    registerUser: async (email: string,
                      phone: string,
                      password: string,
                      imageData: ImageData,
                      firstName: string,
-                     onSuccess: (email: string, phone: string) => any) => {
+                     lastName: string,
+                     onSuccess?: (email: string, phone: string) => any) => {
         const {createUser, uploadUserImage, userProfile, setAuthUser} = useStore.getState();
         try {
             const credential = await createUserWithEmailAndPassword(email, password);
@@ -135,7 +136,8 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
                     email: email,
                     phone: phone,
                     emailVerified: credential?.user?.emailVerified,
-                    name: firstName,
+                    firstName: firstName,
+                    lastName: lastName,
                 } as UserProfile);
                 get().setUserUid(uid);
             }

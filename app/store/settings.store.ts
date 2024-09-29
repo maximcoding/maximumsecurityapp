@@ -17,7 +17,7 @@ type Actions = {
     setUserProfileImage: (image: string) => void;
     setSettings: (userSettings: UserSettings) => void;
     updateFcmTokens: () => void;
-    setLanguage: (language: string) => void;
+    setLanguage: (uid: string, language: string, onSuccess: any) => void;
     setRememberLogin: () => void;
     createUser: (uid: string, profile: UserProfile) => void;
     updateUser: (uid: string, profile: UserProfile) => void;
@@ -32,7 +32,8 @@ export type SettingsState = State & Actions;
 
 const InitialState: State = {
     userProfile: {
-        name: '',
+        firstName: '',
+        lastName: '',
         phone: '',
         email: '',
         image: '',
@@ -135,12 +136,14 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
             setIsLoading(false);
         }
     },
-    setLanguage: (language: string) => {
-        set(state => {
+    setLanguage: async (uid: string, language: string, onSuccess: () => any) => {
+        set((state) => {
             const userProfile = {...state.userProfile, language};
             state = {...state, userProfile};
             return state;
         });
+        await updateUser(uid, get().userProfile);
+        onSuccess && onSuccess();
     },
     resetSettings: () => set(InitialState),
 });

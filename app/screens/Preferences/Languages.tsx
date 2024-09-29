@@ -32,7 +32,7 @@ export const Languages = (props) => {
 
     const isPreferences = props?.route?.params?.isPreferences;
 
-    const {userProfile, setLanguage, setIsLoading} = useStore();
+    const {userProfile, setLanguage, setIsLoading, uid} = useStore();
     const [selected, setSelected] = useState<any>();
 
 
@@ -40,26 +40,28 @@ export const Languages = (props) => {
 
     const handleFindLanguage = async (selected: any) => {
         const {key} = selected;
-        setLanguage(key);
-        const isRtl = key === LanguageKey.hebrew;
-        const isPrevRtl = I18nManager.isRTL;
-        if (isRtl) {
-            I18nManager.forceRTL(isRtl);
-            setIsLoading(true);
-            RNRestart.restart();
-        } else if (isPrevRtl) {
-            I18nManager.forceRTL(isRtl);
-            setIsLoading(true);
-            RNRestart.restart();
+        const onSuccess = async () => {
+            const isRtl = key === LanguageKey.hebrew;
+            const isPrevRtl = I18nManager.isRTL;
+            if (isRtl) {
+                I18nManager.forceRTL(isRtl);
+                setIsLoading(true);
+                RNRestart.restart();
+            } else if (isPrevRtl) {
+                I18nManager.forceRTL(isRtl);
+                setIsLoading(true);
+                RNRestart.restart();
+            }
+            setIsLoading(false);
+            setSelected(selected);
+            await i18n.changeLanguage(key);
         }
-        setIsLoading(false);
-        setSelected(selected);
-        await i18n.changeLanguage(key);
+        setLanguage(uid, key, onSuccess);
     }
 
     useEffect(() => {
         setSelected(findSelected(userProfile.language || currentLocale));
-    }, []);
+    }, [userProfile]);
 
     const handleContinue = () => {
         navigate(NAVIGATIONS.AuthTabsView);
@@ -81,9 +83,9 @@ export const Languages = (props) => {
                                 data={LANGUAGES}
                                 placeholder={'findYourLanguage'}/>
             </View>
-            <View style={$bottomButton}>
-                <Button onPress={handleContinue} title={isPreferences ? 'change' : 'continue'}/>
-            </View>
+            {!isPreferences && <View style={$bottomButton}>
+                <Button onPress={handleContinue} title={'continue'}/>
+            </View>}
         </ScreenX>)
 }
 

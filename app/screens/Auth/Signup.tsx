@@ -1,205 +1,205 @@
 import React, {FC, useEffect, useState} from "react";
 import {useForm} from "react-hook-form";
-import {$buttonStyle, Button, ScreenX} from "../../components";
+import {$buttonStyle, Button, ScreenX, TextInput} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {PhoneInput} from "../../components/TextInput/PhoneInput";
-import {$bottomButton, $screenWithPadding} from "../../shared/styles";
-import {Alert, StyleSheet, View} from "react-native";
+import {$bottomButton, $inputLabel, $screenWithPadding, $textError} from "../../shared/styles";
+import {StyleSheet, View} from "react-native";
 import {UploadAvatar} from "../../components/UploadAvatar";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {useStore} from "../../store/app.store";
-import {spacing} from "../../theme";
 import useCamera from "../../hooks/useCamera";
 import LinearGradient from "react-native-linear-gradient";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../index";
 import {Loader} from "../../components/Loader";
 import formatPhoneNumberWithCountryCode from "../../utils/formatPhoneNumber";
+import {ScrollView} from "react-native-gesture-handler";
+import {$textInput, $textInputError} from "../../components/TextInput/styles.tsx";
+import {InputError} from "../../components/Errors/InputError.tsx";
+import {useTranslation} from "react-i18next";
 
 interface SignupScreenProps {
 }
 
-export const Signup: FC<SignupScreenProps> = () => {
+interface FormData {
+    email: string;
+    password: string;
+    confirmPassword: string;
+    phone: string;
+    firstName: string;
+    lastName: string;
+}
 
+export const Signup: FC<SignupScreenProps> = () => {
+    const {registerUser} = useStore((state) => state); // Assuming registerUser is available from the store.
+    const {cameraShot, shotUri, openCamera} = useCamera({
+        cameraType: "front",
+        mediaType: "photo",
+    });
+    const {isKeyboardOpen} = useKeyboardListener();
+    const {t} = useTranslation();
     const {
         register,
-        emailError,
-        passwordError,
-        setEmailError,
-        setPasswordError,
-        setError
-    } = useStore(state => state);
-    const {cameraShot, shotUri, openCamera} = useCamera({cameraType: 'front', mediaType: 'photo'});
-    const {isKeyboardOpen} = useKeyboardListener();
-    const {handleSubmit} = useForm<FormData>();
-    const [password, setPassword] = useState("");
-    const [confirmPassword, setConfirmPassword] = useState("");
-    const [confirmPasswordError, setConfirmPasswordError] = useState("");
-    const [phoneMobileError, setPhoneMobileError] = useState("");
-    const [email, setEmail] = useState("");
-    const [firstName, setFirstName] = useState("");
-    const [phone, setPhone] = useState("");
-    const [isAuthPasswordHidden, setIsAuthPasswordHidden] = useState(true);
-    const [isSubmitted, setIsSubmitted] = useState(false);
-    const [attemptsCount, setAttemptsCount] = useState(0);
+        handleSubmit,
+        setValue,
+        watch,
+        formState: {errors},
+    } = useForm<FormData>();
+
     const [isLoading, setIsLoading] = useState(false);
 
-    const validateEmail = () => {
-        if (email?.trim()?.length === 0) return "field can't be blank";
-        // if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "must be a valid";
-        return "";
-    };
-
-    const validatePassword = () => {
-        if (password.length !== confirmPassword.length) return "password not match";
-        if (password.length < 6) return "must be at least 6 characters";
-        return "";
-    };
-
-    const validateConfirmPassword = () => {
-        if (confirmPassword.length !== password.length) return "confirm password not match";
-        return "";
-    };
-
-    // TODO validate phone
-    const validatePhoneNumber = () => {
-        if (!(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(phone))) return "phone number not valid (+972XXXYYZZ)";
-        return "";
-    };
-
-
-    const isValidForm = () => {
-        const emailErrorText = validateEmail();
-        const passwordErrorText = validatePassword();
-        const confirmPasswordErrorText = validateConfirmPassword();
-        const phoneErrorText = validatePhoneNumber();
-        setPhoneMobileError(phoneErrorText);
-        setEmailError(emailErrorText);
-        setPasswordError(passwordErrorText);
-        setConfirmPasswordError(confirmPasswordErrorText);
-        return emailErrorText.trim()
-            .concat(passwordErrorText.trim())
-            .concat(phone ? phoneErrorText.trim() : '')
-            .concat(confirmPasswordErrorText.trim()) === ''
-    }
-
-    const handleEmailChange = (value: string) => {
-        setEmailError('');
-        setEmail(value?.trim());
-    }
-
-    const handlePasswordChange = (value: string) => {
-        setPasswordError('');
-        setPassword(value?.trim());
-    }
-
-    const handleConfirmPasswordChange = (value: string) => {
-        setConfirmPasswordError('')
-        setConfirmPassword(value?.trim());
-    }
-
-    const handlePhoneChange = (value: string) => {
-        setPhoneMobileError('');
-        setPhone(value?.trim());
-    }
-
-    const handleNameChange = (value: string) => setFirstName(value);
-
     useEffect(() => {
-        // pre-fill from keychain or storage
-        setEmail("");
-        setPassword("");
-        setConfirmPassword("");
-        setPhone("")
+        // Register form fields and set initial values if needed
+        register("email", {
+            required: t('messages.validation.emailIsRequired'),
+            pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: t('messages.validation.enterValidEmailAddress')
+            },
+        });
 
-        // cleanup on unmount
-        return () => {
-            setEmail("");
-            setPassword("");
-            setConfirmPassword("");
-            setConfirmPasswordError("")
-            setPhoneMobileError("")
-        };
-    }, []);
+        register("password", {
+            required: t('messages.validation.passwordIsRequired'),
+            minLength: {
+                value: 6,
+                message: t('messages.validation.passwordMustBeAtLeast'),
+            },
+        });
 
-    const onSignup = async () => {
-        if (isValidForm()) {
-            setIsSubmitted(true);
+        register("confirmPassword", {
+            required: t('messages.validation.configPasswordIsRequired'),
+            validate: (value) =>
+                value === watch("password") || t('messages.validation.passwordDoesNotMatch'),
+        });
+
+        // Make phone optional, but if it's provided, validate the format
+        register("phone", {
+            // required: t('messages.validation.phoneNumberIsRequired'),
+            pattern: {
+                value: /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/,
+                message: t('messages.validation.enterValidPhoneNumber'),
+            },
+        });
+
+        register("firstName", {
+            // required: t('messages.validation.firstNameIsRequired')
+        });
+
+        register("lastName", {
+            // required: t('messages.validation.lastNameIsRequired')
+        });
+
+        // Optionally set initial values for fields
+        // setValue("email", "user@example.com"); // Example value for email
+        // setValue("phone", "1234567890"); // Example value for phone
+    }, [register, setValue, watch]);
+
+    const onSubmit = async (data: FormData) => {
+        setIsLoading(true);
+        try {
+            const formattedPhone = formatPhoneNumberWithCountryCode(
+                data.phone,
+                "972"
+            );
             const onSuccess = () => {
                 navigate(SCREENS.VerificationEmail);
             }
-            try {
-                setIsLoading(true);
-                const formattedPhone = formatPhoneNumberWithCountryCode(phone, '972');
-                register(email, formattedPhone, password, cameraShot, firstName, onSuccess);
-            } catch (error) {
-                setError(error);
-            } finally {
-                setIsLoading(false);
-            }
+            registerUser(
+                data.email,
+                formattedPhone,
+                data.password,
+                cameraShot,
+                data.firstName,
+                data.lastName,
+                onSuccess
+            );
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setIsLoading(false);
         }
-    }
-
+    };
 
     return (
-        <ScreenX preset={'scroll'} style={styles.container}>
-            <LinearGradient start={{x: 0, y: 2}} end={{x: 0, y: 0}}
-                            colors={['#595959', 'rgba(255, 255, 255, 0)']}
-                            style={isKeyboardOpen ? {opacity: 0} : styles.gradient}>
-                {!isKeyboardOpen && <UploadAvatar uri={shotUri} onPress={openCamera}/>}
-            </LinearGradient>
-            <View style={[$screenWithPadding, {paddingTop: isKeyboardOpen ? 0 : 30}]}>
-                <EmailInput error={emailError} value={email} setValue={handleEmailChange}/>
-                <PasswordInput
-                    placeholder={'password'}
-                    value={password}
-                    setValue={handlePasswordChange}
-                    error={passwordError}/>
-
-                <PasswordInput
-                    placeholder={'confirmPassword'}
-                    value={confirmPassword}
-                    setValue={handleConfirmPasswordChange}
-                    error={confirmPasswordError}/>
-
-                <View style={{paddingBottom: 20}}>
-                    <PhoneInput error={phoneMobileError} value={phone} setValue={handlePhoneChange}/>
+        <ScreenX preset={"scroll"} style={styles.container}>
+            <ScrollView style={[{paddingTop: isKeyboardOpen ? 0 : 10}, {flex: 1}]}>
+                <LinearGradient
+                    start={{x: 0, y: 2}}
+                    end={{x: 0, y: 0}}
+                    colors={["#595959", "rgba(255, 255, 255, 0)"]}
+                    style={isKeyboardOpen ? {opacity: 0} : styles.gradient}
+                >
+                    {!isKeyboardOpen && <UploadAvatar uri={shotUri} onPress={openCamera}/>}
+                </LinearGradient>
+                <View style={$screenWithPadding}>
+                    <EmailInput
+                        error={errors.email?.message}
+                        value={watch("email")} // Watch the value
+                        setValue={(value) => setValue("email", value)} // Set value manually
+                    />
+                    <PasswordInput
+                        placeholder={t('password')}
+                        error={errors.password?.message}
+                        value={watch("password")} // Watch the value
+                        setValue={(value) => setValue("password", value)} // Set value manually
+                    />
+                    <PasswordInput
+                        placeholder={t('confirmPassword')}
+                        error={errors.confirmPassword?.message}
+                        value={watch("confirmPassword")} // Watch the value
+                        setValue={(value) => setValue("confirmPassword", value)} // Set value manually
+                    />
+                    <PhoneInput
+                        error={errors.phone?.message}
+                        value={watch("phone")} // Watch the value
+                        setValue={(value) => setValue("phone", value)} // Set value manually
+                    />
+                    <TextInput
+                        placeholder={t('firstName')}
+                        style={errors.firstName?.message ? $textInputError : $textInput}
+                        error={errors.firstName?.message}
+                        value={watch("firstName")} // Watch the value
+                        onChangeText={(value) => setValue("firstName", value)} // Set value manually
+                    />
+                    <View style={$inputLabel}>
+                        <InputError text={errors.firstName?.message}/>
+                    </View>
+                    <View style={{paddingBottom: 80}}>
+                        <TextInput
+                            placeholder={t('lastName')}
+                            style={errors.lastName?.message ? $textInputError : $textInput}
+                            error={errors.lastName?.message}
+                            value={watch("lastName")} // Watch the value
+                            onChangeText={(value) => setValue("lastName", value)} // Set value manually
+                        />
+                        <View style={$inputLabel}>
+                            <InputError text={errors.lastName?.message}/>
+                        </View>
+                    </View>
+                    {isLoading && <Loader/>}
+                    <View style={[isKeyboardOpen ? {paddingBottom: 40} : $bottomButton]}>
+                        <Button
+                            disabled={isLoading}
+                            style={$buttonStyle}
+                            title={"Sign Up"}
+                            onPress={handleSubmit(onSubmit)} // handleSubmit from react-hook-form
+                        />
+                    </View>
                 </View>
-                {/*TODO TDB */}
-                {/*<TextInput*/}
-                {/*  autoCapitalize='none'*/}
-                {/*  autoCorrect={false}*/}
-                {/*  style={$textInput}*/}
-                {/*  placeholder={'name'}*/}
-                {/*  placeholderTextColor={palette.gray0}*/}
-                {/*  value={firstName}*/}
-                {/*  onChangeText={handleNameChange}*/}
-                {/*/>*/}
-
-                {isLoading && <Loader/>}
-                <View style={isKeyboardOpen ? {} : $bottomButton}>
-                    <Button
-                        disabled={!email || !password || !confirmPassword}
-                        style={$buttonStyle}
-                        title={'signup'}
-                        onPress={handleSubmit(onSignup)}/>
-                </View>
-            </View>
+            </ScrollView>
         </ScreenX>
-    )
-}
-
+    );
+};
 
 const styles = StyleSheet.create({
     container: {flex: 1},
     gradient: {
         zIndex: 1,
-        width: '100%',
+        width: "100%",
         height: 130,
-        alignContent: 'center',
-        justifyContent: 'center'
+        alignContent: "center",
+        justifyContent: "center",
     },
-    fields: {flexDirection: 'column', paddingTop: spacing.md},
-    center: {justifyContent: 'center'}
-})
+});

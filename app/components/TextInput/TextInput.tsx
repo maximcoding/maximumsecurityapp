@@ -65,6 +65,7 @@ export const TextInput = (props: TextInputProps) => {
             style={[$style, style]}
             value={value}
             editable={editable}
+            autoComplete={props.autoComplete || 'off'}
             keyboardType={props.keyboardType || 'default'}
             minLength={props.minLength}
             maxLength={props.maxLength}

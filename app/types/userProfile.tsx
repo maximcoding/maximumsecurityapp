@@ -8,7 +8,8 @@ export type UserProfile = {
   fcmTokens?: Record<string, string> | null;
   image?: string;
   location?: string;
-  name?: string;
+  firstName: string;
+  lastName: string;
   language: string;
   lastSignInTime?: any;
   emailVerified?: boolean;
