@@ -13,7 +13,7 @@ import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
 import {navigate} from "../../navigators";
 import {Screen} from "../../components/Screen/Screen";
-import {NAVIGATIONS} from "../index";
+import {NAVIGATIONS, SCREENS} from "../index";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing.ts";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";

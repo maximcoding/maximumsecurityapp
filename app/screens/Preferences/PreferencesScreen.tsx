@@ -20,12 +20,12 @@ import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import {ListItemValueButton} from "../../components/ListItem/ListItemValueButton.tsx";
-import {navigate} from "../../services/firebase.messaging.ts";
 import {SCREENS} from "../index.ts";
 import {LANGUAGES, Languages} from "./Languages.tsx";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {AccessSettingsScreen} from "../UserDetails/AccessSettingsScreen/AccessSettingsScreen.tsx";
+import {navigate} from "../../navigators";
 
 export const PreferencesScreen = () => {
 
@@ -91,17 +91,17 @@ export const PreferencesScreen = () => {
         </ListItem>
         <DividerGradient/>
 
-        {userProfile?.name && <ListItem containerStyle={$listItem}>
+        {userProfile?.firstName && <ListItem containerStyle={$listItem}>
             <Icon type={IconType.Feather} name={'hash'} size={IconSize.Button} color={palette.white}/>
             <ListItem.Content>
                 <ListItem.Title><ListItemTitle style={$listItemTitle} title={'name'}/></ListItem.Title>
             </ListItem.Content>
             <TouchableOpacity onPress={() => {
             }}>
-                <ListItem.Title><ListItemValue value={userProfile?.name || t('setYourName')}/></ListItem.Title>
+                <ListItem.Title><ListItemValue value={userProfile?.firstName || t('setYourName')}/></ListItem.Title>
             </TouchableOpacity>
         </ListItem>}
-        {userProfile?.name && <DividerGradient/>}
+        {userProfile?.firstName && <DividerGradient/>}
 
         <ListItem containerStyle={[$listItem, $disabled]}>
             <IconSvg name={IconName.Mail} width={30} height={30}/>

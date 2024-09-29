@@ -26,6 +26,7 @@ import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
 import AutoArmScreen from "../../screens/HubSettings/AutoArmScreen.tsx";
 import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
 import {UseCameraScreen} from "../../screens/Hubs/AddHub/UseCameraScreen.tsx";
+import {Languages} from "../../screens/Preferences/Languages.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
@@ -59,8 +60,8 @@ export const UserMenuStack = (props) => {
 
             <Stack.Group screenOptions={StackModalScreenOptions}>
                 <Stack.Screen options={StackTransparentScreenWithHeaderOptions}
-                              name={SCREENS.Languages}
-                              component={UseCameraScreen}/>
+                              name={SCREENS.Languages as any}
+                              component={Languages}/>
             </Stack.Group>
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
