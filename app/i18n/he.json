@@ -420,6 +420,16 @@
   "messages.validation.userAlreadyExist": "המשתמש כבר קיים",
   "messages.validation.deviceAlreadyExist": "המכשיר כבר קיים ב{{zoneName}}",
   "messages.validation.unrecognizedDeviceType": "סוג מכשיר לא מוכר",
+  "messages.validation.emailIsRequired": "נדרש דוא\"ל",
+  "messages.validation.enterValidEmailAddress": "הזן כתובת דוא\"ל תקינה",
+  "messages.validation.passwordIsRequired": "נדרשת סיסמה",
+  "messages.validation.passwordMustBeAtLeast": "הסיסמה חייבת להיות באורך של לפחות 6 תווים",
+  "messages.validation.configPasswordIsRequired": "נדרשת סיסמה לאימות",
+  "messages.validation.passwordDoesNotMatch": "הסיסמאות אינן תואמות",
+  "messages.validation.phoneNumberIsRequired": "נדרש מספר טלפון",
+  "messages.validation.enterValidPhoneNumber": "הזן מספר טלפון תקין",
+  "messages.validation.firstNameIsRequired": "נדרש שם פרטי",
+  "messages.validation.lastNameIsRequired": "נדרש שם משפחה",
   "messages.info.retryZoneLearn": "נסה שוב למידה של אזור..",
   "messages.verification.codeSent": "קוד נשלח. אנא בדוק את הטלפון שלך!",
   "messages.verification.codeSentFailed": "שליחת קוד לטלפון נכשלה",
@@ -428,5 +438,7 @@
   "messages.verification.emailSentFailed": "שליחת קישור אימות דוא\"ל נכשלה",
   "messages.verification.pleaseVerifyEmail": "קישור נשלח ל{{email}}",
   "messages.verification.emailVerified": "כתובת הדואר האלקטרוני אומתה!",
-  "messages.verification.resetPasswordEmailSent": "הודעת דוא\"ל לאיפוס סיסמה נשלחה"
+  "messages.verification.resetPasswordEmailSent": "הודעת דוא\"ל לאיפוס סיסמה נשלחה",
+  "firstName": "שם פרטי",
+  "lastName": "שם משפחה"
 }

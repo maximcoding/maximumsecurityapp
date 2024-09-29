@@ -35,7 +35,7 @@ export const SignupSuccess = () => {
             flex: 1
         }}>
             <Text style={[$textSmallWhite, $textCenter, {letterSpacing: 0.2}]}>
-                {t('welcome') + ' ' + userProfile.name}
+                {t('welcome') + ' ' + userProfile.firstName}
             </Text>
             <View style={{
                 flexDirection: 'row',

@@ -1,7 +1,8 @@
 import {Text, TextStyle} from "react-native";
-import {palette} from "../../theme";
+import {fontSize, palette} from "../../theme";
 import React from "react";
 import {useTranslation} from "react-i18next";
+import {$textSmall} from "../../shared/styles.ts";
 
 
 export interface InputErrorProps {
@@ -17,5 +18,6 @@ export const InputError = ({text}: InputErrorProps) => {
 }
 
 const $text: TextStyle = {
+  fontSize: fontSize.tiny,
   color: palette.orange,
 }
