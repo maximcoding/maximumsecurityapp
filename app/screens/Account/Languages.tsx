@@ -49,9 +49,9 @@ export interface ILanguageScreenParams {
 
 export const Languages = (props: LanguagesProps) => {
 
+    const {userProfile, setLanguage, setIsLoading, uid} = useStore();
     const {isPreferences, title}: ILanguageScreenParams = props?.route?.params;
 
-    const {userProfile, setLanguage, setIsLoading, uid} = useStore();
     const [selected, setSelected] = useState<any>();
 
 
