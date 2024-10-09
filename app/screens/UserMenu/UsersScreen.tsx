@@ -21,7 +21,7 @@ import {
     $bottomButton,
     $columnCenter,
     $headerTitle,
-    $listItem,
+    $listItem, $listItemValue,
     $screenWithPadding,
     $textBold,
     $textSemiBold,
@@ -32,6 +32,7 @@ import {Loader} from "../../components/Loader.tsx";
 import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
 import {isRTL} from "../../i18n";
 import {IconSize} from "../../theme/sizing.ts";
+import {UserProfile} from "../../types/userProfile.tsx";
 
 export const UsersScreen = ({navigation}) => {
     const {role} = useUserAcl();
@@ -45,6 +46,7 @@ export const UsersScreen = ({navigation}) => {
         setDeviceUsers,
         setDeviceUIds,
         getDeviceUIds,
+        refreshCache,
         uid
     } = useStore();
     const {getDeviceAcl, removeUserFromHub, getUsersByHubID, saveUserName} = useApiService();
@@ -129,13 +131,23 @@ export const UsersScreen = ({navigation}) => {
 
     }, [navigation, role]);
 
-    const formatEmail = useCallback((email) => {
-        if (email?.length > 18) {
-            return email.slice(0, 18) + "...";
+    const formatUsername = useCallback((user: UserProfile) => {
+        const value = getUsername(user);
+        if (value?.length > 18) {
+            return value.slice(0, 18) + "...";
         }
-        return email;
+        return value;
     }, []);
 
+    const getUsername = (user: UserProfile) => {
+        if (user.name) {
+            return user.name;
+        }
+        if (user.firstName || user.lastName) {
+            return user.firstName + ' ' + user.lastName;
+        }
+        return user.email;
+    }
 
     const renderUserItem = useCallback(
         ({item: uid}) => {
@@ -148,7 +160,7 @@ export const UsersScreen = ({navigation}) => {
                         <IconSvg name={IconName.User}/>
                         <ListItem.Content>
                             <ListItem.Title>
-                                <ListItemValue value={formatEmail(users[uid]?.email)}/>
+                                <ListItemValue value={formatUsername(users[uid])}/>
                             </ListItem.Title>
                         </ListItem.Content>
                         <ListItem.Content style={styles.listItemContentLeft}>
@@ -164,7 +176,7 @@ export const UsersScreen = ({navigation}) => {
                 </SwipeableListItem>
             );
         },
-        [users, handleRemove, t, formatEmail]
+        [users, handleRemove, t, formatUsername]
     );
 
     const keyExtractor = useCallback((item) => item, []);
@@ -178,7 +190,7 @@ export const UsersScreen = ({navigation}) => {
                     <ListItem.Title>
                         <ListItemTitle
                             style={[styles.textWhite, styles.textBold]}
-                            title={UIDS?.length ? t("email") : ""}/>
+                            title={UIDS?.length ? t("username") : ""}/>
                     </ListItem.Title>
                 </ListItem.Content>
                 <ListItem.Content style={styles.listItemContent}>

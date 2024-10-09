@@ -1,7 +1,7 @@
 import {ListItem} from "@rneui/base";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {palette, spacing} from "../../../theme";
-import {$accordionListItemIcon, $listItem, $listItemTitle, $listItemValue,} from "../../../shared/styles";
+import {$accordionListItemIcon, $listItem, $listItemValue,} from "../../../shared/styles";
 import {IconSize} from "../../../theme/sizing";
 import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
 import {TouchableOpacity} from "react-native";
@@ -111,7 +111,7 @@ export const AccessSettingsScreen = ({hubId}: AccessSettingsProps) => {
                 {/*<ListItem containerStyle={$listItem} topDivider={false}>*/}
                 {/*    <SimpleLineIcon name={'shield'} color={palette.green} size={IconSize.ListItem}/>*/}
                 {/*    <ListItem.Content>*/}
-                {/*        <ListItem.Title><ListItemTitle style={$listItemTitle} title={'pinCode'}/></ListItem.Title>*/}
+                {/*        <ListItem.Title><ListItemTitle title={'pinCode'}/></ListItem.Title>*/}
                 {/*    </ListItem.Content>*/}
                 {/*    <TouchableOpacity disabled={role === UserRole.Technician} onPress={handlePinCodePress}>*/}
                 {/*        <ListItem.Title><ListItemValue*/}

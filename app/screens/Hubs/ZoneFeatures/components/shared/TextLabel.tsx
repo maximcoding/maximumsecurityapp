@@ -1,7 +1,7 @@
 import {Text, TextStyle, ViewStyle} from "react-native";
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {$textSmallWhite, $textWhite} from "../../../../../shared/styles";
+import {$listItemTitle, $textSmallWhite, $textWhite} from "../../../../../shared/styles";
 
 export interface LeftLabelProps {
   text: string;
@@ -20,5 +20,5 @@ export const TextLabelBold = (props: LeftLabelProps) => {
   return <Text style={[$textLabelBold, style]}>{t(text)}</Text>
 }
 
-const $textLabel: TextStyle = {...$textWhite};
-const $textLabelBold: TextStyle = {...$textLabel, fontWeight: 'bold', letterSpacing: 0.8};
+const $textLabel: TextStyle = {...$listItemTitle};
+const $textLabelBold: TextStyle = {...$listItemTitle, fontWeight: 'bold', letterSpacing: 0.8};

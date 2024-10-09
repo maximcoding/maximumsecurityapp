@@ -1,6 +1,6 @@
 import {KeyboardType, SafeAreaView, Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {
-    $flex1,
+    $flex1, $listItemTitle,
     $listItemValue,
     $rowCenter,
     $screenWithPadding,
@@ -23,6 +23,7 @@ export interface ListItemInputProps {
     isPassword?: boolean;
     keyboardType?: KeyboardType;
     title: string;
+    titleStyle?: TextStyle;
     valueButton?: boolean;
     onValuePress?: any;
     maxLength?: number;
@@ -41,6 +42,7 @@ export const ListItemInput = (props: ListItemInputProps) => {
         keyboardType,
         valueButton,
         title,
+        titleStyle,
         onValuePress,
         onChange,
         placeholder,
@@ -48,13 +50,13 @@ export const ListItemInput = (props: ListItemInputProps) => {
     } = props;
 
     return <View style={[{flexDirection: 'row', alignItems: 'center'}, {paddingRight: 33}]}>
-        {title && <Text style={$text} numberOfLines={1}>{t(title)}</Text>}
+        {title && <Text style={[$text, $listItemTitle, props.titleStyle]} numberOfLines={1}>{t(title)}</Text>}
 
         {valueButton && <TouchableOpacity onPress={onValuePress}>
             <Text style={$value}>{value}</Text>
         </TouchableOpacity>}
 
-        {!valueButton && <View style={{flex: props.inputStyle ? 0 : 0}}>
+        {!valueButton && <View style={[{flex: props.inputStyle ? 0 : 0}]}>
             {isPassword && <PasswordInput
                 value={value}
                 iconColor={palette.transparent}

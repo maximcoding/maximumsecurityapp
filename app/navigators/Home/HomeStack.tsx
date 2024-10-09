@@ -3,8 +3,12 @@ import {NAVIGATIONS, SCREENS, USER_MENU_SCREENS} from "../../screens";
 import React, {useEffect, useLayoutEffect} from "react";
 import {HubsStack, SandwichButton} from "./HubsStack";
 import {
-    HalfStackModalScreenOptions, StackModalScreenOptions,
-    StackScreenOptions, StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
+    HalfStackModalScreenOptions,
+    StackModalScreenOptions,
+    StackScreenOptions,
+    StackScreenWithBackButtonHeaderTitleOptions,
+    StackScreenWithBackButtonOptions,
+    StackScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {createStackNavigator} from "@react-navigation/stack";
 import {TabScreenOptions} from "../options/TabScreenOptions";
@@ -18,7 +22,7 @@ import {useStore} from "../../store/app.store";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
 import {QRCamera} from "../../components/Screen/QRCamera";
-import {UserMenuStack} from "./UserMenuStack";
+import {ScreenOptions, UserMenuStack} from "./UserMenuStack";
 import {palette} from "../../theme";
 import {$headerHeight} from "../../shared/styles";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
@@ -32,6 +36,7 @@ import {
     onFirebaseNotificationInit,
     setupFirebaseMessaging
 } from "../../services/firebase.messaging.ts";
+import {AccountScreen} from "../../screens/Account/AccountScreen.tsx";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -170,6 +175,9 @@ export const HomeStack = () => {
             <Stack.Screen name={USER_MENU_SCREENS.SwitchAccount} component={SwitchAccountModal}/>
         </Stack.Group>
         <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
+        <Stack.Group screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
+            <Stack.Screen name={USER_MENU_SCREENS.Account} component={AccountScreen}/>
+        </Stack.Group>
     </Stack.Navigator>
 }
 

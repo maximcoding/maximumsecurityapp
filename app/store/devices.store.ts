@@ -5,7 +5,6 @@ import {UserRole} from "../types";
 import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
 import {ShabbatStatusEnum} from "../screens/Hubs/ZoneFeatures/ShabbatStatusModal.tsx";
-import {ID} from "../utils/detector-utils.ts";
 
 export type UserAcl = {
     code: number;
@@ -215,7 +214,8 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             let selectedHubName = get().selectedHubName;
             if (selectedHubId) {
                 try {
-                    await logDevice(selectedHubId, userProfile?.name);
+                    const userName = userProfile?.userProfile?.firstName ? userProfile?.firstName + ' ' + userProfile?.lastName : userProfile?.email;
+                    await logDevice(selectedHubId, userName);
                     selectedHubName = await getDeviceName(uid, selectedHubId);
                 } catch (e) {
                 }
