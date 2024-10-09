@@ -76,6 +76,8 @@ export const UserDetailsScreen = ({route, navigation}) => {
     const [isUnverified, setIsUnverified] = useState<boolean>(!route?.params?.user?.phoneVerified);
     const [username, setUsername] = useState<string>(params?.user?.name);
     const [userEmail, setUserEmail] = useState<string>(params?.user?.email);
+    const [firstName, setFirstName] = useState<string>(params?.user?.firstName);
+    const [lastName, setLastName] = useState<string>(params?.user?.lastName);
     const [userUID, setUserUID] = useState<string>(params?.user?.uid);
     const [userImage, setUserImage] = useState<string>();
     const [userCode, setUserCode] = useState<number>(params?.user?.deviceInfo?.code || '');
@@ -359,10 +361,34 @@ export const UserDetailsScreen = ({route, navigation}) => {
                   style={{paddingBottom: 2}}/>
             {<ListItemInput maxLength={20}
                             disabled={!isEditable}
-                            placeholder={'enterName'}
+                            placeholder={'enterNickname'}
                             value={username}
                             onChange={value => handleNameChange(value)}
                             title={''}/>}
+        </ListItem>
+        <DividerGradient/>
+
+        <ListItem containerStyle={styles.inputContainer} disabled={true}>
+            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
+            <ListItemInput maxLength={50}
+                           isEditable={false}
+                           disabled={true}
+                           inputStyle={styles.input}
+                           placeholder={'missingLastname'}
+                           value={firstName}
+                           title={''}/>
+        </ListItem>
+        <DividerGradient/>
+
+        <ListItem containerStyle={styles.inputContainer} disabled={true}>
+            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
+            <ListItemInput maxLength={50}
+                           isEditable={false}
+                           disabled={true}
+                           inputStyle={styles.input}
+                           placeholder={'missingLastname'}
+                           value={lastName}
+                           title={''}/>
         </ListItem>
         <DividerGradient/>
 

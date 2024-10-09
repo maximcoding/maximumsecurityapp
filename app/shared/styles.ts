@@ -151,7 +151,7 @@ export const $accordionTitle: TextStyle = {
 }
 
 export const $listItemTitle: TextStyle = {
-    ...$textWhite,
+    ...$textSmallWhite,
     color: palette.white
 }
 export const $listItemTitleDisabled: TextStyle = {
@@ -168,8 +168,8 @@ export const $listItemSubtitleDisabled: TextStyle = {
 }
 export const $listItemValue: TextStyle = {
     fontSize: typography.fontSize.small,
-    color: palette.white,
     ...$textSmallWhite,
+    color: palette.white
 }
 export const $listItemValueDisabled: TextStyle = {
     ...$listItemValue,

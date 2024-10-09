@@ -12,6 +12,10 @@ import {FlagName, ImageName} from "../../assets";
 import {$bottomButton, $headerHeight, $screenWithPadding} from "../../shared/styles.ts";
 import {navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index.ts";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {RouteProp} from "@react-navigation/native";
+import {HomeStackParamList} from "../../navigators/Home/HomeStack.tsx";
+import {ZoneFeaturesPropsParams} from "../Hubs/ZoneFeatures/ZoneFeatures.tsx";
 
 
 export const LANGUAGES = [{
@@ -28,11 +32,26 @@ export const LANGUAGES = [{
     image: <IconSvg name={FlagName.Israel} width={30} height={30}/>,
 }];
 
-export const Languages = (props) => {
 
-    const isPreferences = props?.route?.params?.isPreferences;
+interface LanguagesPropsRoute extends RouteProp<any, any> {
+    params: ZoneFeaturesPropsParams | any
+}
+
+export interface LanguagesProps {
+    navigation: NativeStackNavigationProp<any, any>,
+    route: LanguagesPropsRoute;
+}
+
+export interface ILanguageScreenParams {
+    isPreferences: boolean;
+    title: string;
+}
+
+export const Languages = (props: LanguagesProps) => {
 
     const {userProfile, setLanguage, setIsLoading, uid} = useStore();
+    const {isPreferences, title}: ILanguageScreenParams = props?.route?.params;
+
     const [selected, setSelected] = useState<any>();
 
 

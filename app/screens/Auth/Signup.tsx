@@ -143,25 +143,25 @@ export const Signup: FC<SignupScreenProps> = () => {
                         placeholder={t('password')}
                         error={errors.password?.message}
                         value={watch("password")} // Watch the value
-                        setValue={(value) => setValue("password", value)} // Set value manually
+                        setValue={(value) => setValue("password", value)}
                     />
                     <PasswordInput
                         placeholder={t('confirmPassword')}
                         error={errors.confirmPassword?.message}
                         value={watch("confirmPassword")} // Watch the value
-                        setValue={(value) => setValue("confirmPassword", value)} // Set value manually
+                        setValue={(value) => setValue("confirmPassword", value)}
                     />
                     <PhoneInput
                         error={errors.phone?.message}
                         value={watch("phone")} // Watch the value
-                        setValue={(value) => setValue("phone", value)} // Set value manually
+                        setValue={(value) => setValue("phone", value)}
                     />
                     <TextInput
                         placeholder={t('firstName')}
                         style={errors.firstName?.message ? $textInputError : $textInput}
                         error={errors.firstName?.message}
                         value={watch("firstName")} // Watch the value
-                        onChangeText={(value) => setValue("firstName", value)} // Set value manually
+                        onChangeText={(value) => setValue("firstName", value)}
                     />
                     <View style={$inputLabel}>
                         <InputError text={errors.firstName?.message}/>
@@ -172,7 +172,7 @@ export const Signup: FC<SignupScreenProps> = () => {
                             style={errors.lastName?.message ? $textInputError : $textInput}
                             error={errors.lastName?.message}
                             value={watch("lastName")} // Watch the value
-                            onChangeText={(value) => setValue("lastName", value)} // Set value manually
+                            onChangeText={(value) => setValue("lastName", value)}
                         />
                         <View style={$inputLabel}>
                             <InputError text={errors.lastName?.message}/>

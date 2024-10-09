@@ -10,6 +10,7 @@ type State = {
     userProfile: UserProfile,
     userSettings: UserSettings,
     cacheImages: Record<string, string>,
+    refreshCache: boolean
 };
 
 type Actions = {
@@ -25,7 +26,8 @@ type Actions = {
     getUserProfile: () => UserProfile,
     resetSettings: () => void;
     addToCacheImage: (uid: string, imageUri: string) => void;
-    getCachedImage: (uid: string) => string
+    getCachedImage: (uid: string) => string;
+    setRefreshCache: (value: boolean) => void;
 }
 
 export type SettingsState = State & Actions;
@@ -34,6 +36,7 @@ const InitialState: State = {
     userProfile: {
         firstName: '',
         lastName: '',
+        name: '',
         phone: '',
         email: '',
         image: '',
@@ -49,7 +52,8 @@ const InitialState: State = {
         enableDeviceLock: false,
         enablePinVisibility: false
     },
-    cacheImages: {}
+    cacheImages: {},
+    refreshCache: false,
 }
 
 
@@ -68,6 +72,12 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
             return state;
         })
     },
+    setRefreshCache: (value: boolean) => {
+        set(state => {
+            state.refreshCache = value;
+            return state;
+        })
+    },
     getCachedImage: (uid: string) => get().cacheImages[uid],
     createUser: async (uid: string, profile: UserProfile) => {
         if (uid) {
@@ -80,7 +90,8 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
         if (uid) {
             delete profile.password;
             await updateUser(uid, profile);
-            get().setUserProfile(profile);
+            get().setUserProfile({...get().userProfile, ...profile});
+            get().setRefreshCache(true);
         }
     },
     uploadUserImage: async (uid: string, imageData: ImageData) => {
@@ -106,6 +117,7 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
             state.userProfile = userProfile;
             return state;
         })
+        get().setRefreshCache(true);
     },
     setSettings: (userSettings: UserSettings) => {
         set(state => {

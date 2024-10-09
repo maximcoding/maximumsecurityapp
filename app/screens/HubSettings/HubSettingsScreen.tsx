@@ -4,7 +4,6 @@ import {LocationSettings} from "./LocationSettings.tsx";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {ScrollView} from 'react-native-gesture-handler';
 import {SystemInformation} from "./SystemInformation.tsx";
-import {AccessSettingsScreen} from "../UserDetails/AccessSettingsScreen/AccessSettingsScreen.tsx";
 import {useStore} from "../../store/app.store.ts";
 import {palette} from "../../theme";
 import {$listItem, $screenWithPadding} from "../../shared/styles.ts";

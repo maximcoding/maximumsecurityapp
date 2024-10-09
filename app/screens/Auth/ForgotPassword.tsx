@@ -1,14 +1,14 @@
-import React, {useState} from 'react';
+import React, {useLayoutEffect, useState} from 'react';
 import {
     Alert,
     Text,
     View,
     SafeAreaView,
-    KeyboardAvoidingView, Platform, StyleSheet
+    KeyboardAvoidingView, Platform, StyleSheet, TouchableOpacity
 } from 'react-native';
 import auth from "@react-native-firebase/auth";
 import {useTranslation} from "react-i18next";
-import {Button} from "../../components";
+import {Button, IconSvg} from "../../components";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {
     $bottomButton,
@@ -16,19 +16,26 @@ import {
     $textSmallWhite,
     alignSelfCenter$
 } from "../../shared/styles";
-import {spacing} from "../../theme";
-import {ImageSvg} from "../../assets";
+import {palette, spacing} from "../../theme";
+import {IconName, ImageSvg} from "../../assets";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {goBack} from "../../navigators";
 import {useStore} from "../../store/app.store";
 import {ScrollView} from "react-native-gesture-handler";
+import {UserRole} from "../../types";
 
 
-const ForgotPassword = () => {
+const ForgotPassword = ({navigation, route}) => {
+
+    // route.params.isPreferences
     const [email, setEmail] = useState('');
     const {t} = useTranslation();
     const {emailError} = useStore();
     const {isKeyboardOpen} = useKeyboardListener();
+
+    // useLayoutEffect(() => {
+    //     navigation.setOptions({headerShown: true})
+    // }, [navigation]);
     const handleResetPassword = () => {
         if (email) {
             auth()

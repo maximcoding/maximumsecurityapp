@@ -195,7 +195,7 @@ const AutoArmScreen = () => {
                         <IconSvg color={palette.gray1} style={$accordionListItemIcon} name={IconName.Scheduler}/>
                         <ListItem.Content>
                             <ListItem.Title>
-                                <ListItemTitle style={$listItemTitle} title={"daily"}/>
+                                <ListItemTitle title={"daily"}/>
                             </ListItem.Title>
                         </ListItem.Content>
                     </>

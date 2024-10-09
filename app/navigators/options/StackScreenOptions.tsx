@@ -1,5 +1,5 @@
 import React from "react";
-import {palette} from "../../theme";
+import {palette, spacing} from "../../theme";
 import {$headerHeight, $headerTitle} from "../../shared/styles";
 import {BackButton} from "../../components/Buttons/BackButton";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
@@ -55,7 +55,9 @@ export const StackScreenWithBackButtonHeaderTitleOptions = (props) => {
             backgroundColor: palette.transparent,
             borderBottomWidth: 0
         },
-        headerTitle: (props) => <HeaderTitle {...props} title={title}/>,
+        headerLeft: (props) => <BackButton {...props} onPress={() => props.navigation.goBack()}
+                                      style={{paddingLeft: 0, padding: spacing.sm}}/>,
+        // headerTitle: (props) => <HeaderTitle {...props} title={title}/>,
         headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
     }
 }

@@ -28,7 +28,7 @@ interface UserMenuScreenProps {
 
 export enum USER_MENU_SCREENS {
     Users = 'users',
-    Preferences = 'preferences',
+    Account = 'account',
     HubSettings = "hubSettings",
     HubReports = "hubReports",
     UserMenu = 'userMenu',
@@ -86,10 +86,10 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
 
             {selectedHubId && <ListItem
                 containerStyle={styles.listItem}
-                onPress={() => navigate(USER_MENU_SCREENS.Preferences)}>
+                onPress={() => navigate(USER_MENU_SCREENS.Account)}>
                 <IconSvg color={palette.white} name={IconName.Account} width={30} height={30}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Preferences}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Account}/></ListItem.Title>
                 </ListItem.Content>
                 <ChevronIcon direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right} size={IconSize.Button}/>
             </ListItem>}
