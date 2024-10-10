@@ -3,13 +3,15 @@ import * as React from "react";
 import {useTranslation} from "react-i18next";
 import {$headerHeight, $headerTitle} from "../../shared/styles";
 import {useStore} from "../../store/app.store";
+import {fontSize, palette, spacing} from "../../theme";
 
 export type HeaderTitleProps = {
     title: string;
+    subTitle: string;
 }
 
 export const HeaderTitle = (props: HeaderTitleProps) => {
-    const {title} = props;
+    const {title, subTitle} = props;
     const {uid} = useStore();
     const {t} = useTranslation();
     const showShared = title === 'Menu';
@@ -35,18 +37,13 @@ export const HeaderTitle = (props: HeaderTitleProps) => {
     }
 
     return <View style={{
-        height: $headerHeight,
-        flexDirection: 'row',
         alignContent: 'center',
         alignItems: 'center',
-        justifyContent: 'center'
+        justifyContent: 'center',
+        top: subTitle ? spacing.sm: 0
     }}>
         <Text adjustsFontSizeToFit style={[$headerTitle, {letterSpacing: 0.2}]}>{t(title)}</Text>
-        {/*{showShared && <ListItemValueButton color={palette.orange}*/}
-        {/*                     style={$sharedButton}*/}
-        {/*                     title={'shareUID'}*/}
-        {/*                     iconName={'share-alt'}*/}
-        {/*                     onPress={handleShareButton}/>}*/}
+        {subTitle && <Text adjustsFontSizeToFit style={[{fontSize: fontSize.tiny, lineHeight: 10, color: palette.gray4}]}>{t(subTitle)}</Text>}
     </View>
 }
 

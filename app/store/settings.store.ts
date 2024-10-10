@@ -21,7 +21,7 @@ type Actions = {
     setLanguage: (uid: string, language: string, onSuccess: any) => void;
     setRememberLogin: () => void;
     createUser: (uid: string, profile: UserProfile) => void;
-    updateUser: (uid: string, profile: UserProfile) => void;
+    updateUser: (uid: string, profile: UserProfile, onSuccess?: any) => void;
     uploadUserImage: (uid, imageData: ImageData) => Promise<any>;
     getUserProfile: () => UserProfile,
     resetSettings: () => void;
@@ -86,12 +86,13 @@ export const createSettingsState: StateCreator<SettingsState> = (set, get, api) 
             get().setUserProfile(profile);
         }
     },
-    updateUser: async (uid: string, profile: UserProfile) => {
+    updateUser: async (uid: string, profile: UserProfile, onSuccess?: () => any) => {
         if (uid) {
             delete profile.password;
             await updateUser(uid, profile);
             get().setUserProfile({...get().userProfile, ...profile});
             get().setRefreshCache(true);
+            onSuccess && onSuccess();
         }
     },
     uploadUserImage: async (uid: string, imageData: ImageData) => {

@@ -132,7 +132,7 @@ export const VerificationCode = ({route}) => {
     const opacity = {opacity: isLoading ? 0.1 : 1};
 
     const onContinue = () => {
-        if (isPreferences) {
+        if (isPreferences && isVerified) {
             goBack();
         }
         if (isFirstTimeOpen) {
@@ -171,7 +171,7 @@ export const VerificationCode = ({route}) => {
             }
         }
     }
-    const onPressOk = async () => {
+    const handleOkPress = async () => {
         if (!hasCode && showResend) {
             await resendCode();
         } else {
@@ -283,7 +283,7 @@ export const VerificationCode = ({route}) => {
         <View style={[$bottomButton, {flex: 1}]}>
             {!showResend && <CountdownTimer initialSeconds={60} onTimeout={onTimeout}/>}
             {!hasCode && showResend && <Button onPress={resendCode} title={t('resendCode')}/>}
-            {!isLoading && hasCode && <Button onPress={onPressOk} title={t('ok')}/>}
+            {!isLoading && hasCode && <Button onPress={handleOkPress} title={t('ok')}/>}
             {!showResend && !hasCode && <Button title={t('verifyLater')} onPress={() => onContinue()}/>}
         </View>
     </Screen>

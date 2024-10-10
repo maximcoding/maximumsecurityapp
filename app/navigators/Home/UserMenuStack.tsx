@@ -13,7 +13,6 @@ import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {BackButton} from "../../components/Buttons/BackButton";
 import {UsersScreen} from "../../screens/UserMenu/UsersScreen";
 import {HUB_SETTINGS_NAVIGATIONS, HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx";
-import {AccountScreen} from "../../screens/Account/AccountScreen.tsx";
 import {UserDetailsScreen} from "../../screens/UserDetails/UserDetails.tsx";
 import {SelectRoleScreen} from "../../screens/UserDetails/AccessSettingsScreen/SelectRoleScreen.tsx";
 import {PinCodeScreen} from "../../screens/UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";
@@ -25,14 +24,13 @@ import AutoArmScreen from "../../screens/HubSettings/AutoArmScreen.tsx";
 import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
 import {Languages} from "../../screens/Account/Languages.tsx";
 import ForgotPassword from "../../screens/Auth/ForgotPassword.tsx";
-import {VerificationCode} from "../../screens/Auth/VerificationCode.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
     [USER_MENU_SCREENS.HubSettings]: undefined
     [USER_MENU_SCREENS.UserDetails]: undefined
     [USER_MENU_SCREENS.AddNewHub]: undefined
-    [USER_MENU_SCREENS.Account]: undefined
+    [USER_MENU_SCREENS.UserAccount]: undefined
     [HUB_SETTINGS_NAVIGATIONS.Users]: undefined
     [HUB_SETTINGS_NAVIGATIONS.PinCode]: undefined
     [HUB_SETTINGS_NAVIGATIONS.AdvancedSettings]: undefined
@@ -61,9 +59,6 @@ export const UserMenuStack = (props) => {
                           options={props => ScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={SCREENS.ForgotPassword as any} component={ForgotPassword}
-                          options={props => ScreenOptions(props, hubName, t)}/>
-
-            <Stack.Screen name={SCREENS.VerificationCode as any} component={VerificationCode}
                           options={props => ScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
@@ -108,9 +103,10 @@ export const UserMenuStack = (props) => {
     )
 }
 
-export const ScreenOptions = (props, hubName, t) => {
-    const paramsTitle = t(props?.route?.params?.title);
-    const routeName = t(props?.route?.name);
+export const ScreenOptions = (props, hubName?: string, t?: any) => {
+    const paramsTitle = props?.route?.params?.title
+    const subTitle = props?.route?.params?.subTitle;
+    const routeName = t ? t(props?.route?.name): props?.route?.name;
     const fullRouteName = hubName ? (hubName?.length > 10 ? hubName?.slice(0, 9) + '...' : hubName) + ' | ' + routeName : routeName;
     const title = paramsTitle || fullRouteName;
     return {
@@ -124,7 +120,7 @@ export const ScreenOptions = (props, hubName, t) => {
         headerTintColor: palette.white,
         headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}
                                       style={{paddingLeft: 0, padding: spacing.sm}}/>,
-        headerTitle: (p) => <HeaderTitle title={title}/>,
+        headerTitle: (p) => <HeaderTitle title={title} subTitle={subTitle}/>,
     }
 }
 

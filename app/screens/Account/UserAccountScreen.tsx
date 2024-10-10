@@ -1,5 +1,6 @@
 import {Screen} from "../../components/Screen/Screen.tsx";
 import {
+    $disabled,
     $grayedOut,
     $listItem,
     $screenWithPadding,
@@ -27,7 +28,7 @@ import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import debounce from "../../utils/debounce.ts";
 import {UserProfile} from "../../types/userProfile.tsx";
 
-export const AccountScreen = () => {
+export const UserAccountScreen = () => {
 
     // const {getUs} =  useApiService();
     const {t} = useTranslation();
@@ -65,14 +66,7 @@ export const AccountScreen = () => {
 
     const handleLanguagePress = () => navigate(SCREENS.Languages, {title: 'changeLanguage', isPreferences: true})
     const handlePasswordPress = () => navigate(SCREENS.ForgotPassword, {title: 'changePassword', isPreferences: true});
-
-    const handlePhonePress = () => {
-        const {phone, phoneVerified} = userProfile;
-        if (phone && !phoneVerified) {
-            const title = phone ? 'changePhoneNumber' : 'setPhoneNumber';
-            navigate(SCREENS.VerificationCode, {phone, title});
-        }
-    }
+    const handlePhonePress = () => navigate(SCREENS.PhoneAccount);
 
     const handleEmailPress = () => {
     }
@@ -114,10 +108,11 @@ export const AccountScreen = () => {
         {selectedHubId && <AccessSettingsScreen hubId={selectedHubId} code={'1233'}/>}
         {selectedHubId && <DividerGradient/>}
 
-        <ListItem containerStyle={$listItem}>
+        <ListItem containerStyle={[$listItem]}>
             <Icon type={IconType.Feather} name={'hash'} size={IconSize.Button} color={palette.white}/>
             <ListItem.Content>
                 <ListItem.Title><ListItemTitle title={'userUID'}/></ListItem.Title>
+                <Text numberOfLines={1} adjustsFontSizeToFit style={$textSmallGray}>{uid}</Text>
             </ListItem.Content>
             <ListItemValueButton style={{}} color={palette.orange} title={'shareUID'} iconName={'share-alt'}
                                  onPress={handleShareButton}/>
@@ -153,7 +148,7 @@ export const AccountScreen = () => {
         <DividerGradient/>
 
 
-        <ListItem containerStyle={$listItem}>
+        <ListItem containerStyle={[$listItem, $disabled]}>
             <IconSvg name={IconName.Mail} width={30} height={30}/>
             <ListItem.Content>
                 <ListItem.Title><ListItemTitle title={t('mail')}/></ListItem.Title>

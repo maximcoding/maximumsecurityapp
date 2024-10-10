@@ -32,11 +32,14 @@ import {SwitchAccountModal} from "../../screens/SwitchAccount/SwitchAccount.tsx"
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {navigate} from "../navigationUtilities.ts";
 import {
-    onFirebaseMessage,
     onFirebaseNotificationInit,
     setupFirebaseMessaging
 } from "../../services/firebase.messaging.ts";
-import {AccountScreen} from "../../screens/Account/AccountScreen.tsx";
+import {UserAccountScreen} from "../../screens/Account/UserAccountScreen.tsx";
+import {PhoneAccountScreen} from "../../screens/Account/PhoneAccountScreen.tsx";
+import {VerificationCode} from "../../screens/Auth/VerificationCode.tsx";
+import {HUB_SETTINGS_NAVIGATIONS} from "../../screens/HubSettings/HubSettingsScreen.tsx";
+import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -176,11 +179,15 @@ export const HomeStack = () => {
         </Stack.Group>
         <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
         <Stack.Group screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
-            <Stack.Screen name={USER_MENU_SCREENS.Account} component={AccountScreen}/>
+            <Stack.Screen name={USER_MENU_SCREENS.UserAccount}
+                          component={UserAccountScreen}
+                          options={props => ScreenOptions(props)}
+            />
+            <Stack.Screen name={SCREENS.PhoneAccount as any} component={PhoneAccountScreen}/>
+            <Stack.Screen name={SCREENS.VerificationCode as any} component={VerificationCode}/>
         </Stack.Group>
     </Stack.Navigator>
 }
-
 export const ZoneFeatureOptions = (props: any) => {
     return {
         ...StackScreenWithBackButtonOptions(props),

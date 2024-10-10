@@ -37,6 +37,7 @@ export enum SCREENS {
     Login = "login",
     Signup = "signup",
     SignupSuccess = "signUpSuccess",
+    PhoneAccount = 'phoneAccount',
     VerificationCode = 'verificationCode',
     VerificationEmail = 'verificationEmail',
     ForgotPassword = 'resetPassword',
