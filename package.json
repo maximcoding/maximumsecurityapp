@@ -1,6 +1,6 @@
 {
   "name": "MaximumSecurityApp",
-  "version": "0.2.0",
+  "version": "0.1.15",
   "private": true,
   "scripts": {
     "release": "standard-version",
