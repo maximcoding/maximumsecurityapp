@@ -8,12 +8,14 @@ import {palette} from "../../theme";
 import {InputLabel} from "./InputLabel.tsx";
 
 export interface EmailProps {
+    placeholder?: string;
     error: string;
     value: string;
+    disabled?: boolean;
     setValue: (value: any) => any;
 }
 
-export const EmailInput = ({error, value, setValue}: EmailProps) => {
+export const EmailInput = ({placeholder = 'enterEmail', error, value, setValue, disabled}: EmailProps) => {
 
     return (<View>
         {/*<View style={$inputLabel}>*/}
@@ -21,11 +23,12 @@ export const EmailInput = ({error, value, setValue}: EmailProps) => {
         {/*    <InputError text={error}/>*/}
         {/*</View>*/}
         <TextInput
+            editable={!disabled}
             autoCapitalize='none'
             autoCorrect={false}
             textContentType={'emailAddress'}
             style={error ? $textInputError : $textInput}
-            placeholder={'enterEmail'}
+            placeholder={placeholder}
             placeholderTextColor={palette.gray0}
             value={value}
             onChangeText={setValue}

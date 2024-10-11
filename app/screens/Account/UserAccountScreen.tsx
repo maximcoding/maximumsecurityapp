@@ -1,10 +1,9 @@
 import {Screen} from "../../components/Screen/Screen.tsx";
 import {
-    $disabled,
     $grayedOut,
     $listItem,
     $screenWithPadding,
-    $textSmallGray
+    $textSmallGray,
 } from "../../shared/styles.ts";
 import {useStore} from "../../store/app.store.ts";
 import {ListItem} from "@rneui/base";
@@ -23,7 +22,7 @@ import {LANGUAGES} from "./Languages.tsx";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {AccessSettingsScreen} from "../UserDetails/AccessSettingsScreen/AccessSettingsScreen.tsx";
-import {goBack, navigate} from "../../navigators";
+import {navigate} from "../../navigators";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import debounce from "../../utils/debounce.ts";
 import {UserProfile} from "../../types/userProfile.tsx";
@@ -65,11 +64,10 @@ export const UserAccountScreen = () => {
     };
 
     const handleLanguagePress = () => navigate(SCREENS.Languages, {title: 'changeLanguage', isPreferences: true})
-    const handlePasswordPress = () => navigate(SCREENS.ForgotPassword, {title: 'changePassword', isPreferences: true});
-    const handlePhonePress = () => navigate(SCREENS.PhoneAccount);
+    const handlePasswordPress = () => navigate(SCREENS.ChangePassword);
+    const handlePhonePress = () => navigate(SCREENS.UpdatePhoneNumber);
 
-    const handleEmailPress = () => {
-    }
+    const handleEmailPress = () => navigate(SCREENS.UpdateEmailAddress);
 
     const handleLongPress = async () => {
         if (!userUID) {
@@ -119,7 +117,7 @@ export const UserAccountScreen = () => {
         </ListItem>
         <DividerGradient/>
 
-        <ListItem containerStyle={$listItem} onPress={() => navigate(SCREENS.Languages, {isPreferences: true})}>
+        <ListItem containerStyle={$listItem} onPress={handleLanguagePress}>
             <Icon type={IconType.Feather} name={'globe'} size={IconSize.Button} color={palette.white}/>
             <ListItem.Content>
                 <ListItem.Title><ListItemTitle title={'language'}/></ListItem.Title>
@@ -129,30 +127,12 @@ export const UserAccountScreen = () => {
         </ListItem>
         <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
-            <ListItemInput placeholder={'firstName'}
-                           inputStyle={{width: 180}}
-                           value={firstName} onChange={handleFirstNameChange}
-                           title={'firstName'}/>
-        </ListItem>
-        <DividerGradient/>
 
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
-            <ListItemInput placeholder={'lastName'}
-                           inputStyle={{width: 180}}
-                           value={lastName} onChange={handleLastNameChange}
-                           title={'lastName'}/>
-        </ListItem>
-        <DividerGradient/>
-
-
-        <ListItem containerStyle={[$listItem, $disabled]}>
-            <IconSvg name={IconName.Mail} width={30} height={30}/>
-            <ListItem.Content>
-                <ListItem.Title><ListItemTitle title={t('mail')}/></ListItem.Title>
-            </ListItem.Content>
+        <ListItem containerStyle={[$listItem]}>
+            <IconSvg name={IconName.Mail} width={30} height={30} color={palette.gray0}/>
+            {/*<ListItem.Content>*/}
+            {/*    <ListItem.Title><ListItemTitle title={t('mail')}/></ListItem.Title>*/}
+            {/*</ListItem.Content>*/}
             <TouchableOpacity onPress={handleEmailPress}>
                 <ListItem.Title>
                     <ListItemValue value={userProfile.email}/>
@@ -161,29 +141,54 @@ export const UserAccountScreen = () => {
         </ListItem>
         <DividerGradient/>
 
-        <ListItem containerStyle={$listItem}>
-            <Icon type={IconType.Feather} name={'phone'} size={IconSize.Button} color={palette.white}/>
-            <ListItem.Content>
-                <ListItem.Title><ListItemTitle title={t('phone')}/></ListItem.Title>
-            </ListItem.Content>
-            <TouchableOpacity onPress={handlePhonePress}>
-                <ListItem.Title>
-                    <ListItemValue style={styles.fontSmall} value={userProfile.phone}/>
-                </ListItem.Title>
-                {isUnverified && <Text style={styles.unverified}>( {t('unverified')} )</Text>}
-            </TouchableOpacity>
-        </ListItem>
-        <DividerGradient/>
-
         <ListItem containerStyle={[$listItem]}>
-            <IconSvg name={IconName.HubPassword} width={30} height={30}/>
+            <IconSvg name={IconName.HubPassword} color={palette.white}/>
             <ListItem.Content>
                 <ListItem.Title>
                     <ListItemTitle style={[$grayedOut]} title={t('password')}/></ListItem.Title>
             </ListItem.Content>
-            <TouchableOpacity onPress={handlePasswordPress}>
-                <ListItem.Title><ListItemValue value={'******'}/></ListItem.Title>
+            <TouchableOpacity onPress={handlePasswordPress} style={{width: 200}}>
+                <ListItem.Title><ListItemValue style={{top: 4}} value={'*********'}/></ListItem.Title>
             </TouchableOpacity>
+        </ListItem>
+        <DividerGradient/>
+
+
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
+            <ListItemInput placeholder={'firstName'}
+                           inputStyle={{width: 210}}
+                           value={firstName} onChange={handleFirstNameChange}
+                           title={'firstName'}/>
+        </ListItem>
+        <DividerGradient/>
+
+        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
+            <ListItemInput placeholder={'lastName'}
+                           inputStyle={{width: 210}}
+                           value={lastName} onChange={handleLastNameChange}
+                           title={'lastName'}/>
+        </ListItem>
+        <DividerGradient/>
+
+        <ListItem containerStyle={[$listItem]}>
+            <Icon type={IconType.Feather} name={'phone-call'} size={IconSize.Button} color={palette.white}/>
+            {/*<ListItem.Content>*/}
+            {/*<ListItem.Title>*/}
+            {/*<ListItemTitle style={[$grayedOut]} title={t('phone')}/>*/}
+            {/*</ListItem.Title>*/}
+            {/*</ListItem.Content>*/}
+            <TouchableOpacity onPress={handlePhonePress}>
+                <ListItem.Title>
+                    <ListItemValue
+                        style={{fontSize: fontSize.small}}
+                        value={userProfile.phone || t('notRegistered')}/>
+                </ListItem.Title>
+            </TouchableOpacity>
+            {userProfile.phone && !userProfile?.phoneVerified && <Text style={[$textSmallGray, {bottom: 1}]}>
+                ({t('unverified')})
+            </Text>}
         </ListItem>
         <DividerGradient/>
 
@@ -192,6 +197,6 @@ export const UserAccountScreen = () => {
 
 const styles = StyleSheet.create({
     fontSmall: {fontSize: fontSize.mini},
-    unverified: {padding: 0, ...$textSmallGray, bottom: 1},
+    unverified: {...$textSmallGray, bottom: 10, height: 40},
 })
 

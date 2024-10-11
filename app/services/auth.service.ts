@@ -32,6 +32,16 @@ class AuthService implements IAuthService {
         } finally {
         }
     }
+
+    changeUserPassword = async (oldEmail: string, newEmail: string, password: string) => {
+        try {
+            const userCredential = await this.signInWithEmailAndPassword(oldEmail, password);
+            return userCredential.user.updateEmail(newEmail);
+        } catch (err) {
+            throw err;
+        }
+    }
+
     signInWithToken = async (auth, token: string) => {
         try {
             return await auth().signInWithCustomToken(auth, token);

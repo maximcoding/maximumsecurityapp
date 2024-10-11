@@ -1,7 +1,3 @@
-import {UserMenuNavigatorProps} from "../navigators/Home/UserMenuStack";
-import {VerificationEmail} from "./Auth/VerificationEmail";
-import {ShabbatStatusModal} from "./Hubs/ZoneFeatures/ShabbatStatusModal";
-
 export * from "./Auth/Login"
 export * from "./Auth/Signup"
 export * from "./Hubs/ControlMenu/HubDetailsScreen.tsx"
@@ -37,10 +33,12 @@ export enum SCREENS {
     Login = "login",
     Signup = "signup",
     SignupSuccess = "signUpSuccess",
-    PhoneAccount = 'phoneAccount',
+    UpdatePhoneNumber = 'updatePhoneNumber',
+    UpdateEmailAddress = 'updateEmailAddress',
     VerificationCode = 'verificationCode',
     VerificationEmail = 'verificationEmail',
-    ForgotPassword = 'resetPassword',
+    ForgotPassword = 'forgotPassword',
+    ChangePassword = 'changePassword',
     // Onboarding pages
     OnBoardingPages = 'onBoarding',
     Languages = 'languages',

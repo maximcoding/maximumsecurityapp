@@ -7,7 +7,7 @@ import {fontSize, palette, spacing} from "../../theme";
 
 export type HeaderTitleProps = {
     title: string;
-    subTitle: string;
+    subTitle?: string;
 }
 
 export const HeaderTitle = (props: HeaderTitleProps) => {

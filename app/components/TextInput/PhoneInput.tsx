@@ -9,7 +9,7 @@ import {palette} from "../../theme";
 export interface PhoneProps {
     error: string;
     value: string;
-    style: any;
+    style?: any;
     setValue: (value: any) => any;
 }
 

@@ -3,7 +3,8 @@ import {
     $listItem,
     $rowCenter,
     $screenPadding,
-    $textBold, $textSemiBold, $textSmallGray, $textSmallWhite,
+    $textBold,
+    $textSmallGray, $textSmallWhite,
     $textWhite
 } from "../../shared/styles";
 import {Screen} from "../../components/Screen/Screen";

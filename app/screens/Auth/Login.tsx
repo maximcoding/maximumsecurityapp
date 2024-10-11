@@ -1,9 +1,7 @@
-import React, {FC, useCallback, useEffect, useLayoutEffect, useState} from "react";
-import {useForm} from "react-hook-form";
+import React, {FC} from "react";
 import {useTranslation} from "react-i18next";
 
 import {$buttonStyle, Button} from "../../components";
-import {Credentials} from "../../store/auth.store";
 import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useStore} from "../../store/app.store";

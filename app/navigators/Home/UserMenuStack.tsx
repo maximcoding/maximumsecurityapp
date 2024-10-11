@@ -5,7 +5,7 @@ import {
     StackScreenWithBackButtonHeaderTitleOptions,
 } from "../options/StackScreenOptions";
 import {HubStackScreenList} from "./HubsStack";
-import {$headerTitle} from "../../shared/styles";
+import {$headerTitle, $screenWithPadding} from "../../shared/styles";
 import {palette, spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
@@ -22,8 +22,6 @@ import {CentralStationsScreen} from "../../screens/HubSettings/CentralStationsSc
 import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
 import AutoArmScreen from "../../screens/HubSettings/AutoArmScreen.tsx";
 import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
-import {Languages} from "../../screens/Account/Languages.tsx";
-import ForgotPassword from "../../screens/Auth/ForgotPassword.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
@@ -54,12 +52,6 @@ export const UserMenuStack = (props) => {
     return (
         <Stack.Navigator initialRouteName={USER_MENU_SCREENS.UserMenu}
                          screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
-
-            <Stack.Screen name={SCREENS.Languages as any} component={Languages}
-                          options={props => ScreenOptions(props, hubName, t)}/>
-
-            <Stack.Screen name={SCREENS.ForgotPassword as any} component={ForgotPassword}
-                          options={props => ScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
                           options={props => ScreenOptions(props, hubName, t)}/>
@@ -119,7 +111,7 @@ export const ScreenOptions = (props, hubName?: string, t?: any) => {
         headerTitleStyle: $headerTitle,
         headerTintColor: palette.white,
         headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}
-                                      style={{paddingLeft: 0, padding: spacing.sm}}/>,
+                                      style={{...$screenWithPadding, padding: spacing.sm}}/>,
         headerTitle: (p) => <HeaderTitle title={title} subTitle={subTitle}/>,
     }
 }

@@ -99,16 +99,16 @@ export const Signup: FC<SignupScreenProps> = () => {
     const onSubmit = async (data: FormData) => {
         setIsLoading(true);
         try {
-            const formattedPhone = formatPhoneNumberWithCountryCode(
-                data.phone,
-                "972"
-            );
+            let phone = data.phone?.trim();
+            if (phone) {
+                phone = formatPhoneNumberWithCountryCode(phone, "972");
+            }
             const onSuccess = () => {
                 navigate(SCREENS.VerificationEmail);
             }
             registerUser(
                 data.email,
-                formattedPhone,
+                phone,
                 data.password,
                 cameraShot,
                 data.firstName,

@@ -36,10 +36,12 @@ import {
     setupFirebaseMessaging
 } from "../../services/firebase.messaging.ts";
 import {UserAccountScreen} from "../../screens/Account/UserAccountScreen.tsx";
-import {PhoneAccountScreen} from "../../screens/Account/PhoneAccountScreen.tsx";
+import {UpdatePhoneNumber} from "../../screens/Account/UpdatePhoneNumber.tsx";
 import {VerificationCode} from "../../screens/Auth/VerificationCode.tsx";
-import {HUB_SETTINGS_NAVIGATIONS} from "../../screens/HubSettings/HubSettingsScreen.tsx";
-import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
+import ForgotPassword from "../../screens/Auth/ForgotPassword.tsx";
+import {Languages} from "../../screens/Account/Languages.tsx";
+import {ChangePassword} from "../../screens/Account/ChangePassword.tsx";
+import {UpdateEmailAddress} from "../../screens/Account/UpdateEmailAddress.tsx";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -56,11 +58,8 @@ const HomeTabs = () => {
         fcmTokens,
         updateFcmTokens,
         loadHubs,
-        hubs,
         uid,
-        error,
         setError,
-        authUser,
         email,
         password
     } = useStore();
@@ -179,12 +178,27 @@ export const HomeStack = () => {
         </Stack.Group>
         <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
         <Stack.Group screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
-            <Stack.Screen name={USER_MENU_SCREENS.UserAccount}
+            <Stack.Screen name={USER_MENU_SCREENS.UserAccount as any}
                           component={UserAccountScreen}
                           options={props => ScreenOptions(props)}
             />
-            <Stack.Screen name={SCREENS.PhoneAccount as any} component={PhoneAccountScreen}/>
-            <Stack.Screen name={SCREENS.VerificationCode as any} component={VerificationCode}/>
+            <Stack.Screen name={SCREENS.Languages as any}
+                          component={Languages}
+                          options={props => ScreenOptions(props)}/>
+
+            <Stack.Screen name={SCREENS.UpdatePhoneNumber as any}
+                          component={UpdatePhoneNumber}
+                          options={props => ScreenOptions(props)}/>
+            <Stack.Screen name={SCREENS.VerificationCode as any}
+                          component={VerificationCode}/>
+
+            <Stack.Screen name={SCREENS.UpdateEmailAddress as any}
+                          component={UpdateEmailAddress}
+                          options={props => ScreenOptions(props)}/>
+
+            <Stack.Screen name={SCREENS.ChangePassword as any}
+                          component={ChangePassword}
+                          options={props => ScreenOptions(props)}/>
         </Stack.Group>
     </Stack.Navigator>
 }

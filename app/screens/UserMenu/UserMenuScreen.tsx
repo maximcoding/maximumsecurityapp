@@ -84,7 +84,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
                 <UserName style={{fontSize: fontSize.normal}}/>
             </View>
 
-            {selectedHubId && <ListItem
+            <ListItem
                 containerStyle={styles.listItem}
                 onPress={() => navigate(USER_MENU_SCREENS.UserAccount)}>
                 <IconSvg color={palette.white} name={IconName.Account} width={30} height={30}/>
@@ -92,8 +92,8 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.UserAccount}/></ListItem.Title>
                 </ListItem.Content>
                 <ChevronIcon direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right} size={IconSize.Button}/>
-            </ListItem>}
-            {selectedHubId && <DividerGradient/>}
+            </ListItem>
+            <DividerGradient/>
 
             {selectedHubId &&
                 <ListItem containerStyle={styles.listItem} onPress={() => navigate(USER_MENU_SCREENS.HubSettings)}>

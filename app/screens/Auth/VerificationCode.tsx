@@ -11,7 +11,7 @@ import {palette, spacing} from "../../theme";
 import React, {useEffect, useRef, useState} from "react";
 import {ImageSvg} from "../../assets";
 import {goBack, navigate} from "../../navigators";
-import {SCREENS} from "../index";
+import {SCREENS, USER_MENU_SCREENS} from "../index";
 import {useStore} from "../../store/app.store";
 import {useAuthService} from "../../services/auth.service";
 import {VerificationMessage} from "../../types/error";
@@ -133,7 +133,7 @@ export const VerificationCode = ({route}) => {
 
     const onContinue = () => {
         if (isPreferences && isVerified) {
-            goBack();
+            navigate(USER_MENU_SCREENS.UserAccount);
         }
         if (isFirstTimeOpen) {
             navigate(SCREENS.SignupSuccess);
