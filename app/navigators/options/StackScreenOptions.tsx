@@ -1,6 +1,6 @@
 import React from "react";
 import {palette, spacing} from "../../theme";
-import {$headerHeight, $headerTitle} from "../../shared/styles";
+import {$headerHeight, $headerTitle, $screenWithPadding} from "../../shared/styles";
 import {BackButton} from "../../components/Buttons/BackButton";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 
@@ -38,6 +38,7 @@ const StackScreenWithBackButtonOptions = (props: any) => {
         headerTitleStyle: $headerTitle,
         headerTintColor: palette.white,
         headerStyle: {
+            height: $headerHeight,
             backgroundColor: palette.transparent,
             borderBottomWidth: 0
         },
@@ -55,10 +56,11 @@ export const StackScreenWithBackButtonHeaderTitleOptions = (props) => {
             backgroundColor: palette.transparent,
             borderBottomWidth: 0
         },
-        headerLeft: (props) => <BackButton {...props} onPress={() => props.navigation.goBack()}
-                                      style={{paddingLeft: 0, padding: spacing.sm}}/>,
-        // headerTitle: (props) => <HeaderTitle {...props} title={title}/>,
-        headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
+        // headerLeft: (props) => <BackButton {...props} onPress={() => props.navigation.goBack()}
+        //                               style={{paddingLeft: 0, padding: spacing.sm}}/>,
+        headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}
+                                      style={{padding: spacing.sm, ...$screenWithPadding}}/>,
+        headerTitle: (props) => <HeaderTitle {...props} title={title}/>
     }
 }
 

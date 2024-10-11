@@ -11,9 +11,7 @@ export interface ItemValueElement {
 
 export const ListItemValue = ({value, style, disabled, numberOfLines}: ItemValueElement) => {
     return (<View style={disabled ? $disabled : {}}>
-        <Text style={[$listItemValue, style]}>
-            {value ? value : <Text numberOfLines={numberOfLines} style={[$listItemValue, style]}></Text>}
-        </Text>
+        <Text numberOfLines={numberOfLines} style={[$listItemValue, style]}>{value}</Text>
     </View>)
 }
 

@@ -27,15 +27,12 @@ import {UserRole} from "../../types";
 
 const ForgotPassword = ({navigation, route}) => {
 
-    // route.params.isPreferences
-    const [email, setEmail] = useState('');
+    const {emailError, userProfile} = useStore();
+    const isChangePassword = route.params.isChangePassword;
+    const [email, setEmail] = useState(userProfile?.email);
     const {t} = useTranslation();
-    const {emailError} = useStore();
     const {isKeyboardOpen} = useKeyboardListener();
 
-    // useLayoutEffect(() => {
-    //     navigation.setOptions({headerShown: true})
-    // }, [navigation]);
     const handleResetPassword = () => {
         if (email) {
             auth()
@@ -53,21 +50,19 @@ const ForgotPassword = ({navigation, route}) => {
     };
 
     return (<SafeAreaView style={styles.container}>
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={styles.container}
-            >
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.container}>
                 <ScrollView contentContainerStyle={styles.scrollContainer}>
-                    <Text style={styles.subTitle}>{t('pleaseEnterTheEmailYouUseToSignIn')}</Text>
+                    <Text style={styles.subTitle}>{t(isChangePassword ? 'resetPasswordLinkWillBeSendToTheFollowEmailAddress' : 'pleaseEnterTheEmailYouUseToSignIn')}</Text>
                     {!isKeyboardOpen && <View style={[alignSelfCenter$, {paddingTop: spacing.xl}]}>
                         <ImageSvg.ExclamationMark/>
                     </View>}
                     <View style={[$screenWithPadding]}>
-                        <EmailInput error={emailError} value={email} setValue={setEmail}/>
+                        <EmailInput
+                            disabled={!!userProfile?.email}
+                            error={emailError} value={email} setValue={setEmail}/>
                         <View style={[$bottomButton, {flex: 1}]}>
-                            <Button disabled={!email}
-                                    onPress={handleResetPassword}
-                                    title={'ok'}/>
+                            {isChangePassword && <Text style={styles.subTitle}>{t('pleaseCheckTheEmailAddress')}</Text>}
+                            <Button disabled={!email} onPress={handleResetPassword} title={'ok'}/>
                         </View>
                     </View>
                 </ScrollView>

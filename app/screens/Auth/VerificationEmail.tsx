@@ -49,6 +49,7 @@ export const VerificationEmail = () => {
         updateUser(uid, profile);
         const {phone, phoneVerified} = profile;
         if (phone && !phoneVerified) {
+            console.log('phonephone', phone);
             navigate(SCREENS.VerificationCode, {phone});
         } else if (isFirstTimeOpen) {
             navigate(SCREENS.SignupSuccess);

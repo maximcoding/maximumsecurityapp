@@ -21,7 +21,6 @@ import {Spinner} from "../components/Spinner";
 import {StackScreenOptions} from "./options/StackScreenOptions";
 import {VerificationEmail} from "../screens/Auth/VerificationEmail";
 import ForgotPassword from "../screens/Auth/ForgotPassword";
-import {useLogin} from "../hooks/useLogin.tsx";
 
 export type AuthTabsScreen = {
     [SCREENS.Languages]: undefined

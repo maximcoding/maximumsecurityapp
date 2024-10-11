@@ -11,7 +11,7 @@ import {palette, spacing} from "../../theme";
 import React, {useEffect, useRef, useState} from "react";
 import {ImageSvg} from "../../assets";
 import {goBack, navigate} from "../../navigators";
-import {SCREENS} from "../index";
+import {SCREENS, USER_MENU_SCREENS} from "../index";
 import {useStore} from "../../store/app.store";
 import {useAuthService} from "../../services/auth.service";
 import {VerificationMessage} from "../../types/error";
@@ -132,8 +132,8 @@ export const VerificationCode = ({route}) => {
     const opacity = {opacity: isLoading ? 0.1 : 1};
 
     const onContinue = () => {
-        if (isPreferences) {
-            goBack();
+        if (isPreferences && isVerified) {
+            navigate(USER_MENU_SCREENS.UserAccount);
         }
         if (isFirstTimeOpen) {
             navigate(SCREENS.SignupSuccess);
@@ -171,7 +171,7 @@ export const VerificationCode = ({route}) => {
             }
         }
     }
-    const onPressOk = async () => {
+    const handleOkPress = async () => {
         if (!hasCode && showResend) {
             await resendCode();
         } else {
@@ -283,7 +283,7 @@ export const VerificationCode = ({route}) => {
         <View style={[$bottomButton, {flex: 1}]}>
             {!showResend && <CountdownTimer initialSeconds={60} onTimeout={onTimeout}/>}
             {!hasCode && showResend && <Button onPress={resendCode} title={t('resendCode')}/>}
-            {!isLoading && hasCode && <Button onPress={onPressOk} title={t('ok')}/>}
+            {!isLoading && hasCode && <Button onPress={handleOkPress} title={t('ok')}/>}
             {!showResend && !hasCode && <Button title={t('verifyLater')} onPress={() => onContinue()}/>}
         </View>
     </Screen>

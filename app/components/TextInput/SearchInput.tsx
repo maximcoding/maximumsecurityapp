@@ -6,7 +6,7 @@ import {$buttonStyle, $buttonTextStyle} from "../Buttons/Button";
 import {spacing} from "../../theme";
 import {IconName} from "../../assets";
 import {IconSvg} from "../IconSvg";
-import {$text} from "../../shared/styles";
+import {$text, $textSmallGray} from "../../shared/styles";
 
 export type SearchInputProps = {
     placeholder?: string;
@@ -50,9 +50,7 @@ const $searchIcon: TextStyle = {
 
 const $searchInput: TextStyle = {
     flex: 1,
-    ...$text,
-    fontSize: fontSize.small,
-    paddingBottom: spacing.xs,
-    paddingTop: spacing.xs,
+    ...$textSmallGray,
+    paddingBottom: spacing.sm,
     borderBottomWidth: 0,
 }

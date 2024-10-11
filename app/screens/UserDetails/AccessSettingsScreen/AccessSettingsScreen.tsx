@@ -1,10 +1,10 @@
 import {ListItem} from "@rneui/base";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
-import {palette, spacing} from "../../../theme";
-import {$accordionListItemIcon, $listItem, $listItemValue,} from "../../../shared/styles";
+import {fontSize, palette, spacing} from "../../../theme";
+import {$accordionListItemIcon, $listItem, $listItemValue, $textSmallGray,} from "../../../shared/styles";
 import {IconSize} from "../../../theme/sizing";
 import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
-import {TouchableOpacity} from "react-native";
+import {Text, TouchableOpacity} from "react-native";
 import {ListItemValue} from "../../../components/ListItem/ListItemValue";
 import DatePicker from "react-native-date-picker";
 import {minimumDate} from "../../../utils/minimumDate";
@@ -18,6 +18,9 @@ import {DividerGradient} from "../../../components/DividerGradient.tsx";
 import {UserRole} from "../../../types";
 import {UsersPinCode} from "../UsersPinCode.tsx";
 import {isRTL} from "../../../i18n";
+import {ListItemSubtitle} from "../../../components/ListItem/ListItemSubTitle.tsx";
+import {$buttonTextStyle} from "../../../components";
+import {useHubName} from "../../../hooks/useHubName.tsx";
 
 export interface AccessSettingsProps {
     hubId: string;
@@ -29,6 +32,7 @@ export const AccessSettingsScreen = ({hubId}: AccessSettingsProps) => {
     const {t} = useTranslation();
     const {code, expirationTime, role, updateAccess} = useUserAcl();
     const {selectedHubId, uid} = useStore();
+    const {hubName} = useHubName();
 
     const [expanded, setExpanded] = useState(false);
     const [openDatePicker, setOpenDatePicker] = useState(false);
@@ -80,7 +84,12 @@ export const AccessSettingsScreen = ({hubId}: AccessSettingsProps) => {
                                         size={IconSize.ListItem}/>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle title={'accessSettings'}/></ListItem.Title>
-                            {/*<ListItem.Subtitle><ListItemSubtitle title={t('pinCode')}/></ListItem.Subtitle>*/}
+                            <Text adjustsFontSizeToFit={true} numberOfLines={1}
+                                  style={[{
+                                      position: 'absolute',
+                                      right: 1, ...$textSmallGray
+                                  }]}>
+                                {hubName}</Text>
                         </ListItem.Content>
                     </>
                 }

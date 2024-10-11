@@ -14,7 +14,6 @@ import {navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index.ts";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {RouteProp} from "@react-navigation/native";
-import {HomeStackParamList} from "../../navigators/Home/HomeStack.tsx";
 import {ZoneFeaturesPropsParams} from "../Hubs/ZoneFeatures/ZoneFeatures.tsx";
 
 
@@ -50,7 +49,7 @@ export interface ILanguageScreenParams {
 export const Languages = (props: LanguagesProps) => {
 
     const {userProfile, setLanguage, setIsLoading, uid} = useStore();
-    const {isPreferences, title}: ILanguageScreenParams = props?.route?.params;
+    const params: ILanguageScreenParams = props?.route?.params;
 
     const [selected, setSelected] = useState<any>();
 
@@ -102,7 +101,7 @@ export const Languages = (props: LanguagesProps) => {
                                 data={LANGUAGES}
                                 placeholder={'findYourLanguage'}/>
             </View>
-            {!isPreferences && <View style={$bottomButton}>
+            {!params?.isPreferences && <View style={$bottomButton}>
                 <Button onPress={handleContinue} title={'continue'}/>
             </View>}
         </ScreenX>)
