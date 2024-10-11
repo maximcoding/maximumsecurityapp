@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.2.0-alpha.8](https://github.com/maximcoding/maximumsecurityapp/compare/v0.2.0-alpha.7...v0.2.0-alpha.8) (2024-10-11)
+
 ## [0.2.0-alpha.7](https://github.com/maximcoding/maximumsecurityapp/compare/v0.2.0-alpha.6...v0.2.0-alpha.7) (2024-10-11)
 
 ## [0.2.0-alpha.6](https://github.com/maximcoding/maximumsecurityapp/compare/v0.2.0-alpha.5...v0.2.0-alpha.6) (2024-10-11)
