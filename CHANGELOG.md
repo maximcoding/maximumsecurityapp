@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.0.0-alpha.0](https://github.com/maximcoding/maximumsecurityapp/compare/v1.0.0-alpha.3...v1.0.0-alpha.0) (2024-10-11)
 
+## [1.0.0-alpha.0](https://github.com/maximcoding/maximumsecurityapp/compare/v1.0.0-alpha.3...v1.0.0-alpha.0) (2024-10-11)
+
 ## [1.0.0-alpha.2](https://github.com/maximcoding/maximumsecurityapp/compare/v1.0.0-alpha.3...v1.0.0-alpha.2) (2024-10-11)
 
 ## [1.0.0-alpha.1](https://github.com/maximcoding/maximumsecurityapp/compare/v1.0.0-alpha.3...v1.0.0-alpha.1) (2024-10-11)
