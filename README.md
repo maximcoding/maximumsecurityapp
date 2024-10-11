@@ -1,3 +1,8 @@
+Summary:
+Version Name: Dynamically pulled from package.json and set in build.gradle.
+App Name: Dynamically set in strings.xml using a resValue in build.gradle.
+Version Code (optional): Automatically generated from the version string if desired.
+
 ### Android Build Tutorial
 https://reactnative.dev/docs/signed-apk-android
 

@@ -68,6 +68,15 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'org.webkit:android-jsc:+'
 
+def getPackageJsonValue(String key) {
+    def packageJsonFile = file('../../package.json')
+    if (packageJsonFile.exists()) {
+        def packageJson = new groovy.json.JsonSlurper().parseText(packageJsonFile.text)
+        return packageJson[key]
+    }
+    return null
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
 
@@ -79,8 +88,10 @@ android {
         applicationId "com.maximumsecurityapp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
+        versionName getPackageJsonValue("version") // Dynamically set version from package.json
         versionCode 1
-        versionName "1.0"
+       // Add this line to dynamically set app name from package.json
+       resValue "string", "app_name", getPackageJsonValue("name")
     }
     signingConfigs {
         debug {
@@ -112,6 +123,20 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+
+     applicationVariants.all { variant ->
+            variant.outputs.all { output ->
+                def versionName = variant.versionName // Fetches the versionName from build config
+                def versionCode = variant.versionCode // Fetches the versionCode from build config
+                def appName = variant.productFlavors.size() > 0 ? variant.productFlavors[0].name : "maximumsecurityapp" // Optional: use a flavor name or app name
+
+                // Format the new APK file name
+                def newApkName = "${appName}-${versionName}-${versionCode}-${variant.buildType.name}.apk"
+
+                // Set the new APK file name
+                outputFileName = newApkName
+            }
+        }
 }
 
 dependencies {
