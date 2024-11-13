@@ -40,7 +40,6 @@ import Mail from './icons/mail.svg';
 
 import Settings from './icons/settings.svg';
 import AdvancedSettings from './icons/advanced_settings.svg';
-import Account from './icons/account.svg';
 import Users from './icons/users.svg';
 import User from './icons/user.svg';
 //
@@ -77,6 +76,13 @@ import DeleteCross from './icons/delete_cross.svg';
 import JoinSystem from './icons/join_system.svg';
 import ShabbatStatus from './icons/shabbat_status.svg';
 import Shabbat from './icons/shabbat.svg';
+import Account from './icons/account.svg';
+import Helper from './icons/helper.svg';
+import HubInfo from './icons/hub_info.svg';
+import HubList from './icons/hub_list.svg';
+import ReportProblem from './icons/report_problem.svg';
+import TermsOfService from './icons/terms_of_service.svg';
+
 
 import Usa from "./flags/usa.svg";
 import Israel from "./flags/israel.svg";
@@ -84,6 +90,7 @@ import Spain from "./flags/spain.svg";
 
 import Logo from "./images/logo.svg"
 import Brand from './images/brand.svg';
+import BrandLarge from './images/brand-lg.svg';
 import HubScan from './images/hub_scan.svg';
 import Photo from './images/photo.svg';
 import Google from './images/google.svg';
@@ -161,6 +168,7 @@ export const ImageSvg = {
     PlusSmall,
     Logo,
     Brand,
+    BrandLarge,
     Wifi,
     HubScan,
     Photo,
@@ -210,7 +218,6 @@ export const ImageSvg = {
     Signal20,
     Signal50,
     Signal100,
-
 }
 
 
@@ -237,7 +244,6 @@ export enum IconName {
     Pencil = 'pencil',
     Camera = 'camera',
     Settings = 'Settings',
-    Account = 'Account',
     AdvancedSettings = 'AdvancedSettings',
     Users = 'Users',
     User = 'User',
@@ -285,6 +291,12 @@ export enum IconName {
     Shabbat = 'Shabbat',
     ShabbatStatus = 'ShabbatStatus',
     Wifi = 'Wifi',
+    Account = 'Account',
+    Helper = 'helper',
+    HubInfo = 'HubInfo',
+    HubList = 'HubList',
+    ReportProblem = 'reportProblem',
+    TermsOfService = 'termsOfService'
 }
 
 export enum FlagName {
@@ -297,6 +309,7 @@ export enum FlagName {
 export enum ImageName {
     Logo = 'Logo',
     Brand = 'Brand',
+    BrandLarge = 'BrandLarge',
     Wifi = 'Wifi',
     Photo = 'Photo',
     Facebook = 'Facebook',
@@ -325,6 +338,7 @@ export const AppIcon = {
     [ImageName.Logo]: Logo,
     [ImageName.Wifi]: Wifi,
     [ImageName.Brand]: Brand,
+    [ImageName.BrandLarge]: BrandLarge,
     [ImageName.Photo]: Photo,
     [ImageName.Facebook]: Facebook,
     [ImageName.Google]: Google,
@@ -342,7 +356,6 @@ export const AppIcon = {
     [IconName.Camera]: Camera,
     [IconName.Signal]: Signal,
     [IconName.Signal2]: Signal2,
-    [IconName.Account]: Account,
     [IconName.Settings]: Settings,
     [IconName.Users]: Users,
     [IconName.User]: User,
@@ -395,5 +408,11 @@ export const AppIcon = {
     [IconName.ShabbatStatus]: ShabbatStatus,
     [IconName.Shabbat]: Shabbat,
     [IconName.Ring]: Ring,
-    [IconName.Mail]: Mail
+    [IconName.Mail]: Mail,
+    [IconName.Account]: Account,
+    [IconName.Helper]: Helper,
+    [IconName.HubInfo]: HubInfo,
+    [IconName.HubList]: HubList,
+    [IconName.ReportProblem]: ReportProblem,
+    [IconName.TermsOfService]: TermsOfService,
 }

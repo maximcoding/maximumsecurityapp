@@ -9,7 +9,7 @@ import {spacing} from "../../theme";
 import RNRestart from 'react-native-restart';
 import {Button, IconSvg, ScreenX} from "../../components";
 import {FlagName, ImageName} from "../../assets";
-import {$bottomButton, $headerHeight, $screenWithPadding} from "../../shared/styles.ts";
+import {$bottomButton, $screenWithPadding} from "../../shared/styles.ts";
 import {navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index.ts";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
@@ -90,7 +90,7 @@ export const Languages = (props: LanguagesProps) => {
                  safeAreaEdges={["top", "bottom"]}>
 
             <View style={styles.image}>
-                <IconSvg name={ImageName.Brand} style={styles.image}/>
+                <IconSvg name={ImageName.BrandLarge} style={styles.image}/>
             </View>
             <View style={styles.title}>
                 <PageTitle title={'language'}/>
@@ -111,7 +111,7 @@ export const Languages = (props: LanguagesProps) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        paddingTop: $headerHeight,
+        paddingTop: spacing.md,
         ...$screenWithPadding
     },
     image: {

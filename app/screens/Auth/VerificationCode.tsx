@@ -133,7 +133,7 @@ export const VerificationCode = ({route}) => {
 
     const onContinue = () => {
         if (isPreferences && isVerified) {
-            navigate(USER_MENU_SCREENS.UserAccount);
+            navigate(USER_MENU_SCREENS.AccountSettings);
         }
         if (isFirstTimeOpen) {
             navigate(SCREENS.SignupSuccess);

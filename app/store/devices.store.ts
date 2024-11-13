@@ -214,7 +214,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             let selectedHubName = get().selectedHubName;
             if (selectedHubId) {
                 try {
-                    const userName = userProfile?.userProfile?.firstName ? userProfile?.firstName + ' ' + userProfile?.lastName : userProfile?.email;
+                    const userName = userProfile?.firstName ? userProfile?.firstName + ' ' + userProfile?.lastName : userProfile?.email;
                     await logDevice(selectedHubId, userName);
                     selectedHubName = await getDeviceName(uid, selectedHubId);
                 } catch (e) {

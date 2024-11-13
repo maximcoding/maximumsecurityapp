@@ -10,10 +10,13 @@ import React, {useState} from "react";
 import {TouchableOpacity} from "react-native";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import {palette} from "../../theme";
+import {useHubName} from "../../hooks/useHubName.tsx";
+import {useTranslation} from "react-i18next";
 
 export enum HUB_ADVANCED_SETTINGS_NAVIGATIONS {
     SystemOptions = 'systemOptions',
     ReportToCMS = 'reportToTheCMS',
+    SelectedCMS = 'selectedCMS',
     ExpandersAndKeyboards = 'expandersAndKeyboards',
     PGM = 'pgm',
     ManageReports = 'manageReports',
@@ -29,6 +32,8 @@ export enum HUB_ADVANCED_SETTINGS_SYSTEM_OPTIONS_NAVIGATIONS {
 
 export const AdvancedSettings = () => {
 
+    const {hubName} = useHubName();
+    const {t} = useTranslation();
     const [expanded, setExpanded] = useState(false);
 
     const iconColor = expanded ? palette.green : palette.gray1;
@@ -90,7 +95,8 @@ export const AdvancedSettings = () => {
             <DividerGradient/>
 
             <ListItem
-                onPress={() => navigate(HUB_ADVANCED_SETTINGS_NAVIGATIONS.ReportToCMS)}
+                onPress={() => navigate(HUB_ADVANCED_SETTINGS_NAVIGATIONS.ReportToCMS,
+                    {breadcrumbs: [hubName, t('CMSList')]})}
                 containerStyle={$listItem}>
                 <IconSvg name={IconName.Report}/>
                 <ListItem.Content>

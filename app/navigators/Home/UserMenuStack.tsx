@@ -5,30 +5,29 @@ import {
     StackScreenWithBackButtonHeaderTitleOptions,
 } from "../options/StackScreenOptions";
 import {HubStackScreenList} from "./HubsStack";
-import {$headerTitle, $screenWithPadding} from "../../shared/styles";
-import {palette, spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
-import {HeaderTitle} from "../../components/Titles/HeaderTitle";
-import {BackButton} from "../../components/Buttons/BackButton";
 import {UsersScreen} from "../../screens/UserMenu/UsersScreen";
 import {HUB_SETTINGS_NAVIGATIONS, HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx";
 import {UserDetailsScreen} from "../../screens/UserDetails/UserDetails.tsx";
 import {SelectRoleScreen} from "../../screens/UserDetails/AccessSettingsScreen/SelectRoleScreen.tsx";
 import {PinCodeScreen} from "../../screens/UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";
-import {AdvancedSettings} from "../../screens/HubSettings/AdvancedSettings.tsx";
+import {AdvancedSettings, HUB_ADVANCED_SETTINGS_NAVIGATIONS} from "../../screens/HubSettings/AdvancedSettings.tsx";
 import {NetworkSettings} from "../../screens/HubSettings/NetworkSettings.tsx";
 import {CentralStationsScreen} from "../../screens/HubSettings/CentralStationsScreen.tsx";
 import {ContactsScreen} from "../../screens/HubSettings/ContactsScreen.tsx";
 import AutoArmScreen from "../../screens/HubSettings/AutoArmScreen.tsx";
 import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
+import {ReportToCMSScreen} from "../../screens/HubSettings/ReportToCMSScreen.tsx";
+import {SelectedCMSScreen} from "../../screens/HubSettings/SelectedCMSScreen.tsx";
+import {TitleScreenOptions} from "../options/TitleScreenOptions.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
     [USER_MENU_SCREENS.HubSettings]: undefined
     [USER_MENU_SCREENS.UserDetails]: undefined
     [USER_MENU_SCREENS.AddNewHub]: undefined
-    [USER_MENU_SCREENS.UserAccount]: undefined
+    [USER_MENU_SCREENS.AccountSettings]: undefined
     [HUB_SETTINGS_NAVIGATIONS.Users]: undefined
     [HUB_SETTINGS_NAVIGATIONS.PinCode]: undefined
     [HUB_SETTINGS_NAVIGATIONS.AdvancedSettings]: undefined
@@ -54,65 +53,51 @@ export const UserMenuStack = (props) => {
                          screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
 
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.HubSettings} component={HubSettingsScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
-
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.UserDetails} component={UserDetailsScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.SelectRole} component={SelectRoleScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.PinCode} component={PinCodeScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.Users} component={UsersScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.AdvancedSettings} component={AdvancedSettings}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.NetworkSettings} component={NetworkSettings}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.CentralStations} component={CentralStationsScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.Contacts} component={ContactsScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.AutoArm} component={AutoArmScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.ShabbatMode} component={ShabbatModeScreen}
-                          options={props => ScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
+
+            <Stack.Screen name={HUB_ADVANCED_SETTINGS_NAVIGATIONS.ReportToCMS as any} component={ReportToCMSScreen}
+                          options={props => TitleScreenOptions(props, '', t)}/>
+
+            <Stack.Screen name={HUB_ADVANCED_SETTINGS_NAVIGATIONS.SelectedCMS as any} component={SelectedCMSScreen}
+                          options={props => TitleScreenOptions(props, '', t)}/>
 
 
         </Stack.Navigator>
     )
 }
 
-export const ScreenOptions = (props, hubName?: string, t?: any) => {
-    const paramsTitle = props?.route?.params?.title
-    const subTitle = props?.route?.params?.subTitle;
-    const routeName = t ? t(props?.route?.name): props?.route?.name;
-    const fullRouteName = hubName ? (hubName?.length > 10 ? hubName?.slice(0, 9) + '...' : hubName) + ' | ' + routeName : routeName;
-    const title = paramsTitle || fullRouteName;
-    return {
-        ...props,
-        headerShown: true, // mandatory
-        headerShadowVisible: false, // removed bottom border
-        headerBackTitleVisible: false,
-        headerBackVisible: false,
-        headerTitleAlign: 'center',
-        headerTitleStyle: $headerTitle,
-        headerTintColor: palette.white,
-        headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}
-                                      style={{...$screenWithPadding, padding: spacing.sm}}/>,
-        headerTitle: (p) => <HeaderTitle title={title} subTitle={subTitle}/>,
-    }
-}
+
 

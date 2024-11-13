@@ -238,6 +238,8 @@ export const UserDetailsScreen = ({route, navigation}) => {
             }
             setIsLoading(true);
             setUserUID(foundUID);
+            setFirstName(found.firstName);
+            setLastName(found.lastName);
             setUserPhone(found.phone);
             setIsUnverified(!found.phoneVerified);
             await addUserToHub(selectedHubId, userRole, foundUID, code);
@@ -368,19 +370,19 @@ export const UserDetailsScreen = ({route, navigation}) => {
         </ListItem>
         <DividerGradient/>
 
-        <ListItem containerStyle={styles.inputContainer} disabled={true}>
+        {!isNewUser && <ListItem containerStyle={styles.inputContainer} disabled={true}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
             <ListItemInput maxLength={50}
                            isEditable={false}
                            disabled={true}
                            inputStyle={styles.input}
-                           placeholder={'missingLastname'}
+                           placeholder={'missingFirstname'}
                            value={firstName}
                            title={''}/>
-        </ListItem>
-        <DividerGradient/>
+        </ListItem>}
+        {!isNewUser && <DividerGradient/>}
 
-        <ListItem containerStyle={styles.inputContainer} disabled={true}>
+        {!isNewUser && <ListItem containerStyle={styles.inputContainer} disabled={true}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
             <ListItemInput maxLength={50}
                            isEditable={false}
@@ -389,8 +391,8 @@ export const UserDetailsScreen = ({route, navigation}) => {
                            placeholder={'missingLastname'}
                            value={lastName}
                            title={''}/>
-        </ListItem>
-        <DividerGradient/>
+        </ListItem>}
+        {!isNewUser && <DividerGradient/>}
 
         <ListItem containerStyle={styles.inputContainer}>
             <Icon type={IconType.Feather} name={'mail'} size={IconSize.Button} color={palette.white}/>
@@ -469,9 +471,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 </Picker>
             </ListItem>
             <DividerGradient/>
-            <UsersPinCode
+            {userRole === UserRole.Owner && <UsersPinCode
                 showCode={!params.isNew}
-                userUID={userUID} userCode={userCode} userRole={userRole}/>
+                userUID={userUID} userCode={userCode} userRole={userRole}/>}
             <ListItem containerStyle={$listItem} topDivider={false}>
                 <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
                 <ListItem.Content>

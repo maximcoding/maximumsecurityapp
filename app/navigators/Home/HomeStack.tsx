@@ -22,7 +22,7 @@ import {useStore} from "../../store/app.store";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {ZoneFeatures} from "../../screens/Hubs/ZoneFeatures/ZoneFeatures";
 import {QRCamera} from "../../components/Screen/QRCamera";
-import {ScreenOptions, UserMenuStack} from "./UserMenuStack";
+import {UserMenuStack} from "./UserMenuStack";
 import {palette} from "../../theme";
 import {$headerHeight} from "../../shared/styles";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
@@ -38,10 +38,10 @@ import {
 import {UserAccountScreen} from "../../screens/Account/UserAccountScreen.tsx";
 import {UpdatePhoneNumber} from "../../screens/Account/UpdatePhoneNumber.tsx";
 import {VerificationCode} from "../../screens/Auth/VerificationCode.tsx";
-import ForgotPassword from "../../screens/Auth/ForgotPassword.tsx";
-import {Languages} from "../../screens/Account/Languages.tsx";
 import {ChangePassword} from "../../screens/Account/ChangePassword.tsx";
 import {UpdateEmailAddress} from "../../screens/Account/UpdateEmailAddress.tsx";
+import {TitleScreenOptions} from "../options/TitleScreenOptions.tsx";
+import {Languages} from "../../screens/Account/Languages.tsx";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -178,27 +178,27 @@ export const HomeStack = () => {
         </Stack.Group>
         <Stack.Screen name={SCREENS.QRCamera} component={QRCamera}/>
         <Stack.Group screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
-            <Stack.Screen name={USER_MENU_SCREENS.UserAccount as any}
+            <Stack.Screen name={USER_MENU_SCREENS.AccountSettings as any}
                           component={UserAccountScreen}
-                          options={props => ScreenOptions(props)}
+                          options={props => TitleScreenOptions(props)}
             />
-            <Stack.Screen name={SCREENS.Languages as any}
+            <Stack.Screen name={SCREENS.HomeLanguages as any}
                           component={Languages}
-                          options={props => ScreenOptions(props)}/>
+                          options={props => TitleScreenOptions(props)}/>
 
             <Stack.Screen name={SCREENS.UpdatePhoneNumber as any}
                           component={UpdatePhoneNumber}
-                          options={props => ScreenOptions(props)}/>
+                          options={props => TitleScreenOptions(props)}/>
             <Stack.Screen name={SCREENS.VerificationCode as any}
                           component={VerificationCode}/>
 
             <Stack.Screen name={SCREENS.UpdateEmailAddress as any}
                           component={UpdateEmailAddress}
-                          options={props => ScreenOptions(props)}/>
+                          options={props => TitleScreenOptions(props)}/>
 
             <Stack.Screen name={SCREENS.ChangePassword as any}
                           component={ChangePassword}
-                          options={props => ScreenOptions(props)}/>
+                          options={props => TitleScreenOptions(props)}/>
         </Stack.Group>
     </Stack.Navigator>
 }
