@@ -94,17 +94,17 @@ export const AdvancedSettings = () => {
 
             <DividerGradient/>
 
-            <ListItem
-                onPress={() => navigate(HUB_ADVANCED_SETTINGS_NAVIGATIONS.ReportToCMS,
-                    {breadcrumbs: [hubName, t('CMSList')]})}
-                containerStyle={$listItem}>
-                <IconSvg name={IconName.Report}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle
-                        title={HUB_ADVANCED_SETTINGS_NAVIGATIONS.ReportToCMS}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem*/}
+            {/*    onPress={() => navigate(HUB_ADVANCED_SETTINGS_NAVIGATIONS.ReportToCMS,*/}
+            {/*        {breadcrumbs: [hubName, t('CMSList')]})}*/}
+            {/*    containerStyle={$listItem}>*/}
+            {/*    <IconSvg name={IconName.Report}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle*/}
+            {/*            title={HUB_ADVANCED_SETTINGS_NAVIGATIONS.ReportToCMS}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
             <ListItem
                 onPress={() => navigate(HUB_ADVANCED_SETTINGS_NAVIGATIONS.ExpandersAndKeyboards)}
