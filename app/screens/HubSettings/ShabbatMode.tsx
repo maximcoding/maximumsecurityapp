@@ -20,7 +20,6 @@ import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {Picker} from "@react-native-picker/picker";
 import {useTranslation} from "react-i18next";
 import {Screen} from "../../components/Screen/Screen.tsx";
-import {useStore} from "../../store/app.store.ts";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {Loader} from "../../components/Loader.tsx";
 

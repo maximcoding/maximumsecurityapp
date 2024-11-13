@@ -21,7 +21,7 @@ import {
     $bottomButton,
     $columnCenter,
     $headerTitle,
-    $listItem, $listItemValue,
+    $listItem,
     $screenWithPadding,
     $textBold,
     $textSemiBold,
@@ -49,10 +49,11 @@ export const UsersScreen = ({navigation}) => {
         refreshCache,
         uid
     } = useStore();
-    const {getDeviceAcl, removeUserFromHub, getUsersByHubID, saveUserName} = useApiService();
+    const {getDeviceAcl, removeUserFromHub, getUsersByHubID, saveUserName, getUserName} = useApiService();
 
     const [UIDS, setUIDS] = useState<string[]>();
     const [users, setUsers] = useState([]);
+    const [usernamesMap, setUsernamesMap] = useState({});
 
     const navigateUserDetails = (uid: string) => navigate(SCREENS.UserDetails, {user: {...users[uid], uid}});
 
@@ -68,6 +69,13 @@ export const UsersScreen = ({navigation}) => {
     const loadUsersFromHub = useCallback(async () => {
         const cachedUids = getDeviceUIds(selectedHubId);
         setUIDS(cachedUids);
+        let namesMap = {};
+        await Promise.all(cachedUids.map(async (userUid) => {
+            const res = await getUserName(uid, selectedHubId, userUid);
+            namesMap[userUid] = res?.username;
+            return res;
+        }));
+        setUsernamesMap(namesMap);
         const res = await getDeviceAcl(selectedHubId);
         setIsLoading(false);
         let uids = Object.keys(res);
@@ -131,17 +139,18 @@ export const UsersScreen = ({navigation}) => {
 
     }, [navigation, role]);
 
-    const formatUsername = useCallback((user: UserProfile) => {
-        const value = getUsername(user);
-        if (value?.length > 18) {
-            return value.slice(0, 18) + "...";
+    const formatUsername = useCallback((user: UserProfile, uid: string) => {
+        const value = getUsername(user, uid);
+        if (value?.length > 15) {
+            return value.slice(0, 15) + "...";
         }
         return value;
     }, []);
 
-    const getUsername = (user: UserProfile) => {
-        if (user.name) {
-            return user.name;
+    const getUsername = (user: UserProfile, uid: string) => {
+        const username = usernamesMap[uid];
+        if (username) {
+            return username;
         }
         if (user.firstName || user.lastName) {
             return user.firstName + ' ' + user.lastName;
@@ -160,7 +169,7 @@ export const UsersScreen = ({navigation}) => {
                         <IconSvg name={IconName.User}/>
                         <ListItem.Content>
                             <ListItem.Title>
-                                <ListItemValue value={formatUsername(users[uid])}/>
+                                <ListItemValue value={formatUsername(users[uid], uid)}/>
                             </ListItem.Title>
                         </ListItem.Content>
                         <ListItem.Content style={styles.listItemContentLeft}>

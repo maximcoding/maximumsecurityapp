@@ -28,7 +28,7 @@ import {UserRole} from "../../types";
 const ForgotPassword = ({navigation, route}) => {
 
     const {emailError, userProfile} = useStore();
-    const isChangePassword = route.params.isChangePassword;
+    const isChangePassword = route.params?.isChangePassword;
     const [email, setEmail] = useState(userProfile?.email);
     const {t} = useTranslation();
     const {isKeyboardOpen} = useKeyboardListener();

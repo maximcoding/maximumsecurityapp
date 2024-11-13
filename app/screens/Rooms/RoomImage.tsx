@@ -12,7 +12,6 @@ import FastImage from 'react-native-fast-image';
 import { palette, spacing } from "../../theme";
 import { $borderRadius, $textSemiBold, $textSmallWhite } from "../../shared/styles";
 import useCameraImage from "../../hooks/useCameraImage";
-import { Spinner } from "../../components/Spinner";
 import { IconSvg } from "../../components";
 import { IconName } from "../../assets";
 import { IconSize } from "../../theme/sizing";

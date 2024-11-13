@@ -6,19 +6,16 @@ import {fontSize, palette, spacing} from "../../theme";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {useStore} from "../../store/app.store";
 import {Avatar} from "../../components/Avatar/Avatar";
-import {$bottomButton, $screenWithPadding, $textSmallGray,} from "../../shared/styles";
+import {$bottomButton, $disabled, $screenWithPadding, $textSmallGray,} from "../../shared/styles";
 import {Button, IconSvg} from "../../components";
 import {UserName} from "../../components/Avatar/AvatarUserName";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
 import {navigate} from "../../navigators";
 import {Screen} from "../../components/Screen/Screen";
-import {NAVIGATIONS, SCREENS} from "../index";
+import {NAVIGATIONS} from "../index";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing.ts";
-import Icon, {IconType} from "react-native-dynamic-vector-icons";
-import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
-import {isRTL} from "../../i18n";
 
 interface UserMenuScreenProps {
     navigation: any;
@@ -28,7 +25,7 @@ interface UserMenuScreenProps {
 
 export enum USER_MENU_SCREENS {
     Users = 'users',
-    UserAccount = 'userAccount',
+    AccountSettings = 'accountSettings',
     HubSettings = "hubSettings",
     HubReports = "hubReports",
     UserMenu = 'userMenu',
@@ -36,7 +33,12 @@ export enum USER_MENU_SCREENS {
     AddAccount = 'addAccount',
     AddNewHub = 'addNewHub',
     JoinToSystem = 'joinToSystem',
-    SwitchAccount = "switchAccount"
+    SwitchAccount = "switchAccount",
+    HubInfo = 'hubInfo',
+    HubList = 'hubList',
+    Help = 'help',
+    ReportProblem = 'reportProblem',
+    TermsOfService = 'termsOfService'
 }
 
 export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
@@ -86,14 +88,60 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
 
             <ListItem
                 containerStyle={styles.listItem}
-                onPress={() => navigate(USER_MENU_SCREENS.UserAccount)}>
+                onPress={() => navigate(USER_MENU_SCREENS.AccountSettings)}>
                 <IconSvg color={palette.white} name={IconName.Account} width={30} height={30}/>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.UserAccount}/></ListItem.Title>
+                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AccountSettings}/></ListItem.Title>
                 </ListItem.Content>
-                <ChevronIcon direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right} size={IconSize.Button}/>
             </ListItem>
             <DividerGradient/>
+
+            {/*<ListItem*/}
+            {/*    containerStyle={styles.listItem}*/}
+            {/*    onPress={() => navigate(USER_MENU_SCREENS.HubInfo)}>*/}
+            {/*    <IconSvg color={palette.white} name={IconName.HubInfo} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.HubInfo}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
+
+            {/*<ListItem*/}
+            {/*    containerStyle={styles.listItem}*/}
+            {/*    onPress={() => navigate(USER_MENU_SCREENS.HubList)}>*/}
+            {/*    <IconSvg color={palette.white} name={IconName.HubList} fillColor={palette.white} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.HubList}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
+
+            {/*<ListItem*/}
+            {/*    containerStyle={styles.listItem}*/}
+            {/*    onPress={() => navigate(USER_MENU_SCREENS.Help)}>*/}
+            {/*    <IconSvg color={palette.white} name={IconName.Helper} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.Help}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
+
+
+            {/*<ListItem containerStyle={styles.listItem} onPress={() => navigate(USER_MENU_SCREENS.ReportProblem)}>*/}
+            {/*    <IconSvg color={palette.white} name={IconName.ReportProblem} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.ReportProblem}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
+
+            {/*<ListItem containerStyle={styles.listItem} onPress={() => navigate(USER_MENU_SCREENS.TermsOfService)}>*/}
+            {/*    <IconSvg color={palette.white} name={IconName.TermsOfService} width={30} height={30}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.TermsOfService}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
             {selectedHubId &&
                 <ListItem containerStyle={styles.listItem} onPress={() => navigate(USER_MENU_SCREENS.HubSettings)}>
@@ -114,15 +162,6 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
             </ListItem>}
             {selectedHubId && <DividerGradient/>}
 
-            {/*<ListItem style={$disabled} containerStyle={styles.listItem}*/}
-            {/*          onPress={() => navigate(USER_MENU_SCREENS.AddAccount)}>*/}
-            {/*    <IconSvg name={IconName.Account} width={30} height={30}/>*/}
-            {/*    <ListItem.Content>*/}
-            {/*        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AddAccount}/></ListItem.Title>*/}
-            {/*    </ListItem.Content>*/}
-            {/*</ListItem>*/}
-            {/*<DividerGradient/>*/}
-
             <ListItem onPress={() => navigate(NAVIGATIONS.AddHubStack)} containerStyle={styles.listItem}>
                 <IconSvg name={IconName.PlusSmall} width={30} height={30}/>
                 <ListItem.Content>
@@ -131,13 +170,13 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem onPress={() => navigate(USER_MENU_SCREENS.SwitchAccount)} containerStyle={styles.listItem}>
-                <Icon type={IconType.Feather} name={'refresh-cw'} size={IconSize.Button} color={palette.white}/>
-                <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.SwitchAccount}/></ListItem.Title>
-                </ListItem.Content>
-            </ListItem>
-            <DividerGradient/>
+            {/*<ListItem onPress={() => navigate(USER_MENU_SCREENS.SwitchAccount)} containerStyle={styles.listItem}>*/}
+            {/*    <Icon type={IconType.Feather} name={'refresh-cw'} size={IconSize.Button} color={palette.white}/>*/}
+            {/*    <ListItem.Content>*/}
+            {/*        <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.SwitchAccount}/></ListItem.Title>*/}
+            {/*    </ListItem.Content>*/}
+            {/*</ListItem>*/}
+            {/*<DividerGradient/>*/}
 
             {/*<ListItem style={$disabled} onPress={() => navigate(USER_MENU_SCREENS.JoinToSystem)}*/}
             {/*          containerStyle={styles.listItem}>*/}

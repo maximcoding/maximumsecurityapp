@@ -37,18 +37,15 @@ export const useLogin = () => {
 
     const onSuccess = useCallback(async (userProfile: UserProfile, authUser) => {
         if (userProfile.email && !authUser?.emailVerified) {
-            navigate(SCREENS.VerificationEmail, {email: userProfile.email});
-            return;
+            return navigate(SCREENS.VerificationEmail, {email: userProfile.email});
         }
-
         if (isFirstTimeOpen) {
-            navigate(NAVIGATIONS.OnBoarding);
-        } else {
-            setIsAuthenticated(true);
+            return navigate(NAVIGATIONS.OnBoarding);
         }
+        setIsAuthenticated(true);
     }, [isFirstTimeOpen, setIsAuthenticated]);
 
-    const onLogin = useCallback(async () => {
+    const onLogin = async () => {
         let updatedProfile = {...userProfile, email};
         setUserProfile(updatedProfile);
         if (email && password) {
@@ -61,7 +58,7 @@ export const useLogin = () => {
                 setIsLoading(false);
             }
         }
-    }, [email, password, userProfile, login, setUserProfile, onSuccess]);
+    };
 
     const handleFacebookLogin = useCallback(async () => {
         const result = await LoginManager.logInWithPermissions(['public_profile', 'email', 'phone']);

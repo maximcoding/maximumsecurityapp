@@ -79,7 +79,7 @@ export const $textCenter: TextStyle = {
 export const $headerTitle: TextStyle = {
     ...$text,
     ...$textCenter,
-    fontSize: typography.fontSize.medium,
+    fontSize: typography.fontSize.normal,
     fontFamily: typography.fontFamily.proRoundedSemibold,
     color: palette.white,
 }

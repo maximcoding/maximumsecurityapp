@@ -42,6 +42,7 @@ export enum SCREENS {
     // Onboarding pages
     OnBoardingPages = 'onBoarding',
     Languages = 'languages',
+    HomeLanguages = 'homeLanguages',
     Quick = 'quick',
     Convenient = 'convenient',
     RealTime = 'realTime',

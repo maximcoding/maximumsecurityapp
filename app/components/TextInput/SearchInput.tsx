@@ -6,7 +6,7 @@ import {$buttonStyle, $buttonTextStyle} from "../Buttons/Button";
 import {spacing} from "../../theme";
 import {IconName} from "../../assets";
 import {IconSvg} from "../IconSvg";
-import {$text, $textSmallGray} from "../../shared/styles";
+import {$borderRadius, $text, $textSmallGray} from "../../shared/styles";
 
 export type SearchInputProps = {
     placeholder?: string;
@@ -25,19 +25,20 @@ export const SearchInput = (props: SearchInputProps) => {
     return (<View style={[$searchContainer, containerStyle]}>
         <IconSvg
             style={[$searchIcon, iconStyle]}
-            name={IconName.Search} fillColor={'#D9D9D9'} color={palette.black}/>
+            name={IconName.Search} fillColor={palette.gray4} color={palette.gray1}/>
         <TextInput
             onChange={(item: any) => onChange(item)}
             style={$searchInput}
-            placeholderTextColor={placeholderColor || palette.gray4}
+            placeholderTextColor={placeholderColor || palette.gray2}
             placeholder={placeholder || 'search'}/>
     </View>)
 }
 
 const $searchContainer: ViewStyle = {
-    ...$buttonStyle,
+    height: 50,
+    borderRadius: $borderRadius,
     paddingVertical: 0,
-    backgroundColor: '#D9D9D9',
+    backgroundColor: palette.gray4,
     flexDirection: 'row',
     justifyContent: 'center',
     paddingLeft: spacing.xs,
@@ -45,7 +46,7 @@ const $searchContainer: ViewStyle = {
 
 const $searchIcon: TextStyle = {
     paddingTop: 12,
-    padding: spacing.xxs,
+    // padding: spacing.xxs,
 }
 
 const $searchInput: TextStyle = {
