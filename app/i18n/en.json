@@ -214,7 +214,8 @@
   "partial": "Partial",
   "night": "Night",
   "addPlus": "Add +",
-  "autoBypass": "Auto bypass",
+  "autoBypass": "Auto bypass:",
+  "instant": "Instant",
   "cycles": "Cycles",
   "setSystemDateAndTime": "Set System Date/Time",
   "armSettings": "Arm Settings",
@@ -495,5 +496,10 @@
   "help": "Help",
   "reportProblem": "Report a problem",
   "termsOfService": "Terms of service",
-  "appVersion": "App version"
+  "appVersion": "App version",
+  "deviceParameters": "Device parameters",
+  "firmwareVersion": "Firmware version:",
+  "deviceID": "Device ID:",
+  "removeDevice": "Remove device",
+  "zoneType": "Zone type"
 }

@@ -6,7 +6,7 @@ import {isRTL} from "../i18n";
 
 
 export const $flex1 = {flex: 1};
-export const $borderRadius = 8;
+export const $borderRadius = 10;
 
 export const $grayedOut: ViewStyle = {opacity: 0.2}
 
@@ -76,10 +76,18 @@ export const $textCenter: TextStyle = {
     textAlign: 'center'
 };
 
+export const $sectionTitle: TextStyle = {
+    ...$text,
+    fontSize: typography.fontSize.medium,
+    fontFamily: typography.fontFamily.proRoundedSemibold,
+    letterSpacing: 1.1,
+    color: palette.white
+}
+
 export const $headerTitle: TextStyle = {
     ...$text,
     ...$textCenter,
-    fontSize: typography.fontSize.normal,
+    fontSize: typography.fontSize.medium,
     fontFamily: typography.fontFamily.proRoundedSemibold,
     color: palette.white,
 }
