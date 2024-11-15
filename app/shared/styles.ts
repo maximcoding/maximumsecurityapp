@@ -302,8 +302,9 @@ export const alignSelfCenter$: ViewStyle = {
     alignSelf: 'center'
 }
 
+export const $row: ViewStyle = {flexDirection: 'row'};
 export const $rowCenter: ViewStyle = {
-    flexDirection: 'row',
+    ...$row,
     alignItems: 'center'
 };
 

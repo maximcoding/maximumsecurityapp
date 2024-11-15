@@ -2,7 +2,7 @@ import {Screen} from "../../components/Screen/Screen.tsx";
 import {$accordionListItemIcon, $disabled, $grayedOut, $listItem, $screenWithPadding} from "../../shared/styles.ts";
 import {ListItem} from "@rneui/base";
 import {navigate} from "../../navigators";
-import {IconSvg} from "../../components";
+import {IconSvg, ScreenX} from "../../components";
 import {IconName} from "../../assets";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
@@ -12,6 +12,8 @@ import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import {palette} from "../../theme";
 import {useHubName} from "../../hooks/useHubName.tsx";
 import {useTranslation} from "react-i18next";
+import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
+import {IconSize} from "../../theme/sizing.ts";
 
 export enum HUB_ADVANCED_SETTINGS_NAVIGATIONS {
     SystemOptions = 'systemOptions',
@@ -38,10 +40,10 @@ export const AdvancedSettings = () => {
 
     const iconColor = expanded ? palette.green : palette.gray1;
 
-    return (<Screen style={$screenWithPadding}>
+    return (<ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
 
             <ListItem.Accordion
-                // icon={<ChevronIcon direction={ChevronIconDir.right} size={IconSize.Button}/>}
+                icon={<ChevronIcon direction={ChevronIconDir.down} size={IconSize.Button}/>}
                 containerStyle={$listItem}
                 content={
                     <>
@@ -148,6 +150,6 @@ export const AdvancedSettings = () => {
                 </ListItem.Content>
             </ListItem>
             <DividerGradient/>
-        </Screen>
+        </ScreenX>
     )
 }

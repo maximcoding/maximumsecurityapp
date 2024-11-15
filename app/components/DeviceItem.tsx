@@ -20,6 +20,9 @@ import SwipeableListItem from "./SwipeableListItem.tsx";
 import {useApiService} from "../services/api.service.ts";
 import {useStore} from "../store/app.store.ts";
 import {isRTL} from "../i18n";
+import {ListItemValue} from "./ListItem/ListItemValue.tsx";
+import {useShabbatStatus} from "../hooks/useShabbatStatus.tsx";
+import {useTranslation} from "react-i18next";
 
 export interface DeviceItemProps {
     reportedZones: any;
@@ -36,11 +39,13 @@ export interface IZoneWithPartitions {
 
 export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
 
+    const {t} = useTranslation();
     const [zoneId, setZoneId] = useState(ID(item.zone.id));
     const [battery, setBattery] = useState<number>(null);
     const [signal, setSignal] = useState<number>(null);
     const {removeZone} = useApiService();
     const {loadZones, selectedHubId} = useStore();
+    const {shabbatStatus, getShabbatStatus} = useShabbatStatus();
     const handleZoneFeatures = (zoneId: string) => {
         navigate(SCREENS.ZoneFeatures, {zoneId});
     }
@@ -63,6 +68,17 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
         } else {
             return <IconSvg name={IconName.Signal0}/>;
         }
+    }
+
+    const renderShabbatStatus = (zoneId: string) => {
+        // onPress={() => navigate(SCREENS.ShabbatStatusModal, {zoneId})}
+        return <ListItem containerStyle={$listItem}>
+            <IconSvg name={IconName.ShabbatStatus}/>
+            <ListItem.Content>
+                <ListItem.Title><ListItemTitle title={''} oneLine={true}/></ListItem.Title>
+            </ListItem.Content>
+            <ListItem.Title><ListItemValue numberOfLines={1} value={shabbatStatus ? t(shabbatStatus) : '--'}/></ListItem.Title>
+        </ListItem>
     }
 
     useEffect(() => {
@@ -102,7 +118,8 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
                             </View>
                         </View>
                     </ListItem.Content>
-                    <ChevronIcon direction={isRTL ? ChevronIconDir.left: ChevronIconDir.right} size={24} disabled={true}/>
+                    <ChevronIcon direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right} size={24}
+                                 disabled={true}/>
                 </ListItem>
             </TouchableOpacity>
             <View style={[$screenPadding]}><Divider/></View>

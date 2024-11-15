@@ -30,6 +30,8 @@ import Exclamation from './icons/exclamation.svg';
 import Reset from './icons/reset.svg';
 import Tag from './icons/tag.svg';
 import TT from './icons/tt.svg';
+import Popup from './icons/popup.svg';
+
 
 import Moked from './icons/moked.svg';
 import Dial from './icons/dial.svg';
@@ -204,6 +206,7 @@ export const ImageSvg = {
     Reset,
     YoutubeBlack,
     TT,
+    Popup,
     Tag,
     Moked,
     Dial,
@@ -253,6 +256,7 @@ export enum IconName {
     Exclamation = 'Exclamation',
     Reset = 'Reset',
     YoutubeBlack = 'YoutubeBlack',
+    Popup = 'Popup',
     TT = 'TT',
     Tag = 'Tag',
     Moked = 'Moked',
@@ -364,6 +368,7 @@ export const AppIcon = {
     [IconName.Exclamation]: Exclamation,
     [IconName.Reset]: Reset,
     [IconName.YoutubeBlack]: YoutubeBlack,
+    [IconName.Popup]: Popup,
     [IconName.TT]: TT,
     [IconName.Tag]: Tag,
     [IconName.Moked]: Moked,

@@ -6,8 +6,8 @@ import {fontSize, palette, spacing} from "../../theme";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {useStore} from "../../store/app.store";
 import {Avatar} from "../../components/Avatar/Avatar";
-import {$bottomButton, $disabled, $screenWithPadding, $textSmallGray,} from "../../shared/styles";
-import {Button, IconSvg} from "../../components";
+import {$bottomButton, $disabled, $flex1, $screenWithPadding, $textSmallGray,} from "../../shared/styles";
+import {Button, IconSvg, ScreenX} from "../../components";
 import {UserName} from "../../components/Avatar/AvatarUserName";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
@@ -16,6 +16,7 @@ import {Screen} from "../../components/Screen/Screen";
 import {NAVIGATIONS} from "../index";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing.ts";
+import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
 
 interface UserMenuScreenProps {
     navigation: any;
@@ -76,7 +77,8 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
         })
     }, [navigation]);
 
-    return (<Screen style={$screenWithPadding}>
+    return (<ScreenX preset={'scroll'} contentContainerStyle={styles.container}
+                     safeAreaEdges={["top", "bottom"]}>
 
 
             <View style={styles.avatarContainer}>
@@ -93,6 +95,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.AccountSettings}/></ListItem.Title>
                 </ListItem.Content>
+                <ChevronIcon size={IconSize.Button}/>
             </ListItem>
             <DividerGradient/>
 
@@ -145,10 +148,11 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
 
             {selectedHubId &&
                 <ListItem containerStyle={styles.listItem} onPress={() => navigate(USER_MENU_SCREENS.HubSettings)}>
-                    <IconSvg color={palette.white} name={IconName.AdvancedSettings} width={30} height={30}/>
+                    <IconSvg color={palette.white} name={IconName.HubInfo} width={30} height={30}/>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.HubSettings}/></ListItem.Title>
                     </ListItem.Content>
+                    <ChevronIcon size={IconSize.Button}/>
                 </ListItem>}
             {selectedHubId && <DividerGradient/>}
 
@@ -159,6 +163,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={USER_MENU_SCREENS.HubReports}/></ListItem.Title>
                 </ListItem.Content>
+                <ChevronIcon size={IconSize.Button}/>
             </ListItem>}
             {selectedHubId && <DividerGradient/>}
 
@@ -192,12 +197,12 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
                 <Button onPress={handleLogout} title={'logout'}/>
             </View>
 
-
-        </Screen>
+        </ScreenX>
     );
 };
 
 const styles = StyleSheet.create({
+    container: {...$flex1},
     avatarContainer: {alignItems: 'center'},
     avatarInnerContainer: {paddingVertical: spacing.md},
     avatar: {

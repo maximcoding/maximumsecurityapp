@@ -22,6 +22,7 @@ import {useTranslation} from "react-i18next";
 import {Screen} from "../../components/Screen/Screen.tsx";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {Loader} from "../../components/Loader.tsx";
+import {ScreenX} from "../../components";
 
 
 export enum ShabbatMode {
@@ -76,7 +77,7 @@ export const ShabbatModeScreen = ({route}) => {
         setAutoArmSetsIds(ids);
     };
 
-    const fetchData = async () => {
+    const fetchShabbatConfig = async () => {
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
         try {
             setIsLoading(true);
@@ -98,7 +99,7 @@ export const ShabbatModeScreen = ({route}) => {
 
     useEffect(() => {
         if (selectedHubId) {
-            fetchData();
+            fetchShabbatConfig();
         }
     }, [selectedHubId]);
 
@@ -149,17 +150,16 @@ export const ShabbatModeScreen = ({route}) => {
 
 
     const memoizedPickerItems = useMemo(() => {
-        return Object.values(ShabbatMode).map((modeValue) => (
-            <Picker.Item
+        return [ShabbatMode.ManualOnly, ShabbatMode.AutoManual, ShabbatMode.AutoAlwaysOn, ShabbatMode.Disabled]
+            .map((modeValue) => (<Picker.Item
                 key={modeValue}
                 style={mode === modeValue ? $selectedPicker : $pickerItem}
                 label={t(ShabbatModeText[modeValue])}
                 value={modeValue}
-            />
-        ));
+            />));
     }, [mode, t]);
 
-    return (<Screen style={$screenPadding}>
+    return (<ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
         {isLoading && <Loader/>}
         <ListItem containerStyle={$listItem} topDivider={false}>
             <Icon type={IconType.Feather} name={'calendar'} size={IconSize.Button} color={'yellow'}/>
@@ -215,7 +215,7 @@ export const ShabbatModeScreen = ({route}) => {
             is24Hour={true}
             onChange={onChangeTime}
         />}
-    </Screen>)
+    </ScreenX>)
 }
 
 const $row = [$listItem, {paddingVertical: spacing.xxs}];

@@ -12,7 +12,7 @@ export const useShabbatStatus = () => {
     const {selectedHubId, setIsLoading, setShabbatStatus, shabbatStatus} = useStore();
     const [selectedZone, setSelectedZone] = useState<Zone>();
     const [shabbatMode, setShabbatMode] = useState<string>();
-    const getShabbatStatus = async (zoneId: string) => {
+    const getZoneShabbatStatus = async (zoneId: string) => {
         setIsLoading(true);
         setZoneId(zoneId);
         const zone = await getZone(selectedHubId, zoneId);
@@ -36,10 +36,10 @@ export const useShabbatStatus = () => {
 
     useEffect(() => {
         if (zoneId) {
-            getShabbatStatus(zoneId);
+            getZoneShabbatStatus(zoneId);
         }
     }, [zoneId]);
 
 
-    return {shabbatMode, selectedZone, setSelectedZone, getShabbatStatus, setZoneId, setShabbatStatus, shabbatStatus};
+    return {shabbatMode, selectedZone, setSelectedZone, getShabbatStatus: getZoneShabbatStatus, setZoneId, setShabbatStatus, shabbatStatus};
 }

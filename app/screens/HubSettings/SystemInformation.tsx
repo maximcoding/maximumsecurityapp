@@ -69,18 +69,16 @@ export const SystemInformation = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true}
-                      topDivider={false}>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false} topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
                                value={''} onChange={() => {
                 }}
                                title={'hardwareVersion'}/>
             </ListItem>
-
             <DividerGradient/>
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true}
-                      topDivider={false}>
+
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false} topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
                                value={''} onChange={() => {
@@ -89,8 +87,7 @@ export const SystemInformation = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true}
-                      topDivider={false}>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false} topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
                                value={''} onChange={() => {
@@ -99,8 +96,7 @@ export const SystemInformation = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true}
-                      topDivider={false}>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false} topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
                                value={''} onChange={() => {
@@ -109,8 +105,7 @@ export const SystemInformation = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true}
-                      topDivider={false}>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
                                value={''} onChange={() => {
@@ -119,15 +114,14 @@ export const SystemInformation = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true}
-                      topDivider={false}>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
+                               inputStyle={{width: 100}}
                                value={REACT_APP_VERSION} onChange={() => {
                 }}
                                title={'systemSoftwareVersion'}/>
             </ListItem>
-            <DividerGradient/>
 
         </ListItem.Accordion>
         </>

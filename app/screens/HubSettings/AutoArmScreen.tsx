@@ -26,8 +26,8 @@ import {
     $textSmallWhite,
     $textWhite
 } from "../../shared/styles.ts";
+import {CONFIG_CACHE_KEY} from "./HubSettingsScreen.tsx";
 
-const CONFIG_CACHE_KEY = "config_autoArm";
 
 interface Daily {
     enable: number;
