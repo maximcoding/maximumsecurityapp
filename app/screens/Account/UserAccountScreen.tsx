@@ -63,7 +63,7 @@ export const UserAccountScreen = () => {
             .catch(err => Alert.alert('Error', 'An error occurred while trying to make the call', err?.message));
     };
 
-    const handleLanguagePress = () => navigate(SCREENS.Languages, {title: 'changeLanguage', isPreferences: true})
+    const handleLanguagePress = () => navigate(SCREENS.HomeLanguages, {title: 'changeLanguage', isPreferences: true})
     const handlePasswordPress = () => navigate(SCREENS.ChangePassword);
     const handlePhonePress = () => navigate(SCREENS.UpdatePhoneNumber);
 

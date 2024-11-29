@@ -40,7 +40,6 @@
   "wifi": "Wifi",
   "doNotShowAgain": "Do not show again",
   "login": "Log In",
-  "logout": "Logout",
   "signOut": "Sign Out",
   "signIn": "Sign In",
   "signup": "Sign Up",
@@ -326,7 +325,6 @@
   "enterPinCode": "Enter Pin Code",
   "automaticActivationTimer": "Automatic activation timer",
   "holidays": "Holidays",
-  "addSystem": "Add system",
   "systemOptions": "System options",
   "reportToTheCMS": "Report to the CMS",
   "selectedCMS": "Report to the CMS",
@@ -342,7 +340,6 @@
   "batteryReport": "Battery report",
   "rssiReport": "RSSI report",
   "settingsScreen": "Settings",
-  "addNewHub": "Add new hub",
   "hubName": "Hub name",
   "hubDeviceRemoval": "Hub device removal",
   "addAccount": "Add account",
@@ -501,5 +498,8 @@
   "firmwareVersion": "Firmware version:",
   "deviceID": "Device ID:",
   "removeDevice": "Remove device",
-  "zoneType": "Zone type"
+  "zoneType": "Zone type",
+  "addSystem": "Add system",
+  "logout": "Log Out",
+  "deviceRemoval": "Device removal"
 }

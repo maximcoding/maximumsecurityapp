@@ -44,9 +44,30 @@ export const $textSmall: TextStyle = {
     ...$text,
     fontSize: typography.fontSize.small,
 }
+
+export const $textTiny: TextStyle = {
+    ...$text,
+    fontSize: typography.fontSize.tiny,
+}
+
+export const $textMini: TextStyle = {
+    ...$text,
+    fontSize: typography.fontSize.mini,
+}
+
 export const $textSmallWhite: TextStyle = {
     ...$textSmall,
     color: palette.white,
+}
+
+export const $textMiniWhite: TextStyle = {
+    ...$textTiny,
+    color: palette.white,
+}
+
+export const $textMiniGray: TextStyle = {
+    ...$textMini,
+    color: palette.gray1,
 }
 export const $textSmallGray: TextStyle = {
     ...$textSmall, color: palette.gray1,
@@ -56,9 +77,6 @@ export const $textSmallGreen: TextStyle = {
     ...$textSmall, color: palette.green2,
 }
 
-export const $textTiny: TextStyle = {
-    ...$text, fontSize: typography.fontSize.mini,
-}
 
 export const $textTinyWhite: TextStyle = {
     ...$textTiny,
@@ -285,7 +303,7 @@ export const $screenPadding: ViewStyle = {
 }
 
 export const $modalPadding: ViewStyle = {
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.xs,
 }
 
 export const $screen: ViewStyle = {

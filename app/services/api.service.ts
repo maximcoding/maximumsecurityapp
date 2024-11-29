@@ -226,7 +226,10 @@ class ApiService implements IApiService {
             if (!auth().currentUser) {
                 throw new Error('User must be authenticated to perform this action');
             }
-            const result = await functions().httpsCallable('findUserByEmail')({hubID, email: email?.trim()?.toLowerCase()});
+            const result = await functions().httpsCallable('findUserByEmail')({
+                hubID,
+                email: email?.trim()?.toLowerCase()
+            });
             return result.data['user'];
         } catch (error) {
             console.error('searchUserByEmail err: ', error);
@@ -268,7 +271,13 @@ class ApiService implements IApiService {
             if (!userDevices || !Object.keys(userDevices)?.length) {
                 return [];
             }
-            return flatMap(userDevices);
+            const hubList = flatMap(userDevices);
+            const hubsWithStatuses = await Promise.all(hubList.map(async (hub) => {
+                const status = await this.getHubConnectionStatus(hub.id);
+                hub = {...hub, status};
+                return hub;
+            }));
+            return hubsWithStatuses;
         } catch (err) {
             throw err;
         } finally {
@@ -309,6 +318,16 @@ class ApiService implements IApiService {
         } finally {
         }
     }
+
+    getHubConnectionStatus = async (hubId: string) => {
+        try {
+            return await readFirebase(`devices/${hubId}/_cf`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+
     registerDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, name: string, userUID: string, onResponse?: any) => {
         const {code, expirationTime} = hubDevice;
         try {

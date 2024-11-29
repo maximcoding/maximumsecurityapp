@@ -11,7 +11,7 @@ import {DividerGradient} from "../../components/DividerGradient";
 import {useApiService} from "../../services/api.service";
 import {useStore} from "../../store/app.store";
 import {useTranslation} from "react-i18next";
-import SwipeableListItem from "../../components/SwipeableListItem";
+import SwipeListItem from "../../components/SwipeListItem.tsx";
 import {useUserAcl} from "../../hooks/useUserAcl.tsx";
 import {UserRole} from "../../types";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
@@ -33,6 +33,9 @@ import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.t
 import {isRTL} from "../../i18n";
 import {IconSize} from "../../theme/sizing.ts";
 import {UserProfile} from "../../types/userProfile.tsx";
+import {RemoveButton} from "../../components/Buttons/RemoveButton.tsx";
+import {ConfirmRemoveModal} from "../../components/Modal/ConfirmRemoveModal.tsx";
+import {Zone} from "../../types/zone.ts";
 
 export const UsersScreen = ({navigation}) => {
     const {role} = useUserAcl();
@@ -54,7 +57,8 @@ export const UsersScreen = ({navigation}) => {
     const [UIDS, setUIDS] = useState<string[]>();
     const [users, setUsers] = useState([]);
     const [usernamesMap, setUsernamesMap] = useState({});
-
+    const [isModalVisible, setModalVisible] = useState(false);
+    const [itemToRemove, setItemToRemove] = useState<any>();
     const navigateUserDetails = (uid: string) => navigate(SCREENS.UserDetails, {user: {...users[uid], uid}});
 
     const navigateAddNewUser = useCallback(() => navigate(SCREENS.UserDetails, {
@@ -109,10 +113,10 @@ export const UsersScreen = ({navigation}) => {
     }, [selectedHubId, getDeviceUsers, getUsersByHubID, setDeviceUsers, loadUsersFromHub]));
 
     const handleRemove = useCallback(
-        async (currentUID: string) => {
+        async () => {
             try {
-                await removeUserFromHub(selectedHubId, currentUID);
-                const newUIDS = UIDS?.filter((item) => item !== currentUID);
+                await removeUserFromHub(selectedHubId, itemToRemove.id);
+                const newUIDS = UIDS?.filter((item) => item !== itemToRemove.id);
                 setUIDS(newUIDS);
                 await saveUserName(uid, selectedHubId, uid, '');
             } catch (err) {
@@ -158,14 +162,16 @@ export const UsersScreen = ({navigation}) => {
         return user.email;
     }
 
+
     const renderUserItem = useCallback(
         ({item: uid}) => {
             return (
-                <SwipeableListItem key={uid} item={uid} onSwipeFromLeft={() => handleRemove(uid)}>
+                <SwipeListItem
+                    key={uid}
+                    swipeContent={<RemoveButton onPress={() => onRemovePress(users[uid], uid)}/>}>
                     <ListItem
                         onPress={() => navigateUserDetails(uid)}
-                        containerStyle={styles.listItem}
-                    >
+                        containerStyle={styles.listItem}>
                         <IconSvg name={IconName.User}/>
                         <ListItem.Content>
                             <ListItem.Title>
@@ -182,7 +188,7 @@ export const UsersScreen = ({navigation}) => {
                             size={IconSize.Button}/>
                     </ListItem>
                     <DividerGradient/>
-                </SwipeableListItem>
+                </SwipeListItem>
             );
         },
         [users, handleRemove, t, formatUsername]
@@ -191,8 +197,26 @@ export const UsersScreen = ({navigation}) => {
     const keyExtractor = useCallback((item) => item, []);
 
 
+    const hideConfirmModal = () => setModalVisible(false);
+
+    const confirmRemove = async () => {
+        await handleRemove();
+        hideConfirmModal();
+    };
+
+    const onRemovePress = async (user: UserProfile, uid: string) => {
+        setModalVisible(true);
+        setItemToRemove({...user, uid});
+    }
     return (
         <Screen style={styles.screen}>
+            <ConfirmRemoveModal
+                title={'userRemoval'}
+                isVisible={isModalVisible}
+                removeText={`${itemToRemove ? getUsername(itemToRemove, itemToRemove?.uid) : ''}?`}
+                onDismiss={hideConfirmModal}
+                onConfirm={confirmRemove}
+            />
             {isLoading && <Loader/>}
             <ListItem containerStyle={[styles.listItem, styles.listItemContainer]}>
                 <ListItem.Content style={styles.listItemContent}>

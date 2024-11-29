@@ -94,7 +94,7 @@ export const SelectedHub: FC<SelectedHubScreenProps> = (props) => {
 
     const handleOnHubAdd = useCallback(() => {
         if (selectedHubId && hubs?.length) {
-            navigate(SCREENS.HubsModal);
+            navigate(SCREENS.HubListModal);
         } else {
             navigate(NAVIGATIONS.AddHubStack);
         }

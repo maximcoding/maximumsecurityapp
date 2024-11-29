@@ -20,6 +20,10 @@ export type HubUnit = {
     name?: string;
     attempts?: number;
     isLocked?: boolean;
+    status: {
+        disconnectRep: number;
+        disconnectTime: number;
+    }
 }
 
 export type HubsRecords = Record<string, HubUnit>;

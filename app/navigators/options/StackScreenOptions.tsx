@@ -89,7 +89,7 @@ const StackModalScreenOptions: any = (props: any) => {
             display: 'none',
         },
         cardStyle: {
-            marginTop: 100,
+            marginTop: 20,
             backgroundColor: 'transparent'
         },
     }

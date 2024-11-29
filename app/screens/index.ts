@@ -55,7 +55,7 @@ export enum SCREENS {
     AddHubUseCamera = 'hubAddNewUseCamera',
     AddHubSuccess = 'hubAddedSuccess',
     SelectedHub = "selectedHub",
-    HubsModal = "hubsModal",
+    HubListModal = "hubsModal",
     Partitions = 'partitions',
     PartitionModal = 'partitionModal',
     AllDevices = 'allDevices',

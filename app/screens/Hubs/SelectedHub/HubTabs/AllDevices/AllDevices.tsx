@@ -8,6 +8,7 @@ import {$screenPadding} from "../../../../../shared/styles";
 import {useZoneHelper} from "../../../../../hooks/useZoneHelper";
 import {useApiService} from "../../../../../services/api.service";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {ca} from "date-fns/locale";
 
 
 const CACHE_KEY = 'reportedZonesCache';
