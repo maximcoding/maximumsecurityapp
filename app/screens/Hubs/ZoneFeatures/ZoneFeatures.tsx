@@ -72,10 +72,11 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const [led, setLed] = useState();
     const [pirSensitivity, setPirSensitivity] = useState();
     const [numberPulsePir, setNumberPulsePir] = useState();
+
+    const [parameters, setParameters] = useState({})
     const onRemoveDevice = () => {
 
     }
-
     const update = async (part: Partial<Zone>) => {
         const zone = {...selectedZone, ...part};
         setSelectedZone(zone);
@@ -84,7 +85,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const updateZoneEnable = (value) => {
         update({disabled: Number(!value)})
     }
-
     const updateAutoByPass = (value) => {
         const number = Number(value);
         const val = !isNaN(number) ? number : 0;
@@ -92,17 +92,13 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             update({autoDisableCount: val});
         }
     }
-
     const updateLED = (value) => {
     }
-
     const updatePirSensitivity = (value) => {
     }
-
     const updateByPassEnabled = (value) => {
         update({userCanDisable: Number(value)});
     }
-
     const updateZoneType = (value) => {
     }
 
@@ -120,24 +116,9 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     }
     const resetAntiMask = () => {
     }
-
     const updateSvTransmittTime = (value) => {
 
     }
-
-    useEffect(() => {
-        if (zoneId && zones) {
-            setSelectedZone(zones.find(zone => zone.id === zoneId));
-            setZoneId(zoneId);
-        }
-    }, [zoneId, zones]);
-
-    useEffect(() => {
-        if (!selectedHubId || !selectedZone) {
-            return;
-        }
-        setDownloadUrl(`images/devices/${selectedHubId}/${selectedZone?.name}`);
-    }, [selectedHubId, selectedZone]);
 
     const renderFirstPage = () => {
         return <View>
@@ -220,7 +201,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             <DividerGradient/>
         </View>
     }
-
     const renderResponses = () => {
         return <View>
             <SectionTitle title={'zoneResponses'} style={{paddingVertical: spacing.md}}/>
@@ -361,7 +341,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             </ListItem.Accordion>
         </View>
     }
-
     const renderDeviceSettings = () => {
         return <View>
             <SectionTitle title={'deviceParameters'}/>
@@ -384,6 +363,25 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             </ListItem>
         </View>
     }
+
+    useEffect(() => {
+        if (zoneId && zones) {
+            setSelectedZone(zones.find(zone => zone.id === zoneId));
+            setZoneId(zoneId);
+        }
+    }, [zoneId, zones]);
+
+    useEffect(() => {
+        if (!selectedHubId || !selectedZone) {
+            return;
+        }
+        setDownloadUrl(`images/devices/${selectedHubId}/${selectedZone?.name}`);
+    }, [selectedHubId, selectedZone]);
+
+    useEffect(() => {
+        // "1,2,3,4,5,6,7,8,9,10"
+        console.log('params', selectedZone?.detector.params); //
+    }, [selectedZone]);
 
     if (!selectedZone) {
         return <Loader/>
@@ -423,9 +421,8 @@ const styles = StyleSheet.create({
     },
     removeDevice: {paddingVertical: spacing.xxxl},
     imageStyle: {
-        width: responsiveSize(210),
-        height: responsiveSize(120),
-        opacity: 0.3,
+        width: responsiveSize(185),
+        height: responsiveSize(110),
         borderRadius: 0,
     },
     imageContainer: {
@@ -438,9 +435,9 @@ const styles = StyleSheet.create({
         left: 20
     },
     placeholderStyle: {
-        width: '100%',
         borderRadius: 0,
-        height: responsiveSize(80),
+        width: responsiveSize(185),
+        height: responsiveSize(110),
     },
     selectPicker: {
         ...$textSmall,

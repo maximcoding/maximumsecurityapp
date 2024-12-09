@@ -214,7 +214,7 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
                     <View style={styles.hubItem}>
                         <TouchableOpacity onPress={onPressHub} style={styles.hubDetails}>
                             <Image source={ImagePng.HubBlack} style={styles.hubImage}/>
-                            <View style={{top: 42, left: 65, position: 'absolute'}}>
+                            <View style={{top: 20, left: 60, position: 'absolute'}}>
                                 {<StatusDot status={isHubDisconnected(hub) ? StatusEnum.Offline : StatusEnum.Online}/>}
                             </View>
                             <View>
