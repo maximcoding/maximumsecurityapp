@@ -204,13 +204,12 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
         </View>
     }
 
-    const displayTime = (hub: HubUnit) => getTimeAgoLabel(hub.status.disconnTS)?.toString();
-    const isHubDisconnected = (hub: HubUnit) => hub.status.disconnTS > 0 && hub.status.disconnRep > 0;
+    const displayTime = (hub: HubUnit) => getTimeAgoLabel(hub.status.disconnTS, t)?.toString();
+    const isHubDisconnected = (hub: HubUnit) => hub?.status?.disconnTS > 0 && hub?.status?.disconnRep > 0;
     const colorHubName = (hub: HubUnit) => ({color: isHubDisconnected(hub) ? StatusColorMap[StatusEnum.Offline] : StatusColorMap[StatusEnum.Online]})
 
-    return (
-        <ScrollView style={[$flex1, $screenPadding]}>
-            {hubList.map((hub) => (
+    return (<ScrollView style={[$flex1, $screenPadding]}>
+            {hubList.map((hub: HubUnit) => (
                 <SwipeListItem key={hub.id} swipeContent={swipeContent()}>
                     <View style={styles.hubItem}>
                         <TouchableOpacity onPress={onPressHub} style={styles.hubDetails}>
@@ -230,8 +229,7 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
                     <DividerGradient/>
                 </SwipeListItem>
             ))}
-        </ScrollView>
-    )
+        </ScrollView>);
 };
 
 // Separate Component for RenderConfirmModal

@@ -502,5 +502,6 @@
   "addSystem": "Add system",
   "logout": "Log Out",
   "deviceRemoval": "Device removal",
-  "offlineSince": "Offline since:"
+  "offlineSince": "Offline since",
+  "justNow": "Just now"
 }

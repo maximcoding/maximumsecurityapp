@@ -125,7 +125,7 @@ export const AlertsScreen: FC<any> = ({route}) => {
                 user,
                 selectedHubId: alert.message.userName === selectedHubId ? selectedHubId : null,
                 ...alert.message,
-                daysAgo: getDaysAgoLabel(alert?.message.timeStamp),
+                daysAgo: getDaysAgoLabel(alert?.message.timeStamp, t),
                 timestamp: alert?.message.timeStamp,
             };
         });
