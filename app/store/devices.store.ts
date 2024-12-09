@@ -21,8 +21,8 @@ export type HubUnit = {
     attempts?: number;
     isLocked?: boolean;
     status: {
-        disconnectRep: number;
-        disconnectTime: number;
+        disconnRep: number;
+        disconnTS: number;
     }
 }
 

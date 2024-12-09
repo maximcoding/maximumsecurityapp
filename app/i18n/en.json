@@ -501,5 +501,6 @@
   "zoneType": "Zone type",
   "addSystem": "Add system",
   "logout": "Log Out",
-  "deviceRemoval": "Device removal"
+  "deviceRemoval": "Device removal",
+  "offlineSince": "Offline since:"
 }

@@ -17,7 +17,7 @@ import {avatar$} from "../Devices/Instructions/PressTamber/PressTamperScreen.tsx
 import {spacing} from "../../theme";
 import {Divider} from "../../components/Divider.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
-import {StatusCircle} from "../../components/Avatar/StatusCircle.tsx";
+import {StatusSpinningCircle} from "../../components/Avatar/StatusSpinningCircle.tsx";
 import {ScrollView} from "react-native-gesture-handler";
 import {useTranslation} from "react-i18next";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";

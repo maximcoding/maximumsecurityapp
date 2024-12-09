@@ -8,7 +8,7 @@ import {BorderGradient} from "../BorderGradient";
 import {IconName, ImageSvg} from "../../assets";
 import useCameraForUser from "../../hooks/useCameraForUser";
 import {Spinner} from "../Spinner";
-import {StatusCircle} from "./StatusCircle";
+import {StatusSpinningCircle} from "./StatusSpinningCircle.tsx";
 import {IconSvg} from "../IconSvg";
 import {IconSize} from "../../theme/sizing";
 import {palette} from "../../theme";
@@ -47,7 +47,7 @@ export const Avatar = (props: AvatarProps) => {
         onPress={handleOnPress}>
         <BorderGradient style={[styles.gradientBorder, props.style]}>
             {imageUri && <Image style={styles.image} source={{uri: imageUri}}/>}
-            {props.showCircle && imageUri && <StatusCircle/>}
+            {props.showCircle && imageUri && <StatusSpinningCircle/>}
             {!imageUri && !isLoading && <ImageSvg.Photo
                 style={[styles.uploadAvatar, props.placeholderTop && {top: props.placeholderTop}]}
                 height={props.placeholderHeight || 100}

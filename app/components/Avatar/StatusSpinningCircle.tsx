@@ -1,9 +1,9 @@
-import {Animated, Easing, StyleSheet, View} from "react-native";
+import {Animated, Easing, StyleSheet} from "react-native";
 import React, {useEffect, useRef} from "react";
-import {palette} from "../../theme";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen.tsx";
+import {StatusDot, StatusEnum} from "../StatusDot.tsx";
 
-export const StatusCircle = () => {
+export const StatusSpinningCircle = () => {
     const {sequence, timing, Value} = Animated;
     const {isFirstTimeOpen} = useIsFirstTimeOpen();
     const animatedRotate = useRef(new Value(0)).current;
@@ -38,7 +38,7 @@ export const StatusCircle = () => {
 
     return (
         <Animated.View style={[styles.animatedView, animatedStyle]}>
-            <View style={styles.circle}></View>
+            <StatusDot status={StatusEnum.Online}/>
         </Animated.View>
     );
 }
@@ -50,14 +50,5 @@ const styles = StyleSheet.create({
         zIndex: 1,
         height: 50,
         width: 50,
-    },
-    circle: {
-        backgroundColor: palette.green,
-        position: 'absolute',
-        bottom: 0,
-        right: 2,
-        borderRadius: 20,
-        height: 10,
-        width: 10
-    },
+    }
 });

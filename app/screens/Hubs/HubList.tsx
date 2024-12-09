@@ -20,14 +20,21 @@ import {palette, spacing} from "../../theme";
 import {useTranslation} from "react-i18next";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconSize} from "../../theme/sizing";
-import {$flex1, $row, $rowCenter, $screenPadding, $textBold, $textSmall, $textSmallWhite,} from "../../shared/styles";
+import {
+    $flex1,
+    $rowCenter,
+    $screenPadding,
+    $textBold,
+    $textSmallWhite,
+    $textTiny,
+    $textTinyWhite,
+} from "../../shared/styles";
 import {useStore} from "../../store/app.store";
 import {navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index";
 import {SearchItem} from "../../components/TextInput/SearchItem";
 import {CameraImage} from "../../components/CameraImage";
 import {useHubName} from "../../hooks/useHubName";
-import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {HubUnit} from "../../store/devices.store";
 import {useApiService} from "../../services/api.service.ts";
 import {SystemParams} from "../../types/systemParams.ts";
@@ -36,6 +43,8 @@ import {showLast4Digits} from "../../utils";
 import SwipeListItem from "../../components/SwipeListItem.tsx";
 import {RemoveButton} from "../../components/Buttons/RemoveButton.tsx";
 import {ConfirmRemoveModal} from "../../components/Modal/ConfirmRemoveModal.tsx";
+import {getTimeAgoLabel} from "../../utils/formatDate.ts";
+import {StatusColorMap, StatusDot, StatusEnum} from "../../components/StatusDot.tsx";
 
 export interface HubListProps {
     navigation: any;
@@ -195,6 +204,10 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
         </View>
     }
 
+    const displayTime = (hub: HubUnit) => getTimeAgoLabel(hub.status.disconnTS)?.toString();
+    const isHubDisconnected = (hub: HubUnit) => hub.status.disconnTS > 0 && hub.status.disconnRep > 0;
+    const colorHubName = (hub: HubUnit) => ({color: isHubDisconnected(hub) ? StatusColorMap[StatusEnum.Offline] : StatusColorMap[StatusEnum.Online]})
+
     return (
         <ScrollView style={[$flex1, $screenPadding]}>
             {hubList.map((hub) => (
@@ -202,7 +215,15 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
                     <View style={styles.hubItem}>
                         <TouchableOpacity onPress={onPressHub} style={styles.hubDetails}>
                             <Image source={ImagePng.HubBlack} style={styles.hubImage}/>
-                            <Text style={styles.hubText}>{hub.name || "..." + showLast4Digits(hub.id)}</Text>
+                            <View style={{top: 42, left: 65, position: 'absolute'}}>
+                                {<StatusDot status={isHubDisconnected(hub) ? StatusEnum.Offline : StatusEnum.Online}/>}
+                            </View>
+                            <View>
+                                <Text
+                                    style={[styles.hubText, colorHubName(hub)]}>{hub.name || "..." + showLast4Digits(hub.id)}</Text>
+                                {isHubDisconnected(hub) && <Text
+                                    style={[styles.hubText, $textTiny, {color: palette.gray1}]}>{t('offlineSince')} {displayTime(hub)}</Text>}
+                            </View>
                         </TouchableOpacity>
                         <IconSvg name={IconName.File}/>
                     </View>

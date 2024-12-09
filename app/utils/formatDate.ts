@@ -105,3 +105,24 @@ export const getDaysAgoLabel = (date) => {
     }
 }
 
+export const getTimeAgoLabel = (date) => {
+    const mDate = moment(date);
+    const now = moment();
+
+    const duration = moment.duration(now.diff(mDate));
+
+    const days = Math.floor(duration.asDays());
+    const hours = duration.hours();
+    const minutes = duration.minutes();
+
+    if (days === 0 && hours === 0 && minutes === 0) {
+        return 'Just now';
+    } else if (days === 0 && hours === 0) {
+        return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+    } else if (days === 0) {
+        return `${hours} hour${hours > 1 ? 's' : ''} and ${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+    } else {
+        return `${days} day${days > 1 ? 's' : ''}, ${hours} hour${hours > 1 ? 's' : ''} ago`;
+    }
+};
+

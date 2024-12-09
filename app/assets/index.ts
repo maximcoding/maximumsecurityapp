@@ -127,17 +127,15 @@ import {DetectorNameEnum} from "../types/detectors";
 
 
 export const DevicePng = {
-    [DetectorNameEnum.CurtainWirelessMini]: require(`./images/devices/curtain_mini_wireless.png`),
-    [DetectorNameEnum.CurtainProWireless]: require(`./images/devices/curtain_pro_wireless.png`),
-    [DetectorNameEnum.CurtainSlimWireless]: require(`./images/devices/curtain_slim_wireless.png`),
-
-    [DetectorNameEnum.GuardWireless]: require(`./images/devices/guard_wireless.png`),
-    [DetectorNameEnum.CornerWireless]: require(`./images/devices/corner_wireless.png`),
-    [DetectorNameEnum.MAGNETWireless]: require(`./images/devices/magnet_wireless.png`),
-    [DetectorNameEnum.WirelessSiren]: require(`./images/devices/wireless_siren.png`),
-    [DetectorNameEnum.SmokeWireless]: require(`./images/devices/smoke_wireless.png`),
-    [DetectorNameEnum.FloodWireless]: require(`./images/devices/flood_wireless.png`),
-
+    [DetectorNameEnum.CornerWL]: require(`./images/devices/corner_wl.png`),
+    [DetectorNameEnum.CurtainMiniWL]: require(`./images/devices/curtain_mini_wl.png`),
+    [DetectorNameEnum.CurtainProWL]: require(`./images/devices/curtain_pro_wl.png`),
+    [DetectorNameEnum.CurtainSlim]: require(`./images/devices/curtain_slim.png`),
+    [DetectorNameEnum.GuardWL]: require(`./images/devices/guard_wl.png`),
+    [DetectorNameEnum.MagnetWL]: require(`./images/devices/magnet_wl.png`),
+    [DetectorNameEnum.SirenWL]: require(`./images/devices/siren_wl.png`),
+    [DetectorNameEnum.SmokeWL]: require(`./images/devices/smoke_wl.png`),
+    [DetectorNameEnum.FloodWL]: require(`./images/devices/flood_wl.png`),
     [DetectorNameEnum.SmokeHeat]: require(`./images/devices/smoke_heat.png`),
     [DetectorNameEnum.Sig750]: require(`./images/devices/sig_750.png`),
 
