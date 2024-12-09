@@ -2,6 +2,7 @@ import {SCREENS} from "../../screens";
 import React from "react";
 import {createStackNavigator} from "@react-navigation/stack";
 import {
+    StackScreenWithBackButtonHeaderTitleOptions,
     StackScreenWithBackButtonOptions, StackScreenWithHeaderOptions,
 } from "../options/StackScreenOptions";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
@@ -32,7 +33,8 @@ const Stack = createStackNavigator<AddDeviceStackList>();
 
 export const AddDeviceStack = () => {
 
-    return <Stack.Navigator initialRouteName={SCREENS.AddDetectorGuidePages}>
+    return <Stack.Navigator
+        initialRouteName={SCREENS.AddDetectorGuidePages}>
 
         <Stack.Group>
             <Stack.Screen
@@ -62,13 +64,9 @@ export const AddDeviceStack = () => {
                 component={PressTamperScreen}/>
         </Stack.Group>
 
-        <Stack.Screen
-            name={SCREENS.AddDetectorDeviceSuccess}
-            component={AddDetectorSuccess}/>
+        <Stack.Screen name={SCREENS.AddDetectorDeviceSuccess} component={AddDetectorSuccess}/>
 
-        <Stack.Screen options={StackScreenWithHeaderOptions}
-                      name={SCREENS.AddDetectorDeviceAllProducts}
-                      component={AllProducts}/>
+        <Stack.Screen options={StackScreenWithHeaderOptions} name={SCREENS.AddDetectorDeviceAllProducts} component={AllProducts}/>
 
     </Stack.Navigator>
 }

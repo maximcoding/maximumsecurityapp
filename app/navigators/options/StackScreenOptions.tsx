@@ -38,7 +38,7 @@ const StackScreenWithBackButtonOptions = (props: any) => {
         headerTitleStyle: $headerTitle,
         headerTintColor: palette.white,
         headerStyle: {
-            height: $headerHeight,
+            // height: $headerHeight,
             backgroundColor: palette.transparent,
             borderBottomWidth: 0
         },

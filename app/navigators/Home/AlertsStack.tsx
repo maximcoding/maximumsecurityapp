@@ -14,9 +14,8 @@ const Stack = createNativeStackNavigator<NotificationsStackParamList>()
 
 export const AlertsStack = () => {
     return (
-        <Stack.Navigator initialRouteName={SCREENS.Alerts} screenOptions={props => {
-            return StackScreenOptions(props)
-        }}>
+        <Stack.Navigator initialRouteName={SCREENS.Alerts}
+                         screenOptions={props => {return StackScreenOptions(props)}}>
             <Stack.Screen name={SCREENS.Alerts} component={AlertsScreen}/>
             <Stack.Group screenOptions={StackModalScreenOptions}>
                 <Stack.Screen name={SCREENS.HubListModal} component={HubListModal}/>

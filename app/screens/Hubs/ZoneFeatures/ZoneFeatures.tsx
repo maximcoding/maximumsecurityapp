@@ -38,6 +38,7 @@ import {SectionTitle} from "../../../components/Titles/SectionTitle.tsx";
 import {IconSize} from "../../../theme/sizing.ts";
 import {DividerGradient} from "../../../components/DividerGradient.tsx";
 import {SCREENS} from "../../index.ts";
+import {DetectorIdNameMap} from "../../../types/detectors.ts";
 
 export interface ZoneFeaturesPropsParams {
     zoneId: string;
@@ -72,7 +73,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const [led, setLed] = useState();
     const [pirSensitivity, setPirSensitivity] = useState();
     const [numberPulsePir, setNumberPulsePir] = useState();
-
     const [parameters, setParameters] = useState({})
     const onRemoveDevice = () => {
 
@@ -95,6 +95,12 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const updateLED = (value) => {
     }
     const updatePirSensitivity = (value) => {
+    }
+    const showPirSensitivity = () => {
+        DetectorIdNameMap
+        console.log('showPirSensitivity', selectedZone.detector.id)
+        // if(selectedZone.detector.id)
+        return false;
     }
     const updateByPassEnabled = (value) => {
         update({userCanDisable: Number(value)});
@@ -119,7 +125,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const updateSvTransmittTime = (value) => {
 
     }
-
     const renderFirstPage = () => {
         return <View>
             <ListItem containerStyle={styles.listItem}>
@@ -217,6 +222,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                                 isExpanded={expanded}
                                 onPress={() => setExpanded(!expanded)}>
                 <Text style={[$textWhite, $textSemiBold]}>{t('adjustment')}</Text>
+
                 <ListItem containerStyle={[$listItem, {padding: 0}]}>
                     <SwitchRow labelText={'LED'}
                                showExclamation={false}
@@ -224,7 +230,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                                onValueChange={updateLED}
                     />
                 </ListItem>
-                <ListItem containerStyle={styles.listItem}>
+
+                {showPirSensitivity() && <ListItem containerStyle={styles.listItem}>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={'pirSensitivity'}/></ListItem.Title>
                     </ListItem.Content>
@@ -236,7 +243,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                         keyboardType={'numeric'}
                         maxLength={2}
                         onChangeText={updatePirSensitivity}/>
-                </ListItem>
+                </ListItem>}
+
                 <ListItem containerStyle={styles.listItem}>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={'numberPulsePir'}/></ListItem.Title>
@@ -250,6 +258,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                         maxLength={2}
                         onChangeText={updateNumberPulsePir}/>
                 </ListItem>
+
                 <ListItem containerStyle={styles.listItem}>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={'microwaveSensitivity'}/></ListItem.Title>
@@ -263,6 +272,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                         maxLength={2}
                         onChangeText={updateMicrowaveSensitivity}/>
                 </ListItem>
+
                 <ListItem containerStyle={styles.listItem}>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={'microwavePulse'}/></ListItem.Title>
@@ -276,6 +286,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                         maxLength={2}
                         onChangeText={updateMicrowavePulse}/>
                 </ListItem>
+
                 <ListItem containerStyle={styles.listItem}>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={'antimaskSensitivity'}/></ListItem.Title>
@@ -289,6 +300,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                         maxLength={2}
                         onChangeText={updateAntiMaskSensitivity}/>
                 </ListItem>
+
                 <ListItem containerStyle={styles.listItem}>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={'antimaskClass'}/></ListItem.Title>
@@ -302,6 +314,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                         maxLength={2}
                         onChangeText={updateAntiMaskClass}/>
                 </ListItem>
+
                 <ListItem containerStyle={styles.listItem}>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={'antimaskResponseTime'}/></ListItem.Title>
@@ -315,6 +328,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                         maxLength={3}
                         onChangeText={updateAntimaskResponseTime}/>
                 </ListItem>
+
                 <ListItem containerStyle={[$listItem, {padding: 0, paddingBottom: spacing.xxs}]}>
                     <ListItem.Content>
                         <ListItem.Title><ListItemTitle title={'resetAntimask'}/></ListItem.Title>
@@ -379,7 +393,9 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     }, [selectedHubId, selectedZone]);
 
     useEffect(() => {
+        console.log('selectedZone?.detector', selectedZone?.detector.id);
         // "1,2,3,4,5,6,7,8,9,10"
+        //  01, 02, 03, 04, 05, 06, 07, 08, 09, 0A, 0B, 0C, 0D, 0E, 0F , 10
         console.log('params', selectedZone?.detector.params); //
     }, [selectedZone]);
 

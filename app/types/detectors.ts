@@ -52,22 +52,18 @@ export const DetectorTypeId: { // @ts-ignore
 }
 export const DetectorIdNameMap: { // @ts-ignore
   [key: DetectorType]: DetectorNameEnum } = {
-  '01': DetectorNameEnum.CurtainWL,
-  '02': DetectorNameEnum.CurtainMiniWL,
-  '03': DetectorNameEnum.MagnetWL,
-  '04': DetectorNameEnum.VipWL,
-  '05': DetectorNameEnum.CurtainSlim,
-  '06': DetectorNameEnum.CurtainProWL,
-  '07': DetectorNameEnum.GuardWL,
-  '08': DetectorNameEnum.CornerWL,
-  '09': DetectorNameEnum.OutSmartWL,
-
-  '0B': DetectorNameEnum.FloodWL,
-
-
-  '10': DetectorNameEnum.SmokeWL,
-
-  '50': DetectorNameEnum.SirenWL,
+  '01': DetectorNameEnum.CurtainWL,   // type 1
+  '02': DetectorNameEnum.CurtainMiniWL, // // type 2
+  '03': DetectorNameEnum.MagnetWL, // // type 3
+  '04': DetectorNameEnum.VipWL, // // type 3
+  '05': DetectorNameEnum.CurtainSlim, // // type 5
+  '06': DetectorNameEnum.CurtainProWL, // // type 6
+  '07': DetectorNameEnum.GuardWL, // // type 7
+  '08': DetectorNameEnum.CornerWL, // // type 8
+  '09': DetectorNameEnum.OutSmartWL, // type 9
+  '0B': DetectorNameEnum.FloodWL, // type 11
+  '10': DetectorNameEnum.SmokeWL, // type 16
+  '50': DetectorNameEnum.SirenWL, // type 80
 }
 
 export type Detector = {

@@ -31,7 +31,7 @@ export const ProductItem = ({zone}: ProductItemProps) => {
   const name = (zone: Zone) => zone?.name;
   const imageSource = getDetectorImage(zone);
   return <View style={$product}>
-    <Image source={imageSource || ImagePng.HubBlack} style={$image}/>
+    <Image source={imageSource || ImagePng.HubBlack} style={imageSource ? $image: $hubImage}/>
     <Text style={$textSmallWhite}>{name(zone)}</Text>
   </View>;
 }
@@ -93,6 +93,13 @@ const $image: ImageStyle = {
   height: responsiveSize(50),
   width: responsiveSize(50),
 }
+
+const $hubImage: ImageStyle = {
+  height: responsiveSize(35),
+  width: responsiveSize(35),
+  margin: 17
+}
+
 
 const $buttons: ViewStyle = {
   justifyContent: 'flex-end',
