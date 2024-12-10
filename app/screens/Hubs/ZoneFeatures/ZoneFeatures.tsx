@@ -1,8 +1,10 @@
 import {$transparentButtonStyle, Button, IconSvg, ScreenX} from "../../../components";
 import {StyleSheet, Text, TextInput, TouchableOpacity, View} from "react-native";
 import {
-    $borderRadius, $flex1,
-    $listItem, $row,
+    $borderRadius,
+    $flex1,
+    $listItem,
+    $row,
     $screenPadding,
     $screenWithPadding,
     $textSemiBold,
@@ -38,7 +40,8 @@ import {SectionTitle} from "../../../components/Titles/SectionTitle.tsx";
 import {IconSize} from "../../../theme/sizing.ts";
 import {DividerGradient} from "../../../components/DividerGradient.tsx";
 import {SCREENS} from "../../index.ts";
-import {DetectorIdNameMap} from "../../../types/detectors.ts";
+import {getDetectorName} from "../../../utils/detector-utils.ts";
+import {DetectorFeatureEnum, detectorSupportsFeature} from "./detector.features.ts";
 
 export interface ZoneFeaturesPropsParams {
     zoneId: string;
@@ -73,7 +76,9 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const [led, setLed] = useState();
     const [pirSensitivity, setPirSensitivity] = useState();
     const [numberPulsePir, setNumberPulsePir] = useState();
-    const [parameters, setParameters] = useState({})
+    const [parameters, setParameters] = useState({});
+
+    const [detectorName, setDetectorName] = useState(null);
     const onRemoveDevice = () => {
 
     }
@@ -96,12 +101,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     }
     const updatePirSensitivity = (value) => {
     }
-    const showPirSensitivity = () => {
-        DetectorIdNameMap
-        console.log('showPirSensitivity', selectedZone.detector.id)
-        // if(selectedZone.detector.id)
-        return false;
-    }
     const updateByPassEnabled = (value) => {
         update({userCanDisable: Number(value)});
     }
@@ -123,10 +122,10 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const resetAntiMask = () => {
     }
     const updateSvTransmittTime = (value) => {
-
     }
     const renderFirstPage = () => {
         return <View>
+
             <ListItem containerStyle={styles.listItem}>
                 <SwitchRow labelText={'zoneEnable'}
                            showExclamation={true}
@@ -148,10 +147,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             <DividerGradient/>
 
             <ListItem containerStyle={styles.listItemFirst}>
-                <ZoneDelay enterDelaySeconds={selectedZone.enterDelay}
-                           exitDelaySeconds={selectedZone.exitDelay}
-                           onUpdate={update}
-                />
+                <ZoneDelay enterDelaySeconds={selectedZone.enterDelay} exitDelaySeconds={selectedZone.exitDelay}
+                           onUpdate={update}/>
             </ListItem>
             <DividerGradient/>
 
@@ -210,6 +207,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         return <View>
             <SectionTitle title={'zoneResponses'} style={{paddingVertical: spacing.md}}/>
             <DividerGradient/>
+
             <ListItem.Accordion containerStyle={styles.advancedSettingsSection}
                                 icon={<ChevronIcon direction={ChevronIconDir.down} size={IconSize.RoundButton}/>}
                                 content={<ListItem.Content>
@@ -231,127 +229,153 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                     />
                 </ListItem>
 
-                {showPirSensitivity() && <ListItem containerStyle={styles.listItem}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'pirSensitivity'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TextInput
-                        value={pirSensitivity}
-                        style={styles.advancedSettingsInput}
-                        placeholder={'1-20'}
-                        placeholderTextColor={palette.gray0}
-                        keyboardType={'numeric'}
-                        maxLength={2}
-                        onChangeText={updatePirSensitivity}/>
-                </ListItem>}
+                {
+                    detectorSupportsFeature(detectorName, DetectorFeatureEnum.PirSensitivity1) &&
+                    <ListItem containerStyle={styles.listItem}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={DetectorFeatureEnum.PirSensitivity1}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={pirSensitivity}
+                            style={styles.advancedSettingsInput}
+                            placeholder={'1-20'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={2}
+                            onChangeText={updatePirSensitivity}/>
+                    </ListItem>
+                }
 
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'numberPulsePir'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TextInput
-                        value={numberPulsePir}
-                        style={styles.advancedSettingsInput}
-                        placeholder={'0-3'}
-                        placeholderTextColor={palette.gray0}
-                        keyboardType={'numeric'}
-                        maxLength={2}
-                        onChangeText={updateNumberPulsePir}/>
-                </ListItem>
+                {
+                    detectorSupportsFeature(detectorName, DetectorFeatureEnum.PirPulseNumber1) &&
+                    <ListItem containerStyle={styles.listItem}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={DetectorFeatureEnum.PirPulseNumber1}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={numberPulsePir}
+                            style={styles.advancedSettingsInput}
+                            placeholder={'0-3'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={2}
+                            onChangeText={updateNumberPulsePir}/>
+                    </ListItem>
+                }
 
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'microwaveSensitivity'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TextInput
-                        value={microwaveSensitivity}
-                        style={styles.advancedSettingsInput}
-                        placeholder={'0-30'}
-                        placeholderTextColor={palette.gray0}
-                        keyboardType={'numeric'}
-                        maxLength={2}
-                        onChangeText={updateMicrowaveSensitivity}/>
-                </ListItem>
 
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'microwavePulse'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TextInput
-                        value={microwavePulse}
-                        style={styles.advancedSettingsInput}
-                        placeholder={'1-20'}
-                        placeholderTextColor={palette.gray0}
-                        keyboardType={'numeric'}
-                        maxLength={2}
-                        onChangeText={updateMicrowavePulse}/>
-                </ListItem>
+                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.MicrowaveSensitivity) &&
 
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'antimaskSensitivity'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TextInput
-                        value={antimaskSensitivity}
-                        style={styles.advancedSettingsInput}
-                        placeholder={'0-10'}
-                        placeholderTextColor={palette.gray0}
-                        keyboardType={'numeric'}
-                        maxLength={2}
-                        onChangeText={updateAntiMaskSensitivity}/>
-                </ListItem>
+                    <ListItem containerStyle={styles.listItem}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={DetectorFeatureEnum.MicrowaveSensitivity}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={microwaveSensitivity}
+                            style={styles.advancedSettingsInput}
+                            placeholder={'0-30'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={2}
+                            onChangeText={updateMicrowaveSensitivity}/>
+                    </ListItem>
+                }
 
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'antimaskClass'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TextInput
-                        value={antimaskClass}
-                        style={styles.advancedSettingsInput}
-                        placeholder={'0-10'}
-                        placeholderTextColor={palette.gray0}
-                        keyboardType={'numeric'}
-                        maxLength={2}
-                        onChangeText={updateAntiMaskClass}/>
-                </ListItem>
+                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.MicrowavePulseNumber) &&
+                    <ListItem containerStyle={styles.listItem}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={DetectorFeatureEnum.MicrowavePulseNumber}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={microwavePulse}
+                            style={styles.advancedSettingsInput}
+                            placeholder={'1-20'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={2}
+                            onChangeText={updateMicrowavePulse}/>
+                    </ListItem>
+                }
 
-                <ListItem containerStyle={styles.listItem}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'antimaskResponseTime'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TextInput
-                        value={selectedZone.autoDisableCount ? selectedZone.autoDisableCount + '' : null}
-                        style={styles.advancedSettingsInput}
-                        placeholder={'1-120'}
-                        placeholderTextColor={palette.gray0}
-                        keyboardType={'numeric'}
-                        maxLength={3}
-                        onChangeText={updateAntimaskResponseTime}/>
-                </ListItem>
+                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.AntimaskSensitivity) &&
+                    <ListItem containerStyle={styles.listItem}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={DetectorFeatureEnum.AntimaskSensitivity}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={antimaskSensitivity}
+                            style={styles.advancedSettingsInput}
+                            placeholder={'0-10'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={2}
+                            onChangeText={updateAntiMaskSensitivity}/>
+                    </ListItem>}
 
-                <ListItem containerStyle={[$listItem, {padding: 0, paddingBottom: spacing.xxs}]}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'resetAntimask'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TouchableOpacity style={styles.resetButton} onPress={resetAntiMask}>
-                        <IconSvg color={palette.white} name={IconName.Reset}/>
-                    </TouchableOpacity>
-                </ListItem>
+                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.AntimaskClass) &&
+                    <ListItem containerStyle={styles.listItem}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle title={DetectorFeatureEnum.AntimaskClass}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={antimaskClass}
+                            style={styles.advancedSettingsInput}
+                            placeholder={'0-10'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={2}
+                            onChangeText={updateAntiMaskClass}/>
+                    </ListItem>
+                }
+
+                {
+                    <ListItem containerStyle={styles.listItem}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={DetectorFeatureEnum.AntimaskResponseTime}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={selectedZone.autoDisableCount ? selectedZone.autoDisableCount + '' : null}
+                            style={styles.advancedSettingsInput}
+                            placeholder={'1-120'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={3}
+                            onChangeText={updateAntimaskResponseTime}/>
+                    </ListItem>
+                }
+
+                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.ResetAntimaskButton) &&
+                    <ListItem containerStyle={[$listItem, {padding: 0, paddingBottom: spacing.xxs}]}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={DetectorFeatureEnum.ResetAntimaskButton}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TouchableOpacity style={styles.resetButton} onPress={resetAntiMask}>
+                            <IconSvg color={palette.white} name={IconName.Reset}/>
+                        </TouchableOpacity>
+                    </ListItem>}
                 <DividerGradient/>
-                <ListItem containerStyle={styles.svTrasmitt}>
-                    <ListItem.Content>
-                        <ListItem.Title><ListItemTitle title={'svTransmittTime'}/></ListItem.Title>
-                    </ListItem.Content>
-                    <TextInput
-                        value={selectedZone.autoDisableCount ? selectedZone.autoDisableCount + '' : null}
-                        style={styles.svTransmittTimeInput}
-                        placeholder={'15-999'}
-                        placeholderTextColor={palette.gray0}
-                        keyboardType={'numeric'}
-                        maxLength={3}
-                        onChangeText={updateSvTransmittTime}/>
-                </ListItem>
-
+                {
+                    <ListItem containerStyle={styles.svTrasmitt}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle title={'svTransmittTime'}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={selectedZone.autoDisableCount ? selectedZone.autoDisableCount + '' : null}
+                            style={styles.svTransmittTimeInput}
+                            placeholder={'15-999'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={3}
+                            onChangeText={updateSvTransmittTime}/>
+                    </ListItem>
+                }
             </ListItem.Accordion>
         </View>
     }
@@ -389,6 +413,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         if (!selectedHubId || !selectedZone) {
             return;
         }
+        setDetectorName(getDetectorName(selectedZone));
         setDownloadUrl(`images/devices/${selectedHubId}/${selectedZone?.name}`);
     }, [selectedHubId, selectedZone]);
 

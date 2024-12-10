@@ -48,7 +48,6 @@ export const DetectorTypeId: { // @ts-ignore
   [DetectorNameEnum.FloodWL]: '0B',
   [DetectorNameEnum.SmokeWL]: '10',
   [DetectorNameEnum.SirenWL]: '50',
-
 }
 export const DetectorIdNameMap: { // @ts-ignore
   [key: DetectorType]: DetectorNameEnum } = {
