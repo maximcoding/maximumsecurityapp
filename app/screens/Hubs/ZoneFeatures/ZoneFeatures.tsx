@@ -230,7 +230,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                 </ListItem>
 
                 {
-                    detectorSupportsFeature(detectorName, DetectorFeatureEnum.PirSensitivity1) &&
+                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.PirSensitivity1) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
@@ -248,7 +248,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                 }
 
                 {
-                    detectorSupportsFeature(detectorName, DetectorFeatureEnum.PirPulseNumber1) &&
+                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.PirPulseNumber1) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
@@ -266,7 +266,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                 }
 
 
-                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.MicrowaveSensitivity) &&
+                {
+                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.MicrowaveSensitivity) &&
 
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
@@ -284,7 +285,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                     </ListItem>
                 }
 
-                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.MicrowavePulseNumber) &&
+                {
+                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.MicrowavePulseNumber) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
@@ -301,7 +303,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                     </ListItem>
                 }
 
-                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.AntimaskSensitivity) &&
+                {
+                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.AntimaskSensitivity) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
@@ -317,7 +320,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                             onChangeText={updateAntiMaskSensitivity}/>
                     </ListItem>}
 
-                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.AntimaskClass) &&
+                {
+                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.AntimaskClass) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle title={DetectorFeatureEnum.AntimaskClass}/></ListItem.Title>
@@ -350,7 +354,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                     </ListItem>
                 }
 
-                {detectorSupportsFeature(detectorName, DetectorFeatureEnum.ResetAntimaskButton) &&
+                {
+                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.ResetAntimaskButton) &&
                     <ListItem containerStyle={[$listItem, {padding: 0, paddingBottom: spacing.xxs}]}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
@@ -361,6 +366,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                         </TouchableOpacity>
                     </ListItem>}
                 <DividerGradient/>
+
                 {
                     <ListItem containerStyle={styles.svTrasmitt}>
                         <ListItem.Content>
