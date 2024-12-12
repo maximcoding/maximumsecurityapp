@@ -40,8 +40,9 @@ import {SectionTitle} from "../../../components/Titles/SectionTitle.tsx";
 import {IconSize} from "../../../theme/sizing.ts";
 import {DividerGradient} from "../../../components/DividerGradient.tsx";
 import {SCREENS} from "../../index.ts";
-import {getDetectorName} from "../../../utils/detector-utils.ts";
+import {decimalTypeToHex, getDetectorName} from "../../../utils/detector-utils.ts";
 import {DetectorFeatureEnum, detectorSupportsFeature} from "./detector.features.ts";
+import {detectorLedON} from "../../../services/commands.ts";
 
 export interface ZoneFeaturesPropsParams {
     zoneId: string;
@@ -80,8 +81,9 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
     const [detectorName, setDetectorName] = useState(null);
     const onRemoveDevice = () => {
-
     }
+
+    const detectorId = decimalTypeToHex(selectedZone?.detector?.type) + selectedZone?.detector?.id;
     const update = async (part: Partial<Zone>) => {
         const zone = {...selectedZone, ...part};
         setSelectedZone(zone);
@@ -97,9 +99,12 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             update({autoDisableCount: val});
         }
     }
-    const updateLED = (value) => {
+    const updateLED = async (value) => {
+        // setLed(value);
+        // await detectorLedON(selectedHubId, detectorId, () => {});
     }
     const updatePirSensitivity = (value) => {
+     //   await pi
     }
     const updateByPassEnabled = (value) => {
         update({userCanDisable: Number(value)});
@@ -424,10 +429,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     }, [selectedHubId, selectedZone]);
 
     useEffect(() => {
-        console.log('selectedZone?.detector', selectedZone?.detector.id);
         // "1,2,3,4,5,6,7,8,9,10"
         //  01, 02, 03, 04, 05, 06, 07, 08, 09, 0A, 0B, 0C, 0D, 0E, 0F , 10
-        console.log('params', selectedZone?.detector.params); //
     }, [selectedZone]);
 
     if (!selectedZone) {

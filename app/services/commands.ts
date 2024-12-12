@@ -1,5 +1,6 @@
 import {writeFirebase} from "./api.service";
 import {ID} from "../utils/detector-utils";
+import {Alert} from "react-native";
 
 const path = (hubId: string) => `devices/${hubId}/desired/cmd`;
 
@@ -45,29 +46,49 @@ export const partDisarm = async (selectedHubId: string, partitionId: number, pin
 export const shabbatModeStart = async (selectedHubId: string, uid: string, onResponse: any) => {
     const time = new Date().getTime().toString();
     const cmd = `shabbat mode start:${time}:${uid}`;
+    try {
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 export const reportZones = async (selectedHubId: string, onResponse: (res: any) => any) => {
     const cmd = `report zones`;
+    try {
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 export const rssiTestStart = async (selectedHubId: string, detectorId: string, onResponse: any) => {
     const cmd = detectorId ? `rssi test ${detectorId}` : `rssi test all`;
+    try {
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 export const rssiTestStop = async (selectedHubId: string, onResponse: any) => {
     const cmd = `rssi test stop`;
-    await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    try {
+        await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 
 // write to desired->zones->XYZ->detector->ABCDEF->params
 export const writeDetectorParams = async (selectedHubId: string, detectorId: string, onResponse: any) => {
     const cmd = `det params write ${detectorId}`;
-    await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    try {
+        await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 // read from reported->detectors->ABCDEF
@@ -78,39 +99,60 @@ export const readDetectorParams = async (selectedHubId: string, detectorId: stri
 
 export const detectorLedON = async (selectedHubId: string, detectorId: string, onResponse: any) => {
     const cmd = `det params ledON ${detectorId}`;
-    await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    try {
+        await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 
 // Write siren parameters as in desired->configs->sirens->wireless->XY->parameters; where sirenID ABCDEF is defined to the siren.
 export const sirenWirelessWrite = async (selectedHubId: string, detectorId: string, onResponse: any) => {
     const cmd = `siren wireless write ${detectorId}`;
-    await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    try {
+        await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 
 export const sirenLearnStart = async (uid: string, selectedHubId: string, onResponse: (res: any) => any) => {
     const time = new Date().getTime().toString();
     const cmd = `siren learn start :${time}:${uid}`;
-    await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    try {
+        await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 // Read sirenID ABCDEF parameters and save them in reported->sirens->ABCDEF; ABCDEF is the siren ID
 export const sirenWirelessRead = async (selectedHubId: string, detectorId: string, onResponse: any) => {
     const cmd = `siren wireless read ${detectorId}`;
-    await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    try {
+        await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 export const sirenTop = async (selectedHubId: string, detectorId: string, onResponse: any) => {
     const cmd = `siren stop`;
-    await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    try {
+        await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
 
 // The detector shall start an AntiMask processing procedure, here the tech guy does the work.
 export const startAntiMask = async (selectedHubId: string, detectorId: string, onResponse: any) => {
     const cmd = `det params antiMask ${detectorId}`;
+    try {
     await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    } catch (e) {
+        Alert.alert(e.message);
+    }
 }
-
-
-// robbery code set {XYZT}
