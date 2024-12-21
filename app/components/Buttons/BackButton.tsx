@@ -31,11 +31,18 @@ export const BackButton = ({onPress, title, style, showTitle = false, ...props}:
     const renderPreviousScreenTitle = () => (<Text style={{}}>{t(title || previousScreenName)}</Text>);
 
     return (<TouchableOpacity
-        style={style}
+        style={style || $backButton}
         onPress={handleOnPress}>
         <ChevronIcon direction={isRTL ? ChevronIconDir.right : ChevronIconDir.left}/>
         {showTitle && renderPreviousScreenTitle()}
     </TouchableOpacity>);
 }
 
-export const $backButton: TextStyle = {color: palette.gray0}
+export const $backButton: TextStyle = {
+    color: palette.gray0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 50,
+    height: 50,
+    bottom: 14,
+}

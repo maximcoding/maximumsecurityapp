@@ -70,16 +70,22 @@ export const UsersScreen = ({navigation}) => {
     const filterOnlyUIDs = useCallback((uids) => uids?.filter((key) => key.length > 20), []);
     const addTechnician = useCallback((uids) => [...uids, t("installer")], [t]);
 
-    const loadUsersFromHub = useCallback(async () => {
-        const cachedUids = getDeviceUIds(selectedHubId);
-        setUIDS(cachedUids);
+
+    const updateUserNames = async (uids) => {
         let namesMap = {};
-        await Promise.all(cachedUids.map(async (userUid) => {
+        await Promise.all(uids.map(async (userUid) => {
             const res = await getUserName(uid, selectedHubId, userUid);
             namesMap[userUid] = res?.username;
             return res;
         }));
         setUsernamesMap(namesMap);
+    }
+
+    const loadUsersFromHub = useCallback(async () => {
+        const cachedUids = getDeviceUIds(selectedHubId);
+        if(cachedUids) {
+            setUIDS(cachedUids);
+        }
         const res = await getDeviceAcl(selectedHubId);
         setIsLoading(false);
         let uids = Object.keys(res);
@@ -90,6 +96,7 @@ export const UsersScreen = ({navigation}) => {
             return;
         }
         setUIDS(uids);
+        updateUserNames(uids);
     }, [selectedHubId, getDeviceAcl, filterOnlyUIDs, addTechnician]);
 
     useFocusEffect(useCallback(() => {

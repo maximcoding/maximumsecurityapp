@@ -56,12 +56,6 @@ export const UserMenuStack = (props) => {
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
                           options={props => TitleScreenOptions(props, hubName, t)}/>
 
-            <Stack.Screen name={USER_MENU_SCREENS.HubSettings} component={HubSettingsScreen}
-                          options={props => TitleScreenOptions(props, hubName, t)}/>
-
-            <Stack.Screen name={USER_MENU_SCREENS.HubList as any} component={HubsList}
-                          options={props => TitleScreenOptions(props, '', t)}/>
-
             <Stack.Screen name={USER_MENU_SCREENS.UserDetails} component={UserDetailsScreen}
                           options={props => TitleScreenOptions(props, hubName, t)}/>
 

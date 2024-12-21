@@ -61,21 +61,18 @@ const OnBoardingPages = (props) => {
 
     const pages = [{
         header: <Header
-            containerStyle={styles.container}
             leftComponent={<BackButton onPress={goBack}/>}
-            centerComponent={<PageTitle title={'quick'} style={styles.header}/>}/>,
+            centerComponent={<PageTitle title={'quick'} style={styles.pageTitle}/>}/>,
         component: <Quick/>,
     }, {
         header: <Header
-            containerStyle={styles.container}
             leftComponent={<BackButton onPress={handlePageBack}/>}
-            centerComponent={<PageTitle title={'convenient'} style={styles.header}/>}/>,
+            centerComponent={<PageTitle title={'convenient'} style={styles.pageTitle}/>}/>,
         component: <Convenient/>,
     }, {
         header: <Header
-            containerStyle={styles.container}
             leftComponent={<BackButton onPress={handlePageBack}/>}
-            centerComponent={<PageTitle title={'realTime'} style={styles.header}/>}/>,
+            centerComponent={<PageTitle title={'realTime'} style={styles.pageTitle}/>}/>,
         component: <Realtime/>
     }
     ];
@@ -110,13 +107,9 @@ export const $backButton: TextStyle = {
 }
 
 const styles = StyleSheet.create({
-    container: {
-        minHeight: $headerHeight,
-        borderBottomWidth: 0,
-    },
-    header: {
-        fontSize: fontSize.xxlarge,
-        bottom: 18
+    pageTitle: {
+        fontSize: fontSize.xlarge,
+        bottom: 20
     },
 })
 

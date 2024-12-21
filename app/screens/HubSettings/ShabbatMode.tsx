@@ -1,4 +1,4 @@
-import {Alert, Platform, TextStyle, View} from "react-native";
+import {Alert, Platform, Text, TextStyle, View} from "react-native";
 import {getTimeFormatted, parseTimeToDate} from "../../utils/formatDate.ts";
 import React, {useEffect, useMemo, useState} from "react";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -19,10 +19,11 @@ import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {Picker} from "@react-native-picker/picker";
 import {useTranslation} from "react-i18next";
-import {Screen} from "../../components/Screen/Screen.tsx";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {Loader} from "../../components/Loader.tsx";
-import {ScreenX} from "../../components";
+import {$transparentButtonStyle, Button, ScreenX} from "../../components";
+import {cmdShabbatModeStart, cmdShabbatModeStop} from "../../services/commands.ts";
+import {useStore} from "../../store/app.store.ts";
 
 
 export enum ShabbatMode {
@@ -49,7 +50,7 @@ const CONFIG_CACHE_KEY = "shabbatModeConfig";
 export const ShabbatModeScreen = ({route}) => {
 
     const selectedHubId = route?.params?.hubId;
-
+    const {uid} = useStore();
     const [isLoading, setIsLoading] = useState(false);
     const [mode, setMode] = useState<ShabbatMode>();
     const [showTime, setShowTime] = useState(false);
@@ -58,6 +59,8 @@ export const ShabbatModeScreen = ({route}) => {
     const [calenderTime, setCalendarTime] = useState<any>();
     const [autoArmSetsIds, setAutoArmSetsIds] = useState<string[]>();
     const [autoArmSets, setAutoArmSets] = useState<{ [key: string]: AutoArmSet }>();
+    const [shabbatStartTime, setShabbatStartTime] = useState();
+    const [shabbatAutoArmTime, setShabbatAutoArmTime] = useState();
 
     const {t} = useTranslation();
     const {getSysParams, updateShabbatAutoArm, updateShabbatMode} = useApiService();
@@ -73,6 +76,8 @@ export const ShabbatModeScreen = ({route}) => {
     const setConfigState = (shabbatConfig: any) => {
         setMode(shabbatConfig.mode);
         setAutoArmSets(shabbatConfig.autoArmSets);
+        setShabbatStartTime(shabbatConfig.shabbatModeTime);
+        setShabbatAutoArmTime(shabbatConfig.shabbatAutoArmTime);
         const ids = Object.keys(shabbatConfig.autoArmSets)?.filter((key) => +key !== 0);
         setAutoArmSetsIds(ids);
     };
@@ -144,6 +149,12 @@ export const ShabbatModeScreen = ({route}) => {
         setIsLoading(false);
     }
 
+    const startShabatMode = async () => await cmdShabbatModeStart(selectedHubId, uid, () => {
+    });
+
+    const stopShabatMode = async () => await cmdShabbatModeStop(selectedHubId, uid, () => {
+    });
+
     const isAutoArmEnabled = (value: number) => value === 1;
 
     const labelText = (id: string) => t('autoArm') + ' ' + id;
@@ -172,7 +183,13 @@ export const ShabbatModeScreen = ({route}) => {
                 {memoizedPickerItems}
             </Picker>
         </ListItem>
-        <DividerGradient/>
+
+        {/*<SwitchRow*/}
+        {/*    disabled={mode === ShabbatMode.Disabled}*/}
+        {/*    labelText={'start'} showExclamation={false}*/}
+        {/*    isEnabled={shabbatAutoArmTime}*/}
+        {/*    onValueChange={value => handleEnabled(id, value)}/>*/}
+        {/*<DividerGradient/>*/}
         {autoArmSetsIds?.map((id: string) => (
             <View key={id}>
                 <ListItem

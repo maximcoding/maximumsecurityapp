@@ -1,6 +1,4 @@
-import {$headerTitle} from "../../shared/styles.ts";
-import {palette, spacing} from "../../theme";
-import {BackButton} from "../../components/Buttons/BackButton.tsx";
+import {spacing} from "../../theme";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle.tsx";
 import React from "react";
 import {responsiveSize} from "../../utils/responsive.ts";
@@ -14,18 +12,15 @@ export const TitleScreenOptions = (props, hubName?: string, t?: any) => {
 
     return {
         ...props,
-        headerShown: true, // mandatory
+        // ...StackScreenWithBackButtonHeaderTitleOptions,
+        // headerShown: true, // mandatory
         headerShadowVisible: false, // removed bottom border
         headerBackTitleVisible: false,
         headerBackVisible: false,
-        headerTitleAlign: 'center',
-        headerTitleStyle: $headerTitle,
-        headerTintColor: palette.white,
-        headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}
-                                      style={{
-                                          padding: spacing.sm,
-                                          right: spacing.xxs
-                                      }}/>,
+        // headerTitleAlign: 'center',
+        // headerTitleStyle: $headerTitle,
+        // headerTintColor: palette.white,
+        // headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}/>,
         headerTitle: (p) => <HeaderTitle style={{
             paddingHorizontal: spacing.xxs,
             // top: breadcrumbs ? 25: 0,

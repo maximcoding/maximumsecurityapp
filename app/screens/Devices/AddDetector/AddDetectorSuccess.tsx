@@ -1,41 +1,62 @@
 import React from "react"
 import {NAVIGATIONS, SCREENS} from "../../index";
-import {$bottomButton, $headerTitle, $subtitleStyle, $textSmallWhite} from "../../../shared/styles";
+import {$bottomButton, $headerTitle, $screenWithPadding, $subtitleStyle, $textSmallWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Image, ImageStyle, Text, TextStyle, View, ViewStyle} from "react-native";
 import {normalize} from "@rneui/themed";
 import {responsiveSize} from "../../../utils/responsive";
 import {fontSize, palette, spacing} from "../../../theme";
-import {Button} from "../../../components";
-import {StackActions, useNavigation} from "@react-navigation/native";
+import {Button, ScreenX} from "../../../components";
+import {RouteProp, StackActions, useNavigation} from "@react-navigation/native";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {useStore} from "../../../store/app.store";
 import {getDetectorImage} from "../../../utils/detector-utils";
 import {Zone} from "../../../types/zone";
 import {SystemParamPartition} from "../../../types/systemParams";
-import {navigate} from "../../../navigators";
+import {HubStackScreenList, navigate} from "../../../navigators";
+import {Screen} from "../../../components/Screen/Screen.tsx";
+import {HomeStackParamList} from "../../../navigators/Home/HomeStack.tsx";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {$indicatorStyle} from "../../../components/PagesView/PagesView.tsx";
+import {PageIndicator} from "react-native-page-indicator";
+import {useHubName} from "../../../hooks/useHubName.tsx";
 
-export type AddDeviceDetectorSuccessProps = {
+export interface AddDetectorSuccessParams {
+    zone: Zone;
+    partition: any;
+}
+
+interface AddDetectorSuccessPropsRoute extends RouteProp<any, any> {
+    params: AddDetectorSuccessParams | any
+}
+
+
+export type AddDetectorSuccessProps = {
     zone?: Zone;
     partition?: SystemParamPartition;
     onContinue: () => any;
+    navigation: NativeStackNavigationProp<any, any>,
+    route: AddDetectorSuccessPropsRoute;
 }
 
-export const AddDetectorSuccess = (props: AddDeviceDetectorSuccessProps) => {
+export const AddDetectorSuccess = (props: AddDetectorSuccessProps) => {
 
     const {selectedHubId, loadZones} = useStore();
-    const {zone, partition} = props;
+    const {hubName} = useHubName();
+    const {zone, partition} = props?.route?.params || props;
     const {t} = useTranslation();
     const navigation = useNavigation();
 
     const handleMoreProducts = () => {
-        const pushAction = StackActions.push(NAVIGATIONS.AddDeviceStack);
-        navigation.dispatch(pushAction);
+        const state = navigation.getState();
+        const currentIndex = state.index;
+        const previousScreenName = state.routes[currentIndex - 1]?.name;
+        navigate(previousScreenName);
     }
 
     const handleDone = () => {
         loadZones();
-        navigate(SCREENS.AddDetectorDeviceAllProducts);
+        navigate(SCREENS.AllProducts);
     }
 
     const handleZonePress = () => {
@@ -44,45 +65,55 @@ export const AddDetectorSuccess = (props: AddDeviceDetectorSuccessProps) => {
     const handlePartitionPress = () => {
     }
 
-    const subTitle = t('theDeviceHasBeenAddedTo') + ' ' + selectedHubId;
+    const subTitle = t('theDeviceHasBeenAddedTo') + ' ' + (hubName || selectedHubId);
 
-    return (<ScanScreen title={'success'}
-                        subtitle={subTitle}>
-
-            <View style={$imageContainer}>
-                {zone?.detector && getDetectorImage(zone) &&
-                    <Image source={getDetectorImage(zone)} style={$image}/>}
-            </View>
-
-            <Text style={$name}>{t('name')}</Text>
-
-            <View style={$grid}>
-                <View style={$row}>
-                    <Text style={$label}>{t('zoneNumber')}</Text>
-                    <Button
-                        // disabled={true}
-                        onPress={handleZonePress}
-                        style={$whiteButton}
-                        textStyle={$buttonTitle} title={zone?.name}/>
+    return (
+        <ScreenX
+            style={$screenWithPadding}
+            preset={'scroll'}
+            contentContainerStyle={{flex: 1, paddingTop: 50}}
+            safeAreaEdges={["top", "bottom"]}>
+            <ScanScreen
+                title={'success'}
+                subtitle={subTitle}>
+                <View style={$imageContainer}>
+                    {zone?.detector && getDetectorImage(zone) &&
+                        <Image source={getDetectorImage(zone)} style={$image}/>}
                 </View>
-                <View style={$row}>
-                    <Text style={$label}>{t('partition')}</Text>
-                    <Button
-                        // disabled={true}
-                        onPress={handlePartitionPress}
-                        style={$greenButton}
-                        textStyle={$buttonTitle}
-                        title={partition?.name}/>
+                <View style={$buttons}>
+                    <View style={$grid}>
+                        <Text style={$name}>{t('name')}</Text>
+                        <View style={$row}>
+                            <Text style={$label}>{t('zoneNumber')}</Text>
+                            <Button
+                                // disabled={true}
+                                onPress={handleZonePress}
+                                style={$whiteButton}
+                                textStyle={$buttonTitle} title={zone?.name}/>
+                        </View>
+                        <View style={$row}>
+                            <Text style={$label}>{t('partition')}</Text>
+                            <Button
+                                // disabled={true}
+                                onPress={handlePartitionPress}
+                                style={$greenButton}
+                                textStyle={$buttonTitle}
+                                title={partition?.name}/>
+                        </View>
+                    </View>
+                    <Button style={$moreProducts} onPress={handleMoreProducts} title={'moreProducts'}/>
+                    <Button style={$addDevice} textStyle={$done} onPress={handleDone} title={'done'}/>
                 </View>
-            </View>
-
-            <View style={$buttons}>
-                <Button style={$moreProducts} onPress={handleMoreProducts} title={'moreProducts'}/>
-                <Button style={$addDevice} textStyle={$done} onPress={handleDone} title={'done'}/>
-            </View>
-
-        </ScanScreen>
-    )
+            </ScanScreen>
+            <PageIndicator
+                style={$indicatorStyle}
+                variant={'beads'}
+                color={palette.white}
+                activeColor={palette.green}
+                count={3}
+                current={1}
+            />
+        </ScreenX>)
 }
 
 const $name: ViewStyle[] = [$textSmallWhite, {
@@ -91,7 +122,10 @@ const $name: ViewStyle[] = [$textSmallWhite, {
     borderBottomColor: palette.white,
     paddingVertical: spacing.xxs,
 }];
-const $grid = {paddingVertical: spacing.sm};
+const $grid: ViewStyle = {
+    paddingVertical: spacing.sm,
+    alignContent: 'center',
+};
 const $label = [$textSmallWhite, {flex: 1}]
 
 const $row: ViewStyle = {
@@ -119,20 +153,18 @@ const $greenButton: ViewStyle = {
 const $imageContainer: ViewStyle = {
     flexDirection: 'column',
     alignItems: "center",
-    justifyContent: 'center',
-    height: 120
+    height: 180
 }
 const $done = {color: palette.white};
 
 const $image: ImageStyle = {
-    height: responsiveSize(100),
-    width: responsiveSize(80),
+    height: 180,
+    width: 180,
 }
 
 const $buttons: ViewStyle = {
     flex: 1,
     justifyContent: 'flex-end',
-    // bottom: 60
 }
 
 const $moreProducts: ViewStyle = {

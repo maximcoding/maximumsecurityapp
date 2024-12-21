@@ -1,5 +1,5 @@
 import {$transparentButtonStyle, Button, IconSvg, ScreenX} from "../../../components";
-import {StyleSheet, Text, TextInput, TouchableOpacity, View} from "react-native";
+import {Alert, StyleSheet, Text, TextInput, TouchableOpacity, View} from "react-native";
 import {
     $borderRadius,
     $flex1,
@@ -8,7 +8,7 @@ import {
     $screenPadding,
     $screenWithPadding,
     $textSemiBold,
-    $textSmall,
+    $textSmall, $textSmallGray, $textSmallWhite,
     $textWhite
 } from "../../../shared/styles";
 import {RouteProp} from "@react-navigation/native";
@@ -41,8 +41,11 @@ import {IconSize} from "../../../theme/sizing.ts";
 import {DividerGradient} from "../../../components/DividerGradient.tsx";
 import {SCREENS} from "../../index.ts";
 import {decimalTypeToHex, getDetectorName} from "../../../utils/detector-utils.ts";
-import {DetectorFeatureEnum, detectorSupportsFeature} from "./detector.features.ts";
-import {detectorLedON} from "../../../services/commands.ts";
+import {DetectorParamIndex, DetectorFeatureType, detectorSupportsFeature} from "./detector.features.ts";
+import {cmdDetectorLedON, cmdWriteDetParams, cmdDetParamsAntiMask} from "../../../services/commands.ts";
+import {ZoneTypeEnum} from "./ZoneTypeModal.tsx";
+import {ConfirmRemoveModal} from "../../../components/Modal/ConfirmRemoveModal.tsx";
+import {Spinner} from "../../../components/Spinner.tsx";
 
 export interface ZoneFeaturesPropsParams {
     zoneId: string;
@@ -61,73 +64,180 @@ export interface ZoneFeaturesProps {
 export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
     const {zoneId} = route.params;
-    const {selectedHubId, zones, setIsLoading} = useStore();
-    const {updateZone} = useApiService();
+    const {selectedHubId, zones, setIsLoading, uid, loadZones, isLoading} = useStore();
+    const {updateZone, saveDetectorParams, removeZone, getDetectorParams} = useApiService();
+    const [isModalVisible, setModalVisible] = useState(false);
+    const [itemToRemove, setItemToRemove] = useState<Zone>();
     const {selectedZone, setSelectedZone, shabbatStatus, setZoneId, setShabbatStatus} = useShabbatStatus();
     const {t} = useTranslation();
     const [downloadUrl, setDownloadUrl] = useState('');
     const [expanded, setExpanded] = useState(true);
 
-    const [firmwareVersion, setFirmwareVersion] = useState('v.1.1.5.2');
-    const [deviceID, setDeviceID] = useState('106EAD23');
-    const [microwaveSensitivity, setMicrowaveSensitivity] = useState();
-    const [microwavePulse, setMicrowavePulse] = useState();
-    const [antimaskSensitivity, setAntimaskSensitivity] = useState();
-    const [antimaskClass, setAntimaskClass] = useState();
-    const [led, setLed] = useState();
-    const [pirSensitivity, setPirSensitivity] = useState();
-    const [numberPulsePir, setNumberPulsePir] = useState();
-    const [parameters, setParameters] = useState({});
+    const [firmwareVersion, setFirmwareVersion] = useState('----');
+    const [deviceID, setDeviceID] = useState('');
+
+    const [zoneType, setZoneType] = useState(selectedZone?.counterEventNum ? ZoneTypeEnum.Delay : ZoneTypeEnum.Instant);
+
+    const [parameters, setParameters] = useState<number[]>([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    const [pirSensitivity1, setPirSensitivity1] = useState<number>(0);
+    const [numberPulsePir1, setNumberPulsePir1] = useState<number>(0);
+
+    const [pirSensitivity2, setPirSensitivity2] = useState<number>(0);
+    const [numberPulsePir2, setNumberPulsePir2] = useState<number>(0);
+
+    const [microwaveSensitivity, setMicrowaveSensitivity] = useState<number>(0);
+    const [microwavePulse, setMicrowavePulse] = useState<number>();
+
+    const [antimaskSensitivity, setAntimaskSensitivity] = useState<number>(0);
+    const [antimaskClass, setAntimaskClass] = useState(0);
+    const [antimaskResponseTime, setAntimaskResponseTime] = useState(0);
+    const [led, setLed] = useState<boolean>(false);
+    const [sleepTime, setSleepTime] = useState(0);
+    const [sleepTimeResolution, setSleepTimeResolution] = useState(0);
 
     const [detectorName, setDetectorName] = useState(null);
-    const onRemoveDevice = () => {
+    const onRemoveDevice = async () => {
+        setModalVisible(true);
+        setItemToRemove(selectedZone);
     }
 
+    const confirmRemove = async () => {
+        try {
+            await removeZone(selectedHubId, selectedZone.id);
+            await loadZones();
+        } catch (err) {
+            Alert.alert("Could not remove zone from device", err?.message);
+        }
+    };
+    const hideConfirmModal = () => setModalVisible(false);
+
+    let getDetector = async () => getDetectorParams(selectedHubId, zoneId)
+
+    const cmdParamsWrite = async () => await cmdWriteDetParams(uid, selectedHubId, selectedZone?.detector?.id, (res) => {
+    });
+    const cmdLedOn = async () => await cmdDetectorLedON(uid, selectedHubId, selectedZone?.detector?.id, (res) => {
+    });
+    const cmdResetAntimask = async () => {
+    }
+    const convertParamsToDecimals = (params: string) => params?.split(',')?.map((value => parseInt(value, 16)));
+    const convertParamsToHex = (params: number[]) => params?.map(value => value.toString(16)?.toUpperCase()).join(',').toString();
     const detectorId = decimalTypeToHex(selectedZone?.detector?.type) + selectedZone?.detector?.id;
-    const update = async (part: Partial<Zone>) => {
+    const updateZoneFeature = async (part: Partial<Zone>) => {
         const zone = {...selectedZone, ...part};
-        setSelectedZone(zone);
         await updateZone(selectedHubId, zone);
     }
-    const updateZoneEnable = (value) => {
-        update({disabled: Number(!value)})
-    }
+    const updateZoneEnable = (value) => updateZoneFeature({disabled: Number(!value)})
     const updateAutoByPass = (value) => {
         const number = Number(value);
         const val = !isNaN(number) ? number : 0;
         if (val >= 0 && val <= 10) {
-            update({autoDisableCount: val});
+            updateZoneFeature({autoDisableCount: val});
         }
     }
-    const updateLED = async (value) => {
-        // setLed(value);
-        // await detectorLedON(selectedHubId, detectorId, () => {});
-    }
-    const updatePirSensitivity = (value) => {
-     //   await pi
-    }
-    const updateByPassEnabled = (value) => {
-        update({userCanDisable: Number(value)});
-    }
-    const updateZoneType = (value) => {
+    const updatePirSensitivity1 = async (value) => {
+        setPirSensitivity1(Number(value));
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.PirSensitivity1]] = Number(value);
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
     }
 
-    const updateMicrowaveSensitivity = (value) => {
+    const updateNumberPulsePir1 = async (value) => {
+        setNumberPulsePir1(Number(value));
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.PirPulseNumber1]] = Number(value);
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
     }
-    const updateMicrowavePulse = (value) => {
+
+    const updatePirSensitivity2 = async (value) => {
+        setPirSensitivity2(Number(value));
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.PirSensitivity2]] = Number(value);
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
     }
-    const updateNumberPulsePir = (value) => {
+
+    const updateNumberPulsePir2 = async (value) => {
+        setPirSensitivity2(Number(value));
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.PirPulseNumber2]] = Number(value);
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
     }
-    const updateAntiMaskSensitivity = (value) => {
+
+    const updateMicrowaveSensitivity = async (value) => {
+        setMicrowaveSensitivity(Number(value));
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.MicrowaveSensitivity]] = Number(value);
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
+    }
+    const updateMicrowavePulse = async (value) => {
+        setMicrowavePulse(Number(value));
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.MicrowavePulseNumber]] = Number(value);
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
+    }
+    const updateAntiMaskSensitivity = async (value) => {
+        setAntimaskSensitivity(Number(value));
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.AntimaskSensitivity]] = Number(value);
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
+    }
+
+    const updateSleepTime = async (value) => {
+        setSleepTime(value);
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.SleepTime]] = value;
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
+    }
+
+    const updateSleepResolution = async (value) => {
+        setSleepTimeResolution(value);
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.SleepTimeSec]] = value;
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
+    }
+
+    const updateLED = async (value) => {
+        setLed(value);
+        const detector = await getDetector();
+        const params = convertParamsToDecimals(detector.params);
+        params[DetectorParamIndex[DetectorFeatureType.Led]] = Number(value);
+        await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
+        await cmdParamsWrite();
+        await cmdLedOn();
     }
     const updateAntiMaskClass = (value) => {
+        setAntimaskClass(Number(value)); // TODO save to Cloud
     }
     const updateAntimaskResponseTime = (value) => {
+        setAntimaskResponseTime(Number(value)); // TODO save to Cloud
     }
-    const resetAntiMask = () => {
+
+    const updateByPassEnabled = async (value) => updateZoneFeature({userCanDisable: Number(value)});
+    const resetAntiMask = async () => cmdDetParamsAntiMask(uid, selectedHubId, selectedZone?.detector?.id, () => {
+    });
+    const updateSvTransmittTime = async (value) => updateZoneFeature({keepAlive: Number(value)});
+    const updateSoundType = (value) => {
     }
-    const updateSvTransmittTime = (value) => {
+    const updateActiveTime = (value) => {
     }
+
     const renderFirstPage = () => {
         return <View>
 
@@ -141,8 +251,10 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
             <ListItem containerStyle={styles.listItem}>
                 <ListItem.Content>
-                    {/*<ListItem.Title><ListItemTitle title={''} oneLine={true}/></ListItem.Title>*/}
-                    <ListItem.Title><ListItemValue numberOfLines={1} value={t(shabbatStatus)}/></ListItem.Title>
+                    <View style={[$row, {paddingVertical: spacing.xs}]}>
+                        {/*<ListItem.Title><ListItemTitle title={''} oneLine={true}/></ListItem.Title>*/}
+                        <ListItem.Title><ListItemValue numberOfLines={1} value={t(shabbatStatus)}/></ListItem.Title>
+                    </View>
                 </ListItem.Content>
                 <TouchableOpacity onPress={() => navigate(SCREENS.ShabbatStatusModal, {zoneId: selectedZone?.id})}>
                     {/*<ListItem.Title><ListItemValue numberOfLines={1} value={t(shabbatStatus)}/></ListItem.Title>*/}
@@ -151,23 +263,22 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={styles.listItemFirst}>
+            {selectedZone?.counterEventNum > 0 && <ListItem containerStyle={styles.listItemFirst}>
                 <ZoneDelay enterDelaySeconds={selectedZone.enterDelay} exitDelaySeconds={selectedZone.exitDelay}
-                           onUpdate={update}/>
-            </ListItem>
+                           onUpdate={updateZoneFeature}/>
+            </ListItem>}
             <DividerGradient/>
 
+            {isLoading && <Loader text="loading"/>}
             <ListItem containerStyle={styles.listItemFirst}>
                 <ListItem.Content>
-                    <View style={$row}>
+                    <View style={[$row, {paddingVertical: spacing.xs}]}>
                         <ListItem.Title><ListItemTitle title={'zoneType'}/></ListItem.Title>
-                        <View style={styles.exclamation}>
-                            <ImageSvg.Exclamation/>
-                        </View>
+                        <View style={styles.exclamation}><ImageSvg.Exclamation/></View>
                     </View>
                 </ListItem.Content>
-                <TouchableOpacity onPress={updateZoneType} style={$row}>
-                    <ListItem.Title><ListItemValue value={t('instant')}/></ListItem.Title>
+                <TouchableOpacity onPress={() => navigate(SCREENS.ZoneTypeModal, {zoneId})}>
+                    <ListItem.Title><ListItemValue value={t(zoneType)}/></ListItem.Title>
                 </TouchableOpacity>
                 <ChevronIcon direction={ChevronIconDir.down} size={24} disabled={true}/>
             </ListItem>
@@ -226,61 +337,96 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                                 onPress={() => setExpanded(!expanded)}>
                 <Text style={[$textWhite, $textSemiBold]}>{t('adjustment')}</Text>
 
-                <ListItem containerStyle={[$listItem, {padding: 0}]}>
-                    <SwitchRow labelText={'LED'}
-                               showExclamation={false}
-                               isEnabled={led}
-                               onValueChange={updateLED}
-                    />
-                </ListItem>
-
                 {
-                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.PirSensitivity1) &&
+                    // PARAM 9
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.Led) &&
+                    <ListItem containerStyle={[$listItem, {padding: 0}]}>
+                        <SwitchRow labelText={'LED'}
+                                   showExclamation={false}
+                                   isEnabled={led}
+                                   onValueChange={updateLED}
+                        />
+                    </ListItem>
+                }
+                {
+                    // PARAM 0
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.PirSensitivity1) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
-                                title={DetectorFeatureEnum.PirSensitivity1}/></ListItem.Title>
+                                title={DetectorFeatureType.PirSensitivity1}/></ListItem.Title>
                         </ListItem.Content>
                         <TextInput
-                            value={pirSensitivity}
+                            value={pirSensitivity1 ? pirSensitivity1?.toString() : null}
                             style={styles.advancedSettingsInput}
                             placeholder={'1-20'}
                             placeholderTextColor={palette.gray0}
                             keyboardType={'numeric'}
                             maxLength={2}
-                            onChangeText={updatePirSensitivity}/>
+                            onChangeText={updatePirSensitivity1}/>
                     </ListItem>
-                }
-
+                }{
+                // PARAM 1
+                detectorSupportsFeature(detectorName, DetectorFeatureType.PirPulseNumber1) &&
+                <ListItem containerStyle={styles.listItem}>
+                    <ListItem.Content>
+                        <ListItem.Title><ListItemTitle
+                            title={DetectorFeatureType.PirPulseNumber1}/></ListItem.Title>
+                    </ListItem.Content>
+                    <TextInput
+                        value={numberPulsePir1 ? numberPulsePir1?.toString() : null}
+                        style={styles.advancedSettingsInput}
+                        placeholder={'1-3'}
+                        placeholderTextColor={palette.gray0}
+                        keyboardType={'numeric'}
+                        maxLength={2}
+                        onChangeText={updateNumberPulsePir1}/>
+                </ListItem>
+            }
                 {
-                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.PirPulseNumber1) &&
+                    // PARAM 2
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.PirSensitivity2) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
-                                title={DetectorFeatureEnum.PirPulseNumber1}/></ListItem.Title>
+                                title={DetectorFeatureType.PirSensitivity2}/></ListItem.Title>
                         </ListItem.Content>
                         <TextInput
-                            value={numberPulsePir}
+                            value={pirSensitivity2 ? pirSensitivity2?.toString() : null}
                             style={styles.advancedSettingsInput}
-                            placeholder={'0-3'}
+                            placeholder={'0-20'}
                             placeholderTextColor={palette.gray0}
                             keyboardType={'numeric'}
                             maxLength={2}
-                            onChangeText={updateNumberPulsePir}/>
+                            onChangeText={updatePirSensitivity2}/>
                     </ListItem>
-                }
-
-
+                }{
+                // PARAM 3
+                detectorSupportsFeature(detectorName, DetectorFeatureType.PirPulseNumber2) &&
+                <ListItem containerStyle={styles.listItem}>
+                    <ListItem.Content>
+                        <ListItem.Title><ListItemTitle title={DetectorFeatureType.PirPulseNumber2}/></ListItem.Title>
+                    </ListItem.Content>
+                    <TextInput
+                        value={numberPulsePir2 ? numberPulsePir2?.toString() : null}
+                        style={styles.advancedSettingsInput}
+                        placeholder={'1-3'}
+                        placeholderTextColor={palette.gray0}
+                        keyboardType={'numeric'}
+                        maxLength={2}
+                        onChangeText={updateNumberPulsePir2}/>
+                </ListItem>
+            }
                 {
-                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.MicrowaveSensitivity) &&
-
+                    // PARAM 4
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.MicrowaveSensitivity) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
-                                title={DetectorFeatureEnum.MicrowaveSensitivity}/></ListItem.Title>
+                                title={DetectorFeatureType.MicrowaveSensitivity}/></ListItem.Title>
                         </ListItem.Content>
                         <TextInput
-                            value={microwaveSensitivity}
+                            value={microwaveSensitivity ? microwaveSensitivity?.toString() : null}
                             style={styles.advancedSettingsInput}
                             placeholder={'0-30'}
                             placeholderTextColor={palette.gray0}
@@ -288,35 +434,34 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                             maxLength={2}
                             onChangeText={updateMicrowaveSensitivity}/>
                     </ListItem>
-                }
-
+                }{
+                // PARAM 5
+                detectorSupportsFeature(detectorName, DetectorFeatureType.MicrowavePulseNumber) &&
+                <ListItem containerStyle={styles.listItem}>
+                    <ListItem.Content>
+                        <ListItem.Title><ListItemTitle
+                            title={DetectorFeatureType.MicrowavePulseNumber}/></ListItem.Title>
+                    </ListItem.Content>
+                    <TextInput
+                        value={microwavePulse ? microwavePulse?.toString() : null}
+                        style={styles.advancedSettingsInput}
+                        placeholder={'1-20'}
+                        placeholderTextColor={palette.gray0}
+                        keyboardType={'numeric'}
+                        maxLength={2}
+                        onChangeText={updateMicrowavePulse}/>
+                </ListItem>
+            }
                 {
-                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.MicrowavePulseNumber) &&
+                    // PARAM 6
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.AntimaskSensitivity) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
-                                title={DetectorFeatureEnum.MicrowavePulseNumber}/></ListItem.Title>
+                                title={DetectorFeatureType.AntimaskSensitivity}/></ListItem.Title>
                         </ListItem.Content>
                         <TextInput
-                            value={microwavePulse}
-                            style={styles.advancedSettingsInput}
-                            placeholder={'1-20'}
-                            placeholderTextColor={palette.gray0}
-                            keyboardType={'numeric'}
-                            maxLength={2}
-                            onChangeText={updateMicrowavePulse}/>
-                    </ListItem>
-                }
-
-                {
-                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.AntimaskSensitivity) &&
-                    <ListItem containerStyle={styles.listItem}>
-                        <ListItem.Content>
-                            <ListItem.Title><ListItemTitle
-                                title={DetectorFeatureEnum.AntimaskSensitivity}/></ListItem.Title>
-                        </ListItem.Content>
-                        <TextInput
-                            value={antimaskSensitivity}
+                            value={antimaskSensitivity ? antimaskSensitivity?.toString() : null}
                             style={styles.advancedSettingsInput}
                             placeholder={'0-10'}
                             placeholderTextColor={palette.gray0}
@@ -326,13 +471,13 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                     </ListItem>}
 
                 {
-                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.AntimaskClass) &&
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.AntimaskClass) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
-                            <ListItem.Title><ListItemTitle title={DetectorFeatureEnum.AntimaskClass}/></ListItem.Title>
+                            <ListItem.Title><ListItemTitle title={DetectorFeatureType.AntimaskClass}/></ListItem.Title>
                         </ListItem.Content>
                         <TextInput
-                            value={antimaskClass}
+                            value={antimaskClass ? antimaskClass?.toString() : null}
                             style={styles.advancedSettingsInput}
                             placeholder={'0-10'}
                             placeholderTextColor={palette.gray0}
@@ -343,15 +488,16 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                 }
 
                 {
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.AntimaskResponseTime) &&
                     <ListItem containerStyle={styles.listItem}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
-                                title={DetectorFeatureEnum.AntimaskResponseTime}/></ListItem.Title>
+                                title={DetectorFeatureType.AntimaskResponseTime}/></ListItem.Title>
                         </ListItem.Content>
                         <TextInput
-                            value={selectedZone.autoDisableCount ? selectedZone.autoDisableCount + '' : null}
+                            value={antimaskResponseTime ? antimaskResponseTime?.toString() : null}
                             style={styles.advancedSettingsInput}
-                            placeholder={'1-120'}
+                            placeholder={'20-120'}
                             placeholderTextColor={palette.gray0}
                             keyboardType={'numeric'}
                             maxLength={3}
@@ -360,11 +506,48 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                 }
 
                 {
-                    // detectorSupportsFeature(detectorName, DetectorFeatureEnum.ResetAntimaskButton) &&
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.SleepTime) &&
+                    <ListItem containerStyle={styles.listItem}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={t(DetectorFeatureType.SleepTime)}/></ListItem.Title>
+                        </ListItem.Content>
+                        <TextInput
+                            value={sleepTime ? sleepTime?.toString() : null}
+                            style={styles.sleepTimeInput}
+                            placeholder={'20-120'}
+                            placeholderTextColor={palette.gray0}
+                            keyboardType={'numeric'}
+                            maxLength={3}
+                            onChangeText={updateSleepTime}/>
+                    </ListItem>
+                }
+
+                {
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.SleepTimeSec) &&
+                    <ListItem containerStyle={{...styles.listItem, ...$row}}>
+                        <ListItem.Content>
+                            <ListItem.Title><ListItemTitle
+                                title={DetectorFeatureType.SleepTimeSec}/></ListItem.Title>
+                        </ListItem.Content>
+                        {[0, 1].map((item) => (
+                            <TouchableOpacity key={item}
+                                              onPress={() => updateSleepResolution(item)}
+                                              style={sleepTimeResolution == item ? styles.selectedDay : styles.defaultDay}>
+                                <Text
+                                    style={sleepTimeResolution === item ? $textSmallWhite : $textSmallGray}>{item === 0 ? 'sec' : 'min'}</Text>
+                            </TouchableOpacity>
+                        ))}
+                    </ListItem>
+                }
+
+                {
+                    // det params antiMask {ASDDBAS}
+                    detectorSupportsFeature(detectorName, DetectorFeatureType.ResetAntimaskButton) &&
                     <ListItem containerStyle={[$listItem, {padding: 0, paddingBottom: spacing.xxs}]}>
                         <ListItem.Content>
                             <ListItem.Title><ListItemTitle
-                                title={DetectorFeatureEnum.ResetAntimaskButton}/></ListItem.Title>
+                                title={DetectorFeatureType.ResetAntimaskButton}/></ListItem.Title>
                         </ListItem.Content>
                         <TouchableOpacity style={styles.resetButton} onPress={resetAntiMask}>
                             <IconSvg color={palette.white} name={IconName.Reset}/>
@@ -378,7 +561,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                             <ListItem.Title><ListItemTitle title={'svTransmittTime'}/></ListItem.Title>
                         </ListItem.Content>
                         <TextInput
-                            value={selectedZone.autoDisableCount ? selectedZone.autoDisableCount + '' : null}
+                            value={selectedZone.keepAlive ? selectedZone.keepAlive + '' : null}
                             style={styles.svTransmittTimeInput}
                             placeholder={'15-999'}
                             placeholderTextColor={palette.gray0}
@@ -388,6 +571,13 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                     </ListItem>
                 }
             </ListItem.Accordion>
+            <ConfirmRemoveModal
+                title={'deviceRemoval'}
+                isVisible={isModalVisible}
+                removeText={`${selectedZone.name}?`}
+                onDismiss={hideConfirmModal}
+                onConfirm={confirmRemove}
+            />
         </View>
     }
     const renderDeviceSettings = () => {
@@ -404,6 +594,15 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
             <ListItem containerStyle={styles.deviceParameter}>
                 <ListItem.Content>
+                    <ListItem.Title><ListItemTitle title={'deviceName'}/></ListItem.Title>
+                </ListItem.Content>
+                <View style={$row}>
+                    <ListItem.Title><ListItemValue value={t(detectorName)}/></ListItem.Title>
+                </View>
+            </ListItem>
+
+            <ListItem containerStyle={styles.deviceParameter}>
+                <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={'deviceID'}/></ListItem.Title>
                 </ListItem.Content>
                 <View style={$row}>
@@ -415,7 +614,9 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
     useEffect(() => {
         if (zoneId && zones) {
-            setSelectedZone(zones.find(zone => zone.id === zoneId));
+            const foundZone = zones.find(zone => zone.id === zoneId);
+            setSelectedZone(foundZone);
+            setZoneType(foundZone?.counterEventNum ? ZoneTypeEnum.Delay : ZoneTypeEnum.Instant)
             setZoneId(zoneId);
         }
     }, [zoneId, zones]);
@@ -424,13 +625,28 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         if (!selectedHubId || !selectedZone) {
             return;
         }
+        setIsLoading(false);
         setDetectorName(getDetectorName(selectedZone));
+        setDeviceID(selectedZone.detector.id);
         setDownloadUrl(`images/devices/${selectedHubId}/${selectedZone?.name}`);
     }, [selectedHubId, selectedZone]);
 
     useEffect(() => {
-        // "1,2,3,4,5,6,7,8,9,10"
-        //  01, 02, 03, 04, 05, 06, 07, 08, 09, 0A, 0B, 0C, 0D, 0E, 0F , 10
+        const paramsStr = selectedZone?.detector?.params;
+        if (paramsStr?.length) {
+            const params = convertParamsToDecimals(paramsStr);
+            setParameters(params);
+            setPirSensitivity1(params[DetectorParamIndex[DetectorFeatureType.PirSensitivity1]]);
+            setNumberPulsePir1(params[DetectorParamIndex[DetectorFeatureType.PirPulseNumber1]]);
+            setPirSensitivity2(params[DetectorParamIndex[DetectorFeatureType.PirSensitivity2]]);
+            setNumberPulsePir2(params[DetectorParamIndex[DetectorFeatureType.PirPulseNumber2]]);
+            setMicrowaveSensitivity(params[DetectorParamIndex[DetectorFeatureType.MicrowaveSensitivity]])
+            setMicrowavePulse(params[DetectorParamIndex[DetectorFeatureType.MicrowavePulseNumber]]);
+            setAntimaskSensitivity(params[DetectorParamIndex[DetectorFeatureType.AntimaskSensitivity]]);
+            setLed(Boolean(params[DetectorParamIndex[DetectorFeatureType.Led]]));
+            setSleepTime(params[DetectorParamIndex[DetectorFeatureType.SleepTime]]);
+            setSleepTimeResolution(params[DetectorParamIndex[DetectorFeatureType.SleepTimeSec]] || 0);
+        }
     }, [selectedZone]);
 
     if (!selectedZone) {
@@ -533,13 +749,40 @@ const styles = StyleSheet.create({
     },
     autoByPassInput: {...$zoneFeaturesInput, width: 60},
     advancedSettingsInput: {...$zoneFeaturesInput, width: 75},
+    sleepTimeInput: {...$zoneFeaturesInput, width: 85},
     svTrasmitt: {
         ...$listItem,
         padding: 0,
         paddingVertical: spacing.md,
         paddingBottom: spacing.xl
     },
-    svTransmittTimeInput: {...$zoneFeaturesInput, width: 90}
+    svTransmittTimeInput: {...$zoneFeaturesInput, width: 90},
+    defaultDay: {
+        width: 60,
+        paddingHorizontal: spacing.xs,
+        marginHorizontal: spacing.xxxs,
+        color: palette.white,
+        borderRadius: 2,
+        borderWidth: 1,
+        alignContent: 'center',
+        justifyContent: 'center',
+        alignItems: "center",
+        backgroundColor: palette.blackLight,
+        borderColor: palette.gray4
+    },
+    selectedDay: {
+        width: 60,
+        paddingHorizontal: spacing.xs,
+        marginHorizontal: spacing.xxxs,
+        color: palette.white,
+        borderRadius: 2,
+        borderWidth: 1,
+        alignContent: 'center',
+        justifyContent: 'center',
+        alignItems: "center",
+        backgroundColor: palette.green2,
+        borderColor: palette.gray4
+    },
 })
 
 

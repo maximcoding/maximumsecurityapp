@@ -128,17 +128,21 @@ import {DetectorNameEnum} from "../types/detectors";
 
 export const DevicePng = {
     [DetectorNameEnum.CornerWL]: require(`./images/devices/corner_wl.png`),
-    [DetectorNameEnum.CurtainMiniWL]: require(`./images/devices/curtain_mini_wl.png`),
-    [DetectorNameEnum.CurtainProWL]: require(`./images/devices/curtain_pro_wl.png`),
+    [DetectorNameEnum.CornerAmWL]: require(`./images/devices/corner_am_wl.png`),
     [DetectorNameEnum.CurtainSlim]: require(`./images/devices/curtain_slim.png`),
-    [DetectorNameEnum.GuardWL]: require(`./images/devices/guard_wl.png`),
-    [DetectorNameEnum.MagnetWL]: require(`./images/devices/magnet_wl.png`),
-    [DetectorNameEnum.SirenWL]: require(`./images/devices/siren_wl.png`),
-    [DetectorNameEnum.SmokeWL]: require(`./images/devices/smoke_wl.png`),
+    [DetectorNameEnum.CurtainMiniWL]: require(`./images/devices/curtain_mini_wl.png`),
+    [DetectorNameEnum.CurtainProAvWL]: require(`./images/devices/curtain_pro_av_wl.png`),
+    [DetectorNameEnum.CurtainProWL]: require(`./images/devices/curtain_pro_wl.png`),
     [DetectorNameEnum.FloodWL]: require(`./images/devices/flood_wl.png`),
-    [DetectorNameEnum.SmokeHeat]: require(`./images/devices/smoke_heat.png`),
-    [DetectorNameEnum.Sig750]: require(`./images/devices/sig_750.png`),
-
+    [DetectorNameEnum.GuardWL]: require(`./images/devices/guard_wl.png`),
+    [DetectorNameEnum.VipWL]: require(`./images/devices/vip_wl.png`),
+    [DetectorNameEnum.MagnetWL]: require(`./images/devices/magnet_wl.png`),
+    [DetectorNameEnum.OutSmartWL]: require(`./images/devices/out_smart_wl.png`),
+    [DetectorNameEnum.SirenWL]: require(`./images/devices/siren_wl.png`),
+    [DetectorNameEnum.SmokeWL]: require(`./images/devices/smoke_wl.png`), //
+    [DetectorNameEnum.VibraSensWL]: require(`./images/devices/vibrasens_wl.png`),
+    [DetectorNameEnum.CurtainWL]: require(`./images/devices/curtain_wl.png`),
+    [DetectorNameEnum.VibraMagWL]: require(`./images/devices/vibra_mag_wl.png`),
 };
 
 export const ImagePng = {

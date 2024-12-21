@@ -212,7 +212,7 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
             {hubList.map((hub: HubUnit) => (
                 <SwipeListItem key={hub.id} swipeContent={swipeContent()}>
                     <View style={styles.hubItem}>
-                        <TouchableOpacity onPress={onPressHub} style={styles.hubDetails}>
+                        <TouchableOpacity onPress={() => onPressHub(hub)} style={styles.hubDetails}>
                             <Image source={ImagePng.HubBlack} style={styles.hubImage}/>
                             <View style={{top: 20, left: 60, position: 'absolute'}}>
                                 {<StatusDot status={isHubDisconnected(hub) ? StatusEnum.Offline : StatusEnum.Online}/>}

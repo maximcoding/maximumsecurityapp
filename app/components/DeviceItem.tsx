@@ -124,9 +124,9 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
                 onConfirm={confirmRemove}
             />
             <TouchableOpacity key={item?.zone?.id} onPress={() => handleZoneFeatures(item?.zone?.id)}>
-                <ListItem containerStyle={[$listItem, {padding: 0}]}>
+                <ListItem containerStyle={[$listItem, {padding: 0, paddingVertical: spacing.xs}]}>
                     <Image source={detectorImage || ImagePng.HubBlack}
-                           style={detectorImage ? styles.image: styles.hubImage}/>
+                           style={detectorImage ? styles.image : styles.hubImage}/>
                     <ListItem.Content style={{right: 10}}>
                         <ListItem.Title><ListItemTitle title={item?.zone?.name}/></ListItem.Title>
                         <ListItem.Subtitle><ListItemSubtitle
@@ -157,8 +157,8 @@ export default DeviceItem;
 
 const styles = StyleSheet.create({
     image: {
-        height: responsiveSize(50),
-        width: responsiveSize(40),
+        height: responsiveSize(30),
+        width: responsiveSize(35),
     },
     hubImage: {
         height: responsiveSize(30),

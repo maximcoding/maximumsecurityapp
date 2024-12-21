@@ -3,7 +3,7 @@ import {DevicePng} from "../assets";
 import {Zone} from "../types/zone";
 
 export const decimalTypeToHex = (decimal: number) => {
-    const parsed = "0" + decimal?.toString(16)?.toUpperCase();
+    const parsed = decimal?.toString(16)?.toUpperCase();
     return !!DetectorIdNameMap[parsed] ? parsed as DetectorType : null;
 }
 
@@ -21,6 +21,27 @@ export const getDetectorImage = (zone: Zone) => {
 export const getDetectorName = (zone: Zone) => {
     return DetectorIdNameMap[decimalTypeToHex(zone.detector.type)];
 }
+
+const isHex = (str: string) => {
+    const hexRegex = /^[0-9a-fA-F]+$/;
+    return hexRegex.test(str);
+}
+
+
+export const getSerialFromReportedDetector = (res) => {
+    if (!res) {
+        return;
+    }
+    const serial = Object.keys(res)[0];
+    if (!isHex(serial)) {
+        return;
+    }
+    const decType = Number(res[serial]?.type) || null;
+    if (serial && decType) {
+        const hexType = decimalTypeToHex(decType);
+        return `${hexType}-${serial.trim()}`;
+    }
+};
 
 
 export const incrementId = (array: any[]) => {
@@ -51,7 +72,6 @@ export const ID_SMALL = (index: number) => {
     }
     return index?.toString().padStart(2, '0');
 }
-
 
 
 export const calculateBattery = (battery: number) => {

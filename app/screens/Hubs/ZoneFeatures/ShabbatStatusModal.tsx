@@ -4,7 +4,7 @@ import {
     $borderRadius,
     $flex1,
     $rowCenter,
-    $screenPadding,
+    $screenPadding, $screenWithPadding,
     $textBold, $textGray,
     $textWhite
 } from "../../../shared/styles";
@@ -116,50 +116,53 @@ export const ShabbatStatusModal = (props) => {
         }
     }
 
-    return (<ScreenModal style={$screenPadding}>
-        <View style={{paddingTop: spacing.xl, paddingBottom: spacing.sm}}>
-            <Text style={[$textBold, $textWhite]}>{t('shabbatStatus')}</Text>
-        </View>
-        <DividerGradient/>
-        <View style={{paddingTop: spacing.md}}>
-            <View style={[$rowCenter]}>
-                <Text style={[shabbatStatus === ShabbatStatusEnum.WorksNormally ? $textWhite : $textGray, $flex1]}>
-                    {t(ShabbatStatusEnum.WorksNormally)}</Text>
-                <RadioButton
-                    color={shabbatStatus === ShabbatStatusEnum.WorksNormally ? $selectedColor : $notSelectedColor}
-                    value={shabbatStatus}
-                    status={shabbatStatus === ShabbatStatusEnum.WorksNormally ? 'checked' : 'unchecked'}
-                    onPress={() => handleShabbat(ShabbatStatusEnum.WorksNormally)}
-                />
+    return (<ScreenModal>
+        <View style={$screenWithPadding}>
+            <View style={{paddingTop: spacing.xl, paddingBottom: spacing.sm}}>
+                <Text style={[$textBold, $textWhite]}>{t('shabbatStatus')}</Text>
+            </View>
+            <DividerGradient/>
+            <View style={{paddingTop: spacing.md}}>
+                <View style={[$rowCenter]}>
+                    <Text style={[shabbatStatus === ShabbatStatusEnum.WorksNormally ? $textWhite : $textGray, $flex1]}>
+                        {t(ShabbatStatusEnum.WorksNormally)}</Text>
+                    <RadioButton
+                        color={shabbatStatus === ShabbatStatusEnum.WorksNormally ? $selectedColor : $notSelectedColor}
+                        value={shabbatStatus}
+                        status={shabbatStatus === ShabbatStatusEnum.WorksNormally ? 'checked' : 'unchecked'}
+                        onPress={() => handleShabbat(ShabbatStatusEnum.WorksNormally)}
+                    />
+                </View>
+            </View>
+
+            <View style={{paddingTop: spacing.md}}>
+                <View style={[$rowCenter]}>
+                    <Text
+                        style={[shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? $textWhite : $textGray, $flex1]}
+                    >{t(ShabbatStatusEnum.DoesNotWorksSaturday)}</Text>
+                    <RadioButton
+                        color={shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? $selectedColor : $notSelectedColor}
+                        value={shabbatStatus}
+                        status={shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? 'checked' : 'unchecked'}
+                        onPress={() => handleShabbat(ShabbatStatusEnum.DoesNotWorksSaturday)}
+                    />
+                </View>
+            </View>
+
+            <View style={{paddingTop: spacing.md}}>
+                <View style={[$rowCenter]}>
+                    <Text
+                        style={[shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? $textWhite : $textGray, $flex1]}
+                        numberOfLines={2}>{t(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm)}</Text>
+                    <RadioButton
+                        color={shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? $selectedColor : $notSelectedColor}
+                        value={shabbatStatus}
+                        status={shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? 'checked' : 'unchecked'}
+                        onPress={() => handleShabbat(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm)}
+                    />
+                </View>
             </View>
         </View>
-
-        <View style={{paddingTop: spacing.md}}>
-            <View style={[$rowCenter]}>
-                <Text style={[shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? $textWhite : $textGray, $flex1]}
-                >{t(ShabbatStatusEnum.DoesNotWorksSaturday)}</Text>
-                <RadioButton
-                    color={shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? $selectedColor : $notSelectedColor}
-                    value={shabbatStatus}
-                    status={shabbatStatus === ShabbatStatusEnum.DoesNotWorksSaturday ? 'checked' : 'unchecked'}
-                    onPress={() => handleShabbat(ShabbatStatusEnum.DoesNotWorksSaturday)}
-                />
-            </View>
-        </View>
-
-        <View style={{paddingTop: spacing.md}}>
-            <View style={[$rowCenter]}>
-                <Text style={[shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? $textWhite : $textGray, $flex1]}
-                    numberOfLines={2}>{t(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm)}</Text>
-                <RadioButton
-                    color={shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? $selectedColor : $notSelectedColor}
-                    value={shabbatStatus}
-                    status={shabbatStatus === ShabbatStatusEnum.DoesNotWorkSystemIsDisarm ? 'checked' : 'unchecked'}
-                    onPress={() => handleShabbat(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm)}
-                />
-            </View>
-        </View>
-
     </ScreenModal>)
 }
 

@@ -1,97 +1,122 @@
-import {Text, TextStyle, View, ViewStyle} from "react-native";
-import {useTranslation} from "react-i18next";
-import {ImageSvg} from "../../../assets";
-import {DividerGradient} from "../../../components/DividerGradient";
-import {$textWhite, $underLine} from "../../../shared/styles";
-import {palette, spacing} from "../../../theme";
-import {Button} from "../../../components";
-import React, {useState} from "react";
-import {navigate} from "../../../navigators";
-import {SCREENS} from "../../index";
-import {CheckboxText} from "../../../components/CheckboxText";
+import React, { useState } from "react";
+import { Text, TextStyle, View, ViewStyle } from "react-native";
+import { useTranslation } from "react-i18next";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+import { ImageSvg } from "../../../assets";
+import { DividerGradient } from "../../../components/DividerGradient";
+import { Button } from "../../../components";
+import { CheckboxText } from "../../../components/CheckboxText";
+import { navigate } from "../../../navigators";
+import { SCREENS } from "../../index";
+import {$bottomButton, $screenWithPadding, $textSmallWhite, $textWhite, $underLine} from "../../../shared/styles";
+import { palette, spacing } from "../../../theme";
+import {Screen} from "../../../components/Screen/Screen.tsx";
 
 export const AddBatteryInstructions = () => {
-
-  const {t} = useTranslation();
-
+  const { t } = useTranslation();
   const [doNotShowAgain, setDoNotShowAgain] = useState(false);
 
   const handleContinue = () => {
-    navigate(SCREENS.InstructionsPressTamper);
+    navigate(SCREENS.PressTamperScreen);
   };
 
   const handleDontShowAgain = () => {
-    AsyncStorage.setItem('showInstructions', 'true');
+    AsyncStorage.setItem("dontShowAgain", "true");
     setDoNotShowAgain(!doNotShowAgain);
-  }
+  };
 
+  return (<Screen style={styles.container}>
+        <View style={styles.stepContainer}>
+          <View style={styles.stepRow}>
+            <Text style={styles.stepText}>{t("step1")}:</Text>
+            <Text style={styles.descriptionText}>{t("pleaseAddBattery")}</Text>
+          </View>
 
-  return (<View style={{flex: 1}}>
-
-      <View style={[{padding: spacing.md}]}>
-
-        <View style={[{flexDirection: 'row'}]}>
-          <Text style={[$textWhite, {
-            fontWeight: '600',
-            paddingHorizontal: spacing.sm,
-            letterSpacing: 1,
-          }]}>{t('step1')}:</Text>
-          <Text style={[$textWhite]}>{t('pleaseAddBattery')}</Text>
+          <View style={styles.imageContainer}>
+            <ImageSvg.AddBatteryStep1 />
+          </View>
         </View>
 
-        <View style={{paddingVertical: spacing.xl, alignItems: 'center'}}>
-          <ImageSvg.AddBatteryStep1/>
+        <DividerGradient />
+
+        <View style={styles.stepContainer}>
+          <View style={styles.stepRow}>
+            <Text style={styles.stepText}>{t("step2")}:</Text>
+            <Text numberOfLines={2} style={styles.descriptionTextWithWidth}>
+              {t("openTheDevice")}
+            </Text>
+          </View>
+
+          <View style={styles.imageContainer}>
+            <ImageSvg.AddBatteryStep2 />
+          </View>
         </View>
 
-      </View>
-
-      <DividerGradient/>
-
-      <View style={[{padding: spacing.md}]}>
-
-        <View style={[{flexDirection: 'row'}]}>
-          <Text
-            style={[$textWhite, {fontWeight: '600', paddingHorizontal: spacing.sm, letterSpacing: 1, lineHeight: 35}]}>
-            {t('step2')}:</Text>
-
-          <Text numberOfLines={2} style={[$textWhite, {width: 200, lineHeight: 35}]}>
-            {t('openTheDevice')}
-          </Text>
-
+        <View style={$bottomButton}>
+          <CheckboxText
+              style={styles.doNotShow}
+              textStyle={styles.checkboxText}
+              title={"doNotShowAgain"}
+              checked={doNotShowAgain}
+              onPress={handleDontShowAgain}
+          />
+          <Button onPress={handleContinue} title={"continue"} />
         </View>
+      </Screen>
+  );
+};
 
-        <View style={{paddingVertical: spacing.xl, alignItems: 'center'}}>
-          <ImageSvg.AddBatteryStep2/>
-        </View>
+// Styles
+const styles = {
+  container: {
+    ...$screenWithPadding,
+  } as ViewStyle,
 
-      </View>
+  stepContainer: {
+    padding: spacing.md,
+  } as ViewStyle,
 
+  stepRow: {
+    flexDirection: "row",
+  } as ViewStyle,
 
-      <View style={$buttons}>
-        <CheckboxText
-          style={$doNotShow}
-          textStyle={[$textWhite, $underLine]}
-          title={'doNotShowAgain'}
-          checked={doNotShowAgain}
-          onPress={handleDontShowAgain}/>
-        <Button onPress={handleContinue} title={'continue'}/>
-      </View>
+  stepText: {
+    ...$textWhite,
+    fontWeight: "600",
+    paddingHorizontal: spacing.sm,
+    letterSpacing: 1,
+    lineHeight: 35,
+  } as TextStyle,
 
-    </View>
-  )
-}
+  descriptionText: {
+    ...$textWhite,
+  } as TextStyle,
 
-const $doNotShow: TextStyle = {
-  paddingVertical: spacing.lg,
-  color: palette.white
-}
-const $buttons: ViewStyle = {
-  flex: 1,
-  justifyContent: 'flex-end',
-}
+  descriptionTextWithWidth: {
+    ...$textWhite,
+    width: 200,
+    lineHeight: 35,
+  } as TextStyle,
 
-const $continue: ViewStyle = {
-  marginBottom: spacing.md,
-}
+  imageContainer: {
+    paddingVertical: spacing.md,
+    alignItems: "center",
+  } as ViewStyle,
+
+  buttonContainer: {
+    flex: 1,
+    justifyContent: "flex-end",
+  } as ViewStyle,
+
+  doNotShow: {
+    paddingVertical: spacing.xs,
+    color: palette.white,
+  } as TextStyle,
+
+  checkboxText: {
+    ...$textSmallWhite,
+    ...$underLine,
+    paddingBottom: 2,
+  } as TextStyle,
+};

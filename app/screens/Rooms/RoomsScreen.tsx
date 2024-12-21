@@ -31,7 +31,7 @@ import {useHubName} from "../../hooks/useHubName";
 import {responsiveSize} from "../../utils/responsive";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
-import {fullArm, fullDisarm, partArm, partDisarm} from "../../services/commands";
+import {cmdFullArm, cmdFullDisarm, cmdPartArm, cmdPartDisarm} from "../../services/commands";
 import RoomImage from "./RoomImage.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {BatteryWidget} from "./BatteryWidget.tsx";
@@ -210,16 +210,16 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
         try {
             switch (modalOperation) {
                 case ModalOperationType.arm:
-                    await fullArm(selectedHubId, pinCode, uid, onResponse);
+                    await cmdFullArm(selectedHubId, pinCode, uid, onResponse);
                     break;
                 case ModalOperationType.disarm:
-                    await fullDisarm(selectedHubId, pinCode, uid, onResponse);
+                    await cmdFullDisarm(selectedHubId, pinCode, uid, onResponse);
                     break;
                 case ModalOperationType.partArm:
-                    await partArm(selectedHubId, partitionId, pinCode, uid, onResponse);
+                    await cmdPartArm(selectedHubId, partitionId, pinCode, uid, onResponse);
                     break;
                 case ModalOperationType.partDisarm:
-                    await partDisarm(selectedHubId, partitionId, pinCode, uid, onResponse);
+                    await cmdPartDisarm(selectedHubId, partitionId, pinCode, uid, onResponse);
                     break;
             }
             setTimeout(() => {

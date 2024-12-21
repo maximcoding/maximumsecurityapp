@@ -1,3 +1,5 @@
+import {PressTamperScreen} from "./Devices/Instructions/PressTamber/PressTamperScreen.tsx";
+
 export * from "./Auth/Login"
 export * from "./Auth/Signup"
 export * from "./Hubs/ControlMenu/HubDetailsScreen.tsx"
@@ -60,16 +62,12 @@ export enum SCREENS {
     PartitionModal = 'partitionModal',
     AllDevices = 'allDevices',
     // HubSettings Detectors ( Devices in UI )
-    AddDetectorGuidePages = 'addDetectorGuidePages',
-    ScanDetectorPages = 'scanDetectorPages',
-    AddDetectorDevice = 'addDevice',
-    AddDetectorDeviceScanSN = 'addDeviceScanQR',
-    Instructions = 'instructions',
+    AddDeviceBatteryGuide = 'addDeviceBatteryGuide',
+    ScanDetectorSN = 'scanDetectorSN',
     InstructionsAddBattery = 'instructionsAddBattery',
-    InstructionsPressTamper = 'instructionsPressTamper',
-    AddDetectorDeviceSuccess = 'addDetectorDeviceSuccess',
-    AddDetectorDeviceAllProducts = 'addDetectorDeviceAllProducts',
-    SelectDetectorDevice = "selectedDetectorDevice",
+    PressTamperScreen = 'pressTamperScreen',
+    AddDetectorSuccess = 'addDetectorSuccess',
+    AllProducts = 'allProducts',
     QRCamera = 'qrCamera',
     // no in use
     PinCode = "pinCode",
@@ -93,6 +91,7 @@ export enum SCREENS {
     AddZone = 'addZone',
     ZoneFeatures = "zoneFeatures",
     ShabbatStatusModal = 'zoneFeaturesShabbat',
+    ZoneTypeModal = 'zoneTypeModal',
     NetworkSettings = 'networkSettings',
     Youtube = 'youtube'
 }

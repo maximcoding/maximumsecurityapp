@@ -1,72 +1,83 @@
 export enum DetectorNameEnum {
-  CornerWL = 'CornerWL',
-  CornerAmWL = 'CornerAmWL',
-  CurtainSlim = 'CurtainSlim',
-  CurtainMiniWL = 'CurtainMiniWL',
-  CurtainProAvWL = 'CurtainProAvWL',
-  CurtainProWL = 'CurtainProWL',
-  FloodWL = 'FloodWL',
-  GuardWL = 'GuardWL',
-  VipWL = 'VipWL',
-  MagnetWL = 'MagnetWL',
-  OutSmartWL = 'OutSmartWL',
-  SirenWL = 'SirenWL',
-  SmokeWL = 'SmokeWL',
-  VibraSensWL = 'VibraSensWL',
-  CurtainWL = 'CurtainWL',
-  VibraMagWL = 'VibraMagVL',
-  Sig750 = 'SIG-750',
-  SmokeHeat = 'Smoke Heat'
+    CornerWL = 'CornerWL',
+    CornerAmWL = 'CornerAmWL',
+    CurtainSlim = 'CurtainSlim',
+    CurtainMiniWL = 'CurtainMiniWL',
+    CurtainProAvWL = 'CurtainProAvWL',
+    CurtainProWL = 'CurtainProWL',
+    FloodWL = 'FloodWL',
+    GuardWL = 'GuardWL',
+    VipWL = 'VipWL',
+    MagnetWL = 'MagnetWL',
+    OutSmartWL = 'OutSmartWL',
+    SirenWL = 'SirenWL',
+    SmokeWL = 'SmokeWL',
+    VibraSensWL = 'VibraSensWL',
+    CurtainWL = 'CurtainWL',
+    VibraMagWL = 'VibraMagVL'
 }
 
 export type DetectorType =
-  '01' |
-  '02' |
-  '03' |
-  '04' |
-  '05' |
-  '06' |
-  '07' |
-  '08' |
-  '09' |
-  '0B' |
-  '10' |
-  '50';
+    '8' |
+    '19' |
+    '5' |
+    '2' |
+    '6' |
+    'A' |
+    'B' |
+    '7' |
+    '4' |
+    '3' |
+    '9' |
+    '50' |
+    '10' |
+    '1C' |
+    '1' |
+    '1D';
 
-export const DetectorTypeId: { // @ts-ignore
-  [key: DetectorNameEnum]: DetectorType } = {
-  [DetectorNameEnum.Sig750]: '01',
-  [DetectorNameEnum.CurtainWL]: '01',
-  [DetectorNameEnum.CurtainMiniWL]: '02',
-  [DetectorNameEnum.MagnetWL]: '03',
-  [DetectorNameEnum.VipWL]: '04',
-  [DetectorNameEnum.CurtainSlim]: '05',
-  [DetectorNameEnum.CurtainProWL]: '06',
-  [DetectorNameEnum.GuardWL]: '07',
-  [DetectorNameEnum.CornerWL]: '08',
-  [DetectorNameEnum.OutSmartWL]: '09',
-  [DetectorNameEnum.FloodWL]: '0B',
-  [DetectorNameEnum.SmokeWL]: '10',
-  [DetectorNameEnum.SirenWL]: '50',
+export const DetectorNameTypeMap: { // @ts-ignore
+    [key: DetectorNameEnum]: DetectorType
+} = {
+    [DetectorNameEnum.CornerWL]: '8',
+    [DetectorNameEnum.CornerAmWL]: '19',
+    [DetectorNameEnum.CurtainSlim]: '5',
+    [DetectorNameEnum.CurtainMiniWL]: '2',
+    [DetectorNameEnum.CurtainProAvWL]: '6',
+    [DetectorNameEnum.CurtainProWL]: 'A',
+    [DetectorNameEnum.FloodWL]: 'B',
+    [DetectorNameEnum.GuardWL]: '7',
+    [DetectorNameEnum.VipWL]: '4',
+    [DetectorNameEnum.MagnetWL]: '3',
+    [DetectorNameEnum.OutSmartWL]: '9',
+    [DetectorNameEnum.SirenWL]: '50',
+    [DetectorNameEnum.SmokeWL]: '10',
+    [DetectorNameEnum.VibraSensWL]: '1C',
+    [DetectorNameEnum.CurtainWL]: '1',
+    [DetectorNameEnum.VibraMagWL]: '1D'
 }
 export const DetectorIdNameMap: { // @ts-ignore
-  [key: DetectorType]: DetectorNameEnum } = {
-  '01': DetectorNameEnum.CurtainWL,   // type 1
-  '02': DetectorNameEnum.CurtainMiniWL, // // type 2
-  '03': DetectorNameEnum.MagnetWL, // // type 3
-  '04': DetectorNameEnum.VipWL, // // type 3
-  '05': DetectorNameEnum.CurtainSlim, // // type 5
-  '06': DetectorNameEnum.CurtainProWL, // // type 6
-  '07': DetectorNameEnum.GuardWL, // // type 7
-  '08': DetectorNameEnum.CornerWL, // // type 8
-  '09': DetectorNameEnum.OutSmartWL, // type 9
-  '0B': DetectorNameEnum.FloodWL, // type 11
-  '10': DetectorNameEnum.SmokeWL, // type 16
-  '50': DetectorNameEnum.SirenWL, // type 80
+    [key: DetectorType]: DetectorNameEnum
+} = {
+    '8': DetectorNameEnum.CornerWL,
+    '19': DetectorNameEnum.CornerAmWL,
+    '5': DetectorNameEnum.CurtainSlim,
+    '2': DetectorNameEnum.CurtainMiniWL,
+    '6': DetectorNameEnum.CurtainProAvWL,
+    'A': DetectorNameEnum.CurtainProWL,
+    'B': DetectorNameEnum.FloodWL,
+    '7': DetectorNameEnum.GuardWL,
+    '4': DetectorNameEnum.VipWL,
+    '3': DetectorNameEnum.MagnetWL,
+    '9': DetectorNameEnum.OutSmartWL,
+    '50': DetectorNameEnum.SirenWL,
+    '10': DetectorNameEnum.SmokeWL,
+    '1C': DetectorNameEnum.VibraSensWL,
+    '1': DetectorNameEnum.CurtainWL,
+    '1D': DetectorNameEnum.VibraMagWL
 }
 
 export type Detector = {
-  id: string;
-  type?: number;
-  params?: any;
+    id: string;
+    type?: number;
+    params?: any;
 }

@@ -12,6 +12,7 @@ import {flatMap} from "../utils";
 import {ID, ID_SMALL, incrementId} from "../utils/detector-utils";
 import {ShabbatMode} from "../screens/HubSettings/ShabbatMode.tsx";
 import {Alert} from "react-native";
+import debounce from "../utils/debounce.ts";
 
 export enum DBEventType {
     value = "value",
@@ -43,33 +44,37 @@ export const users_uid_acl_devices_id = (uid: any, hubDeviceId: string) => users
 const hub_shabbat = (hubId: string) => `devices/${hubId}/desired/configs/sysParams/shabbat`;
 // One-time read
 // https://rnfirebase.io/database/usage
+
 export const readFirebase = async (path: string) => {
     console.info(`[req][read] ${path}`);
     try {
         const res = await databaseRef(path).once('value');
         return res.val();
     } catch (e) {
-        throw e
+        console.error(`[error][read] ${path}:`, e);
+        throw e;
     }
 };
-export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
 
+export const writeFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
     const dbRef = databaseRef(path);
-    // console.info(`[req][write] ${path}`);
+
     if (onResponse) {
         const onValueAdd = dbRef.on(DBEventType.value, snapshot => {
             console.info(`[res][write] ${path}`, JSON.stringify(snapshot.val()));
             onResponse(snapshot.val());
-            // stop listen
-            return () => dbRef.off(DBEventType.value, onValueAdd);
+            // Detach the listener after response
+            dbRef.off(DBEventType.value, onValueAdd);
         });
     }
+
     try {
         await dbRef.set(objValue);
     } catch (e) {
-        throw e
+        throw e;
     }
-}
+};
+
 export const updateFirebase = async (path: string, objValue: any, onResponse?: (data: any) => any) => {
     const dbRef = databaseRef(path);
 
@@ -111,7 +116,7 @@ interface IApiService {
     getUser: (uid: string) => Promise<any>;
     checkHubDeviceExist: (uid: string, hubDeviceId: string) => Promise<any>;
     getArmedData: (hubDeviceId: string) => Promise<any>;
-
+    getReportedConfigSysParams: (hubDeviceId: string) => Promise<any>;
     // CRUD device owners / users
     // register owner by technician
     getDeviceAcl: (deviceId: string) => Promise<any>;
@@ -133,7 +138,7 @@ interface IApiService {
     getZones: (devicesId: string) => any;
     addZone: (deviceId: string, zone: Zone) => any;
     updateZone: (deviceId: string, zone: Zone) => any;
-    deleteZone: (deviceId: string, zoneId: string) => any;
+    removeZone: (deviceId: string, zoneId: string) => any;
 
     // CRUD partitions
     // devices/${deviceId}/desired/configs/sysParams/partitions
@@ -544,6 +549,14 @@ class ApiService implements IApiService {
         } finally {
         }
     }
+    getReportedConfigSysParams = async (deviceId: string) => {
+        try {
+            return await readFirebase(`/${devices_id(deviceId)}/reported/configs/sysParams`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
 
     /// DETECTORS
     addDetector = async (uid: string, deviceId: string, zoneId: number, detector: Detector) => {
@@ -581,21 +594,13 @@ class ApiService implements IApiService {
 
     getZone = async (deviceId: string, zoneId: string) => {
         try {
-            return await readFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`);
+            return await readFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zoneId)}`);
         } catch (err) {
             throw err
         } finally {
         }
     }
 
-    removeZone = async (deviceId: string, zoneId: string) => {
-        try {
-            return await removeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`);
-        } catch (err) {
-            throw err
-        } finally {
-        }
-    }
     getReportedZones = async (deviceId: string) => {
         try {
             return await readFirebase(`devices/${deviceId}/reported/zones`);
@@ -619,15 +624,34 @@ class ApiService implements IApiService {
     }
     updateZone = async (deviceId: string, zone: Zone) => {
         try {
-            await updateFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zone.id)}`, zone);
+            const call = async () => updateFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zone.id)}`, zone);
+            debounce(await call(), 300);
         } catch (err) {
             throw err
         } finally {
         }
     }
-    deleteZone = async (deviceId: string, zoneId: string) => {
+
+    getDetectorParams = async (deviceId: string, zoneId: string) => {
         try {
-            return await removeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`, null);
+            return await readFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zoneId)}/detector`);
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+    saveDetectorParams = async (deviceId: string, zoneId: string, detectorId: string, params: string) => {
+        try {
+            await updateFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zoneId)}/detector`, {params: params});
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    removeZone = async (deviceId: string, zoneId: string) => {
+        try {
+            return await removeFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zoneId)}`, null);
         } catch (err) {
             throw err
         } finally {

@@ -87,7 +87,7 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
 
     return (<ScreenX preset={'scroll'} contentContainerStyle={styles.container}
                      safeAreaEdges={["top", "bottom"]}>
-            <ScrollView style={$screenPadding}>
+            <ScrollView>
 
                 <View style={styles.avatarContainer}>
                     <View style={styles.avatarInnerContainer}>
@@ -221,32 +221,26 @@ export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
 
 const styles = StyleSheet.create({
     container: {
-        ...
-            $flex1
-    }
-    ,
+        ...$flex1
+    },
     avatarContainer: {
         alignItems: 'center'
-    }
-    ,
+    },
     avatarInnerContainer: {
         paddingVertical: spacing.md
-    }
-    ,
+    },
     avatar: {
         height: 100,
         width:
             100,
         alignSelf:
             'center'
-    }
-    ,
+    },
     shareButton: {
         position: 'absolute',
         right:
             1
-    }
-    ,
+    },
     listItem: {
         paddingVertical: spacing.md,
         backgroundColor:

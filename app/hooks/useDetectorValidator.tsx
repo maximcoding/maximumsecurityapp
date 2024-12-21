@@ -10,15 +10,20 @@ import {useTranslation} from "react-i18next";
 
 export const useDetectorValidator = () => {
 
-    const maxLength = 9;
-
     const {t} = useTranslation();
-    const regexPattern = [
-        '^[0-9A-Fa-f]{2}-', // '2 hex value and '-',
-        '[0-9A-Fa-f]{6}', // 6 hex value
-        `^.{${maxLength},}$`, // exactly 9 chars
-    ];
+    const detectorTypes: DetectorType[] = ['8', '19', '5', '2', '6', 'A', 'B', '7', '4', '3', '9', '50', '10', '1C', '1', '1D'];
+    const serialNLength = 6;
+    const serialNumberRegex = `[0-9a-fA-F]{${serialNLength}}$`;
+    const regexPattern = [`^(${detectorTypes.join('|')})-${serialNumberRegex}`];
 
+    // const pattern = new RegExp(`${detectorTypeRegex}-${serialNumberRegex}`);
+    // console.log(pattern.test("1D-AFD111"));   // true
+    // console.log(pattern.test("1-123900"));    // true
+    // console.log(pattern.test("B-50A123"));    // true
+    // console.log(pattern.test("19-ABCDEF"));   // true
+    // console.log(pattern.test("2-12345"));     // false (hex part is not 6 characters)
+    // console.log(pattern.test("X-123456"));    // false (invalid detector type)
+    // console.log(pattern.test("1D-12345G"));   // false (invalid hex character 'G')
     const {getZones, addZone, updateZone} = useApiService();
     const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
     const [error, setErrorState] = useState<string>();
@@ -49,7 +54,7 @@ export const useDetectorValidator = () => {
 
     const saveData = async (hexType, hexId) => {
         try {
-            const detector = {id: hexId, type: hexTypeToDecimal(hexType), params: ''} as Detector;
+            const detector = {id: hexId, type: hexTypeToDecimal(hexType), params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
             const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
             if (zone) {
                 const firstPartition = {...partitions[0]};
@@ -103,11 +108,13 @@ export const useDetectorValidator = () => {
         return inputValid;
     }
 
-    const validateValue = (value: string) => setInputValid(validatePattern(value, regexPattern));
+    const validateValue = (value: string) => {
+        setInputValid(validatePattern(value, regexPattern));
+    }
 
     return {
         inputValid,
-        maxLength,
+        maxLength: serialNLength,
         _alreadyExist,
         validate,
         validateValue,

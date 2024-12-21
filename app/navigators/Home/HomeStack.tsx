@@ -42,6 +42,12 @@ import {ChangePassword} from "../../screens/Account/ChangePassword.tsx";
 import {UpdateEmailAddress} from "../../screens/Account/UpdateEmailAddress.tsx";
 import {TitleScreenOptions} from "../options/TitleScreenOptions.tsx";
 import {Languages} from "../../screens/Account/Languages.tsx";
+import {ZoneTypeModal} from "../../screens/Hubs/ZoneFeatures/ZoneTypeModal.tsx";
+import {BackButton} from "../../components/Buttons/BackButton.tsx";
+import {useTranslation} from "react-i18next";
+import {useHubName} from "../../hooks/useHubName.tsx";
+import {HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx";
+import {HubsList} from "../../screens/Hubs/HubList.tsx";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -141,6 +147,11 @@ const HomeScreenOptions = (props) => {
         ...TabScreenOptions(props),
         ...StackScreenWithHeaderOptions(props),
         headerShow: false,
+        headerStyle: {
+            height: $headerHeight,
+            backgroundColor: palette.transparent,
+            borderBottomWidth: 0,
+        },
         headerLeft: () => <AvatarUserName/>,
         headerRight: () => <SandwichButton/>,
     }
@@ -157,6 +168,7 @@ export type HomeStackParamList = {
     [SCREENS.ZoneFeatures]: undefined
     [SCREENS.QRCamera]: undefined
     [SCREENS.ShabbatStatusModal]: undefined;
+    [SCREENS.ZoneTypeModal]: undefined;
     [USER_MENU_SCREENS.SwitchAccount]: undefined;
 }
 const Stack = createStackNavigator<HomeStackParamList>();
@@ -164,14 +176,20 @@ const Stack = createStackNavigator<HomeStackParamList>();
 
 export const HomeStack = () => {
 
+    const {t} = useTranslation();
+
+    const {hubName} = useHubName();
+
     return <Stack.Navigator initialRouteName={NAVIGATIONS.HomeTabs} screenOptions={StackScreenOptions}>
         <Stack.Screen name={NAVIGATIONS.HomeTabs} component={HomeTabs}/>
         <Stack.Screen name={NAVIGATIONS.AddHubStack} component={AddHubStack}/>
-        <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}/>
+        <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}
+                      options={{headerShown: false}}/>
         <Stack.Screen name={NAVIGATIONS.UserMenuStack} component={UserMenuStack}/>
         <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={ZoneFeatureOptions}/>
         <Stack.Group screenOptions={HalfStackModalScreenOptions}>
             <Stack.Screen name={SCREENS.ShabbatStatusModal} component={ShabbatStatusModal}/>
+            <Stack.Screen name={SCREENS.ZoneTypeModal} component={ZoneTypeModal}/>
         </Stack.Group>
         <Stack.Group screenOptions={StackModalScreenOptions}>
             <Stack.Screen name={USER_MENU_SCREENS.SwitchAccount} component={SwitchAccountModal}/>
@@ -182,6 +200,11 @@ export const HomeStack = () => {
                           component={UserAccountScreen}
                           options={props => TitleScreenOptions(props)}
             />
+            <Stack.Screen name={USER_MENU_SCREENS.HubSettings} component={HubSettingsScreen}
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
+
+            <Stack.Screen name={USER_MENU_SCREENS.HubList as any} component={HubsList}
+                          options={props => TitleScreenOptions(props, '', t)}/>
             <Stack.Screen name={SCREENS.HomeLanguages as any}
                           component={Languages}
                           options={props => TitleScreenOptions(props)}/>
@@ -205,17 +228,13 @@ export const HomeStack = () => {
 export const ZoneFeatureOptions = (props: any) => {
     return {
         ...StackScreenWithBackButtonOptions(props),
-        headerTitleContainerStyle: {
-            paddingVertical: 10,
-        },
         headerStyle: {
             height: $headerHeight,
             backgroundColor: palette.transparent,
-            borderBottomWidth: 0
+            borderBottomWidth: 0,
         },
-        headerTitle: (props) => {
-            return <HeaderTitle {...props} title={SCREENS.ZoneFeatures}/>
-        },
+        headerBackImage: () => <BackButton style={{bottom: 0}} showTitle={false} {...props} />,
+        headerTitle: (props) => <HeaderTitle {...props} title={SCREENS.ZoneFeatures}/>,
         headerRight: () => <SandwichButton/>,
     }
 }

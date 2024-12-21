@@ -44,7 +44,9 @@ export const useStore = create<IStore>()(
                     return state;
                 });
             },
-            setIsLoading: (isLoading: boolean) => set({isLoading}),
+            setIsLoading: (isLoading: boolean) => {
+                set({isLoading});
+            },
             ...createAuthState(set, get, api),
             ...createDevicesState(set, get, api),
             ...createThemeState(set, get, api),
