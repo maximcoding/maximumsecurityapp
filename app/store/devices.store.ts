@@ -20,6 +20,10 @@ export type HubUnit = {
     name?: string;
     attempts?: number;
     isLocked?: boolean;
+    status: {
+        disconnRep: number;
+        disconnTS: number;
+    }
 }
 
 export type HubsRecords = Record<string, HubUnit>;
@@ -62,7 +66,7 @@ type Actions = {
     loadHubs: (uid: string) => any;
     loadPartitions: () => Promise<any>;
     loadZones: () => Promise<Zone[]>;
-    updateZone: (hubId: string, zone: Zone) => void;
+    updateZone: (hubId: string, zone: Zone, onSuccess?: () => any) => void;
     resetDevices: () => void;
     setScannedItems: (scannedItems: string[]) => void;
     resetScannedProducts: () => void;
@@ -150,9 +154,10 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             setIsLoading(false);
         }
     },
-    updateZone: async (hubId: string, zone: Zone) => {
+    updateZone: async (hubId: string, zone: Zone, onSuccess?: () => any) => {
         await updateZone(hubId, zone);
         await get().loadZones();
+        onSuccess && onSuccess();
     },
     loadHubs: async (uid: string) => {
         const {setIsLoading, setError, selectedHubId} = useStore.getState();

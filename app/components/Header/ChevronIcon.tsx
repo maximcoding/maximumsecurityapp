@@ -22,7 +22,7 @@ export const ChevronIcon = (props: BackIconProps) => {
 
   const {disabled, direction, ...other} = props;
 
-  const iconDirection = direction || (isRTL ? ChevronIconDir.right : ChevronIconDir.left);
+  const iconDirection = direction || (isRTL ? ChevronIconDir.left : ChevronIconDir.right);
 
   const iconName = `chevron-${iconDirection}`;
 

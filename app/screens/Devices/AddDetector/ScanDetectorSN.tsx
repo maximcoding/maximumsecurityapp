@@ -1,7 +1,7 @@
 import React, {FC, useCallback, useEffect, useState} from "react"
 import {SCREENS} from "../../index";
-import {Button, TextInput} from "../../../components";
-import {$textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
+import {Button, ScreenX, TextInput} from "../../../components";
+import {$row, $screenWithPadding, $textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {fontSize, palette, spacing} from "../../../theme";
@@ -20,22 +20,25 @@ import {SystemParamPartition} from "../../../types/systemParams";
 import {useStore} from "../../../store/app.store";
 import {Loader} from "../../../components/Loader";
 import {ErrorMessage, ValidationMessage} from "../../../types/error";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {PageIndicator} from "react-native-page-indicator";
+import {$indicatorStyle} from "../../../components/PagesView/PagesView.tsx";
 
 export interface ScanDeviceSNRouteParams {
     code?: string;
 }
 
-interface ScanDeviceSNRoute extends RouteProp<AddDeviceStackList, SCREENS.AddDetectorDeviceScanSN> {
+interface ScanDeviceSNRoute extends RouteProp<AddDeviceStackList, SCREENS.ScanDetectorSN> {
     params?: ScanDeviceSNRouteParams | any
 }
 
-interface ScanDeviceSNScreenProps extends AddDeviceStackScreenProps<SCREENS.AddDetectorDeviceScanSN> {
-    navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.AddDetectorDeviceScanSN>,
+interface ScanDeviceSNScreenProps extends AddDeviceStackScreenProps<SCREENS.ScanDetectorSN> {
+    navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.ScanDetectorSN>,
     route: ScanDeviceSNRoute;
     onContinue: (zone: Zone, partition: SystemParamPartition) => void;
 }
 
-export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNScreenProps) => {
+export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNScreenProps) => {
 
     const {t} = useTranslation();
 
@@ -62,13 +65,12 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
     const saveEntered = async () => {
         const isValid = await validate(serialNumber);
         if (isValid) {
+            setIsLoading(true);
             validateAndSave(serialNumber)
                 .then(succeed => {
                     if (succeed) {
-                        // @ts-ignore
-                        const {zone, partition} = succeed;
-                        const {onContinue} = props;
-                        onContinue && onContinue(zone, partition);
+                        setIsLoading(false);
+                        navigate(SCREENS.AddDetectorSuccess, succeed);
                     }
                 }).catch(err => {
                 setError(ErrorMessage.CouldNotSaveSN);
@@ -76,17 +78,18 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
         }
     };
 
-    const saveScanned = async () => {
+    const saveAutoScanned = async () => {
         let response = null;
         for (const item of scannedItems) {
             const isValid = await validate(item);
             if (isValid) {
+                setIsLoading(true);
                 response = await validateAndSave(item);
             }
         }
         if (response) {
-            setIsLoading(true);
-            onSuccess(response.zone, response.partition);
+            setIsLoading(false);
+            navigate(SCREENS.AddDetectorSuccess, response);
         }
     };
 
@@ -112,18 +115,30 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
         setSerialNumber(value);
     }
 
-    const handleOtherOptionsPress = () => navigate(SCREENS.Instructions);
+    const handleOtherOptionsPress = () => {
+        AsyncStorage.getItem('dontShowAgain')
+            .then(showed => {
+                if (showed) {
+                    navigate(SCREENS.PressTamperScreen);
+                } else {
+                    navigate(SCREENS.InstructionsAddBattery)
+                }
+            })
+            .catch(err => console.log('dontShowAgain init', err));
+    }
 
     const handleFinish = async () => {
-        setIsLoading(true);
         if (scannedItems?.length) {
             if (inputValid) {
-                await saveScanned();
+                await saveAutoScanned();
             }
         } else {
-            await saveEntered();
+            if (serialNumber) {
+                await saveEntered();
+            } else {
+                navigate(SCREENS.AllProducts);
+            }
         }
-        setIsLoading(false);
         resetScannedProducts();
     };
 
@@ -143,45 +158,59 @@ export const ScanDeviceSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSNSc
     }, [error]);
 
     return (
-        <ScanScreen headerTitle={'pleaseAddYourDevice'}
-                    showScanner={!isKeyboardOpen}
-                    counter={scannedItems?.length}
-                    onScan={(value) => handleScan(value)}>
-            {!isKeyboardOpen && <Text style={$orText}>{t('or')}</Text>}
-            <View style={$inputs}>
-                <TextInput
-                    clearButtonMode={"always"}
-                    style={$textSmallWhite}
-                    letterSpacing={1}
-                    autoCorrect={false}
-                    maxLength={maxLength}
-                    editable={isEditable}
-                    selectTextOnFocus={false}
-                    value={serialNumber}
-                    placeholderTextColor={palette.white}
-                    placeholder={'enterSN'}
-                    onChange={handleSerialNumChange}/>
-            </View>
-            <Text style={$error}>{t(error)}</Text>
-
-            <TouchableOpacity
-                style={$otherOptionsStyle(isKeyboardOpen)}
-                onPress={handleOtherOptionsPress}>
-                <Text style={$otherOptionsText}>{t('otherOption')}</Text>
-                <ChevronIcon size={24} styles={$otherOptionsBackIcon} direction={ChevronIconDir.right}/>
-            </TouchableOpacity>
-
-            <View style={$scanButtons}>
-                <Button
-                    disabled={isLoading}
-                    style={$finish} onPress={handleFinish} title={'finish'}/>
-                {/*<Button*/}
-                {/*    disabled={!serialNumber}*/}
-                {/*    textStyle={$textWhite}*/}
-                {/*    style={$continue} onPress={handleContinue} title={'continue'}/>*/}
-            </View>
-            {isLoading && <Loader showText={false} text={'saving'}/>}
-        </ScanScreen>
+        <ScreenX
+            style={$screenWithPadding}
+            preset={'scroll'}
+            contentContainerStyle={{flex: 1, paddingTop: 50}}
+            safeAreaEdges={["top", "bottom"]}>
+            <ScanScreen headerTitle={'pleaseAddYourDevice'}
+                        showScanner={!isKeyboardOpen}
+                        counter={scannedItems?.length}
+                        onScan={(value) => handleScan(value)}>
+                {!isKeyboardOpen && <Text style={$orText}>{t('or')}</Text>}
+                <View style={$inputs}>
+                    <TextInput
+                        clearButtonMode={"always"}
+                        style={$textSmallWhite}
+                        letterSpacing={1}
+                        autoCorrect={false}
+                        maxLength={9}
+                        editable={isEditable}
+                        selectTextOnFocus={false}
+                        value={serialNumber}
+                        placeholderTextColor={palette.white}
+                        placeholder={'enterSN'}
+                        onChange={handleSerialNumChange}/>
+                    <Text style={$error}>{t(error)}</Text>
+                </View>
+                <View style={$scanButtons}>
+                    <TouchableOpacity
+                        style={$otherOptionsStyle(isKeyboardOpen)}
+                        onPress={handleOtherOptionsPress}>
+                        <Text style={$otherOptionsText}>{t('otherOption')}</Text>
+                        <ChevronIcon size={24} styles={$otherOptionsBackIcon} direction={ChevronIconDir.right}/>
+                    </TouchableOpacity>
+                    <Button
+                        onPress={handleFinish}
+                        title={'finish'}
+                        disabled={isLoading}
+                        style={$finish}/>
+                    {/*<Button*/}
+                    {/*    disabled={!serialNumber}*/}
+                    {/*    textStyle={$textWhite}*/}
+                    {/*    style={$continue} onPress={handleContinue} title={'continue'}/>*/}
+                </View>
+                {isLoading && <Loader showText={false} text={'saving'}/>}
+            </ScanScreen>
+            <PageIndicator
+                style={$indicatorStyle}
+                variant={'beads'}
+                color={palette.white}
+                activeColor={palette.green}
+                count={3}
+                current={0}
+            />
+        </ScreenX>
     )
 }
 
@@ -199,8 +228,7 @@ export const $continue: TextStyle = {
 const $otherOptionsStyle = (isKeyboardOpen: boolean) => {
     return {
         flexDirection: 'row',
-        paddingTop: spacing.xxs,
-        paddingBottom: isKeyboardOpen ? spacing.xl : 0
+        paddingBottom: spacing.md
     } as ViewStyle
 };
 
@@ -225,6 +253,7 @@ export const $scanButtons: ViewStyle = {
 
 const $inputs: ViewStyle = {
     justifyContent: "center",
+    flex: 1
 }
 
 export const $orText: TextStyle = {
@@ -238,7 +267,7 @@ const $error: TextStyle = {
     flexDirection: 'row',
     textAlign: 'center',
     justifyContent: 'center',
-    height: 20,
+    paddingVertical: spacing.xs,
     color: palette.orange,
 }
 

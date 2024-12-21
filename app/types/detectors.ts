@@ -1,79 +1,83 @@
 export enum DetectorNameEnum {
-  CurtainWireless = 'Curtain Wireless',
-  CurtainWirelessMini = 'Curtain Wireless Mini',
-  MAGNETWireless = 'MAGNET Wireless',
-  VIPWireless = 'VIP Wireless',
-  CurtainSlimWireless = 'Curtain Slim Wireless',
-  CurtainProWireless = 'Curtain Pro Wireless',
-  GuardWireless = 'Guard Wireless',
-  CornerWireless = 'Corner Wireless',
-  OutSmartWireless = 'Out Smart Wireless',
-
-  FloodWireless = 'Flood Wireless',
-
-  SmokeWireless = 'Smoke Wireless',
-
-  WirelessSiren = 'Wireless Siren',
-  Sig750 = 'SIG-750',
-  SmokeHeat = 'Smoke Heat'
+    CornerWL = 'CornerWL',
+    CornerAmWL = 'CornerAmWL',
+    CurtainSlim = 'CurtainSlim',
+    CurtainMiniWL = 'CurtainMiniWL',
+    CurtainProAvWL = 'CurtainProAvWL',
+    CurtainProWL = 'CurtainProWL',
+    FloodWL = 'FloodWL',
+    GuardWL = 'GuardWL',
+    VipWL = 'VipWL',
+    MagnetWL = 'MagnetWL',
+    OutSmartWL = 'OutSmartWL',
+    SirenWL = 'SirenWL',
+    SmokeWL = 'SmokeWL',
+    VibraSensWL = 'VibraSensWL',
+    CurtainWL = 'CurtainWL',
+    VibraMagWL = 'VibraMagVL'
 }
 
 export type DetectorType =
-  '01' |
-  '02' |
-  '03' |
-  '04' |
-  '05' |
-  '06' |
-  '07' |
-  '08' |
-  '09' |
-  '0B' |
-  '10' |
-  '50';
+    '8' |
+    '19' |
+    '5' |
+    '2' |
+    '6' |
+    'A' |
+    'B' |
+    '7' |
+    '4' |
+    '3' |
+    '9' |
+    '50' |
+    '10' |
+    '1C' |
+    '1' |
+    '1D';
 
-export const DetectorTypeId: { // @ts-ignore
-  [key: DetectorNameEnum]: DetectorType } = {
-  [DetectorNameEnum.Sig750]: '01',
-  [DetectorNameEnum.CurtainWireless]: '01',
-  [DetectorNameEnum.CurtainWirelessMini]: '02',
-  [DetectorNameEnum.MAGNETWireless]: '03',
-  [DetectorNameEnum.VIPWireless]: '04',
-  [DetectorNameEnum.CurtainSlimWireless]: '05',
-  [DetectorNameEnum.CurtainProWireless]: '06',
-  [DetectorNameEnum.GuardWireless]: '07',
-  [DetectorNameEnum.CornerWireless]: '08',
-  [DetectorNameEnum.OutSmartWireless]: '09',
-
-  [DetectorNameEnum.FloodWireless]: '0B',
-
-  [DetectorNameEnum.SmokeWireless]: '10',
-
-  [DetectorNameEnum.WirelessSiren]: '50',
-
+export const DetectorNameTypeMap: { // @ts-ignore
+    [key: DetectorNameEnum]: DetectorType
+} = {
+    [DetectorNameEnum.CornerWL]: '8',
+    [DetectorNameEnum.CornerAmWL]: '19',
+    [DetectorNameEnum.CurtainSlim]: '5',
+    [DetectorNameEnum.CurtainMiniWL]: '2',
+    [DetectorNameEnum.CurtainProAvWL]: '6',
+    [DetectorNameEnum.CurtainProWL]: 'A',
+    [DetectorNameEnum.FloodWL]: 'B',
+    [DetectorNameEnum.GuardWL]: '7',
+    [DetectorNameEnum.VipWL]: '4',
+    [DetectorNameEnum.MagnetWL]: '3',
+    [DetectorNameEnum.OutSmartWL]: '9',
+    [DetectorNameEnum.SirenWL]: '50',
+    [DetectorNameEnum.SmokeWL]: '10',
+    [DetectorNameEnum.VibraSensWL]: '1C',
+    [DetectorNameEnum.CurtainWL]: '1',
+    [DetectorNameEnum.VibraMagWL]: '1D'
 }
 export const DetectorIdNameMap: { // @ts-ignore
-  [key: DetectorType]: DetectorNameEnum } = {
-  '01': DetectorNameEnum.CurtainWireless,
-  '02': DetectorNameEnum.CurtainWirelessMini,
-  '03': DetectorNameEnum.MAGNETWireless,
-  '04': DetectorNameEnum.VIPWireless,
-  '05': DetectorNameEnum.CurtainSlimWireless,
-  '06': DetectorNameEnum.CurtainProWireless,
-  '07': DetectorNameEnum.GuardWireless,
-  '08': DetectorNameEnum.CornerWireless,
-  '09': DetectorNameEnum.OutSmartWireless,
-
-  '0B': DetectorNameEnum.FloodWireless,
-
-
-  '10': DetectorNameEnum.SmokeWireless,
-
-  '50': DetectorNameEnum.WirelessSiren,
+    [key: DetectorType]: DetectorNameEnum
+} = {
+    '8': DetectorNameEnum.CornerWL,
+    '19': DetectorNameEnum.CornerAmWL,
+    '5': DetectorNameEnum.CurtainSlim,
+    '2': DetectorNameEnum.CurtainMiniWL,
+    '6': DetectorNameEnum.CurtainProAvWL,
+    'A': DetectorNameEnum.CurtainProWL,
+    'B': DetectorNameEnum.FloodWL,
+    '7': DetectorNameEnum.GuardWL,
+    '4': DetectorNameEnum.VipWL,
+    '3': DetectorNameEnum.MagnetWL,
+    '9': DetectorNameEnum.OutSmartWL,
+    '50': DetectorNameEnum.SirenWL,
+    '10': DetectorNameEnum.SmokeWL,
+    '1C': DetectorNameEnum.VibraSensWL,
+    '1': DetectorNameEnum.CurtainWL,
+    '1D': DetectorNameEnum.VibraMagWL
 }
 
 export type Detector = {
-  id: string;
-  type?: number;
-  params?: any;
+    id: string;
+    type?: number;
+    params?: any;
 }

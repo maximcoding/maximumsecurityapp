@@ -122,12 +122,6 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
         }
     };
 
-    console.log('passcodeValid', passcodeValid);
-    console.log('hubIdValid', hubIdValid);
-
-    // isLoading || !passcodeValid || !hubIdValid
-
-
     return (
         <ScanScreen headerTitle={'pleaseAddYourHub'}
                     showScanner={!isKeyboardOpen}

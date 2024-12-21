@@ -13,7 +13,7 @@ import {$background, $screenPadding} from "../../shared/styles";
 import {ScreenX} from "../Screen/ScreenX";
 import {AnimatedScrollView} from "../AnimatedScrollView";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
-import {isRTL} from "../../i18n";
+import {Screen} from "../Screen/Screen.tsx";
 
 export type PagesViewProps = {
     pages: { header?: ReactNode, component: any }[];
@@ -104,7 +104,7 @@ const PagesView = (props: PagesViewProps) => {
     if (!pages || !pages.length) return null;
 
     const currentIndicator = useRef(Animated.divide(scrollX, width))?.current;
-    return (<ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
+    return (<Screen>
         {pages[currentIndex]?.header}
         <AnimatedScrollView
             showScrollIndicator={props.showScrollIndicator}
@@ -132,7 +132,7 @@ const PagesView = (props: PagesViewProps) => {
             count={pages.length}
             current={currentIndicator}
         />
-    </ScreenX>);
+    </Screen>);
 };
 
 export const $indicatorStyle = {

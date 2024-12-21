@@ -1,6 +1,7 @@
 import {StyleSheet, Text, TextStyle, TouchableOpacity, ViewStyle} from "react-native";
 import React from "react";
 import {palette, spacing, typography} from "../../theme";
+import {$text, $textSmall} from "../../shared/styles.ts";
 
 export type RedButtonProps = {
   title: string;
@@ -11,7 +12,7 @@ export const RedButton = ({title, onPress, disabled}: RedButtonProps) => {
   return (<TouchableOpacity
     disabled={disabled}
     style={[styles.button, disabled ? $disabled : null]} onPress={onPress}>
-    <Text style={[styles.title, disabled ? $disabled : null]}>{title}</Text>
+    <Text numberOfLines={2} style={[styles.title, disabled ? $disabled : null]}>{title}</Text>
   </TouchableOpacity>);
 }
 
@@ -27,11 +28,11 @@ const styles = StyleSheet.create({
     minWidth: 70,
   },
   title: {
+    width: 100,
+    ...$textSmall,
     color: palette.orange,
     textAlign: 'center',
     paddingVertical: spacing.xxs,
     paddingHorizontal: spacing.xs,
-    fontWeight: '300',
-    fontSize: typography.fontSize.small
   }
 });

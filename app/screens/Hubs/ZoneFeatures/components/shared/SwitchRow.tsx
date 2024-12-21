@@ -5,6 +5,7 @@ import React from "react";
 import {useTranslation} from "react-i18next";
 import {TextLabel} from "./TextLabel";
 import {$inputHeight, $zoneFeaturesRow} from "./styles";
+import {isEnabled} from "react-native/Libraries/Performance/Systrace";
 
 export interface SwitchRowProps {
     styles?: StyleProp<any>[];
@@ -42,7 +43,7 @@ export const SwitchRow = (props: SwitchRowProps) => {
             <View style={[styles.switchContainer, {backgroundColor: isEnabled ? palette.green2 : palette.gray2}]}>
                 <Switch
                     disabled={props?.disabled}
-                    style={styles.switch}
+                    style={{...styles.switch, right: isEnabled ? 0 : -4}}
                     trackColor={{false: palette.transparent, true: palette.transparent}}
                     thumbColor={isEnabled ? palette.white : palette.white}
                     ios_backgroundColor={palette.gray2}
@@ -56,19 +57,23 @@ export const SwitchRow = (props: SwitchRowProps) => {
 }
 const styles = StyleSheet.create({
     mark: {
-        paddingHorizontal:
-        spacing.xs
+        paddingHorizontal: spacing.sm
     },
     rightContent: {
         flexDirection: 'row',
         alignItems: 'center'
     },
     switchContainer: {
-        ...$inputHeight,
         backgroundColor: palette.gray2,
         borderRadius: 60,
-        paddingHorizontal: 2,
+        paddingHorizontal: 8,
+        height: 36,
+        minWidth: 60,
+        maxWidth: 60,
     },
-    switch: {margin: 2, transform: [{scaleX: 1.3}, {scaleY: 1.3}]}
+    switch: {
+        top: 4,
+        transform: [{scale: 1.5}]
+    }
 })
 

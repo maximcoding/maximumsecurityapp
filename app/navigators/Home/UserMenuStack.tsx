@@ -21,12 +21,13 @@ import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
 import {ReportToCMSScreen} from "../../screens/HubSettings/ReportToCMSScreen.tsx";
 import {SelectedCMSScreen} from "../../screens/HubSettings/SelectedCMSScreen.tsx";
 import {TitleScreenOptions} from "../options/TitleScreenOptions.tsx";
+import {HubsList} from "../../screens/Hubs/HubList.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
     [USER_MENU_SCREENS.HubSettings]: undefined
     [USER_MENU_SCREENS.UserDetails]: undefined
-    [USER_MENU_SCREENS.AddNewHub]: undefined
+    [USER_MENU_SCREENS.AddSystem]: undefined
     [USER_MENU_SCREENS.AccountSettings]: undefined
     [HUB_SETTINGS_NAVIGATIONS.Users]: undefined
     [HUB_SETTINGS_NAVIGATIONS.PinCode]: undefined
@@ -53,9 +54,6 @@ export const UserMenuStack = (props) => {
                          screenOptions={StackScreenWithBackButtonHeaderTitleOptions}>
 
             <Stack.Screen name={USER_MENU_SCREENS.UserMenu} component={UserMenuScreen}
-                          options={props => TitleScreenOptions(props, hubName, t)}/>
-
-            <Stack.Screen name={USER_MENU_SCREENS.HubSettings} component={HubSettingsScreen}
                           options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={USER_MENU_SCREENS.UserDetails} component={UserDetailsScreen}

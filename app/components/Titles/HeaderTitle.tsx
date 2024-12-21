@@ -24,9 +24,7 @@ export const HeaderTitle = (props: HeaderTitleProps) => {
         justifyContent: 'center',
         ...props.style
     }}>
-        <Text adjustsFontSizeToFit style={[$headerTitle, {
-            letterSpacing: 0.2,
-        }]}>{t(title)}</Text>
+        {title && <Text adjustsFontSizeToFit style={[$headerTitle, {letterSpacing: 0.2}]}>{t(title)}</Text>}
 
         {breadcrumbs?.length &&
             <Text

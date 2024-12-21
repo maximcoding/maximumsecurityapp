@@ -4,7 +4,7 @@ import {$borderRadius} from "../../../../../shared/styles";
 
 
 export const $zoneFeaturesColumn: ViewStyle = {
-  paddingVertical: spacing.sm
+  paddingVertical: spacing.xs
 }
 
 export const $zoneFeaturesRow: ViewStyle = {
@@ -22,7 +22,7 @@ export const $inputWidth: ViewStyle = {
 }
 
 export const $inputHeight: ViewStyle = {
-  height: 32
+  height: 38
 }
 
 export const $zoneFeaturesInput: TextStyle = {
@@ -34,6 +34,6 @@ export const $zoneFeaturesInput: TextStyle = {
   backgroundColor: palette.gray4,
   ...$inputHeight,
   ...$inputWidth,
-  fontSize: fontSize.normal,
+  fontSize: fontSize.small,
   color: palette.gray0
 };

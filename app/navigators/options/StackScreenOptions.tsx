@@ -4,126 +4,118 @@ import {$headerHeight, $headerTitle, $screenWithPadding} from "../../shared/styl
 import {BackButton} from "../../components/Buttons/BackButton";
 import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 
-const StackScreenOptions: any = (props: any) => ({
+type ScreenProps = {
+    route?: { name?: string };
+    navigation?: any;
+};
+
+// Base Stack Screen Options
+const baseStackScreenOptions = (props: any) => ({
     ...props,
     headerShown: false,
-    headerShadowVisible: false, // removed bottom border
+    headerShadowVisible: false,  // removed bottom border
     headerBackTitleVisible: false,
-    headerBackTitleStyle: {
-        display: 'none',
-    },
-    headerTitleStyle: {},
-    headerStyle: {},
+    headerBackTitleStyle: {display: 'none'},
     headerTitle: () => null,
     headerBackImage: () => null,
 });
 
-const StackScreenWithHeaderOptions: any = (props: any) => ({
-    ...StackScreenOptions(props),
+// Stack Screen with Header
+const stackScreenWithHeaderOptions = (props: any) => ({
+    ...baseStackScreenOptions(props),
     headerShown: true, // mandatory
     headerStyle: {
-        height: $headerHeight,
         backgroundColor: palette.transparent,
         borderBottomWidth: 0,
     },
-})
+});
 
-const StackScreenWithBackButtonOptions = (props: any) => {
-    return {
-        ...StackScreenOptions(props),
-        headerShown: true, // mandatory
-        headerShadowVisible: false, // removed bottom border
-        headerBackTitleVisible: false,
-        headerTitleAlign: 'center',
-        headerTitleStyle: $headerTitle,
-        headerTintColor: palette.white,
-        headerStyle: {
-            height: $headerHeight,
-            backgroundColor: palette.transparent,
-            borderBottomWidth: 0
-        },
-        headerTitle: () => {
-        },
-        headerBackImage: () => <BackButton showTitle={false} {...props}/>
-    }
-}
+// Stack Screen with Back Button
+const stackScreenWithBackButtonOptions = (props: any) => ({
+    ...stackScreenWithHeaderOptions(props),
+    headerShadowVisible: false,
+    headerBackTitleVisible: false,
+    headerTitleAlign: 'center',
+    headerTintColor: palette.white,
+    // headerBackImage: () => <BackButton showTitle={false} {...props} />,
+    headerStyle: {
+        backgroundColor: palette.transparent,
+        borderBottomWidth: 0,
+    },
+    headerLeft: () => (
+        <BackButton
+            onPress={() => props.navigation.goBack()}
+            style={{padding: spacing.sm}}
+        />
+    ),
+});
 
-export const StackScreenWithBackButtonHeaderTitleOptions = (props) => {
+// Stack Screen with Back Button and Header Title
+export const StackScreenWithBackButtonHeaderTitleOptions = (props: ScreenProps) => {
     const title = props?.route?.name;
     return {
-        ...StackScreenWithBackButtonOptions(props),
-        headerStyle: {
-            backgroundColor: palette.transparent,
-            borderBottomWidth: 0
-        },
-        // headerLeft: (props) => <BackButton {...props} onPress={() => props.navigation.goBack()}
-        //                               style={{paddingLeft: 0, padding: spacing.sm}}/>,
-        headerLeft: () => <BackButton onPress={() => props.navigation.goBack()}
-                                      style={{padding: spacing.sm, ...$screenWithPadding}}/>,
-        headerTitle: (props) => <HeaderTitle {...props} title={title}/>
-    }
-}
+        ...stackScreenWithBackButtonOptions(props),
+        headerTitle: () => <HeaderTitle title={title}/>,
+    };
+};
 
-const StackTransparentScreenWithHeaderOptions = (props) => ({
-    ...StackScreenWithHeaderOptions(props),
-    cardStyle: {
+// Stack Screen without Header
+export const StackScreenWithoutHeaderOptions = (props: ScreenProps) => ({
+    ...stackScreenWithBackButtonOptions(props),
+    headerStyle: {
         backgroundColor: palette.transparent,
-        opacity: 0.9
+        borderBottomWidth: 0,
     },
 });
 
-const StackModalScreenOptions: any = (props: any) => {
-    return {
-        headerShown: false,
-        presentation: 'modal',
-        gestureEnabled: true,
-        cardShadowEnabled: true,
-        modalBackgroundOpacity: 1,
-        detachPreviousScreen: false, // previous screen to be seen through the active screen
-        contentStyle: {backgroundColor: palette.black},
-        cardOverlayEnabled: false,
-        // cardOverlay: () => (),
-        // presentation: "transparentModal",
-        unmountOnBlur: false,
-        headerTitleStyle: {
-            display: 'none',
-        },
-        cardStyle: {
-            marginTop: 100,
-            backgroundColor: 'transparent'
-        },
-    }
+// Stack Transparent Screen with Header
+const stackTransparentScreenWithHeaderOptions = (props: any) => ({
+    ...stackScreenWithHeaderOptions(props),
+    cardStyle: {
+        backgroundColor: palette.transparent,
+        opacity: 0.9,
+    },
+});
+
+// Common Modal Screen Options
+const modalScreenOptions = {
+    headerShown: false,
+    presentation: 'modal',
+    gestureEnabled: true,
+    cardShadowEnabled: true,
+    modalBackgroundOpacity: 1,
+    detachPreviousScreen: false,
+    contentStyle: {backgroundColor: palette.black},
+    cardOverlayEnabled: false,
+    headerTitleStyle: {display: 'none'},
 };
 
+// Stack Modal Screen Options
+const stackModalScreenOptions = (props: any) => ({
+    ...modalScreenOptions,
+    cardStyle: {
+        marginTop: 20,
+        backgroundColor: 'transparent',
+    },
+});
+
+// Half Stack Modal Screen Options
+const halfStackModalScreenOptions = (props: any) => ({
+    ...modalScreenOptions,
+    cardStyle: {
+        top: 500,
+        backgroundColor: 'transparent',
+    },
+});
+
+const noHeaderOptions = {headerShown: false};
+// Exports
 export {
-    StackScreenOptions,
-    StackScreenWithHeaderOptions,
-    StackScreenWithBackButtonOptions,
-    StackTransparentScreenWithHeaderOptions,
-    StackModalScreenOptions,
-    HalfStackModalScreenOptions
-}
-
-
-const HalfStackModalScreenOptions: any = (props: any) => {
-    return {
-        headerShown: false,
-        presentation: 'modal',
-        gestureEnabled: true,
-        cardShadowEnabled: true,
-        modalBackgroundOpacity: 1,
-        detachPreviousScreen: false, // previous screen to be seen through the active screen
-        contentStyle: {backgroundColor: palette.black},
-        cardOverlayEnabled: false,
-        // cardOverlay: () => (),
-        // presentation: "transparentModal",
-        unmountOnBlur: false,
-        headerTitleStyle: {
-            display: 'none',
-        },
-        cardStyle: {
-            top: 500,
-            backgroundColor: 'transparent'
-        },
-    }
+    baseStackScreenOptions as StackScreenOptions,
+    stackScreenWithHeaderOptions as StackScreenWithHeaderOptions,
+    stackScreenWithBackButtonOptions as StackScreenWithBackButtonOptions,
+    stackTransparentScreenWithHeaderOptions as StackTransparentScreenWithHeaderOptions,
+    stackModalScreenOptions as StackModalScreenOptions,
+    halfStackModalScreenOptions as HalfStackModalScreenOptions,
+    noHeaderOptions,
 };

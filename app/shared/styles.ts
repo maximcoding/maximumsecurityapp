@@ -6,14 +6,14 @@ import {isRTL} from "../i18n";
 
 
 export const $flex1 = {flex: 1};
-export const $borderRadius = 8;
+export const $borderRadius = 10;
 
 export const $grayedOut: ViewStyle = {opacity: 0.2}
 
 export const $disabled: ViewStyle = {opacity: 0.5};
 
 
-export const $headerHeight = responsiveSize(60);
+export const $headerHeight = responsiveSize(50);
 
 
 export const $text: TextStyle = {
@@ -44,9 +44,30 @@ export const $textSmall: TextStyle = {
     ...$text,
     fontSize: typography.fontSize.small,
 }
+
+export const $textTiny: TextStyle = {
+    ...$text,
+    fontSize: typography.fontSize.tiny,
+}
+
+export const $textMini: TextStyle = {
+    ...$text,
+    fontSize: typography.fontSize.mini,
+}
+
 export const $textSmallWhite: TextStyle = {
     ...$textSmall,
     color: palette.white,
+}
+
+export const $textMiniWhite: TextStyle = {
+    ...$textTiny,
+    color: palette.white,
+}
+
+export const $textMiniGray: TextStyle = {
+    ...$textMini,
+    color: palette.gray1,
 }
 export const $textSmallGray: TextStyle = {
     ...$textSmall, color: palette.gray1,
@@ -56,9 +77,6 @@ export const $textSmallGreen: TextStyle = {
     ...$textSmall, color: palette.green2,
 }
 
-export const $textTiny: TextStyle = {
-    ...$text, fontSize: typography.fontSize.mini,
-}
 
 export const $textTinyWhite: TextStyle = {
     ...$textTiny,
@@ -76,10 +94,18 @@ export const $textCenter: TextStyle = {
     textAlign: 'center'
 };
 
+export const $sectionTitle: TextStyle = {
+    ...$text,
+    fontSize: typography.fontSize.medium,
+    fontFamily: typography.fontFamily.proRoundedSemibold,
+    letterSpacing: 1.1,
+    color: palette.white
+}
+
 export const $headerTitle: TextStyle = {
     ...$text,
     ...$textCenter,
-    fontSize: typography.fontSize.normal,
+    fontSize: typography.fontSize.medium,
     fontFamily: typography.fontFamily.proRoundedSemibold,
     color: palette.white,
 }
@@ -277,7 +303,7 @@ export const $screenPadding: ViewStyle = {
 }
 
 export const $modalPadding: ViewStyle = {
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.xs,
 }
 
 export const $screen: ViewStyle = {
@@ -294,8 +320,9 @@ export const alignSelfCenter$: ViewStyle = {
     alignSelf: 'center'
 }
 
+export const $row: ViewStyle = {flexDirection: 'row'};
 export const $rowCenter: ViewStyle = {
-    flexDirection: 'row',
+    ...$row,
     alignItems: 'center'
 };
 

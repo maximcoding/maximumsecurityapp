@@ -4,7 +4,8 @@ import React from "react";
 import {useNavigation} from "@react-navigation/native";
 import {useTranslation} from "react-i18next";
 import usePreviousScreenName from "../../hooks/usePreviousScreenName";
-import {ChevronIcon} from "../Header/ChevronIcon";
+import {ChevronIcon, ChevronIconDir} from "../Header/ChevronIcon";
+import {isRTL} from "../../i18n";
 
 export type BackButton = {
     title?: string;
@@ -30,11 +31,18 @@ export const BackButton = ({onPress, title, style, showTitle = false, ...props}:
     const renderPreviousScreenTitle = () => (<Text style={{}}>{t(title || previousScreenName)}</Text>);
 
     return (<TouchableOpacity
-        style={style}
+        style={style || $backButton}
         onPress={handleOnPress}>
-        <ChevronIcon/>
+        <ChevronIcon direction={isRTL ? ChevronIconDir.right : ChevronIconDir.left}/>
         {showTitle && renderPreviousScreenTitle()}
     </TouchableOpacity>);
 }
 
-export const $backButton: TextStyle = {color: palette.gray0}
+export const $backButton: TextStyle = {
+    color: palette.gray0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 50,
+    height: 50,
+    bottom: 14,
+}

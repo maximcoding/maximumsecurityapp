@@ -35,7 +35,7 @@ export const zoneDefaults = {
     userDisabled: 0,
     enterDelay: 10,
     exitDelay: 20,
-    counterEventNum: 5,
+    counterEventNum: 0,
     failResponse: FailResponse.Tamper,
     keepAlive: 3600,
     slaveTo: '',

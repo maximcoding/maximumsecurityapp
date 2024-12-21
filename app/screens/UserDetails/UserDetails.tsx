@@ -524,7 +524,11 @@ const styles = StyleSheet.create({
     uidRow: {backgroundColor: palette.black, paddingVertical: 10},
     nameRow: {paddingVertical: 0, ...$listItem},
     inputContainer: {paddingVertical: 0, ...$listItem},
-    input: {paddingTop: 2, top: 0},
+    input: {
+        paddingTop: 2,
+        top: 0,
+        width: 300,
+    },
     picker: {
         paddingHorizontal: 0,
         marginHorizontal: 0,

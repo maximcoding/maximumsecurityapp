@@ -22,6 +22,9 @@ import {useUserAcl} from "../../../../hooks/useUserAcl.tsx";
 import {UserRole} from "../../../../types";
 import {DividerGradient} from "../../../../components/DividerGradient.tsx";
 import {isRTL} from "../../../../i18n";
+import SwipeListItem from "../../../../components/SwipeListItem.tsx";
+import {RemoveButton} from "../../../../components/Buttons/RemoveButton.tsx";
+import {ConfirmRemoveModal} from "../../../../components/Modal/ConfirmRemoveModal.tsx";
 
 export const Partitions = () => {
     const {role} = useUserAcl();
@@ -83,10 +86,9 @@ export const Partitions = () => {
 
     const renderLeft = useCallback((item: SystemParamPartition, isLast?: boolean) => (
         <TouchableOpacity style={[$rowCenter, $flex1]} onPress={() => handleEdit(item?.id)}>
-            <Text style={[isLast ? $textGray : $textWhite, $flex1]}
-                  numberOfLines={1}>{item?.name}</Text>
+            <Text style={[isLast ? $textGray : $textWhite, $flex1]} numberOfLines={1}>{item?.name}</Text>
             {!isRTL && !isLast && (
-                <View style={[$pencil]}>
+                <View style={$pencil}>
                     <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
                 </View>
             )}
@@ -94,19 +96,13 @@ export const Partitions = () => {
     ), []);
 
     const renderRight = useCallback((item?: SystemParamPartition, isFirst?: boolean, isLast?: boolean) => (
-        <View style={[$rowCenter, {paddingRight: spacing.xxs}, isLast ? {paddingLeft: spacing.lg} : {}]}>
+        <View style={[$rowCenter]}>
             {isRTL && !isLast && (
-                <View style={[$pencil]}>
+                <View style={$pencil}>
                     <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
                 </View>
             )}
-            {item && !isLast && (
-                <RedButton
-                    disabled={isFirst}
-                    title={t("remove")}
-                    onPress={() => handleRemove(item?.id)}
-                />
-            )}
+            {item && !isLast && (<RemoveButton title={t("remove")} onPress={() => handleRemove(item?.id)}/>)}
             {isLast && <GreenButton title={t("add")} onPress={handleAdd}/>}
         </View>
     ), [handleEdit, handleRemove, handleAdd, t]);
@@ -132,19 +128,19 @@ export const Partitions = () => {
         return <AddHubState/>;
     }
 
+    const confirmRemoveModal = () => {
+        return <ConfirmRemoveModal
+            title={'partitionRemoval'}
+            isVisible={isModalVisible}
+            removeText={`${partitionToRemove?.name}?`}
+            onDismiss={hideModal}
+            onConfirm={confirmRemove}
+        />
+    }
+
     return (
         <Screen style={$screenPadding} loaderText={"processing"}>
-            <ConfirmModal
-                isVisible={isModalVisible}
-                title={"partitionRemoval"}
-                onConfirm={confirmRemove}
-                onDismiss={hideModal}
-            >
-                <Text style={$areYouSureTextStyle}>
-                    {t("areYouSureYouWantToRemove")}
-                    <Text style={$removeItemStyle}> {partitionToRemove?.name} ? </Text>
-                </Text>
-            </ConfirmModal>
+            {confirmRemoveModal()}
             <View style={$paddingVerticalLg}>
                 <SearchItem
                     iconStyle={{display: "none"}}
@@ -154,7 +150,7 @@ export const Partitions = () => {
             </View>
             <ScrollView style={$flex1}>
                 {list.map((item, index) => (
-                    <View key={index} style={$flexPadding}>
+                    <View key={index}>
                         <View style={[$rowItem]}>
                             {renderLeft(item)}
                             {role !== UserRole.Operator && renderRight(item, index === 0, index === partitions.length)}

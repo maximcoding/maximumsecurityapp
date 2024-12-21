@@ -15,10 +15,9 @@ const useCameraForUser = () => {
 
     const getUserImage = async (uid) => {
         try {
-            setIsLoading(true);
-            const user = await getUser(uid);
-            const cachedImage = getCachedImage(uid);
-            if (user && uid) {
+            if (uid) {
+                const cachedImage = getCachedImage(uid);
+                setIsLoading(true);
                 const uri = !!cachedImage ? cachedImage : await downloadImage(`images/users/${uid}`);
                 addToCacheImage(uid, uri);
                 setUri(uri);

@@ -79,7 +79,8 @@ export const CameraImage = (props: ObjectPictureProps) => {
 
 const $topLeft = {
   position: 'absolute',
-  top: spacing.sm, left: spacing.sm
+  top: spacing.sm,
+  left: spacing.sm
 };
 
 const $image = {

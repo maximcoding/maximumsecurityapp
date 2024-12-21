@@ -125,7 +125,7 @@ export const AlertsScreen: FC<any> = ({route}) => {
                 user,
                 selectedHubId: alert.message.userName === selectedHubId ? selectedHubId : null,
                 ...alert.message,
-                daysAgo: getDaysAgoLabel(alert?.message.timeStamp),
+                daysAgo: getDaysAgoLabel(alert?.message.timeStamp, t),
                 timestamp: alert?.message.timeStamp,
             };
         });
@@ -168,7 +168,9 @@ export const AlertsScreen: FC<any> = ({route}) => {
         getHubAlerts(uid, selectedHubId)
             .then(res => setAlerts(flatMap(res)
                 .map(alert => {
-                    alert.message = JSON.parse(alert.message);
+                    if (alert?.message) {
+                        alert.message = JSON.parse(alert.message);
+                    }
                     return alert;
                 })))
             .catch(err => console.log('getHubAlerts error ->', err));

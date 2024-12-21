@@ -17,7 +17,6 @@ export const AllDevices = () => {
     const {getReportedZones} = useApiService();
     const {zonesWithPartitions} = useZoneHelper();
     const [showAddDevices, setShowAddDevices] = useState(true);
-    const [isLoading, setIsLoading] = useState(true);
     const [allDevices, setAllDevices] = useState<any[]>([]);
     const [reportedZones, setReportedZones] = useState(null);
     const initialized = useRef(false);
@@ -46,7 +45,6 @@ export const AllDevices = () => {
                     setReportedZones(JSON.parse(cachedData));
                 } else {
                     // Fetch data from the API
-                    setIsLoading(true);
                     const res = await getReportedZones(selectedHubId);
                     setReportedZones(res);
                     // Cache the fetched data
@@ -55,7 +53,6 @@ export const AllDevices = () => {
             } catch (err) {
                 console.log('Error fetching or caching reported zones:', err);
             }
-            setIsLoading(false);
         };
 
         fetchReportedZones();

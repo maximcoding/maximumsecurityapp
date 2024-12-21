@@ -91,17 +91,38 @@ export const parseDateTime = (dateTimeString: string) => {
     return date;
 }
 
-export const getDaysAgoLabel = (date) => {
+export const getDaysAgoLabel = (date, t) => {
     const mDate = moment(date);
     const today = moment().startOf('day');
     const daysDiff = today.diff(mDate.startOf('day'), 'days');
 
     if (daysDiff === 0) {
-        return 'Today';
+        return t('today');
     } else if (daysDiff === 1) {
-        return 'Yesterday';
+        return t('yesterday');
     } else {
-        return `${daysDiff} Days Ago`;
+        return `${daysDiff} ${t('days')} ${t('ago')}`;
     }
 }
+
+export const getTimeAgoLabel = (date, t) => {
+    const mDate = moment(date);
+    const now = moment();
+
+    const duration = moment.duration(now.diff(mDate));
+
+    const days = Math.floor(duration.asDays());
+    const hours = duration.hours();
+    const minutes = duration.minutes();
+
+    if (days === 0 && hours === 0 && minutes === 0) {
+        return t('justNow');
+    } else if (days === 0 && hours === 0) {
+        return `${minutes} ${t('minute')}${minutes > 1 ? `${t('s')}` : ''} ${t('ago')}`;
+    } else if (days === 0) {
+        return `${hours} ${t('hour')}${hours > 1 ? `${t('s')}` : ''} ${t('and')} ${minutes} ${t('minute')}${minutes > 1 ? `${t('s')}` : ''} ${t('ago')}`;
+    } else {
+        return `${days} ${t('day')}${days > 1 ? `${t('s')}` : ''}, ${hours} ${t('hour')}${hours > 1 ? `${t('s')}` : ''} ${t('ago')}`;
+    }
+};
 

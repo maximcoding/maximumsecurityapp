@@ -1,7 +1,6 @@
 import React, {ReactNode} from 'react';
 import {TouchableOpacity, Text, ViewStyle, TextStyle} from 'react-native';
 import {useTranslation} from "react-i18next";
-import {fontSize, spacing} from "../../theme";
 import {palette} from "../../theme";
 import {$borderRadius, $buttonText, $textGray} from "../../shared/styles";
 
@@ -52,6 +51,13 @@ export const $buttonStyle: ViewStyle = {
   height: 48,
   justifyContent: 'center',
   width: '100%',
+};
+
+export const $transparentButtonStyle: TextStyle = {
+  ...$buttonStyle,
+  backgroundColor: palette.transparent,
+  borderColor: palette.white,
+  color: palette.white
 };
 
 export const $disabledButtonStyle: ViewStyle = {

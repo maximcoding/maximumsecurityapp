@@ -49,14 +49,16 @@ export const ListItemInput = (props: ListItemInputProps) => {
         isPassword
     } = props;
 
-    return <View style={[{flexDirection: 'row', alignItems: 'center'}, {paddingRight: 33}]}>
-        {title && <Text style={[$text, $listItemTitle, props.titleStyle]} numberOfLines={1}>{t(title)}</Text>}
+    return <View style={[{flexDirection: 'row', alignItems: 'center'}]}>
+        {title && <Text style={[$label, props.titleStyle]} numberOfLines={1}>{t(title)}</Text>}
 
         {valueButton && <TouchableOpacity onPress={onValuePress}>
             <Text style={$value}>{value}</Text>
         </TouchableOpacity>}
 
-        {!valueButton && <View style={[{flex: props.inputStyle ? 0 : 0}]}>
+        {!valueButton && <View style={[{
+            flex: props.inputStyle ? 0 : 0
+        }]}>
             {isPassword && <PasswordInput
                 value={value}
                 iconColor={palette.transparent}
@@ -72,32 +74,36 @@ export const ListItemInput = (props: ListItemInputProps) => {
                 placeholder={placeholder}
                 keyboardType={keyboardType || 'default'}
                 value={value}
-                style={[$input, props.inputStyle]} onChange={onChange}/>}
+                style={[$input, {
+                    ...props.inputStyle
+                }]} onChange={onChange}/>}
         </View>}
     </View>
 }
 
-const $text: TextStyle = {
+const $label: TextStyle = {
     ...$textWhite,
-    flex: 1,
+    ...$listItemTitle,
+    flex: 1
 }
 
 const $input: TextStyle = {
     color: palette.white,
     borderBottomWidth: 0,
+    width: 150,
     bottom: 5,
 }
 
 const $value: TextStyle = {
     ...$textSmallGray,
-    paddingVertical: spacing.xs,
 }
 
 const $passwordIconStyle = {top: 26};
 
 const $passwordInput = {
-    top: 10,
+    top: 0,
     height: 40,
+    width: 200,
     color: palette.white,
     borderBottomWidth: 0
 }

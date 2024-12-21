@@ -1,7 +1,7 @@
 import {ListItem} from "@rneui/base";
 import {
     $accordionListItemIcon, $columnCenter,
-    $listItem, $textSemiBold, $textWhite,
+    $listItem, $screenPadding, $screenWithPadding, $textSemiBold, $textWhite,
 } from "../../shared/styles.ts";
 import {Button, IconSvg} from "../../components";
 import {IconName} from "../../assets";
@@ -17,8 +17,9 @@ import {useStore} from "../../store/app.store.ts";
 import {readFirebase, updateFirebase} from "../../services/api.service.ts";
 import debounce from "../../utils/debounce.ts";
 import GetLocation from 'react-native-get-location'
-import {Alert} from "react-native";
+import {Alert, View} from "react-native";
 import {useTranslation} from "react-i18next";
+import {transparent} from "react-native-paper/lib/typescript/styles/themes/v2/colors";
 
 export const LocationSettings = () => {
     const {selectedHubId, setIsLoading} = useStore();
@@ -99,24 +100,32 @@ export const LocationSettings = () => {
         }
         isExpanded={expanded}
         onPress={handleExpand}>
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput
-                disabled={true}
-                keyboardType={'numeric'}
-                value={lat} onChange={() => {
-            }} title={'latitude'}/>
-        </ListItem>
-        <DividerGradient/>
-        <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <ListItemInput
-                disabled={true}
-                keyboardType={'numeric'}
-                value={lon}
-                onChange={() => {
-                }} title={'longitude'}/>
-        </ListItem>
-        <Button
-            disabled={!!(lat && lon)}
-            onPress={saveLocation} title={'setLocation'}/>
+        <View style={$screenWithPadding}>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput
+                    disabled={true}
+                    keyboardType={'numeric'}
+                    value={lat} onChange={() => {
+                }} title={'latitude'}/>
+            </ListItem>
+            <DividerGradient/>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                <ListItemInput
+                    disabled={true}
+                    keyboardType={'numeric'}
+                    value={lon}
+                    onChange={() => {
+                    }} title={'longitude'}/>
+            </ListItem>
+            <DividerGradient/>
+            <View style={[{
+                paddingVertical: spacing.md,
+                paddingBottom: spacing.xxl
+            }]}>
+                <Button
+                    disabled={!!(lat && lon)}
+                    onPress={saveLocation} title={'setLocation'}/>
+            </View>
+        </View>
     </ListItem.Accordion>
 }

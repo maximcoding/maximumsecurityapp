@@ -19,7 +19,7 @@ import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import {ListItemValueButton} from "../../components/ListItem/ListItemValueButton.tsx";
 import {SCREENS} from "../index.ts";
 import {LANGUAGES} from "./Languages.tsx";
-import {IconSvg} from "../../components";
+import {IconSvg, ScreenX} from "../../components";
 import {IconName} from "../../assets";
 import {AccessSettingsScreen} from "../UserDetails/AccessSettingsScreen/AccessSettingsScreen.tsx";
 import {navigate} from "../../navigators";
@@ -63,7 +63,7 @@ export const UserAccountScreen = () => {
             .catch(err => Alert.alert('Error', 'An error occurred while trying to make the call', err?.message));
     };
 
-    const handleLanguagePress = () => navigate(SCREENS.Languages, {title: 'changeLanguage', isPreferences: true})
+    const handleLanguagePress = () => navigate(SCREENS.HomeLanguages, {title: 'changeLanguage', isPreferences: true})
     const handlePasswordPress = () => navigate(SCREENS.ChangePassword);
     const handlePhonePress = () => navigate(SCREENS.UpdatePhoneNumber);
 
@@ -100,9 +100,10 @@ export const UserAccountScreen = () => {
         }
     }, [userProfile]);
 
-    return (<Screen style={$screenWithPadding}>
+    return (<ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
 
-
+        <View style={{paddingVertical: spacing.md}}></View>
+        {selectedHubId && <DividerGradient/>}
         {selectedHubId && <AccessSettingsScreen hubId={selectedHubId} code={'1233'}/>}
         {selectedHubId && <DividerGradient/>}
 
@@ -192,7 +193,7 @@ export const UserAccountScreen = () => {
         </ListItem>
         <DividerGradient/>
 
-    </Screen>)
+    </ScreenX>)
 }
 
 const styles = StyleSheet.create({

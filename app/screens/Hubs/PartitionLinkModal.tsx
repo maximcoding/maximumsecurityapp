@@ -22,14 +22,22 @@ import {IconSize} from "../../theme/sizing";
 import {GreenButton} from "../../components/Buttons/GreenButton";
 import {useZoneHelper} from "../../hooks/useZoneHelper";
 import {IZoneWithPartitions} from "../../components/DeviceItem";
-import {Divider} from "../../components/Divider";
 import {Zone} from "../../types/zone";
 import {RedButton} from "../../components/Buttons/RedButton";
 import {Loader} from "../../components/Loader";
 import {ConfirmModal} from "../../components/Modal/ConfirmModal";
 import debounce from "../../utils/debounce";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
-import {$flex1, $rowCenter, $screenPadding, $textSmall, $textSmallWhite, $textWhite} from "../../shared/styles.ts";
+import {
+    $flex1,
+    $rowCenter,
+    $screenPadding, $textSemiBold,
+    $textSmall,
+    $textSmallGray,
+    $textSmallWhite,
+    $textWhite
+} from "../../shared/styles.ts";
+import {DividerGradient} from "../../components/DividerGradient.tsx";
 
 interface PartitionModalRoute {
     params: any
@@ -125,15 +133,17 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
     const $styles = useMemo(() => ({
         partitionInput: {
             ...$flex1,
+            ...$textSemiBold,
             ...$textSmallWhite,
             borderBottomWidth: isEditable ? 1 : 0,
-            fontWeight: 'bold',
+            ...$screenPadding,
         } as TextStyle,
         flexEnd: {justifyContent: 'flex-end'} as ViewStyle,
         containerDivider: [$rowCenter, {paddingVertical: spacing.md}],
-        inputWithPencil: [$rowCenter, {marginTop: spacing.md, ...$screenPadding}],
-        item: [$screenPadding, $flex1],
+        inputWithPencil: [$rowCenter],
+        item: [$flex1, $screenPadding],
         imageContainer: {
+            top: 4,
             paddingRight: spacing.md,
         } as ViewStyle,
         content: {
@@ -157,9 +167,9 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
             fontWeight: '500',
         } as TextStyle,
         pencilEditable: {
-            width: 60,
+            width: 40,
             height: 40,
-            top: 10,
+            top: 8,
             alignItems: 'center',
             justifyContent: 'center',
         } as TextStyle,
@@ -177,8 +187,8 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
                         </View>
                         <View style={dynamicOpacity(zone)}>
                             <View style={$flex1}>
-                                <ListItemValue value={zone.name} style={$textWhite}/>
-                                <Text style={$textSmallWhite}>{zonePartitionsNames(zone)}</Text>
+                                <ListItemValue value={zone.name} style={{...$textSmallWhite, lineHeight: 20}}/>
+                                <Text style={$textSmallGray}>{zonePartitionsNames(zone)}</Text>
                             </View>
                         </View>
                         <View style={$styles.flexEnd}>
@@ -188,7 +198,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
                         </View>
                     </View>
                 </View>
-                <Divider/>
+                <DividerGradient/>
             </View>
         );
     };
