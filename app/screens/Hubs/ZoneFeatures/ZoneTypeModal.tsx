@@ -29,8 +29,8 @@ export const ZoneTypeModal = (props) => {
     const {updateZone, selectedHubId, uid, zones, isLoading, setIsLoading} = useStore();
     const [selectedZone, setSelectedZone] = useState<Zone>();
     const [is24Selected, setIs24Selected] = useState(selectedZone ? !!selectedZone['24H'] : false);
-    const [isDelaySelected, setIsDelaySelected] = useState(selectedZone?.counterEventNum === 0);
-    const [isInstantSelected, setIsInstantSelected] = useState(selectedZone?.counterEventNum > 0);
+    const [isDelaySelected, setIsDelaySelected] = useState(selectedZone?.counterEventNum > 0);
+    const [isInstantSelected, setIsInstantSelected] = useState(selectedZone?.counterEventNum === 0);
     const updateZoneDelay = async (newValue: boolean) => {
         setIsLoading(true);
         const updatedZone = {...selectedZone, counterEventNum: Number(newValue)};
