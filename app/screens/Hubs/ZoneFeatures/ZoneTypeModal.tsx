@@ -35,8 +35,8 @@ export const ZoneTypeModal = (props) => {
         setIsLoading(true);
         const updatedZone = {...selectedZone, counterEventNum: Number(newValue)};
         setSelectedZone(updatedZone);
-        setIsDelaySelected(selectedZone?.counterEventNum === 0);
-        setIsInstantSelected(selectedZone?.counterEventNum > 0);
+        setIsDelaySelected(selectedZone?.counterEventNum > 0);
+        setIsInstantSelected(selectedZone?.counterEventNum === 0);
         updateZone(selectedHubId, updatedZone, () => setIsLoading(false));
     }
 
@@ -58,8 +58,8 @@ export const ZoneTypeModal = (props) => {
     useEffect(() => {
         if (selectedZone) {
             setIs24Selected(!!selectedZone['24H']);
-            setIsDelaySelected(selectedZone?.counterEventNum === 0);
-            setIsInstantSelected(selectedZone?.counterEventNum > 0);
+            setIsDelaySelected(selectedZone?.counterEventNum > 0);
+            setIsInstantSelected(selectedZone?.counterEventNum === 0);
         }
     }, [selectedZone]);
 
