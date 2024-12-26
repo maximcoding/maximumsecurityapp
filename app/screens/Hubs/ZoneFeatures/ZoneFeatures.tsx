@@ -72,6 +72,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const {t} = useTranslation();
     const [downloadUrl, setDownloadUrl] = useState('');
     const [expanded, setExpanded] = useState(true);
+    const [autoBypass, setAutoByPass] = useState(selectedZone?.autoDisableCount);
 
     const [firmwareVersion, setFirmwareVersion] = useState('----');
     const [deviceID, setDeviceID] = useState('');
@@ -123,16 +124,16 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const convertParamsToHex = (params: number[]) => params?.map(value => value.toString(16)?.toUpperCase()).join(',').toString();
     const detectorId = decimalTypeToHex(selectedZone?.detector?.type) + selectedZone?.detector?.id;
     const updateZoneFeature = async (part: Partial<Zone>) => {
-        const zone = {...selectedZone, ...part};
+        const zone = {...selectedZone, id: zoneId, ...part};
+        setSelectedZone(zone);
         await updateZone(selectedHubId, zone);
     }
     const updateZoneEnable = (value) => updateZoneFeature({disabled: Number(!value)})
     const updateAutoByPass = (value) => {
         const number = Number(value);
-        const val = !isNaN(number) ? number : 0;
-        if (val >= 0 && val <= 10) {
-            updateZoneFeature({autoDisableCount: val});
-        }
+        let val = !isNaN(number) ? number : 0;
+        setAutoByPass(val);
+        updateZoneFeature({autoDisableCount: val});
     }
     const updatePirSensitivity1 = async (value) => {
         setPirSensitivity1(Number(value));
@@ -303,7 +304,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             <ListItem containerStyle={styles.listItemFirst}>
                 <View style={$flex1}>
                     <TextInput
-                        value={selectedZone.autoDisableCount ? selectedZone.autoDisableCount + '' : null}
+                        value={autoBypass ? autoBypass + '' : null}
                         style={styles.autoByPassInput}
                         placeholder={'1-10'}
                         placeholderTextColor={palette.gray0}
@@ -313,7 +314,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
                 </View>
                 <SwitchRow labelText={''}
                            showExclamation={false}
-                           isEnabled={selectedZone.autoDisableCount > 0}
+                           isEnabled={autoBypass > 0}
                            onValueChange={updateAutoByPass}/>
             </ListItem>
             <DividerGradient/>
