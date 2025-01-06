@@ -115,7 +115,9 @@ export const AccessSettingsScreen = ({hubId}: AccessSettingsProps) => {
                 </ListItem>
                 <DividerGradient/>
 
-                <UsersPinCode userRole={role} userCode={code} userUID={uid} showCode={true}/>
+                <UsersPinCode
+                    autoSave={true}
+                    userRole={role} userCode={code} userUID={uid} showCode={true}/>
 
                 {/*<ListItem containerStyle={$listItem} topDivider={false}>*/}
                 {/*    <SimpleLineIcon name={'shield'} color={palette.green} size={IconSize.ListItem}/>*/}

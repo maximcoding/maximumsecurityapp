@@ -7,7 +7,7 @@ export const TitleScreenOptions = (props, hubName?: string, t?: any) => {
     const paramsTitle = props?.route?.params?.title
     const breadcrumbs = props?.route?.params?.breadcrumbs;
     const routeName = t ? t(props?.route?.name) : props?.route?.name;
-    const fullRouteName = hubName ? (hubName?.length > 10 ? hubName?.slice(0, 9) + '...' : hubName) + ' | ' + routeName : routeName;
+    const fullRouteName = hubName ? (hubName?.length > 10 ? hubName?.slice(0, 4) + '...' : hubName) + ' | ' + routeName : routeName;
     const title = paramsTitle || fullRouteName;
 
     return {

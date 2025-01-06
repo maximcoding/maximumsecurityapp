@@ -529,5 +529,7 @@
   "SmokeWL": "Smoke wireless",
   "VibraSensWL": "Vibra sensor wireless",
   "CurtainWL": "Curtain wireless",
-  "VibraMagWL": "Vibra magnet wireless"
+  "VibraMagWL": "Vibra magnet wireless",
+  "disableTemporary": "Disable (temporary)",
+  "buildVersion": "Build version"
 }

@@ -427,20 +427,19 @@ class ApiService implements IApiService {
         }
     };
 
-    updateTechCode = async (hubId: string, techUID: string, code: number) => {
+    updateTechCode = async (hubId: string, code: string) => {
         try {
-            await writeFirebase(`devices/${hubId}/acl/tech/code`, code);
-            await updateFirebase(`users/${techUID}/acl/${hubId}/code`, code);
+            await writeFirebase(`devices/${hubId}/acl/tech/code`, +code);
+            // await updateFirebase(`users/acl/${hubId}/tech/code`, +code);
         } catch (err) {
             throw err
         } finally {
         }
     };
 
-    updateTechExpiration = async (hubId: string, techUID: string, expirationTime: number) => {
+    updateTechExpiration = async (hubId: string, expirationTime: number) => {
         try {
             await writeFirebase(`devices/${hubId}/acl/tech/expirationTime`, expirationTime);
-            // await updateFirebase(`users/${techUID}/acl/${hubId}/expirationTime`, expirationTime);
         } catch (err) {
             throw err
         } finally {
@@ -604,6 +603,15 @@ class ApiService implements IApiService {
     getReportedZones = async (deviceId: string) => {
         try {
             return await readFirebase(`devices/${deviceId}/reported/zones`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+
+    getReportedInfo = async (deviceId: string) => {
+        try {
+            return await readFirebase(`devices/${deviceId}/reported/info`);
         } catch (err) {
             throw err
         } finally {

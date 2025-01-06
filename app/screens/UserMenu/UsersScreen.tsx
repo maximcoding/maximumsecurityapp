@@ -59,7 +59,9 @@ export const UsersScreen = ({navigation}) => {
     const [usernamesMap, setUsernamesMap] = useState({});
     const [isModalVisible, setModalVisible] = useState(false);
     const [itemToRemove, setItemToRemove] = useState<any>();
-    const navigateUserDetails = (uid: string) => navigate(SCREENS.UserDetails, {user: {...users[uid], uid}});
+    const navigateUserDetails = (uid: string) => {
+        navigate(SCREENS.UserDetails, {user: {...users[uid], uid, role: !uid ? UserRole.Technician : ''}})
+    }
 
     const navigateAddNewUser = useCallback(() => navigate(SCREENS.UserDetails, {
         isNew: true,
@@ -83,14 +85,14 @@ export const UsersScreen = ({navigation}) => {
 
     const loadUsersFromHub = useCallback(async () => {
         const cachedUids = getDeviceUIds(selectedHubId);
-        if(cachedUids) {
+        if (cachedUids) {
             setUIDS(cachedUids);
         }
         const res = await getDeviceAcl(selectedHubId);
         setIsLoading(false);
         let uids = Object.keys(res);
         uids = filterOnlyUIDs(uids);
-        // uids = addTechnician(uids);
+        uids = addTechnician(uids);
         setDeviceUIds(selectedHubId, uids);
         if (uids?.length && uids?.join('') === cachedUids?.join('')) {
             return;
@@ -119,19 +121,17 @@ export const UsersScreen = ({navigation}) => {
         loadUsersFromHub();
     }, [selectedHubId, getDeviceUsers, getUsersByHubID, setDeviceUsers, loadUsersFromHub]));
 
-    const handleRemove = useCallback(
-        async () => {
-            try {
-                await removeUserFromHub(selectedHubId, itemToRemove.id);
-                const newUIDS = UIDS?.filter((item) => item !== itemToRemove.id);
-                setUIDS(newUIDS);
-                await saveUserName(uid, selectedHubId, uid, '');
-            } catch (err) {
-                Alert.alert("Could not remove user", err?.message);
-            }
-        },
-        [selectedHubId, removeUserFromHub, UIDS, setUIDS]
-    );
+    const handleRemove = async () => {
+        try {
+            await removeUserFromHub(selectedHubId, itemToRemove.uid);
+            const newUIDS = UIDS?.filter((item) => item !== itemToRemove.uid);
+            setUIDS(newUIDS);
+            await saveUserName(uid, selectedHubId, uid, '');
+        } catch (err) {
+            Alert.alert("Could not remove user", err?.message);
+        }
+    }
+
 
     useLayoutEffect(() => {
         if (role === UserRole.Operator) {
@@ -163,6 +163,9 @@ export const UsersScreen = ({navigation}) => {
         if (username) {
             return username;
         }
+        if (!user) {
+            return;
+        }
         if (user.firstName || user.lastName) {
             return user.firstName + ' ' + user.lastName;
         }
@@ -182,12 +185,12 @@ export const UsersScreen = ({navigation}) => {
                         <IconSvg name={IconName.User}/>
                         <ListItem.Content>
                             <ListItem.Title>
-                                <ListItemValue value={formatUsername(users[uid], uid)}/>
+                                <ListItemValue value={formatUsername(users[uid], uid) || t('technician')}/>
                             </ListItem.Title>
                         </ListItem.Content>
                         <ListItem.Content style={styles.listItemContentLeft}>
                             <ListItem.Title>
-                                <ListItemValue value={t(users[uid]?.deviceInfo?.role || UserRole.Technician)}/>
+                                <ListItemValue value={t(users[uid]?.deviceInfo?.role || 'none')}/>
                             </ListItem.Title>
                         </ListItem.Content>
                         <ChevronIcon
@@ -212,8 +215,12 @@ export const UsersScreen = ({navigation}) => {
     };
 
     const onRemovePress = async (user: UserProfile, uid: string) => {
-        setModalVisible(true);
-        setItemToRemove({...user, uid});
+        if (user) {
+            setModalVisible(true);
+            setItemToRemove({...user, uid});
+        } else {
+            console.log('onRemovePress no user')
+        }
     }
     return (
         <Screen style={styles.screen}>

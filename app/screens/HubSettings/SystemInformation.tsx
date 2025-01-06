@@ -6,25 +6,29 @@ import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
-import {TouchableOpacity} from "react-native";
-import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {HUB_SETTINGS_NAVIGATIONS} from "./HubSettingsScreen.tsx";
 import {palette, spacing} from "../../theme";
 import {useStore} from "../../store/app.store.ts";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {useHubName} from "../../hooks/useHubName.tsx";
 import {REACT_APP_VERSION} from "../../../App.tsx";
+import {useApiService} from "../../services/api.service.ts";
 
 export const SystemInformation = () => {
 
     const [expanded, setExpanded] = useState(false);
+    const [deviceInfo, setDeviceInfo] = useState();
     const {uid, updateHubName, selectedHubName} = useStore();
     const {setDeviceName} = useHubName();
-
     const iconColor = expanded ? palette.green : palette.gray1;
     const {selectedHubId} = useStore();
+    const {getReportedInfo} = useApiService();
 
+
+    useEffect(() => {
+        getReportedInfo(selectedHubId).then(res => setDeviceInfo(res));
+    }, [selectedHubId]);
     const changeHubName = async (value) => {
         try {
             await setDeviceName(uid, selectedHubId, value?.trim());
@@ -61,6 +65,7 @@ export const SystemInformation = () => {
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true}
                       topDivider={false}>
                 <ListItemInput
+                    inputStyle={{width: 180}}
                     placeholder={'imei'}
                     disabled={true}
                     value={selectedHubId} onChange={() => {
@@ -69,16 +74,16 @@ export const SystemInformation = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false} topDivider={false}>
+            {deviceInfo && <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false}
+                                     topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
-                               value={''} onChange={() => {
-                }}
+                               value={deviceInfo['lora'] + ' (lora)'}
                                title={'hardwareVersion'}/>
-            </ListItem>
+            </ListItem>}
             <DividerGradient/>
-
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false} topDivider={false}>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false}
+                      topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
                                value={''} onChange={() => {
@@ -87,16 +92,18 @@ export const SystemInformation = () => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false} topDivider={false}>
+            {deviceInfo && <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false}
+                                     topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
-                               value={''} onChange={() => {
-                }}
-                               title={'receiverVersion'}/>
-            </ListItem>
+                               inputStyle={{width: 300}}
+                               value={deviceInfo['app']?.slice(10)}
+                               title={'buildVersion'}/>
+            </ListItem>}
             <DividerGradient/>
 
-            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false} topDivider={false}>
+            <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={false}
+                      topDivider={false}>
                 <ListItemInput placeholder={''}
                                disabled={true}
                                value={''} onChange={() => {
@@ -107,9 +114,9 @@ export const SystemInformation = () => {
 
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} topDivider={false}>
                 <ListItemInput placeholder={''}
+                               inputStyle={{width: 250}}
                                disabled={true}
-                               value={''} onChange={() => {
-                }}
+                               value={deviceInfo?.geoLocation?.timeZoneName + ' (' + deviceInfo?.geoLocation?.timeZone + ' ' + ')'}
                                title={'areaTime'}/>
             </ListItem>
             <DividerGradient/>

@@ -2,7 +2,7 @@ import {$transparentButtonStyle, Button, IconSvg, ScreenX} from "../../../compon
 import {Alert, StyleSheet, Text, TextInput, TouchableOpacity, View} from "react-native";
 import {
     $borderRadius,
-    $flex1,
+    $flex1, $grayedOut,
     $listItem,
     $row,
     $screenPadding,
@@ -46,6 +46,8 @@ import {cmdDetectorLedON, cmdWriteDetParams, cmdDetParamsAntiMask} from "../../.
 import {ZoneTypeEnum} from "./ZoneTypeModal.tsx";
 import {ConfirmRemoveModal} from "../../../components/Modal/ConfirmRemoveModal.tsx";
 import {Spinner} from "../../../components/Spinner.tsx";
+import {UserRole} from "../../../types";
+import {useUserAcl} from "../../../hooks/useUserAcl.tsx";
 
 export interface ZoneFeaturesPropsParams {
     zoneId: string;
@@ -63,6 +65,7 @@ export interface ZoneFeaturesProps {
 
 export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
+    const {role} = useUserAcl()
     const {zoneId} = route.params;
     const {selectedHubId, zones, setIsLoading, uid, loadZones, isLoading} = useStore();
     const {updateZone, saveDetectorParams, removeZone, getDetectorParams} = useApiService();
@@ -129,6 +132,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         await updateZone(selectedHubId, zone);
     }
     const updateZoneEnable = (value) => updateZoneFeature({disabled: Number(!value)})
+    const updateUserDisabled = (value) => updateZoneFeature({userDisabled: Number(!value)})
+
     const updateAutoByPass = (value) => {
         const number = Number(value);
         let val = !isNaN(number) ? number : 0;
@@ -230,7 +235,10 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         setAntimaskResponseTime(Number(value)); // TODO save to Cloud
     }
 
-    const updateByPassEnabled = async (value) => updateZoneFeature({userCanDisable: Number(value)});
+    const updateByPassEnabled = async (value) => updateZoneFeature({
+        userCanDisable: Number(value),
+        userDisabled: Number(value) === 0 ? 0 : selectedZone.userDisabled
+    });
     const resetAntiMask = async () => cmdDetParamsAntiMask(uid, selectedHubId, selectedZone?.detector?.id, () => {
     });
     const updateSvTransmittTime = async (value) => updateZoneFeature({keepAlive: Number(value)});
@@ -242,13 +250,23 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const renderFirstPage = () => {
         return <View>
 
-            <ListItem containerStyle={styles.listItem}>
+            {role === UserRole.Technician && <ListItem containerStyle={styles.listItem}>
                 <SwitchRow labelText={'zoneEnable'}
                            showExclamation={true}
                            isEnabled={!selectedZone.disabled}
                            onValueChange={updateZoneEnable}/>
+            </ListItem>}
+            {role === UserRole.Technician && <DividerGradient/>}
+
+            <ListItem containerStyle={[styles.listItem, !selectedZone.userCanDisable ? $grayedOut : {}]}>
+                <SwitchRow labelText={'disableTemporary'}
+                           showExclamation={true}
+                           isEnabled={!selectedZone.userDisabled}
+                           onValueChange={updateUserDisabled}/>
             </ListItem>
             <DividerGradient/>
+
+            {role === UserRole.Technician && <DividerGradient/>}
 
             <ListItem containerStyle={styles.listItem}>
                 <ListItem.Content>
@@ -285,13 +303,13 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             </ListItem>
             <DividerGradient/>
 
-            <ListItem containerStyle={styles.listItemFirst}>
+            {role === UserRole.Technician && <ListItem containerStyle={styles.listItemFirst}>
                 <SwitchRow labelText={'byPassEnabled'}
                            showExclamation={true}
                            isEnabled={!!selectedZone.userCanDisable}
                            onValueChange={updateByPassEnabled}/>
-            </ListItem>
-            <DividerGradient/>
+            </ListItem>}
+            {role === UserRole.Technician && <DividerGradient/>}
 
             <ListItem containerStyle={styles.listItemFirst}>
                 <ListItem.Content>

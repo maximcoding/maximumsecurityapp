@@ -18,13 +18,15 @@ import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 
 
 export interface IHubPinCode {
+    autoSave?: boolean;
     userCode: number;
     userUID: string;
     userRole: UserRole;
     showCode: boolean;
+    onChange?: (value: string) => void;
 }
 
-export const UsersPinCode = ({userUID, userCode, userRole, showCode}: IHubPinCode) => {
+export const UsersPinCode = ({userUID, userCode, userRole, showCode, autoSave, onChange}: IHubPinCode) => {
 
     const {addUserToHub, updateTechCode, updateUserCode} = useApiService();
     const [isLoading, setIsLoading] = useState(false);
@@ -88,10 +90,11 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode}: IHubPinCod
 
     const changeUserCode = async (value: string) => {
         setUserCode(value);
-        if (value.length === 4) {
+        onChange && onChange(value);
+        if (value.length === 4 && autoSave) {
             try {
                 if (userRole === UserRole.Technician) {
-                    await updateTechCode(uid, selectedHubId, +value);
+                    await updateTechCode( selectedHubId, value);
                 } else {
                     await updateUserCode(uid, role, selectedHubId, userUID, +value);
                 }

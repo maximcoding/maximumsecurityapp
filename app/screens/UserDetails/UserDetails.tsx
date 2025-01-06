@@ -58,6 +58,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         getUserFromHub,
         updateUserExpiration,
         updateTechExpiration,
+        updateTechCode,
         searchUserByEmail,
         downloadImage,
         saveUserName,
@@ -94,6 +95,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
 
     const [isEditable, setIsEditable] = useState(false);
 
+    const isTechnician = (!userRole || userRole === UserRole.Technician) && userUID;
     const sendEmail = () => {
         const email = 'example@example.com';
         const subject = 'Hello!';
@@ -121,13 +123,14 @@ export const UserDetailsScreen = ({route, navigation}) => {
             setUsername(res.username);
         }
     }
-    const saveExpiration = async () => {
+    const saveExpiration = async (userExpiration, code) => {
         setIsLoading(true);
         const isTechnician = (!userRole || userRole === UserRole.Technician) && userUID;
         try {
-            const expiration = userExpiration === '' ? userExpiration : 0;
+            const expiration = userExpiration === '' ? new Date(userExpiration).getTime() : 0;
             if (isTechnician) {
-                await updateTechExpiration(selectedHubId, userUID, expiration);
+                await updateTechExpiration(selectedHubId, userExpiration);
+                await updateTechCode(selectedHubId, code?.toString());
             } else {
                 await updateUserExpiration(selectedHubId, userUID, expiration);
             }
@@ -148,9 +151,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
             const res = await getUserFromHub(selectedHubId, selectedUID);
             if (res) {
                 setUserAccess(res);
-                if (!res?.code) {
+                if (selectedUID === 'Installer') {
                     setUserRole(UserRole.Technician);
                 }
+                setUserCode(res.code);
                 const normalExpiration = new Date(res?.expirationTime) > new Date();
                 const noExpiration = res?.expirationTime === 0;
                 setIsEnabled(normalExpiration || noExpiration);
@@ -193,6 +197,11 @@ export const UserDetailsScreen = ({route, navigation}) => {
         }
     }
 
+    const handleCodeChange = (value: string) => {
+        markAsDirty();
+        setUserCode(+value);
+    }
+
     const handleEnable = async (value: boolean) => {
         let expiredDate = null;
         if (value) {
@@ -214,37 +223,38 @@ export const UserDetailsScreen = ({route, navigation}) => {
         setUsername(value);
     }
 
-    const handleSave = async (userRole) => {
+    const handleSave = async (userRole, userExpiration, userCode) => {
         let found = null;
         try {
-            if (!userEmail) {
-                console.log('no user email on save err: ', userEmail);
-                return;
-            }
-            const email = userEmail?.trim();
-            setUserEmail(email);
-            const code = createRandom4DigitPinCode();
-
-            found = await searchByEmail(selectedHubId, email);
-            if (!found) {
-                Alert.alert(t('wrongEmailAddress'), email);
-                return;
-            }
-            const foundUID = found?.uid;
-            const res = await getUserFromHub(selectedHubId, foundUID);
-            if (res && params.isNew) {
-                Alert.alert('', t('messages.validation.userAlreadyExist'))
+            if (!userEmail && !isTechnician && !userCode) {
+                console.log('no user data on save err: ', userEmail, userCode);
                 return;
             }
             setIsLoading(true);
-            setUserUID(foundUID);
-            setFirstName(found.firstName);
-            setLastName(found.lastName);
-            setUserPhone(found.phone);
-            setIsUnverified(!found.phoneVerified);
-            await addUserToHub(selectedHubId, userRole, foundUID, code);
-            await saveUserName(uid, selectedHubId, foundUID, username);
-            await saveExpiration();
+            if (!isTechnician) {
+                const email = userEmail?.trim();
+                setUserEmail(email);
+                const code = createRandom4DigitPinCode();
+                found = await searchByEmail(selectedHubId, email);
+                if (!found) {
+                    Alert.alert(t('wrongEmailAddress'), email);
+                    return;
+                }
+                const foundUID = found?.uid;
+                const res = await getUserFromHub(selectedHubId, foundUID);
+                if (res && params.isNew) {
+                    Alert.alert('', t('messages.validation.userAlreadyExist'))
+                    return;
+                }
+                setUserUID(foundUID);
+                setFirstName(found.firstName);
+                setLastName(found.lastName);
+                setUserPhone(found.phone);
+                setIsUnverified(!found.phoneVerified);
+                await addUserToHub(selectedHubId, userRole, foundUID, code);
+                await saveUserName(uid, selectedHubId, foundUID, username);
+            }
+            await saveExpiration(userExpiration, userCode);
             setIsLoading(false);
             if (isNewUser) {
                 showToast(t('userHasBeenAdded'))
@@ -300,7 +310,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 headerRight: () => (
                     <TouchableOpacity
                         style={{padding: spacing.sm}}
-                        onPress={() => handleSave(userRole)}>
+                        onPress={() => handleSave(userRole, userExpiration, userCode)}>
                         <IconSvg name={IconName.Selected} color={palette.green} fillColor={palette.green}/>
                     </TouchableOpacity>
                 ),
@@ -310,7 +320,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 headerRight: () => <></>,
             })
         }
-    }, [navigation, isDirty, userEmail, userAccess, username, userRole]);
+    }, [navigation, isDirty, userEmail, userAccess, username, userRole, userExpiration, userCode]);
 
     const togglePencilClick = useCallback(() => {
         setIsEditable(!isEditable);
@@ -358,7 +368,8 @@ export const UserDetailsScreen = ({route, navigation}) => {
             </View>
         </View>
 
-        <ListItem containerStyle={[styles.inputContainer]} topDivider={false}>
+
+        {!isTechnician && <ListItem containerStyle={[styles.inputContainer]} topDivider={false}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}
                   style={{paddingBottom: 2}}/>
             {<ListItemInput maxLength={20}
@@ -367,10 +378,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
                             value={username}
                             onChange={value => handleNameChange(value)}
                             title={''}/>}
-        </ListItem>
-        <DividerGradient/>
+        </ListItem>}
+        {!isTechnician && <DividerGradient/>}
 
-        {!isNewUser && <ListItem containerStyle={styles.inputContainer} disabled={true}>
+        {!isNewUser && !isTechnician && <ListItem containerStyle={styles.inputContainer} disabled={true}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
             <ListItemInput maxLength={50}
                            isEditable={false}
@@ -380,9 +391,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
                            value={firstName}
                            title={''}/>
         </ListItem>}
-        {!isNewUser && <DividerGradient/>}
+        {!isNewUser && !isTechnician && <DividerGradient/>}
 
-        {!isNewUser && <ListItem containerStyle={styles.inputContainer} disabled={true}>
+        {!isNewUser && !isTechnician && <ListItem containerStyle={styles.inputContainer} disabled={true}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
             <ListItemInput maxLength={50}
                            isEditable={false}
@@ -392,9 +403,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
                            value={lastName}
                            title={''}/>
         </ListItem>}
-        {!isNewUser && <DividerGradient/>}
+        {!isNewUser && !isTechnician && <DividerGradient/>}
 
-        <ListItem containerStyle={styles.inputContainer}>
+        {!isTechnician && <ListItem containerStyle={styles.inputContainer}>
             <Icon type={IconType.Feather} name={'mail'} size={IconSize.Button} color={palette.white}/>
             <ListItemInput maxLength={50}
                            keyboardType={'email-address'}
@@ -403,8 +414,8 @@ export const UserDetailsScreen = ({route, navigation}) => {
                            value={userEmail}
                            onChange={value => handleEmailChange(value)}
                            title={''}/>
-        </ListItem>
-        <DividerGradient/>
+        </ListItem>}
+        {!isTechnician && <DividerGradient/>}
 
 
         {userPhone && <ListItem containerStyle={styles.uidRow} topDivider={false}>
@@ -471,7 +482,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 </Picker>
             </ListItem>
             <DividerGradient/>
-            {userRole === UserRole.Owner && <UsersPinCode
+            {<UsersPinCode
+                onChange={handleCodeChange}
+                autoSave={false}
                 showCode={!params.isNew}
                 userUID={userUID} userCode={userCode} userRole={userRole}/>}
             <ListItem containerStyle={$listItem} topDivider={false}>
@@ -485,7 +498,6 @@ export const UserDetailsScreen = ({route, navigation}) => {
                     onPress={handleExpirationTimePress}>
                     <ListItem.Title><ListItemValue
                         disabled={role === UserRole.Technician}
-                        style={$listItemValue}
                         value={displayTime || t('nonExpiring')}/></ListItem.Title>
                 </TouchableOpacity>
             </ListItem>
