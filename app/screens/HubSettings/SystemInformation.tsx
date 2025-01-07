@@ -116,7 +116,7 @@ export const SystemInformation = () => {
                 <ListItemInput placeholder={''}
                                inputStyle={{width: 250}}
                                disabled={true}
-                               value={deviceInfo?.geoLocation?.timeZoneName + ' (' + deviceInfo?.geoLocation?.timeZone + ' ' + ')'}
+                               value={deviceInfo?.geoLocation?.timeZoneName + ' ull(' + deviceInfo?.geoLocation?.timeZone + ' ' + ')'}
                                title={'areaTime'}/>
             </ListItem>
             <DividerGradient/>

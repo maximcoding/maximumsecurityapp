@@ -272,10 +272,12 @@ export const AlertsScreen: FC<any> = ({route}) => {
                                             {alert.selectedHubId ?
                                                 <Image source={ImagePng.HubBlack} style={$alertImage}/> :
                                                 <Avatar disableUpload={true}
+                                                        showCircle={false}
                                                         userUrl={alert.image}
                                                         style={$alertImage}
-                                                        placeholderHeight={104}
-                                                        placeholderWidth={104}/>}
+                                                        placeholderHeight={73}
+                                                        placeholderWidth={73}/>
+                                            }
                                             <View>
                                                 <View style={$rowCenter}>
                                                     <Text

@@ -67,11 +67,8 @@ export const UsersScreen = ({navigation}) => {
         isNew: true,
         user: {role: UserRole.Operator}
     }), []);
-
     const filterSelectedUID = useCallback((uids, uid) => uids.filter((key) => key !== uid), []);
-    const filterOnlyUIDs = useCallback((uids) => uids?.filter((key) => key.length > 20), []);
-    const addTechnician = useCallback((uids) => [...uids, t("installer")], [t]);
-
+    const filterOnlyUIDs = useCallback((uids) => uids?.filter((key) => key.length > 20 || key === 'tech'), []);
 
     const updateUserNames = async (uids) => {
         let namesMap = {};
@@ -92,14 +89,13 @@ export const UsersScreen = ({navigation}) => {
         setIsLoading(false);
         let uids = Object.keys(res);
         uids = filterOnlyUIDs(uids);
-        uids = addTechnician(uids);
         setDeviceUIds(selectedHubId, uids);
         if (uids?.length && uids?.join('') === cachedUids?.join('')) {
             return;
         }
         setUIDS(uids);
         updateUserNames(uids);
-    }, [selectedHubId, getDeviceAcl, filterOnlyUIDs, addTechnician]);
+    }, [selectedHubId, getDeviceAcl, filterOnlyUIDs]);
 
     useFocusEffect(useCallback(() => {
         setIsLoading(true);
@@ -151,12 +147,22 @@ export const UsersScreen = ({navigation}) => {
     }, [navigation, role]);
 
     const formatUsername = useCallback((user: UserProfile, uid: string) => {
+        if (uid === UserRole.Technician) {
+            return t(uid);
+        }
         const value = getUsername(user, uid);
         if (value?.length > 15) {
             return value.slice(0, 15) + "...";
         }
         return value;
     }, []);
+
+    const formatRole = (uid: string) => {
+        if (uid === UserRole.Technician) {
+            return t(uid);
+        }
+        return t(users[uid]?.deviceInfo?.role)
+    }
 
     const getUsername = (user: UserProfile, uid: string) => {
         const username = usernamesMap[uid];
@@ -185,12 +191,12 @@ export const UsersScreen = ({navigation}) => {
                         <IconSvg name={IconName.User}/>
                         <ListItem.Content>
                             <ListItem.Title>
-                                <ListItemValue value={formatUsername(users[uid], uid) || t('technician')}/>
+                                <ListItemValue value={formatUsername(users[uid], uid)}/>
                             </ListItem.Title>
                         </ListItem.Content>
                         <ListItem.Content style={styles.listItemContentLeft}>
                             <ListItem.Title>
-                                <ListItemValue value={t(users[uid]?.deviceInfo?.role || 'none')}/>
+                                <ListItemValue value={formatRole(uid)}/>
                             </ListItem.Title>
                         </ListItem.Content>
                         <ChevronIcon
