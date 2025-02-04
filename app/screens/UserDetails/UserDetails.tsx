@@ -292,6 +292,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
 
     useEffect(() => {
         if (!!userUID && selectedHubId) {
+            // TODO
             loadUserAccess(userUID);
             loadUsername(uid, selectedHubId, userUID);
         }
@@ -531,7 +532,7 @@ const styles = StyleSheet.create({
     phonePress: {flexDirection: 'row', alignContent: 'center', justifyContent: 'flex-start', alignItems: 'center'},
     phone: {flexDirection: 'row', paddingRight: spacing.xs},
     enabledContainer: {flexDirection: 'row', justifyContent: 'center', alignContent: 'center'},
-    enabled: {...$textSmallWhite, top: 10, minWidth: 64, left: 20},
+    enabled: {...$textSmallWhite, top: 8, minWidth: 64, left: 20, height: 50},
     unverified: {padding: 0, ...$textSmallGray, bottom: 1},
     uidRow: {backgroundColor: palette.black, paddingVertical: 10},
     nameRow: {paddingVertical: 0, ...$listItem},

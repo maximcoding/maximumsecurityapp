@@ -35,10 +35,9 @@ import {IconSize} from "../../theme/sizing.ts";
 import {UserProfile} from "../../types/userProfile.tsx";
 import {RemoveButton} from "../../components/Buttons/RemoveButton.tsx";
 import {ConfirmRemoveModal} from "../../components/Modal/ConfirmRemoveModal.tsx";
-import {Zone} from "../../types/zone.ts";
 
 export const UsersScreen = ({navigation}) => {
-    const {role} = useUserAcl();
+    const {role, myUID} = useUserAcl();
 
     const {t} = useTranslation();
     const {
@@ -68,7 +67,12 @@ export const UsersScreen = ({navigation}) => {
         user: {role: UserRole.Operator}
     }), []);
     const filterSelectedUID = useCallback((uids, uid) => uids.filter((key) => key !== uid), []);
-    const filterOnlyUIDs = useCallback((uids) => uids?.filter((key) => key.length > 20 || key === 'tech'), []);
+    const filterOnlyUIDs = useCallback((uids) => uids?.filter((key) => {
+        const showTechForUsers = role !== UserRole.Technician && key === 'tech';
+        if (key.length > 20) {
+            return key || showTechForUsers;
+        }
+    }), []);
 
     const updateUserNames = async (uids) => {
         let namesMap = {};
@@ -147,21 +151,27 @@ export const UsersScreen = ({navigation}) => {
     }, [navigation, role]);
 
     const formatUsername = useCallback((user: UserProfile, uid: string) => {
+        let username = '';
         if (uid === UserRole.Technician) {
-            return t(uid);
+            username = t(uid);
+        } else {
+            username = getUsername(user, uid);
+            if (username?.length > 15) {
+                username = username.slice(0, 15) + "...";
+            }
         }
-        const value = getUsername(user, uid);
-        if (value?.length > 15) {
-            return value.slice(0, 15) + "...";
-        }
-        return value;
+        return username;
     }, []);
 
     const formatRole = (uid: string) => {
         if (uid === UserRole.Technician) {
             return t(uid);
         }
-        return t(users[uid]?.deviceInfo?.role)
+        let role = t(users[uid]?.deviceInfo?.role);
+        if (myUID === uid) {
+            return role + ` (${t('me')})`
+        }
+        return role;
     }
 
     const getUsername = (user: UserProfile, uid: string) => {
@@ -187,16 +197,20 @@ export const UsersScreen = ({navigation}) => {
                     swipeContent={<RemoveButton onPress={() => onRemovePress(users[uid], uid)}/>}>
                     <ListItem
                         onPress={() => navigateUserDetails(uid)}
-                        containerStyle={styles.listItem}>
+                        containerStyle={[styles.listItem]}>
                         <IconSvg name={IconName.User}/>
                         <ListItem.Content>
                             <ListItem.Title>
-                                <ListItemValue value={formatUsername(users[uid], uid)}/>
+                                <ListItemValue
+                                    style={{color: uid === myUID ? palette.orange : palette.white}}
+                                    value={formatUsername(users[uid], uid)}/>
                             </ListItem.Title>
                         </ListItem.Content>
                         <ListItem.Content style={styles.listItemContentLeft}>
                             <ListItem.Title>
-                                <ListItemValue value={formatRole(uid)}/>
+                                <ListItemValue
+                                    style={{color: uid === myUID ? palette.orange : palette.white}}
+                                    value={formatRole(uid)}/>
                             </ListItem.Title>
                         </ListItem.Content>
                         <ChevronIcon

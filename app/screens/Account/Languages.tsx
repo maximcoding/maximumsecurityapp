@@ -6,7 +6,7 @@ import {SearchItemList} from "../../components/SearchItemList.tsx";
 import {currentLocale, i18n, LanguageKey} from "../../i18n";
 import {PageTitle} from "../../components/Titles/PageTitle.tsx";
 import {spacing} from "../../theme";
-import RNRestart from 'react-native-restart';
+import { NativeModules } from "react-native";
 import {Button, IconSvg, ScreenX} from "../../components";
 import {FlagName, ImageName} from "../../assets";
 import {$bottomButton, $screenWithPadding} from "../../shared/styles.ts";
@@ -64,11 +64,11 @@ export const Languages = (props: LanguagesProps) => {
             if (isRtl) {
                 I18nManager.forceRTL(isRtl);
                 setIsLoading(true);
-                RNRestart.restart();
+                NativeModules.DevSettings.reload();
             } else if (isPrevRtl) {
                 I18nManager.forceRTL(isRtl);
                 setIsLoading(true);
-                RNRestart.restart();
+                NativeModules.DevSettings.reload();
             }
             setIsLoading(false);
             setSelected(selected);

@@ -420,7 +420,6 @@ class ApiService implements IApiService {
     updateUserExpiration = async (hubId: string, userUID: string, expirationTime: number) => {
         try {
             await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime`, expirationTime);
-            // await updateFirebase(`users/${userUID}/acl/${hubId}/expirationTime`, expirationTime);
         } catch (err) {
             throw err
         } finally {
@@ -446,18 +445,19 @@ class ApiService implements IApiService {
         }
     };
     getUserFromHub = async (hubId: string, userUID: string) => {
+        if (userUID === UserRole.Technician) {
+            console.log('Technician', userUID);
+        }
         try {
-            // return await readFirebase(`users/${userUID}/acl/${hubId}/`);
             return await readFirebase(`devices/${hubId}/acl/${userUID}/`);
         } catch (err) {
             throw err
         } finally {
         }
     };
-
     getTechFromHub = async (hubId: string) => {
         try {
-            return await readFirebase(`devices/${hubId}/acl/${UserRole.Technician}/`);
+            return await readFirebase(`devices/${hubId}/acl/${UserRole.Technician}`);
         } catch (err) {
             throw err
         } finally {
@@ -482,6 +482,15 @@ class ApiService implements IApiService {
         } finally {
         }
     };
+    getUserAclFromUsers = async (hubId: string, userUID: string) => {
+        try {
+            return await readFirebase(`users/${userUID}/acl/${hubId}/`);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
+
 
     setDeviceInfo = async (deviceId: string, hubName: string) => {
         try {
@@ -514,7 +523,7 @@ class ApiService implements IApiService {
             throw e;
         }
     }
-    updateHubDevice = async (uid: string, deviceId: string, hubDevice: HubUnit, onResponse?: any) => {
+    updateHubDevice = async (uid: string, deviceId: string, hubDevice: Partial<HubUnit>, onResponse?: any) => {
         const {code, expirationTime} = hubDevice;
         try {
             await updateFirebase(`devices/${deviceId}/acl/${hubDevice.role}`, {code, expirationTime}, onResponse);
