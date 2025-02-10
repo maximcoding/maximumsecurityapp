@@ -4,6 +4,7 @@
 
 # Xcode
 #
+**/.xcode.env.local
 ios/Pods
 ios/build
 build/
@@ -61,6 +62,24 @@ buck-out/
 # Bundle artifact
 *.jsbundle
 
+
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+
+# Ruby / CocoaPods
+**/Pods/
+/vendor/bundle/
+
+# Temporary files created by Metro to check the health of the file watcher
+
+# testing
+/coverage
 
 # Yarn
 .yarn/*
