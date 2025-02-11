@@ -18,7 +18,7 @@ import {useFocusEffect} from "@react-navigation/native";
 import {useApiService} from "../../../services/api.service";
 import {PicCodeMode, PinCodeScreenParams} from "../../UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";
 import {useHubName} from "../../../hooks/useHubName.tsx";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import {mmkvStorage} from "../../../mmkv.storage.ts";
 
 interface SelectedHubScreenProps extends HomeTabsParamList {
     navigation: any;
@@ -38,7 +38,7 @@ const useUserProfile = (uid: string) => {
 
             try {
                 // Try to get cached data
-                const cachedData = await AsyncStorage.getItem(cacheKey);
+                const cachedData = mmkvStorage.getString(cacheKey);
                 if (cachedData) {
                     const userProfile = JSON.parse(cachedData);
                     setUserProfile(userProfile);
@@ -50,7 +50,7 @@ const useUserProfile = (uid: string) => {
                         console.log('Updating user profile', res);
                         setUserProfile(res);
                         // Cache the fetched data
-                        await AsyncStorage.setItem(cacheKey, JSON.stringify(res));
+                        mmkvStorage.set(cacheKey, JSON.stringify(res));
                     }
                 }
             } catch (err) {

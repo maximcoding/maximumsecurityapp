@@ -7,7 +7,7 @@ import {spacing} from "../../../../../theme";
 import {$screenPadding} from "../../../../../shared/styles";
 import {useZoneHelper} from "../../../../../hooks/useZoneHelper";
 import {useApiService} from "../../../../../services/api.service";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import {mmkvStorage} from "../../../../../mmkv.storage.ts";
 
 
 const CACHE_KEY = 'reportedZonesCache';
@@ -40,7 +40,7 @@ export const AllDevices = () => {
 
             try {
                 // Try to get cached data
-                const cachedData = await AsyncStorage.getItem(cacheKey);
+                const cachedData = mmkvStorage.getString(cacheKey);
                 if (cachedData) {
                     setReportedZones(JSON.parse(cachedData));
                 } else {
@@ -48,7 +48,7 @@ export const AllDevices = () => {
                     const res = await getReportedZones(selectedHubId);
                     setReportedZones(res);
                     // Cache the fetched data
-                    await AsyncStorage.setItem(cacheKey, JSON.stringify(res));
+                    await mmkvStorage.set(cacheKey, JSON.stringify(res));
                 }
             } catch (err) {
                 console.log('Error fetching or caching reported zones:', err);

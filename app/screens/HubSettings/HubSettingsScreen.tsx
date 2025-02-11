@@ -5,24 +5,22 @@ import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {ScrollView} from 'react-native-gesture-handler';
 import {SystemInformation} from "./SystemInformation.tsx";
 import {useStore} from "../../store/app.store.ts";
-import {fontSize, palette, spacing} from "../../theme";
-import {$listItem, $row, $screenWithPadding, $textSmallGray, $textSmallWhite, $textTiny} from "../../shared/styles.ts";
+import {palette} from "../../theme";
+import {$listItem} from "../../shared/styles.ts";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {navigate} from "../../navigators";
 import {IconName} from "../../assets";
 import {IconSvg} from "../../components";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import {IconSize} from "../../theme/sizing.ts";
-import {ListItemSubtitle} from "../../components/ListItem/ListItemSubTitle.tsx";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {SystemParams} from "../../types/systemParams.ts";
-import {Alert, Text, View} from "react-native";
-import {ShabbatMode, ShabbatModeText} from "./ShabbatMode.tsx";
+import {Alert} from "react-native";
+import {ShabbatModeText} from "./ShabbatMode.tsx";
 import {useApiService} from "../../services/api.service.ts";
 import {useTranslation} from "react-i18next";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
-import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
-import {isRTL} from "../../i18n";
+import {ChevronIcon} from "../../components/Header/ChevronIcon.tsx";
+import {mmkvStorage} from "../../mmkv.storage.ts";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     Users = 'users',
@@ -69,13 +67,13 @@ export const HubSettingsScreen = () => {
     const fetchShabbatConfig = async () => {
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
         try {
-            const cachedData = await AsyncStorage.getItem(cacheKey);
+            const cachedData = mmkvStorage.getString(cacheKey);
             if (cachedData) {
                 const sysParams: SystemParams = JSON.parse(cachedData);
                 setShabbatMode(t(ShabbatModeText[sysParams.shabbat.mode]));
             } else {
                 const sysParams: SystemParams = await getSysParams(selectedHubId);
-                await AsyncStorage.setItem(cacheKey, JSON.stringify(sysParams));
+                mmkvStorage.set(cacheKey, JSON.stringify(sysParams));
                 setShabbatMode(t(ShabbatModeText[sysParams.shabbat.mode]));
             }
         } catch (error) {

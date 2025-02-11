@@ -5,7 +5,6 @@ import {HubUnit} from "../store/devices.store";
 import {Zone} from "../types/zone";
 import {AutoArmSet, defaultPartition, SystemParamPartition} from "../types/systemParams";
 import {UserRole} from "../types";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ImageData} from "../types/imageData";
 import {Detector} from "../types/detectors";
 import {flatMap} from "../utils";
@@ -756,33 +755,6 @@ class ApiService implements IApiService {
             return writeFirebase(`${hub_shabbat(hubId)}/partialSleepZones`, partialSleepZones)
         } catch (err) {
             throw err
-        }
-    }
-
-    // ALERTS
-    // USER HUB UNITS ( BE DEVICES )
-    listenReportedAlerts = async (onResponse: (data: any, deviceId: string) => any) => {
-        try {
-            const data = await AsyncStorage.getItem('app-storage');
-            const {state} = JSON.parse(data);
-            const devices = state['devices'];
-            if (!devices) {
-                console.warn('no devices to listen');
-                return;
-            }
-            const deviceIds = Object.keys(devices);
-            deviceIds?.forEach(deviceId => {
-                const dbRef = databaseRef(`devices/${deviceId}/reported/alerts/`)
-                let listener = this.listeners[deviceId];
-                // stop listen
-                // if (listener) {
-                //   dbRef.off(DBEventType.value, this.listeners[deviceId]);
-                // }
-                // listen
-                this.listeners[deviceId] = dbRef.on(DBEventType.childChanged, snapshot => onResponse(snapshot.val(), deviceId));
-            });
-        } catch (e) {
-            throw e
         }
     }
 }

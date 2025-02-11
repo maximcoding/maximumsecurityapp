@@ -5,7 +5,6 @@
  */
 import { Platform } from "react-native";
 
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import reactotronZustand from "reactotron-plugin-zustand";
 import { Reactotron } from "./ReactotronClient";
 import { clear } from "../utils/storage";
@@ -33,7 +32,6 @@ Reactotron.use(
 
 if (Platform.OS !== "web") {
   // @ts-ignore
-  Reactotron.setAsyncStorageHandler(AsyncStorage);
   Reactotron.useReactNative();
 }
 

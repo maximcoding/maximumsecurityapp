@@ -92,7 +92,7 @@ import Spain from "./flags/spain.svg";
 
 import Logo from "./images/logo.svg"
 import Brand from './images/brand.svg';
-import BrandLarge from './images/brand-lg.svg';
+import BrandLarge from './images/brand_lg.svg';
 import HubScan from './images/hub_scan.svg';
 import Photo from './images/photo.svg';
 import Google from './images/google.svg';
@@ -155,7 +155,7 @@ export const ImagePng = {
     ConfetyCub2: require('./images/confety_cub2.png'),
     ArmedHub: require('./icons/armed_hub.png'),
     DisarmedHub: require('./icons/disarmed_hub.png'),
-    WifiLarge: require('./images/wi-fi-large.png')
+    WifiLarge: require('./images/wi_fi_large.png')
 }
 
 export const ImageSvg = {

@@ -5,14 +5,16 @@ import {useEffect, useState} from "react";
 import {ScanHubQR} from "./ScanHubQR";
 import {navigate} from "../../../navigators";
 import {SCREENS} from "../../index";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import Header from "../../../components/Header/Header";
+import {useMMKVBoolean} from "react-native-mmkv";
+import {hideUseCameraKey} from "../../../mmkv.storage.ts";
 
 export const AddHubPages = (props: any) => {
 
   const [hubId, setHubId] = useState<string>('');
   const [hubName, setHubName] = useState<string>('');
   const [count, setCount] = useState(0);
+  const [hideUseCamera] = useMMKVBoolean(hideUseCameraKey)
 
   const onSuccess = (hubId: string, hubName: string) => {
     setHubId(hubId);
@@ -22,8 +24,7 @@ export const AddHubPages = (props: any) => {
   }
 
   const showUseCameraModal = async () => {
-    const res = await AsyncStorage.getItem('hideUseCamera');
-    if (res === null) {
+    if (hideUseCamera === null) {
       navigate(SCREENS.AddHubUseCamera);
     }
   }

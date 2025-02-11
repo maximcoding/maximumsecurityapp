@@ -19,10 +19,10 @@ import {Screen} from "../../components/Screen/Screen";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import CountdownTimer from "../../components/Countdown/Countdown";
 import {Button} from "../../components";
 import {auth} from "../../../firebase.config";
+import {confirmationKey, mmkvStorage} from "../../mmkv.storage.ts";
 
 
 export const VerificationCode = ({route}) => {
@@ -148,7 +148,7 @@ export const VerificationCode = ({route}) => {
     }
 
     const verifyCode = async () => {
-        const obj = await AsyncStorage.getItem('confirmation');
+        const obj = mmkvStorage.getString(confirmationKey);
         if (obj) {
             try {
                 const confirm = confirmation || JSON.parse(obj);
@@ -182,7 +182,7 @@ export const VerificationCode = ({route}) => {
         try {
             const confirmation = await sendVerificationCode(userProfile?.phone);
             setConfirm(confirmation);
-            await AsyncStorage.setItem('confirmation', JSON.stringify(confirmation));
+            await mmkvStorage.set(confirmationKey, JSON.stringify(confirmation));
             setConfirmation(confirmation);
         } catch (e) {
             Alert.alert(t(VerificationMessage.CodeSentFailed));

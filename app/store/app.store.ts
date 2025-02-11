@@ -1,12 +1,12 @@
-import {createJSONStorage, persist} from 'zustand/middleware';
+import {createJSONStorage, persist, StateStorage} from 'zustand/middleware';
 import {createAuthState, AuthState} from "./auth.store";
 import {createDevicesState, DevicesState} from "./devices.store";
 import {createThemeState, ThemeState} from "./theme.store";
 import {create} from "zustand";
 import {createSettingsState, SettingsState} from "./settings.store";
 import {immer} from "zustand/middleware/immer";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {FirebaseErrorCode, Error, ErrorMessage} from "../types/error";
+import {zustandStorage} from "../mmkv.storage.ts";
 
 interface State {
     isLoading: boolean;
@@ -54,7 +54,11 @@ export const useStore = create<IStore>()(
         }), {
             name: 'app-storage',
             version: 1, // a migration will be triggered if the version in the storage mismatches this one
-            storage: createJSONStorage(() => AsyncStorage),
+            storage: createJSONStorage(() => ({
+                setItem: (key, value) => zustandStorage.set(key, value),
+                getItem: (key) => zustandStorage.getString(key) || null,
+                removeItem: (key) => zustandStorage.delete(key),
+            })),
             skipHydration: false,
             onRehydrateStorage: () => (state) => {
                 state.error = null;
