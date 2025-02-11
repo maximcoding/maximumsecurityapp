@@ -5,8 +5,8 @@ import Config from "../config";
 import type {PersistNavigationConfig} from "../config/config.base";
 import {useIsMounted} from "../hooks/useIsMounted";
 import type {AppStackParamList} from "./AppStack";
+import {mmkvStorage, navigationStorage} from "../mmkv.storage.ts";
 
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /**
  * Reference to the root App Navigator.
@@ -122,9 +122,9 @@ export function useNavigationPersistence(persistenceKey: string) {
         // Save the current route name for later comparison
         routeNameRef.current = currentRouteName;
         if (persistenceKey && state) {
-            AsyncStorage.setItem(persistenceKey, JSON.stringify(state));
+            navigationStorage.set(persistenceKey, JSON.stringify(state));
         } else {
-            AsyncStorage.removeItem(persistenceKey);
+            navigationStorage.delete(persistenceKey);
         }
     };
 
@@ -132,7 +132,7 @@ export function useNavigationPersistence(persistenceKey: string) {
     const restoreState = async () => {
         try {
             // Only restore state if there's no deep link and we're not on web
-            const savedStateString = await AsyncStorage.getItem(persistenceKey);
+            const savedStateString = navigationStorage.getString(persistenceKey);
             const state = savedStateString ? JSON.parse(savedStateString) as any["initialState"] : null;
             if (state) setInitialState(state);
         } finally {

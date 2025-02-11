@@ -1,7 +1,7 @@
 import {database} from "../../firebase.config";
 import {readFirebase} from "./api.service";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import PushNotification, {Importance} from 'react-native-push-notification';
+import {mmkvStorage} from "../mmkv.storage.ts";
 
 const CODES = [
   {id: '000', name: 'SYS_ALARM'},
@@ -65,7 +65,7 @@ const getAlertArray = async (userUid) => {
   // @ts-ignore
   const allowedHubs = Object.entries(allHubs).flatMap(([id, device]) => ({id, ...device}));
 
-  const getAlert = async (unitId, userUid) => (await AsyncStorage.getItem(`alert-${userUid}-${unitId}`)) === 'true';
+  const getAlert = async (unitId, userUid) => mmkvStorage.getBoolean(`alert-${userUid}-${unitId}`) === 'true';
 
   const armedHubs = await Promise.allSettled(allowedHubs.map(({hubId}) =>
       readFirebase(`/devices/${hubId}/reported/configs/sysParams/arm`)

@@ -19,11 +19,11 @@ import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {Picker} from "@react-native-picker/picker";
 import {useTranslation} from "react-i18next";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {Loader} from "../../components/Loader.tsx";
-import {$transparentButtonStyle, Button, ScreenX} from "../../components";
+import {ScreenX} from "../../components";
 import {cmdShabbatModeStart, cmdShabbatModeStop} from "../../services/commands.ts";
 import {useStore} from "../../store/app.store.ts";
+import {mmkvStorage} from "../../mmkv.storage.ts";
 
 
 export enum ShabbatMode {
@@ -86,13 +86,13 @@ export const ShabbatModeScreen = ({route}) => {
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
         try {
             setIsLoading(true);
-            const cachedData = await AsyncStorage.getItem(cacheKey);
+            const cachedData = mmkvStorage.getString(cacheKey);
             if (cachedData) {
                 const sysParams: SystemParams = JSON.parse(cachedData);
                 setConfigState(sysParams.shabbat);
             } else {
                 const sysParams: SystemParams = await getSysParams(selectedHubId);
-                await AsyncStorage.setItem(cacheKey, JSON.stringify(sysParams));
+                mmkvStorage.set(cacheKey, JSON.stringify(sysParams));
                 setConfigState(sysParams.shabbat);
             }
         } catch (error) {

@@ -2,7 +2,6 @@ import React, {useEffect, useState, useMemo} from "react";
 import {ListItem} from "@rneui/base";
 import {Platform, StyleSheet, Text, TextStyle, TouchableOpacity, View} from "react-native";
 import DateTimePicker, {DateTimePickerEvent} from "@react-native-community/datetimepicker";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {useTranslation} from "react-i18next";
 import {useStore} from "../../store/app.store.ts";
 import {readFirebase, updateFirebase} from "../../services/api.service.ts";
@@ -27,6 +26,7 @@ import {
     $textWhite
 } from "../../shared/styles.ts";
 import {CONFIG_CACHE_KEY} from "./HubSettingsScreen.tsx";
+import {mmkvStorage} from "../../mmkv.storage.ts";
 
 
 interface Daily {
@@ -80,13 +80,13 @@ const AutoArmScreen = () => {
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
         try {
             setIsLoading(true);
-            const cachedData = await AsyncStorage.getItem(cacheKey);
+            const cachedData = mmkvStorage.getString(cacheKey);
             if (cachedData) {
                 const res = JSON.parse(cachedData);
                 setConfigState(res);
             } else {
                 const res = await readFirebase(`devices/${selectedHubId}/desired/configs/autoArm`);
-                await AsyncStorage.setItem(cacheKey, JSON.stringify(res));
+                mmkvStorage.set(cacheKey, JSON.stringify(res));
                 setConfigState(res);
             }
         } catch (error) {

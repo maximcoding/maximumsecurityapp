@@ -10,10 +10,10 @@ import {KeyboardType, StyleSheet, View} from "react-native";
 import {Loader} from "../../components/Loader.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {$listItem} from "../../shared/styles.ts";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {ScrollView} from "react-native-gesture-handler";
 
 import {ListItemInput as UnmemoizedListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import {mmkvStorage} from "../../mmkv.storage.ts";
 
 
 const CACHE_KEY_PREFIX = "centralStations_";
@@ -34,14 +34,14 @@ export const CentralStationsScreen = () => {
         const cacheKey = `${CACHE_KEY_PREFIX}${hubId}`;
         try {
             setIsLoading(true);
-            const cachedData = await AsyncStorage.getItem(cacheKey);
+            const cachedData = mmkvStorage.getString(cacheKey);
             if (cachedData) {
                 const centralStationsData = JSON.parse(cachedData);
                 setData(centralStationsData);
                 setObject(centralStationsData[objectId]);
             } else {
                 const centralStationsData = await readFirebase(`devices/${hubId}/desired/configs/centralStations`);
-                await AsyncStorage.setItem(cacheKey, JSON.stringify(centralStationsData));
+                mmkvStorage.set(cacheKey, JSON.stringify(centralStationsData));
                 setData(centralStationsData);
                 setObject(centralStationsData[objectId]);
             }

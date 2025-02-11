@@ -10,7 +10,8 @@ import {spacing} from "../../theme";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
-import {useAsyncStorage} from "../../hooks/useAsyncStorage.tsx";
+import {useMMKVString} from "react-native-mmkv";
+import {contactsKey} from "../../mmkv.storage.ts";
 
 export const ContactsScreen = () => {
     const objectId = '001';
@@ -18,16 +19,17 @@ export const ContactsScreen = () => {
 
     const [contacts, setContacts] = useState<Contact[]>();
     const [contact, setContact] = useState<Contact>();
-    const [contactsCache, setContactsCache] = useAsyncStorage('contactsCache', {});
+    const [contactsCache, setContactsCache] = useMMKVString('contactsKey');
     const fetchContacts = async (hubId: string) => {
-        if (contactsCache[hubId]) {
-            setContacts(contactsCache[hubId]);
-            setContact(contactsCache[hubId][objectId]);
+        const contactsCacheParsed = JSON.parse(contactsCache);
+        if (contactsCacheParsed[hubId]) {
+            setContacts(contactsCacheParsed[hubId]);
+            setContact(contactsCacheParsed[hubId][objectId]);
             setIsLoading(false);
         } else {
             try {
                 const contactsData = await readFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`);
-                await setContactsCache({...contactsCache, [hubId]: contactsData});
+                setContactsCache(JSON.stringify({...contactsCacheParsed, [hubId]: contactsData}));
                 setContacts(contactsData);
                 setContact(contactsData[objectId]);
                 setIsLoading(false);

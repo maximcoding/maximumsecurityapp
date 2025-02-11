@@ -29,7 +29,6 @@ import {HeaderTitle} from "../../components/Titles/HeaderTitle";
 import {AvatarUserName} from "../../components/Avatar/AvatarUserName";
 import {ShabbatStatusModal} from "../../screens/Hubs/ZoneFeatures/ShabbatStatusModal";
 import {SwitchAccountModal} from "../../screens/SwitchAccount/SwitchAccount.tsx";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {navigate} from "../navigationUtilities.ts";
 import {
     onFirebaseNotificationInit,
@@ -48,6 +47,7 @@ import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName.tsx";
 import {HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx";
 import {HubsList} from "../../screens/Hubs/HubList.tsx";
+import {accountsKey, mmkvStorage} from "../../mmkv.storage.ts";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -79,10 +79,10 @@ const HomeTabs = () => {
 
     const saveLogins = async () => {
         try {
-            const accounts = await AsyncStorage.getItem('accounts');
+            const accounts = mmkvStorage.getString(accountsKey);
             const all = accounts ? JSON.parse(accounts) : {};
             const update = {...all, [email]: {password}};
-            await AsyncStorage.setItem('accounts', JSON.stringify(update));
+            mmkvStorage.set(accountsKey, JSON.stringify(update));
         } catch (e) {
             console.log('could not save logins', e);
         }

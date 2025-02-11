@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Text, TextStyle, View, ViewStyle } from "react-native";
 import { useTranslation } from "react-i18next";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { ImageSvg } from "../../../assets";
 import { DividerGradient } from "../../../components/DividerGradient";
@@ -12,6 +11,7 @@ import { SCREENS } from "../../index";
 import {$bottomButton, $screenWithPadding, $textSmallWhite, $textWhite, $underLine} from "../../../shared/styles";
 import { palette, spacing } from "../../../theme";
 import {Screen} from "../../../components/Screen/Screen.tsx";
+import {dontShowAgainKey, mmkvStorage} from "../../../mmkv.storage.ts";
 
 export const AddBatteryInstructions = () => {
   const { t } = useTranslation();
@@ -22,7 +22,7 @@ export const AddBatteryInstructions = () => {
   };
 
   const handleDontShowAgain = () => {
-    AsyncStorage.setItem("dontShowAgain", "true");
+    mmkvStorage.set(dontShowAgainKey, true);
     setDoNotShowAgain(!doNotShowAgain);
   };
 

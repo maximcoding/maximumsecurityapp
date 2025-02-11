@@ -2,26 +2,20 @@ import {ScreenModal} from "../../components/Screen/ScreenModal.tsx";
 import {
     $screenPadding,
     $text, $textBold, $textCenter,
-    $textSemiBold,
-    $textSmallGray,
     $textSmallWhite,
     $textWhite
 } from "../../shared/styles.ts";
 import {Text, TouchableOpacity, View} from "react-native";
-import {goBack} from "../../navigators";
 import React, {useEffect, useState} from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {useStore} from "../../store/app.store.ts";
 import {Avatar} from "../../components/Avatar/Avatar.tsx";
-import {avatar$} from "../Devices/Instructions/PressTamber/PressTamperScreen.tsx";
 import {spacing} from "../../theme";
-import {Divider} from "../../components/Divider.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
-import {StatusSpinningCircle} from "../../components/Avatar/StatusSpinningCircle.tsx";
 import {ScrollView} from "react-native-gesture-handler";
 import {useTranslation} from "react-i18next";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 import {useLogin} from "../../hooks/useLogin.tsx";
+import {accountsKey, mmkvStorage} from "../../mmkv.storage.ts";
 
 export const SwitchAccountModal = () => {
 
@@ -37,7 +31,7 @@ export const SwitchAccountModal = () => {
 
     const fetchAllUsers = async () => {
         try {
-            const accounts = await AsyncStorage.getItem('accounts');
+            const accounts = mmkvStorage.getString(accountsKey);
             const parsed = accounts ? JSON.parse(accounts) : {};
             setAccounts(parsed);
         } catch (error) {

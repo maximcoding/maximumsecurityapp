@@ -20,9 +20,9 @@ import {SystemParamPartition} from "../../../types/systemParams";
 import {useStore} from "../../../store/app.store";
 import {Loader} from "../../../components/Loader";
 import {ErrorMessage, ValidationMessage} from "../../../types/error";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {PageIndicator} from "react-native-page-indicator";
 import {$indicatorStyle} from "../../../components/PagesView/PagesView.tsx";
+import {dontShowAgainKey, mmkvStorage} from "../../../mmkv.storage.ts";
 
 export interface ScanDeviceSNRouteParams {
     code?: string;
@@ -116,15 +116,13 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
     }
 
     const handleOtherOptionsPress = () => {
-        AsyncStorage.getItem('dontShowAgain')
-            .then(showed => {
-                if (showed) {
-                    navigate(SCREENS.PressTamperScreen);
-                } else {
-                    navigate(SCREENS.InstructionsAddBattery)
-                }
-            })
-            .catch(err => console.log('dontShowAgain init', err));
+        const showed = mmkvStorage.getBoolean(dontShowAgainKey)
+        if (showed) {
+            navigate(SCREENS.PressTamperScreen);
+        } else {
+            navigate(SCREENS.InstructionsAddBattery)
+        }
+
     }
 
     const handleFinish = async () => {

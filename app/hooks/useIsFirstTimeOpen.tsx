@@ -1,15 +1,16 @@
 import {useEffect, useState} from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {useStore} from "../store/app.store";
+import {useMMKVBoolean} from "react-native-mmkv";
+import {isFirstTimeOpenKey, mmkvStorage} from "../mmkv.storage.ts";
 
 export const useIsFirstTimeOpen = () => {
 
   const {setIsAuthenticated} = useStore();
-  const [isFirstTimeOpen, setIsFirstTimeOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [isFirstTimeOpen, setIsFirstTimeOpen] = useMMKVBoolean(isFirstTimeOpenKey)
 
   const init = async () => {
-    const result = await AsyncStorage.getItem('isFirstTimeOpen');
+    const result = mmkvStorage.getBoolean(isFirstTimeOpenKey);
     if (result === null) {
       setIsFirstTimeOpen(true);
     }
@@ -17,7 +18,6 @@ export const useIsFirstTimeOpen = () => {
 
   const handleOnBoardingDone = async () => {
     setIsFirstTimeOpen(false);
-    await AsyncStorage.setItem('isFirstTimeOpen', '!!');
     setIsAuthenticated(true);
   }
 
