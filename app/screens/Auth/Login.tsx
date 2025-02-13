@@ -6,13 +6,12 @@ import {EmailInput} from "../../components/TextInput/EmailInput";
 import {PasswordInput} from "../../components/TextInput/PasswordInput";
 import {useStore} from "../../store/app.store";
 import {
-    $bottomButton,
+    $bottomButton, $flex1, $row,
     $screenWithPadding,
     $shadowBlack, $textGray,
     $textSmallGray
 } from "../../shared/styles";
-import {Row, Grid} from "react-native-easy-grid";
-import {Alert, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {spacing} from "../../theme";
 import {palette} from "../../theme";
 import {$textInput} from "../../components/TextInput/styles";
@@ -40,8 +39,8 @@ export const Login: FC<any> = (props) => {
         navigate(SCREENS.ForgotPassword);
     };
 
-    return (<Grid style={$screenWithPadding}>
-        <Row size={2} style={styles.login}>
+    return (<View style={$screenWithPadding}>
+        <View style={[styles.login, $flex1]}>
             <EmailInput error={emailError} value={email} setValue={setEmail}/>
             <PasswordInput placeholder={'password'}
                            autoComplete={'current-password'}
@@ -57,11 +56,11 @@ export const Login: FC<any> = (props) => {
                 </View>
 
             </View>
-        </Row>
-        <Row size={1} style={[styles.orContainer, isKeyboardOpen && {opacity: 0}]}>
+        </View>
+        <View style={[styles.orContainer, $row, {paddingVertical: spacing.xl}, isKeyboardOpen && {opacity: 0}]}>
             <Text style={styles.orText}>{t('or')}</Text>
-        </Row>
-        <Row size={1} style={[styles.center]}>
+        </View>
+        <View  style={[styles.center, $row]}>
             <TouchableOpacity
                 style={[styles.socialIcons, isKeyboardOpen && {opacity: 0}]}
                 onPress={handleGoogleLogin}>
@@ -72,11 +71,11 @@ export const Login: FC<any> = (props) => {
                 onPress={handleFacebookLogin}>
                 <ImageSvg.Facebook height={70} width={70}></ImageSvg.Facebook>
             </TouchableOpacity>
-        </Row>
+        </View>
         <View style={[$bottomButton, isKeyboardOpen && {bottom: 40}]}>
             <Button disabled={!email || !password} style={$buttonStyle} title={'login'} onPress={onLogin}/>
         </View>
-    </Grid>);
+    </View>);
 };
 
 const styles = StyleSheet.create({
