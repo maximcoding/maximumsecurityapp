@@ -12,7 +12,7 @@ export const flattenArrayOfObjects = (arr: any[]) =>
   arr.flatMap(Object.entries).map(([k, v]) => ({[k]: v}));
 
 
-export const flatMap = (value: Object) => Object.entries(value)?.flatMap((r) => {
+export const flatMap = (value: Object) => Object.entries(value || {})?.flatMap((r) => {
   return ({id: r[0], ...r[1]})
 })
 

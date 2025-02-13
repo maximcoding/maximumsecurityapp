@@ -17,11 +17,7 @@ import useKeyboardListener from "../../../hooks/useKeyboardListener";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {ValidationMessage} from "../../../types/error";
 import {Loader} from "../../../components/Loader";
-import {ListItem} from "@rneui/base";
-import {ListItemTitle} from "../../../components/ListItem/ListItemTitle";
-import {Picker} from "@react-native-picker/picker";
 import {$borderRadius, $listItem, $textGray, $textSmallGray, $textSmallWhite, $textWhite} from "../../../shared/styles";
-import {DividerGradient} from "../../../components/DividerGradient";
 import {useApiService} from "../../../services/api.service";
 
 export interface ScanHubQRRouteParams {

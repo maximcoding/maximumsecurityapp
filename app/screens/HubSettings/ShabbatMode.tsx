@@ -17,13 +17,13 @@ import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {IconSize} from "../../theme/sizing.ts";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
-import {Picker} from "@react-native-picker/picker";
 import {useTranslation} from "react-i18next";
 import {Loader} from "../../components/Loader.tsx";
 import {ScreenX} from "../../components";
 import {cmdShabbatModeStart, cmdShabbatModeStop} from "../../services/commands.ts";
 import {useStore} from "../../store/app.store.ts";
 import {mmkvStorage} from "../../mmkv.storage.ts";
+import Picker from "../../components/Picker/Picker";
 
 
 export enum ShabbatMode {
@@ -161,13 +161,10 @@ export const ShabbatModeScreen = ({route}) => {
 
 
     const memoizedPickerItems = useMemo(() => {
-        return [ShabbatMode.ManualOnly, ShabbatMode.AutoManual, ShabbatMode.AutoAlwaysOn, ShabbatMode.Disabled]
-            .map((modeValue) => (<Picker.Item
-                key={modeValue}
-                style={mode === modeValue ? $selectedPicker : $pickerItem}
-                label={t(ShabbatModeText[modeValue])}
-                value={modeValue}
-            />));
+        return [ShabbatMode.ManualOnly, ShabbatMode.AutoManual, ShabbatMode.AutoAlwaysOn, ShabbatMode.Disabled].map((modeValue) => ({
+            label: t(ShabbatModeText[modeValue]),
+            value: modeValue
+        }));
     }, [mode, t]);
 
     return (<ScreenX preset={'scroll'} contentContainerStyle={{flex: 1}} safeAreaEdges={["top", "bottom"]}>
@@ -178,10 +175,10 @@ export const ShabbatModeScreen = ({route}) => {
                 <ListItem.Title><ListItemTitle title={t('mode')}/></ListItem.Title>
             </ListItem.Content>
             <Picker
-                mode={'dropdown'}
-                style={$picker} selectedValue={mode} onValueChange={(itemValue) => handleMode(itemValue)}>
-                {memoizedPickerItems}
-            </Picker>
+                selectedValue={mode}
+                onValueChange={handleMode}
+                items={memoizedPickerItems}
+            />
         </ListItem>
 
         {/*<SwitchRow*/}

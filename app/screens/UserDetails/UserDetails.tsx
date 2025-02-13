@@ -1,13 +1,13 @@
 import {useStore} from "../../store/app.store";
 import {useApiService} from "../../services/api.service";
-import React, {useCallback, useEffect, useLayoutEffect, useState} from "react";
+import React, {FC, useCallback, useEffect, useLayoutEffect, useState} from "react";
 import {
     $borderRadius,
     $grayedOut,
     $listItem,
     $listItemValue,
     $screenPadding,
-    $screenWithPadding,
+    $screenWithPadding, $text, $textBold,
     $textSmall,
     $textSmallGray,
     $textSmallWhite,
@@ -17,14 +17,13 @@ import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
 import {IconSvg} from "../../components";
 import {fontSize, palette, spacing} from "../../theme";
 import {Loader} from "../../components/Loader";
-import {Alert, Clipboard, Linking, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Alert, Clipboard, FlatList, Linking, Modal, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import {UserRole} from "../../types";
 import {useTranslation} from "react-i18next";
 import {DividerGradient} from "../../components/DividerGradient";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {IconSize} from "../../theme/sizing";
-import {Picker} from "@react-native-picker/picker";
 import {createRandom4DigitPinCode} from "../../utils/expirationTime";
 import {UsersPinCode} from "./UsersPinCode";
 import {useUserAcl} from "../../hooks/useUserAcl";
@@ -464,23 +463,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={'role'}/></ListItem.Title>
                 </ListItem.Content>
-                <Picker mode={'dialog'}
-                        enabled={!disableRole}
-                        style={[styles.picker, (disableRole) && $grayedOut]}
-                        selectedValue={userRole}
-                        onValueChange={handleRoleChange}>
-                    {role === UserRole.Owner && <Picker.Item
-                        enabled={false}
-                        style={userRole === UserRole.Technician ? styles.selectedPicker : styles.pickerItem}
-                        label={t(UserRole.Technician)}
-                        value={UserRole.Technician}/>}
-                    <Picker.Item style={userRole === UserRole.Owner ? styles.selectedPicker : styles.pickerItem}
-                                 label={t(UserRole.Owner)}
-                                 value={UserRole.Owner}/>
-                    <Picker.Item style={userRole === UserRole.Operator ? styles.selectedPicker : styles.pickerItem}
-                                 label={t(UserRole.Operator)}
-                                 value={UserRole.Operator}/>
-                </Picker>
+                <RoleSelection userRole={userRole}
+                               role={role}
+                               disableRole={disableRole}
+                               onRoleChange={handleRoleChange}/>
             </ListItem>
             <DividerGradient/>
             {<UsersPinCode
@@ -585,7 +571,119 @@ const styles = StyleSheet.create({
         width: 150,
         alignSelf: 'center'
     },
+    buttonContainer: {
+        padding: spacing.sm,
+        alignItems: "center",
+    },
+    disabledButton: {
+        backgroundColor: palette.black,
+    },
+    selectedRoleText: {
+        paddingVertical: spacing.xs,
+        color: palette.white,
+    },
+    disabledSelectedRoleText: {
+        color: palette.gray4,
+    },
+    modalContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
+    },
+    modalContent: {
+        backgroundColor: palette.black,
+        borderRadius: $borderRadius,
+        padding: spacing.md,
+        width: "80%",
+    },
+    listItem: {
+        padding: spacing.xs,
+    },
+    selectedItem: {
+        padding: spacing.xs,
+        backgroundColor: palette.gray2,
+    },
+    listItemText: {
+        ...$text,
+        color: palette.white,
+    },
+    closeButton: {
+        marginTop: spacing.md,
+        alignItems: "center",
+    },
+    closeButtonText: {
+        color: palette.white,
+        fontSize: 16,
+    },
 })
 
 
+const RoleSelection: FC<{
+    userRole: string;
+    role: string;
+    disableRole: boolean;
+    onRoleChange: (role: string) => void
+}> = ({
+          userRole,
+          role,
+          disableRole,
+          onRoleChange
+      }) => {
+    const {t} = useTranslation();
+    const [visibleList, setVisibleList] = useState(false);
+
+    const roles = [
+        {label: t("Technician"), value: "Technician", enabled: role === "Owner" ? false : true},
+        {label: t("Owner"), value: "Owner", enabled: true},
+        {label: t("Operator"), value: "Operator", enabled: true},
+    ];
+
+    const handleRolePress = () => {
+        if (!disableRole) setVisibleList(true);
+    };
+
+    const handleRoleChange = (selectedRole: string) => {
+        onRoleChange(selectedRole);
+        setVisibleList(false);
+    };
+
+    return (
+        <View>
+            <TouchableOpacity
+                onPress={handleRolePress}
+                style={[styles.buttonContainer]}
+                disabled={disableRole}
+            >
+                <Text style={[styles.selectedRoleText, disableRole && styles.disabledSelectedRoleText]}>{t(userRole)}</Text>
+            </TouchableOpacity>
+            <Modal
+                visible={visibleList}
+                transparent={true}
+                animationType="slide"
+                onRequestClose={() => setVisibleList(false)}
+            >
+                <View style={styles.modalContainer}>
+                    <View style={styles.modalContent}>
+                        <FlatList
+                            data={roles.filter((r) => r.enabled)}
+                            keyExtractor={(item) => item.value}
+                            renderItem={({item}) => (
+                                <TouchableOpacity
+                                    style={item.value === userRole ? styles.selectedItem : styles.listItem}
+                                    onPress={() => handleRoleChange(item.value)}
+                                >
+                                    <Text style={styles.listItemText}>{item.label}</Text>
+                                </TouchableOpacity>
+                            )}
+                        />
+                        <TouchableOpacity onPress={() => setVisibleList(false)} style={styles.closeButton}>
+                            <Text style={styles.closeButtonText}>{t("Close")}</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
+        </View>
+    );
+};
 
