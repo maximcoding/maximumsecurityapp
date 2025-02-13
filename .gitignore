@@ -4,6 +4,7 @@
 
 # Xcode
 #
+**/.xcode.env.local
 ios/Pods
 ios/build
 build/
@@ -41,6 +42,15 @@ package-lock.json # include if you are using npm - don't use both yarn and npm
 npm-debug.log
 yarn-error.log
 yarn.lock # include if you are using yarn - don't use both npm and yarn
+
+
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
 
 # BUCK
 buck-out/

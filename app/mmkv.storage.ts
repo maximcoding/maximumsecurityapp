@@ -8,11 +8,6 @@ export const navigationStorage = new MMKV({
     id: "navigation-storage",
 })
 
-export const zustandStorage = new MMKV({
-    id: "zustand-storage",
-    encryptionKey: "maximum-security-app-!!33!@@",
-
-})
 export const isFirstTimeOpenKey = 'user.isFirstTimeOpen'
 export const hideUseCameraKey = 'user.hideUseCamera';
 

@@ -15,6 +15,7 @@ import {Avatar} from "../Avatar/Avatar";
 import {navigate} from "../../navigators";
 import {SCREENS} from "../../screens";
 import {useStore} from "../../store/app.store";
+import {requestAndroidCameraPermission} from "../../utils/permissions.ts";
 
 export type ScanScreenProps = {
     headerTitle?: string;
@@ -42,6 +43,8 @@ export const ScanScreen = (props: ScanScreenProps) => {
     }, [scannedQR]);
 
     const onScanPress = () => {
+        requestAndroidCameraPermission().then(() => {
+        }).catch(err => console.log('requestAndroidCameraPermission', err));
         navigate(SCREENS.QRCamera, {isHub})
     }
 

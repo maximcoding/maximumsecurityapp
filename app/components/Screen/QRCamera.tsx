@@ -3,7 +3,6 @@ import {isIOS} from "../../utils";
 import {Camera, Point, useCameraDevice, useCodeScanner} from "react-native-vision-camera";
 import {useIsFocused} from "@react-navigation/native";
 import {useIsForeground} from "../../hooks/useIsForeground";
-import {Alert, SafeAreaView, StyleSheet, TouchableOpacity, View} from "react-native";
 import {useStore} from "../../store/app.store";
 import {useDetectorValidator} from "../../hooks/useDetectorValidator";
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
@@ -12,7 +11,7 @@ import {requestAndroidCameraPermission} from "../../utils/permissions";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {palette, spacing} from "../../theme";
 import {IconSize} from "../../theme/sizing";
-
+import {Alert, SafeAreaView, StyleSheet, TouchableOpacity, View} from "react-native";
 
 export const QRCamera = ({navigation, route}) => {
 
@@ -34,7 +33,6 @@ export const QRCamera = ({navigation, route}) => {
     });
     const [scannedValue, setScannerValue] = useState('');
     const {validateValue, inputValid} = useDetectorValidator();
-    const [hasPermissions, setHasPermissions] = useState(false);
     const [isValid, setIsValid] = useState(false);
 
     const validateHub = (value) => /^\d{15}/.test(value);
@@ -79,13 +77,10 @@ export const QRCamera = ({navigation, route}) => {
             return () => {
             };
         }
-
         let timeout: NodeJS.Timeout;
-
         if (isCameraInitialized) {
             timeout = setTimeout(() => setIsActive(true), 150);
         }
-
         setIsActive(false);
         return () => {
             clearTimeout(timeout);
@@ -124,12 +119,15 @@ export const QRCamera = ({navigation, route}) => {
         setOpenCamera(isActive && isFocused && isForeground && isCameraInitialized);
     }, [isValid, isFocused, isForeground, isCameraInitialized]);
 
-    const onInitialized = useCallback(() => {
+    const onInitialized = () => {
         requestAndroidCameraPermission().then(() => {
-            setHasPermissions(true);
             setIsCameraInitialized(true);
         }).catch(err => console.log('requestAndroidCameraPermission', err));
-    }, []);
+    };
+
+    useEffect(() => {
+        onInitialized();
+    },[]);
 
     if (device == null) {
         Alert.alert('no camera detected');
@@ -145,8 +143,7 @@ export const QRCamera = ({navigation, route}) => {
                     exposure={-0.5}
                     style={StyleSheet.absoluteFill}
                     codeScanner={codeScanner}
-                    isActive={isActive && isFocused && isForeground && isCameraInitialized}
-                    onInitialized={onInitialized}/>
+                    isActive={isActive && isFocused && isForeground && isCameraInitialized}/>
             <TouchableOpacity onPress={closeCamera} style={{
                 opacity: 0.8,
                 top: 80,
@@ -174,3 +171,7 @@ const styles = StyleSheet.create({
         justifyContent: 'flex-end',
     }
 });
+
+// export const QRCamera = ({navigation, route}) => {
+//     return <View><Text>Hello</Text></View>
+// }
