@@ -167,24 +167,9 @@ To learn more about React Native, take a look at the following resources:
 `cd ..`
 `npx react-native run-android  # or run-ios`
 
-## Windows Guide
- a. assuming you have installed the [react-native-windows]https://microsoft.github.io/react-native-windows/docs/getting-started
- b. node version 20+
 
-1. `git clone`
-2. `npm install`
-3. `npx react-native windows-init --overwrite`
-4. `npx @react-native-community/cli run-windows`
+## TODO try to replace camera lib with
 
+"react-native-camera-kit": "github:teslamotors/react-native-camera-kit#7e94541bbfa34f3a74756d7a1a1a7e3468e6a25c"
 
-## react-native 0.77.1 upgrade issues
-1. react-native-camera-kit (Android issue)
-#### TODO to try specific hash tag:
-`npm install git+https://github.com/teslamotors/react-native-camera-kit.git#3e2015955eb96a51ea519be6bd8e966aa920a3d6`
-
-
-
-
-### TODO to dispose of the following libraries
-1. react-native-pager-view ( react native tab view ) https://reactnavigation.org/docs/tab-view/
-   - components : HubTabs 
+npm install git+https://github.com/teslamotors/react-native-camera-kit.git#3e2015955eb96a51ea519be6bd8e966aa920a3d6
