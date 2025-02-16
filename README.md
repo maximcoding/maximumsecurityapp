@@ -188,3 +188,15 @@ To learn more about React Native, take a look at the following resources:
 ### TODO to dispose of the following libraries
 1. react-native-pager-view ( react native tab view ) https://reactnavigation.org/docs/tab-view/
    - components : HubTabs 
+
+
+## QUESTIONS AND ANSWERS
+android build failed ?
+`cd android`
+`./gradlew --stop`
+`rm -rf android/build`
+`rm -rf android/.gradle`
+`rm -rf android app/.cxx/Debug`
+`./gradlew clean`
+`cd ..`
+`npx react-native run-android`
