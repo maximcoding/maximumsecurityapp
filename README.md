@@ -173,3 +173,10 @@ To learn more about React Native, take a look at the following resources:
 "react-native-camera-kit": "github:teslamotors/react-native-camera-kit#7e94541bbfa34f3a74756d7a1a1a7e3468e6a25c"
 
 npm install git+https://github.com/teslamotors/react-native-camera-kit.git#3e2015955eb96a51ea519be6bd8e966aa920a3d6
+
+
+### TODO to dispose of the following libraries
+1. react-native-pager-view ( react native tab view ) https://reactnavigation.org/docs/tab-view/
+   - components : HubTabs 
+
+
