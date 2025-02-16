@@ -37,8 +37,7 @@
     "watchman:delete": "watchman watch-del-all",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
     "test": "jest",
-    "link": "npx react-native-asset",
-    "make-exe": "node scripts/makeExe.js"
+    "link": "npx react-native-asset"
   },
   "dependencies": {
     "@react-native-clipboard/clipboard": "^1.14.1",
