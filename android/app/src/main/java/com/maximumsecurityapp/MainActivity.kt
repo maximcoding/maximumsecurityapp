@@ -8,6 +8,8 @@ import com.facebook.react.ReactPackage
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 import com.zoontek.rnbootsplash.RNBootSplashPackage
+import android.os.Bundle;
+
 
 
 class MainActivity : ReactActivity() {
@@ -19,7 +21,7 @@ class MainActivity : ReactActivity() {
     override fun getMainComponentName(): String = "MaximumSecurityApp"
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+       super.onCreate(null)
     }
 
 

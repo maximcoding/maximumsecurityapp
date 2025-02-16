@@ -170,11 +170,14 @@ To learn more about React Native, take a look at the following resources:
 ## Windows Guide
  a. assuming you have installed the [react-native-windows]https://microsoft.github.io/react-native-windows/docs/getting-started
  b. node version 20+
+ 
 
 1. `git clone`
-2. `npm install`
-3. `npx react-native windows-init --overwrite`
-4. `npx @react-native-community/cli run-windows`
+2. install visual studio 2022
+3. `nugen locals all --clear`
+4. `npm install`
+5. `npx react-native windows-init --overwrite`
+6. `npx @react-native-community/cli run-windows`
 
 
 ## 0.77.1 upgrade issues
