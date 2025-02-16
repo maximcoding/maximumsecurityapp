@@ -624,32 +624,22 @@ const RoleSelection: FC<{
     role: string;
     disableRole: boolean;
     onRoleChange: (role: string) => void
-}> = ({
-          userRole,
-          role,
-          disableRole,
-          onRoleChange
-      }) => {
+}> = ({userRole, role, disableRole, onRoleChange}) => {
     const {t} = useTranslation();
     const [visibleList, setVisibleList] = useState(false);
-
     const roles = [
         {label: t("Technician"), value: "Technician", enabled: role === "Owner" ? false : true},
         {label: t("Owner"), value: "Owner", enabled: true},
         {label: t("Operator"), value: "Operator", enabled: true},
     ];
-
     const handleRolePress = () => {
         if (!disableRole) setVisibleList(true);
     };
-
     const handleRoleChange = (selectedRole: string) => {
         onRoleChange(selectedRole);
         setVisibleList(false);
     };
-
-    return (
-        <View>
+    return (<View>
             <TouchableOpacity
                 onPress={handleRolePress}
                 style={[styles.buttonContainer]}
@@ -683,7 +673,6 @@ const RoleSelection: FC<{
                     </View>
                 </View>
             </Modal>
-        </View>
-    );
+        </View>);
 };
 
