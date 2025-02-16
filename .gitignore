@@ -28,6 +28,7 @@ project.xcworkspace
 # Android/IntelliJ
 #
 
+android/app/.cxx/**
 android/.idea
 build/
 .idea
