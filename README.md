@@ -177,17 +177,15 @@ To learn more about React Native, take a look at the following resources:
 4. `npx @react-native-community/cli run-windows`
 
 
-## react-native 0.77.1 upgrade issues
-1. react-native-camera-kit (Android issue)
-#### TODO to try specific hash tag:
-`npm install git+https://github.com/teslamotors/react-native-camera-kit.git#3e2015955eb96a51ea519be6bd8e966aa920a3d6`
+## 0.77.1 upgrade issues
+1. react-native-camera-kit (Android issue) https://github.com/mrousavy/react-native-vision-camera/issues/3413#issuecomment-2661319840
+to try specific hash tag: `npm install git+https://github.com/teslamotors/react-native-camera-kit.git#3e2015955eb96a51ea519be6bd8e966aa920a3d6`
+2. react-navigation 
+   
 
-
-
-
-### TODO to dispose of the following libraries
-1. react-native-pager-view ( react native tab view ) https://reactnavigation.org/docs/tab-view/
-   - components : HubTabs 
+### TODO 
+1. Upgrade navigation guide https://reactnavigation.org/docs/upgrading-from-6.x
+2. Remove "react-native-pager-view" ( react native tab view ) https://reactnavigation.org/docs/tab-view/
 
 
 ## QUESTIONS AND ANSWERS
