@@ -1,4 +1,5 @@
 import PushNotification, {PushNotificationOptions} from "react-native-push-notification";
+import {Platform} from "react-native";
 
 export class LocalNotificationConfig {
     notificationOptions: PushNotificationOptions = {
@@ -40,6 +41,7 @@ export class LocalNotificationConfig {
          */
         requestPermissions: true,
     }
+
     constructor() {
         PushNotification.configure(this.notificationOptions);
     }

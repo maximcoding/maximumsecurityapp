@@ -124,10 +124,8 @@ const HomeTabs = () => {
     useEffect(() => {
         const hasTokens = Object.keys(fcmTokens)?.length;
         if (hasTokens) {
-            if (Platform.OS !== 'windows') {
-                onFirebaseNotificationInit(onNotificationOpen, onNotificationOpenError);
-                setupFirebaseMessaging();
-            }
+            onFirebaseNotificationInit(onNotificationOpen, onNotificationOpenError);
+            setupFirebaseMessaging();
         }
     }, [fcmTokens]);
 

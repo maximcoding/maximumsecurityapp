@@ -3,6 +3,7 @@ import {messaging} from "../../firebase.config";
 import {LocalNotification, LocalNotificationPriority} from "./local-notifications/local-notification.ts";
 import {LocalNotificationChannel} from "./local-notifications/local-notification.channel.ts";
 import {LocalNotificationConfig} from "./local-notifications/local-notification.config.ts";
+import {Platform} from "react-native";
 
 // messaging().subscribeToTopic('weather').then(() => console.log('Subscribed to topic!'));
 // Example of command to arm device
@@ -19,12 +20,20 @@ import {LocalNotificationConfig} from "./local-notifications/local-notification.
 // SEND COMMANDS
 // cmd == Command is constructed of 2 parts:
 // command : UID
+let channel = null;
+let config = null;
+let localNotification = null;
 
-const channel = new LocalNotificationChannel();
-const config = new LocalNotificationConfig();
-const localNotification = new LocalNotification();
+if (Platform.OS !== 'windows') {
+    channel = new LocalNotificationChannel();
+    config = new LocalNotificationConfig();
+    localNotification = new LocalNotification();
+}
 export const setupFirebaseMessaging = async () => {
 
+    if (Platform.OS === 'windows') {
+        return;
+    }
     // Handle background messages
     messaging().setBackgroundMessageHandler(async remoteMessage => {
         if (remoteMessage) {
@@ -38,9 +47,13 @@ export const setupFirebaseMessaging = async () => {
     });
 }
 
-export const onFirebaseNotificationInit = async (onMessage: (remoteMessage: any) => any, onError: (err: any) => any) =>
+export const onFirebaseNotificationInit = async (onMessage: (remoteMessage: any) => any, onError: (err: any) => any) => {
     // Handle notification when the app is opened from a quit state
-    messaging().getInitialNotification().then(onMessage).catch(onError);
+    if (Platform.OS === 'windows') {
+        return;
+    }
+    return messaging().getInitialNotification().then(onMessage).catch(onError);
+}
 
 
 // Handle foreground messages
