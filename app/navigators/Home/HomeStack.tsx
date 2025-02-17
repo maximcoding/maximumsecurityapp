@@ -48,6 +48,7 @@ import {useHubName} from "../../hooks/useHubName.tsx";
 import {HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx";
 import {HubsList} from "../../screens/Hubs/HubList.tsx";
 import {accountsKey, mmkvStorage} from "../../mmkv.storage.ts";
+import {Platform} from "react-native";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -123,8 +124,10 @@ const HomeTabs = () => {
     useEffect(() => {
         const hasTokens = Object.keys(fcmTokens)?.length;
         if (hasTokens) {
-            onFirebaseNotificationInit(onNotificationOpen, onNotificationOpenError);
-            setupFirebaseMessaging();
+            if (Platform.OS !== 'windows') {
+                onFirebaseNotificationInit(onNotificationOpen, onNotificationOpenError);
+                setupFirebaseMessaging();
+            }
         }
     }, [fcmTokens]);
 

@@ -23,7 +23,6 @@ import {LocalNotificationConfig} from "./local-notifications/local-notification.
 const channel = new LocalNotificationChannel();
 const config = new LocalNotificationConfig();
 const localNotification = new LocalNotification();
-
 export const setupFirebaseMessaging = async () => {
 
     // Handle background messages
