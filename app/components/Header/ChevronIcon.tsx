@@ -2,6 +2,7 @@ import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {isRTL} from "../../i18n";
 import {palette} from "../../theme";
 import React from "react";
+import {IconSize} from "../../theme/sizing.ts";
 
 export enum ChevronIconDir {
   left = 'left',
@@ -18,19 +19,17 @@ export type BackIconProps = {
   size?: number
 }
 
-export const ChevronIcon = (props: BackIconProps) => {
-
-  const {disabled, direction, ...other} = props;
+export const ChevronIcon = ({size = IconSize.ListItem, visible = false, disabled = false, direction = ChevronIconDir.down}) => {
 
   const iconDirection = direction || (isRTL ? ChevronIconDir.left : ChevronIconDir.right);
 
   const iconName = `chevron-${iconDirection}`;
 
   const color = disabled ? palette.gray2 : palette.white;
-  return (<Icon name={iconName}
-                color={color}
+  return (<Icon name={iconName || "github"}
+                color={color || "purple"}
                 type={IconType.Feather}
-                size={other?.size || 30}
-                {...other}/>)
+                size={size}
+                />)
 
 }

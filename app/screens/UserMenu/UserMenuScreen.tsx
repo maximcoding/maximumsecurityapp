@@ -19,11 +19,10 @@ import {UserName} from "../../components/Avatar/AvatarUserName";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
 import {navigate} from "../../navigators";
-import {Screen} from "../../components/Screen/Screen";
 import {NAVIGATIONS} from "../index";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing.ts";
-import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
+import {ChevronIcon} from "../../components/Header/ChevronIcon.tsx";
 import {ScrollView} from "react-native-gesture-handler";
 
 interface UserMenuScreenProps {
