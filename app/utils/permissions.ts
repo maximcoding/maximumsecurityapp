@@ -1,4 +1,4 @@
-import {PermissionsAndroid} from 'react-native';
+import {PermissionsAndroid, Platform} from 'react-native';
 import {isIOS} from "./index";
 import {messaging} from "../../firebase.config";
 
@@ -27,8 +27,12 @@ export const getMessagingPermissionsToken = async () => {
     let status = null;
     if (isIOS) {
       status = await requestIOSMessagingPermissions();
-    } else {
+    } 
+    if(Platform.OS === 'android') {
       status = await requestAndroidMessagingPermissions();
+    }
+    if(Platform.OS === 'windows') {
+      return {status: null, newToken:''}
     }
     const newToken = await getMessagingToken();
     return {status, newToken};
