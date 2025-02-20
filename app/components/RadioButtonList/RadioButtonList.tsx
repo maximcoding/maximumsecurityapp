@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {View, Text} from 'react-native';
-import {RadioButton} from 'react-native-paper';
+import RadioButton from "../RadioButton/RadioButton.tsx";
 
 export interface RadioButtonListProps {
     options: { key: string, text: string }[]

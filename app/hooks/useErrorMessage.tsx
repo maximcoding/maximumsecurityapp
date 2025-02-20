@@ -1,8 +1,7 @@
-import React, {useCallback, useEffect, useState} from "react";
+import {useCallback, useEffect, useState} from "react";
 import {useStore} from "../store/app.store";
 import {Alert} from "react-native";
 import {useTranslation} from "react-i18next";
-import {err} from "react-native-svg/lib/typescript/xml";
 
 export const useErrorMessage = () => {
 

@@ -19,7 +19,6 @@ import debounce from "../../utils/debounce.ts";
 import GetLocation from 'react-native-get-location'
 import {Alert, View} from "react-native";
 import {useTranslation} from "react-i18next";
-import {transparent} from "react-native-paper/lib/typescript/styles/themes/v2/colors";
 
 export const LocationSettings = () => {
     const {selectedHubId, setIsLoading} = useStore();

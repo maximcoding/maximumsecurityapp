@@ -3,16 +3,13 @@ import {palette} from "../../../theme";
 import {ImageSvg} from "../../../assets";
 import {View} from "react-native";
 import {Button} from "../../../components";
-import React from "react";
+import React, {useState} from "react";
 import {Screen} from "../../../components/Screen/Screen";
-import {goBack, navigate} from "../../../navigators";
-import {useMMKVBoolean} from "react-native-mmkv";
-import {hideUseCameraKey} from "../../../mmkv.storage.ts";
+import {goBack} from "../../../navigators";
 
 export const UseCameraScreen = (props) => {
 
-    const [hideUseCamera, setHideUserCamera] = useMMKVBoolean(hideUseCameraKey);
-
+    const [hideUseCamera, setHideUserCamera] = useState(false);
     const handleOk = () => {
         setHideUserCamera(true);
         goBack();

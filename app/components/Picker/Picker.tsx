@@ -3,9 +3,9 @@ import { Text, TouchableOpacity, View, FlatList, Modal } from "react-native";
 import {palette} from "../../theme";
 
 interface PickerProps {
-    selectedValue: string;
+    selectedValue: any;
     onValueChange: (value: string) => void;
-    items: { label: string; value: string }[];
+    items: any[];
     placeholder?: string;
     disabled?: boolean;
 }
@@ -93,7 +93,7 @@ const styles = {
     },
     listItemText: {
         fontSize: 16,
-        color: "#000",
+        color: palette.white,
     },
     closeButton: {
         marginTop: 10,

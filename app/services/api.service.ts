@@ -276,7 +276,7 @@ class ApiService implements IApiService {
                 return [];
             }
             const hubList = flatMap(userDevices);
-            const hubsWithStatuses = await Promise.all(hubList.map(async (hub) => {
+            const hubsWithStatuses = await Promise.all(hubList?.map(async (hub) => {
                 const status = await this.getHubConnectionStatus(hub.id);
                 hub = {...hub, status};
                 return hub;

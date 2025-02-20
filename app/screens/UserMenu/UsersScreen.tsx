@@ -76,7 +76,11 @@ export const UsersScreen = ({navigation}) => {
 
     const updateUserNames = async (uids) => {
         let namesMap = {};
-        await Promise.all(uids.map(async (userUid) => {
+        if(!uids) {
+            console.log('no uids');
+            return;
+        }
+        await Promise.all(uids?.map(async (userUid) => {
             const res = await getUserName(uid, selectedHubId, userUid);
             namesMap[userUid] = res?.username;
             return res;

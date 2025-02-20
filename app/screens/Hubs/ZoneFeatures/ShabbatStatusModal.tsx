@@ -14,11 +14,11 @@ import {useTranslation} from "react-i18next";
 import {Shabbat, SystemParams} from "../../../types/systemParams";
 import {useStore} from "../../../store/app.store";
 import {useApiService} from "../../../services/api.service";
-import {RadioButton} from "react-native-paper";
 import {Zone} from "../../../types/zone.ts";
 import {useShabbatStatus} from "../../../hooks/useShabbatStatus.tsx";
 import {goBack} from "../../../navigators";
 import {DividerGradient} from "../../../components/DividerGradient.tsx";
+import RadioButton from "../../../components/RadioButton/RadioButton.tsx";
 
 export enum ShabbatStatusEnum {
     WorksNormally = 'worksNormally',

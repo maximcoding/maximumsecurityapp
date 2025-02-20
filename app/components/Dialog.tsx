@@ -156,7 +156,7 @@ const Dialogs: React.FunctionComponent<DialogComponentProps> = () => {
         onBackdropPress={toggleDialog6}
       >
         <Dialog.Title title="Choose Account"/>
-        {userlist.map((l, i) => (
+        {userlist && userlist.map((l, i) => (
           <ListItem
             key={i}
             containerStyle={{
@@ -175,7 +175,7 @@ const Dialogs: React.FunctionComponent<DialogComponentProps> = () => {
           </ListItem>
         ))}
       </Dialog>
-      
+
     </View>
   );
 };

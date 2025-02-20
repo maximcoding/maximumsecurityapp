@@ -20,7 +20,7 @@ import {useApiService} from "../../services/api.service.ts";
 import {useTranslation} from "react-i18next";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import {ChevronIcon} from "../../components/Header/ChevronIcon.tsx";
-import {mmkvStorage} from "../../mmkv.storage.ts";
+import {cacheStorage} from "../../storage.ts";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     Users = 'users',
@@ -67,14 +67,14 @@ export const HubSettingsScreen = () => {
     const fetchShabbatConfig = async () => {
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
         try {
-            const cachedData = mmkvStorage.getString(cacheKey);
+            const cachedData = await cacheStorage.getString(cacheKey);
             if (cachedData) {
-                const sysParams: SystemParams = JSON.parse(cachedData);
-                setShabbatMode(t(ShabbatModeText[sysParams.shabbat.mode]));
+                const sysParams: SystemParams = cachedData;
+                setShabbatMode(t(ShabbatModeText[sysParams?.shabbat?.mode]));
             } else {
                 const sysParams: SystemParams = await getSysParams(selectedHubId);
-                mmkvStorage.set(cacheKey, JSON.stringify(sysParams));
-                setShabbatMode(t(ShabbatModeText[sysParams.shabbat.mode]));
+                await cacheStorage.set(cacheKey, sysParams);
+                setShabbatMode(t(ShabbatModeText[sysParams?.shabbat?.mode]));
             }
         } catch (error) {
             Alert.alert("Error fetching config:", error.message);

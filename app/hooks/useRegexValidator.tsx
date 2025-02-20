@@ -9,8 +9,8 @@ export const useRegexValidator = () => {
     }
     // array patterns, multiple validation rules
     if (typeof pattern === 'object') {
-      const conditions = pattern.map(rule => new RegExp(rule, 'g'));
-      return !conditions.map(condition => condition.test(value)).includes(false);
+      const conditions = pattern?.map(rule => new RegExp(rule, 'g'));
+      return !conditions?.map(condition => condition.test(value)).includes(false);
     }
   }
 

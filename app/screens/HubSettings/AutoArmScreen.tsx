@@ -26,7 +26,7 @@ import {
     $textWhite
 } from "../../shared/styles.ts";
 import {CONFIG_CACHE_KEY} from "./HubSettingsScreen.tsx";
-import {mmkvStorage} from "../../mmkv.storage.ts";
+import {cacheStorage} from "../../storage.ts";
 
 
 interface Daily {
@@ -77,24 +77,34 @@ const AutoArmScreen = () => {
     };
 
     const fetchConfig = async () => {
+        if (!selectedHubId) return;
+
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
+
         try {
             setIsLoading(true);
-            const cachedData = mmkvStorage.getString(cacheKey);
+
+            // ✅ Ensure proper async handling for MMKV & AsyncStorage
+            const cachedData = await cacheStorage.getString(cacheKey);
+
             if (cachedData) {
-                const res = JSON.parse(cachedData);
-                setConfigState(res);
-            } else {
-                const res = await readFirebase(`devices/${selectedHubId}/desired/configs/autoArm`);
-                mmkvStorage.set(cacheKey, JSON.stringify(res));
-                setConfigState(res);
+                const parsedData = JSON.parse(cachedData);
+                setConfigState(parsedData);
+                console.log('✅ Loaded config from cache:', parsedData);
+                return;
             }
+
+            // 2️⃣ Fetch from Firebase if no cache
+            const res = await readFirebase(`devices/${selectedHubId}/desired/configs/autoArm`);
+            setConfigState(res);
+            await cacheStorage.set(cacheKey, res);
         } catch (error) {
-            console.error("Error fetching config:", error.message);
+            console.error("❌ Error fetching or caching config:", error);
         } finally {
             setIsLoading(false);
         }
     };
+
 
     const updateDaily = async (data: Daily) => {
         setConfig(prevConfig => ({

@@ -78,7 +78,7 @@ export const HubsList = ({navigation, showSelected}: HubListProps) => {
 
     const fetchShabbatModes = async () => {
         const shabbatMap: { [key: string]: string } = {};
-        const promises = hubList.map(async (hub: HubUnit) => {
+        const promises = hubList?.map(async (hub: HubUnit) => {
             const sysParams: SystemParams = await getSysParams(hub.id);
             if (sysParams?.shabbat) shabbatMap[hub.id] = ShabbatModeText[sysParams.shabbat.mode];
         });
@@ -209,7 +209,7 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
     const colorHubName = (hub: HubUnit) => ({color: isHubDisconnected(hub) ? StatusColorMap[StatusEnum.Offline] : StatusColorMap[StatusEnum.Online]})
 
     return (<ScrollView style={[$flex1, $screenPadding]}>
-            {hubList.map((hub: HubUnit) => (
+            {hubList && hubList.map((hub: HubUnit) => (
                 <SwipeListItem key={hub.id} swipeContent={swipeContent()}>
                     <View style={styles.hubItem}>
                         <TouchableOpacity onPress={() => onPressHub(hub)} style={styles.hubDetails}>

@@ -214,7 +214,8 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         }
     },
     selectHub: async (selectedHubId: string) => {
-        const {setError, userProfile, uid} = useStore.getState();
+        const state = get();
+        const {userProfile, uid, setError} = state;
         try {
             let selectedHubName = get().selectedHubName;
             if (selectedHubId) {
@@ -285,7 +286,6 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             return state;
         });
     },
-    // const [shabbatStatus, setShabbatStatus] = useState<ShabbatStatusEnum>();
     checkHubDeviceExist: async (newHubId: string) => {
         const {setIsLoading, uid, setError} = useStore.getState();
         try {

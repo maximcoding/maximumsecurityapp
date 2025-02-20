@@ -22,7 +22,7 @@ import {Loader} from "../../components/Loader.tsx";
 import {ScreenX} from "../../components";
 import {cmdShabbatModeStart, cmdShabbatModeStop} from "../../services/commands.ts";
 import {useStore} from "../../store/app.store.ts";
-import {mmkvStorage} from "../../mmkv.storage.ts";
+import {cacheStorage} from "../../storage.ts";
 import Picker from "../../components/Picker/Picker";
 
 
@@ -83,24 +83,31 @@ export const ShabbatModeScreen = ({route}) => {
     };
 
     const fetchShabbatConfig = async () => {
+        if (!selectedHubId) return;
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
         try {
             setIsLoading(true);
-            const cachedData = mmkvStorage.getString(cacheKey);
+            const cachedData = await cacheStorage.getString(cacheKey);
             if (cachedData) {
-                const sysParams: SystemParams = JSON.parse(cachedData);
+                const sysParams: SystemParams = cachedData;
+                if (sysParams) {
+                    setConfigState(sysParams.shabbat);
+                }
+                return;
+            }
+            const sysParams: SystemParams = await getSysParams(selectedHubId);
+            if (sysParams) {
                 setConfigState(sysParams.shabbat);
-            } else {
-                const sysParams: SystemParams = await getSysParams(selectedHubId);
-                mmkvStorage.set(cacheKey, JSON.stringify(sysParams));
-                setConfigState(sysParams.shabbat);
+                await cacheStorage.set(cacheKey, sysParams);
             }
         } catch (error) {
+            console.error("❌ Error fetching or caching Shabbat config:", error);
             Alert.alert("Error fetching config:", error.message);
         } finally {
             setIsLoading(false);
         }
     };
+
 
     useEffect(() => {
         if (selectedHubId) {
@@ -108,7 +115,7 @@ export const ShabbatModeScreen = ({route}) => {
         }
     }, [selectedHubId]);
 
-    const handleMode = (value: number) => {
+    const handleMode = (value: any) => {
         try {
             updateShabbatMode(selectedHubId, value);
             setMode(value);

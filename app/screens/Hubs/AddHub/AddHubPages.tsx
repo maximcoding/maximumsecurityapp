@@ -6,15 +6,13 @@ import {ScanHubQR} from "./ScanHubQR";
 import {navigate} from "../../../navigators";
 import {SCREENS} from "../../index";
 import Header from "../../../components/Header/Header";
-import {useMMKVBoolean} from "react-native-mmkv";
-import {hideUseCameraKey} from "../../../mmkv.storage.ts";
 
 export const AddHubPages = (props: any) => {
 
   const [hubId, setHubId] = useState<string>('');
   const [hubName, setHubName] = useState<string>('');
   const [count, setCount] = useState(0);
-  const [hideUseCamera] = useMMKVBoolean(hideUseCameraKey)
+  const [hideUseCamera, setHideUseCamera] = useState(false);
 
   const onSuccess = (hubId: string, hubName: string) => {
     setHubId(hubId);

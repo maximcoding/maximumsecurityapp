@@ -18,7 +18,7 @@ import {useFocusEffect} from "@react-navigation/native";
 import {useApiService} from "../../../services/api.service";
 import {PicCodeMode, PinCodeScreenParams} from "../../UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";
 import {useHubName} from "../../../hooks/useHubName.tsx";
-import {mmkvStorage} from "../../../mmkv.storage.ts";
+import {cacheStorage} from "../../../storage.ts";
 
 interface SelectedHubScreenProps extends HomeTabsParamList {
     navigation: any;
@@ -33,31 +33,26 @@ const useUserProfile = (uid: string) => {
     useEffect(() => {
         const fetchUserProfile = async () => {
             if (!uid) return;
-
             const cacheKey = `${USER_PROFILE_CACHE_KEY}_${uid}`;
-
             try {
-                // Try to get cached data
-                const cachedData = mmkvStorage.getString(cacheKey);
+                // ✅ Ensure proper async handling for MMKV & AsyncStorage
+                const cachedData = await cacheStorage.getString(cacheKey);
                 if (cachedData) {
-                    const userProfile = JSON.parse(cachedData);
-                    setUserProfile(userProfile);
-                    console.log('Loaded user profile from cache', userProfile);
-                } else {
-                    // Fetch data from the API
-                    const res = await getUser(uid);
-                    if (res.role) {
-                        console.log('Updating user profile', res);
-                        setUserProfile(res);
-                        // Cache the fetched data
-                        mmkvStorage.set(cacheKey, JSON.stringify(res));
-                    }
+                    setUserProfile(cachedData);
+                    console.log('✅ Loaded user profile from cache:', cachedData);
+                    return;
+                }
+                // 2️⃣ Fetch from API if no cache
+                const res = await getUser(uid);
+                if (res?.role) {
+                    console.log('🔄 Updating user profile:', res);
+                    setUserProfile(res);
+                    await cacheStorage.set(cacheKey, res);
                 }
             } catch (err) {
-                console.log('Error fetching or caching user profile:', err);
+                console.error('❌ Error fetching or caching user profile:', err);
             }
         };
-
         fetchUserProfile();
     }, [uid, getUser, setUserProfile]);
 };

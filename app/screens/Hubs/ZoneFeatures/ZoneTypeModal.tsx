@@ -11,10 +11,10 @@ import {
 import {palette, spacing} from "../../../theme";
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {RadioButton} from "react-native-paper";
 import {DividerGradient} from "../../../components/DividerGradient.tsx";
 import {useStore} from "../../../store/app.store.ts";
 import {Zone} from "../../../types/zone.ts";
+import RadioButton from "../../../components/RadioButton/RadioButton.tsx";
 
 export enum ZoneTypeEnum {
     Instant = 'Instant',

@@ -1,7 +1,7 @@
 import {database} from "../../firebase.config";
 import {readFirebase} from "./api.service";
 import PushNotification, {Importance} from 'react-native-push-notification';
-import {mmkvStorage} from "../mmkv.storage.ts";
+import {cacheStorage} from "../storage.ts";
 
 const CODES = [
   {id: '000', name: 'SYS_ALARM'},
@@ -65,22 +65,22 @@ const getAlertArray = async (userUid) => {
   // @ts-ignore
   const allowedHubs = Object.entries(allHubs).flatMap(([id, device]) => ({id, ...device}));
 
-  const getAlert = async (unitId, userUid) => mmkvStorage.getBoolean(`alert-${userUid}-${unitId}`) === 'true';
+  // const getAlert =  (unitId, userUid) => cacheStorage.getString(`alert-${userUid}-${unitId}`) === 'true';
 
-  const armedHubs = await Promise.allSettled(allowedHubs.map(({hubId}) =>
+  const armedHubs = await Promise.allSettled(allowedHubs?.map(({hubId}) =>
       readFirebase(`/devices/${hubId}/reported/configs/sysParams/arm`)
         .then((armed) => ({id: hubId, armed}))
         .catch(() => ({id: hubId, armed: -1})),
     ),
   );
 
-  const newArray = await Promise.all(allowedHubs.map(async (device) => ({
+  const newArray = await Promise.all(allowedHubs?.map(async (device) => ({
       id: device.id,
-      alert: await getAlert(device.id, userUid)
+      alert: null, // await getAlert(device.id, userUid)
     })),
   );
 
-  const rr = allowedHubs.map((unit) => ({
+  const rr = allowedHubs?.map((unit) => ({
     ...unit,
     // ...armedHubs.find((item) => item?.value?.id === unit.id)?.value,
     ...newArray.find((item) => item.id === unit.id),
@@ -98,14 +98,14 @@ const listenEvents = async (user) => {
     const preunits = await getAlertArray(user);
 
     const units = preunits
-      .filter((unit) => unit.armed === 1 && unit.alert === true)
-      .map((unit) => unit.id);
+      ?.filter((unit) => unit.armed === 1 && unit.alert === true)
+      ?.map((unit) => unit.id);
 
     if (units && units.length > 0) {
       const subscriptionDate = new Date().toISOString();
 
       console.log('There are alerts, subscribing: ', units);
-      units.map((unit) => {
+      units?.map((unit) => {
         const ref = database().ref(`/devices/${unit}/reported/alerts/(push)`);
         // This will be triggered once initially and every time the data changes
         ref.on('value', (snapshot) => {

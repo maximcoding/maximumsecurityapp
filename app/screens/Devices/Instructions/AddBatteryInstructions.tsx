@@ -11,7 +11,7 @@ import { SCREENS } from "../../index";
 import {$bottomButton, $screenWithPadding, $textSmallWhite, $textWhite, $underLine} from "../../../shared/styles";
 import { palette, spacing } from "../../../theme";
 import {Screen} from "../../../components/Screen/Screen.tsx";
-import {dontShowAgainKey, mmkvStorage} from "../../../mmkv.storage.ts";
+import {dontShowAgainKey, cacheStorage} from "../../../storage.ts";
 
 export const AddBatteryInstructions = () => {
   const { t } = useTranslation();
@@ -22,7 +22,7 @@ export const AddBatteryInstructions = () => {
   };
 
   const handleDontShowAgain = () => {
-    mmkvStorage.set(dontShowAgainKey, true);
+    cacheStorage.set(dontShowAgainKey, true);
     setDoNotShowAgain(!doNotShowAgain);
   };
 

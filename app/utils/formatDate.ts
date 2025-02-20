@@ -80,10 +80,10 @@ export const parseDateTime = (dateTimeString: string) => {
     const [datePart, timePart] = dateTimeString.split(' ');
 
     // Split the date part into day, month, and year
-    const [day, month, year] = datePart.split('-').map(num => parseInt(num, 10));
+    const [day, month, year] = datePart.split('-')?.map(num => parseInt(num, 10));
 
     // Split the time part into hours and minutes
-    const [hours, minutes] = timePart.split(':').map(num => parseInt(num, 10));
+    const [hours, minutes] = timePart.split(':')?.map(num => parseInt(num, 10));
 
     // Create a new Date object using the year, month (adjusted for zero-based index), day, hours, and minutes
     const date = new Date(year, month - 1, day, hours, minutes, 0, 0);

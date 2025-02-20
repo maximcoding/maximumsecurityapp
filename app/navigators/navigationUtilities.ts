@@ -5,7 +5,7 @@ import Config from "../config";
 import type {PersistNavigationConfig} from "../config/config.base";
 import {useIsMounted} from "../hooks/useIsMounted";
 import type {AppStackParamList} from "./AppStack";
-import {mmkvStorage, navigationStorage} from "../mmkv.storage.ts";
+import {navigationStorage} from "../storage.ts";
 
 
 /**
@@ -132,7 +132,7 @@ export function useNavigationPersistence(persistenceKey: string) {
     const restoreState = async () => {
         try {
             // Only restore state if there's no deep link and we're not on web
-            const savedStateString = navigationStorage.getString(persistenceKey);
+            const savedStateString = await navigationStorage.getString(persistenceKey);
             const state = savedStateString ? JSON.parse(savedStateString) as any["initialState"] : null;
             if (state) setInitialState(state);
         } finally {

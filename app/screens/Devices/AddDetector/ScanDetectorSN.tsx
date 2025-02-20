@@ -22,7 +22,7 @@ import {Loader} from "../../../components/Loader";
 import {ErrorMessage, ValidationMessage} from "../../../types/error";
 import {PageIndicator} from "react-native-page-indicator";
 import {$indicatorStyle} from "../../../components/PagesView/PagesView.tsx";
-import {dontShowAgainKey, mmkvStorage} from "../../../mmkv.storage.ts";
+import {dontShowAgainKey, cacheStorage} from "../../../storage.ts";
 
 export interface ScanDeviceSNRouteParams {
     code?: string;
@@ -115,8 +115,8 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
         setSerialNumber(value);
     }
 
-    const handleOtherOptionsPress = () => {
-        const showed = mmkvStorage.getBoolean(dontShowAgainKey)
+    const handleOtherOptionsPress = async () => {
+        const showed = await cacheStorage.getString(dontShowAgainKey)
         if (showed) {
             navigate(SCREENS.PressTamperScreen);
         } else {

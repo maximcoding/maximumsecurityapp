@@ -7,7 +7,7 @@ import {spacing} from "../../../../../theme";
 import {$screenPadding} from "../../../../../shared/styles";
 import {useZoneHelper} from "../../../../../hooks/useZoneHelper";
 import {useApiService} from "../../../../../services/api.service";
-import {mmkvStorage} from "../../../../../mmkv.storage.ts";
+import {cacheStorage} from "../../../../../storage.ts";
 
 
 const CACHE_KEY = 'reportedZonesCache';
@@ -39,22 +39,19 @@ export const AllDevices = () => {
             const cacheKey = `${CACHE_KEY}_${selectedHubId}`;
 
             try {
-                // Try to get cached data
-                const cachedData = mmkvStorage.getString(cacheKey);
+                const cachedData = await cacheStorage.getString(cacheKey);
                 if (cachedData) {
-                    setReportedZones(JSON.parse(cachedData));
-                } else {
-                    // Fetch data from the API
-                    const res = await getReportedZones(selectedHubId);
-                    setReportedZones(res);
-                    // Cache the fetched data
-                    await mmkvStorage.set(cacheKey, JSON.stringify(res));
+                    setReportedZones(cachedData);
+                    console.log('✅ Loaded reported zones from cache:', cachedData);
+                    return;
                 }
+                const res = await getReportedZones(selectedHubId);
+                setReportedZones(res);
+                await cacheStorage.set(cacheKey, res);
             } catch (err) {
-                console.log('Error fetching or caching reported zones:', err);
+                console.error('❌ Error fetching or caching reported zones:', err);
             }
         };
-
         fetchReportedZones();
     }, [selectedHubId, getReportedZones]);
 

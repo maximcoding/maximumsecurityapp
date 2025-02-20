@@ -149,7 +149,7 @@ export const Partitions = () => {
                 />
             </View>
             <ScrollView style={$flex1}>
-                {list.map((item, index) => (
+                {list && list.map((item, index) => (
                     <View key={index}>
                         <View style={[$rowItem]}>
                             {renderLeft(item)}

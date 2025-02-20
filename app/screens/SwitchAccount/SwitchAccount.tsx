@@ -15,7 +15,7 @@ import {ScrollView} from "react-native-gesture-handler";
 import {useTranslation} from "react-i18next";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 import {useLogin} from "../../hooks/useLogin.tsx";
-import {accountsKey, mmkvStorage} from "../../mmkv.storage.ts";
+import {accountsKey, cacheStorage} from "../../storage.ts";
 
 export const SwitchAccountModal = () => {
 
@@ -31,12 +31,13 @@ export const SwitchAccountModal = () => {
 
     const fetchAllUsers = async () => {
         try {
-            const accounts = mmkvStorage.getString(accountsKey);
-            const parsed = accounts ? JSON.parse(accounts) : {};
-            setAccounts(parsed);
+            const cachedAccounts = await cacheStorage.getString(accountsKey);
+            setAccounts(cachedAccounts ?? {});
         } catch (error) {
+            console.error("❌ Error fetching accounts from cache:", error);
         }
     };
+
 
     const handleSwitchAccount = (email: any) => {
         setEmail(email);
@@ -47,7 +48,7 @@ export const SwitchAccountModal = () => {
 
     // Iterate and display all users
     const renderUsers = () => {
-        return Object.keys(accounts).map((account) => (
+        return Object.keys(accounts)?.map((account) => (
             <TouchableOpacity key={account} onPress={() => handleSwitchAccount(account)}>
                 <View style={{
                     flexDirection: 'row',

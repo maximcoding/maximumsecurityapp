@@ -13,7 +13,7 @@ import {$listItem} from "../../shared/styles.ts";
 import {ScrollView} from "react-native-gesture-handler";
 
 import {ListItemInput as UnmemoizedListItemInput} from "../../components/ListItem/ListItemInput.tsx";
-import {mmkvStorage} from "../../mmkv.storage.ts";
+import {cacheStorage} from "../../storage.ts";
 
 
 const CACHE_KEY_PREFIX = "centralStations_";
@@ -34,23 +34,33 @@ export const CentralStationsScreen = () => {
         const cacheKey = `${CACHE_KEY_PREFIX}${hubId}`;
         try {
             setIsLoading(true);
-            const cachedData = mmkvStorage.getString(cacheKey);
+
+            // 1️⃣ Try to get cached data
+            const cachedData = await cacheStorage.getString(cacheKey); // ✅ Await directly
+
             if (cachedData) {
-                const centralStationsData = JSON.parse(cachedData);
-                setData(centralStationsData);
-                setObject(centralStationsData[objectId]);
-            } else {
-                const centralStationsData = await readFirebase(`devices/${hubId}/desired/configs/centralStations`);
-                mmkvStorage.set(cacheKey, JSON.stringify(centralStationsData));
-                setData(centralStationsData);
-                setObject(centralStationsData[objectId]);
+                const parsedData = JSON.parse(cachedData);
+                setData(parsedData);
+                setObject(parsedData[objectId]);
+                return;
             }
+
+            // 2️⃣ Fetch from Firebase if no cache
+            const centralStationsData = await readFirebase(`devices/${hubId}/desired/configs/centralStations`);
+            setData(centralStationsData);
+            setObject(centralStationsData[objectId]);
+
+            // 3️⃣ Store in cache
+            await cacheStorage.set(cacheKey, centralStationsData);
+
         } catch (error) {
-            console.error("Error fetching central stations:", error.message);
+            console.error("❌ Error fetching central stations:", error);
         } finally {
             setIsLoading(false);
         }
     };
+
+
 
     const updateCentralStations = async (updatedData: CentralStations) => {
         try {

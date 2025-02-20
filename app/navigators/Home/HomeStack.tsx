@@ -47,8 +47,7 @@ import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName.tsx";
 import {HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx";
 import {HubsList} from "../../screens/Hubs/HubList.tsx";
-import {accountsKey, mmkvStorage} from "../../mmkv.storage.ts";
-import {Platform} from "react-native";
+import {accountsKey, cacheStorage} from "../../storage.ts";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -80,10 +79,10 @@ const HomeTabs = () => {
 
     const saveLogins = async () => {
         try {
-            const accounts = mmkvStorage.getString(accountsKey);
-            const all = accounts ? JSON.parse(accounts) : {};
+            const accounts = await cacheStorage.getString(accountsKey);
+            const all = accounts ? accounts : {};
             const update = {...all, [email]: {password}};
-            mmkvStorage.set(accountsKey, JSON.stringify(update));
+            await cacheStorage.set(accountsKey, update);
         } catch (e) {
             console.log('could not save logins', e);
         }

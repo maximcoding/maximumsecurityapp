@@ -22,7 +22,7 @@ import useKeyboardListener from "../../hooks/useKeyboardListener";
 import CountdownTimer from "../../components/Countdown/Countdown";
 import {Button} from "../../components";
 import {auth} from "../../../firebase.config";
-import {confirmationKey, mmkvStorage} from "../../mmkv.storage.ts";
+import {confirmationKey, cacheStorage} from "../../storage.ts";
 
 
 export const VerificationCode = ({route}) => {
@@ -148,10 +148,10 @@ export const VerificationCode = ({route}) => {
     }
 
     const verifyCode = async () => {
-        const obj = mmkvStorage.getString(confirmationKey);
+        const obj = await cacheStorage.getString(confirmationKey);
         if (obj) {
             try {
-                const confirm = confirmation || JSON.parse(obj);
+                const confirm = confirmation || obj;
                 setIsLoading(true);
                 const credential = auth.PhoneAuthProvider.credential(confirm.verificationId, getCode());
                 let userData = await auth().currentUser.linkWithCredential(credential);
@@ -182,7 +182,7 @@ export const VerificationCode = ({route}) => {
         try {
             const confirmation = await sendVerificationCode(userProfile?.phone);
             setConfirm(confirmation);
-            await mmkvStorage.set(confirmationKey, JSON.stringify(confirmation));
+            await cacheStorage.set(confirmationKey, JSON.stringify(confirmation));
             setConfirmation(confirmation);
         } catch (e) {
             Alert.alert(t(VerificationMessage.CodeSentFailed));

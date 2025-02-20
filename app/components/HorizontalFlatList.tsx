@@ -72,7 +72,7 @@ export const HorizontalScrollView = ({ data, renderItem }: HorizontalScrollViewP
                 contentContainerStyle={styles.scrollView}
                 showsHorizontalScrollIndicator={false}
                 pagingEnabled>
-                {paginatedData.map((page, pageIndex) => (
+                {paginatedData && paginatedData.map((page, pageIndex) => (
                     <View key={pageIndex} style={styles.pageContainer}>
                         {page.map((item, index) => (
                             <View key={index} style={styles.itemContainer}>

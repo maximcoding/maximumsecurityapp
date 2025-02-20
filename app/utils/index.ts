@@ -9,7 +9,7 @@ const {
 } = Dimensions.get('window');
 
 export const flattenArrayOfObjects = (arr: any[]) =>
-  arr.flatMap(Object.entries).map(([k, v]) => ({[k]: v}));
+  arr.flatMap(Object.entries)?.map(([k, v]) => ({[k]: v}));
 
 
 export const flatMap = (value: Object) => Object.entries(value || {})?.flatMap((r) => {
@@ -28,7 +28,7 @@ const normalize = (size: number) => {
 
 export const flattenArray = (arr: any[]) => {
   return arr.flatMap(([role, data]) => {
-    return Object.entries(data).map(([unitId, code]) => ({
+    return Object.entries(data)?.map(([unitId, code]) => ({
       role,
       unitId,
       code,

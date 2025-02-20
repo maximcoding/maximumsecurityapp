@@ -40,7 +40,7 @@ export const TabButtons = (props: TabButtonProps) => {
     const buttonStyles = (i) => i === selectedIndex ? [$activeButtonStyle, activeButtonStyle] : [$buttonStyle, buttonStyle];
 
     const TabBar = () => <View style={[$tabBarStyle, tabBarStyle]}>
-        {routes?.map(({title}, i) => {
+        {routes && routes.map(({title}, i) => {
             return <TouchableOpacity key={i}
                                      style={buttonStyles(i)}
                                      onPress={() => handleTabPress(i)}>

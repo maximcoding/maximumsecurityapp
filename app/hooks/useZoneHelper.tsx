@@ -42,7 +42,7 @@ export const useZoneHelper = () => {
       }, {});
     }, {});
 
-    const result = zones.map((zone: Zone) => {
+    const result = zones?.map((zone: Zone) => {
       const item = {
         partitions: !!partitionMap ? partitionMap[Number(zone.id)]: [],
         zone: zone,
