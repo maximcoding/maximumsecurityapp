@@ -46,6 +46,7 @@ export type AppStackScreenProps<T extends keyof AppStackParamList> = NativeStack
 const PERSISTENCE_KEY = "NAVIGATION_STATE_V1";
 
 import {SafeAreaProvider} from 'react-native-safe-area-context';
+import {GestureHandlerRootView} from "react-native-gesture-handler";
 
 export const AppStack = (props: AppStackProps) => {
 
@@ -64,19 +65,21 @@ export const AppStack = (props: AppStackProps) => {
 
 
     return (
-        <SafeAreaProvider>
-            <StatusBar barStyle="light-content" backgroundColor={palette.black}/>
-            <NavigationContainer
-                ref={navigationRef}
-                initialState={initialState}
-                onStateChange={onStateChange}
-                onReady={onReady}
-                theme={theme}
-                {...props}
-            >
-                {isAuthenticated ? <HomeStack/> : <AuthStack/>}
-            </NavigationContainer>
-        </SafeAreaProvider>
+        <GestureHandlerRootView style={{flex: 1}}>
+            <SafeAreaProvider>
+                <StatusBar barStyle="light-content" backgroundColor={palette.black}/>
+                <NavigationContainer
+                    ref={navigationRef}
+                    initialState={initialState}
+                    onStateChange={onStateChange}
+                    onReady={onReady}
+                    theme={theme}
+                    {...props}
+                >
+                    {isAuthenticated ? <HomeStack/> : <AuthStack/>}
+                </NavigationContainer>
+            </SafeAreaProvider>
+        </GestureHandlerRootView>
     );
 };
 
