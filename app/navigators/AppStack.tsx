@@ -12,7 +12,9 @@ import {Loader} from "../components/Loader";
 import {StatusBar, View, ViewStyle} from "react-native";
 import {useTranslation} from "react-i18next";
 import {palette} from "../theme";
+import {enableScreens} from "react-native-screens";
 
+enableScreens();
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
  * as well as what properties (if any) they might take when navigating to them.
