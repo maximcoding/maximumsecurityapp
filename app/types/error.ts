@@ -33,7 +33,8 @@ export enum ValidationMessage {
     UserAlreadyExist = 'messages.validation.userAlreadyExist',
     CannotBeEmpty = 'messages.validation.cannotBeEmpty',
     UnrecognizedDeviceType = 'messages.validation.unrecognizedDeviceType',
-    DeviceAlreadyExist = 'messages.validation.deviceAlreadyExist',
+    DeviceAlreadyAdded = 'messages.validation.deviceAlreadyAdded',
+    HubAlreadyAdded = 'messages.validation.hubAlreadyAdded',
     InvalidSerialNumber = 'messages.validation.invalidSerialNumber',
     SerialNumberAlreadyScanned = 'messages.validation.serialNumberAlreadyScanned'
 }

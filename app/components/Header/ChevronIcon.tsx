@@ -29,7 +29,7 @@ export const ChevronIcon = ({size = IconSize.ListItem, visible = false, disabled
   return (<Icon name={iconName || "github"}
                 color={color || "purple"}
                 type={IconType.Feather}
-                size={size}
+                size={size || IconSize.ListItem}
                 />)
 
 }

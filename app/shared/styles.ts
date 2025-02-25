@@ -242,7 +242,8 @@ export const $listValueButton: ViewStyle = {
 }
 
 export const $accordionListItemIcon: ViewStyle = {
-    paddingRight: spacing.md,
+    paddingRight: isRTL ? 0 : spacing.md,
+    paddingLeft: isRTL ? spacing.md : 0,
 }
 
 export const $underLine: TextStyle = {

@@ -1,5 +1,5 @@
 import React, {FC, useCallback, useEffect, useState, useMemo} from "react";
-import {Alert, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {HomeTabsParamList} from "../../../navigators/Home/HomeStack";
 import {useStore} from "../../../store/app.store";
 import {IconSvg} from "../../../components";
@@ -39,7 +39,6 @@ const useUserProfile = (uid: string) => {
                 const cachedData = await cacheStorage.getString(cacheKey);
                 if (cachedData) {
                     setUserProfile(cachedData);
-                    console.log('✅ Loaded user profile from cache:', cachedData);
                     return;
                 }
                 // 2️⃣ Fetch from API if no cache

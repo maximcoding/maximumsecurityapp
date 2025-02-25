@@ -54,15 +54,20 @@ export const useDetectorValidator = () => {
 
     const saveData = async (hexType, hexId) => {
         try {
-            const detector = {id: hexId, type: hexTypeToDecimal(hexType), params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
-            const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
-            if (zone) {
-                const firstPartition = {...partitions[0]};
-                const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
-                zones.push(zone.id.toString());
-                firstPartition.zones = zones.join(',');
-                const partition = await updatePartition(firstPartition);
-                return {zone, partition}
+            const deviceType = hexTypeToDecimal(hexType);
+            if (deviceType === 80) {
+
+            } else {
+                const detector = {id: hexId, type: deviceType, params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
+                const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
+                if (zone) {
+                    const firstPartition = {...partitions[0]};
+                    const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
+                    zones.push(zone.id.toString());
+                    firstPartition.zones = zones.join(',');
+                    const partition = await updatePartition(firstPartition);
+                    return {zone, partition}
+                }
             }
         } catch (e) {
             throw e;
@@ -99,7 +104,7 @@ export const useDetectorValidator = () => {
     const _alreadyExist = async (hexId: string) => {
         const zones = await getZones(selectedHubId);
         const alreadyExist: Zone = zones?.find(zone => zone.detector.id === hexId);
-        setError(!!alreadyExist ? ValidationMessage.DeviceAlreadyExist : null, {zoneName: alreadyExist?.name});
+        setError(!!alreadyExist ? ValidationMessage.DeviceAlreadyAdded : null, {zoneName: alreadyExist?.name});
         return alreadyExist;
     }
 
