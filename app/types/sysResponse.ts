@@ -1,5 +1,5 @@
 export type SystemEvent = {
-  alarm: number;
+  alarm: string;
   commFail: string;
   lowBat: string;
   powerDrop: string

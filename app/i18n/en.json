@@ -544,5 +544,13 @@
   "enterSeconds": "enter seconds",
   "batFail": "Battery failure",
   "commFail": "Communication failure",
-  "vinFail": "Voltage failure"
+  "vinFail": "Voltage failure",
+  "schedulers": "Schedulers",
+  "disableTroubleInAutoArm": "Disable trouble in auto arm",
+  "report": "Report",
+  "lowBat": "Low battery",
+  "robberyCode": "Robbery code",
+  "rfJam": "RF jamming",
+  "powerDrop": "Power drop",
+  "tamper": "Tamper"
 }

@@ -13,6 +13,7 @@ import {ShabbatMode} from "../screens/HubSettings/ShabbatMode.tsx";
 import {Alert} from "react-native";
 import debounce from "../utils/debounce.ts";
 import {TimersReportDelay} from "../types/timersReportDelay.ts";
+import {SystemEvent} from "../types/sysResponse.ts";
 
 export enum DBEventType {
     value = "value",
@@ -792,6 +793,42 @@ class ApiService implements IApiService {
     getConfigTimersReportDelay = async (deviceId: string) => {
         try {
             return await readFirebase(`devices/${deviceId}/desired/configs/timers/reportDelay`) as TimersReportDelay;
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    setSchedulers = async (deviceId: string, disableTroubleInAutoArm: number) => {
+        try {
+            await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/disableTroubleInAutoArm/`, disableTroubleInAutoArm);
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    getSchedulers = async (deviceId: string) => {
+        try {
+            await readFirebase(`devices/${deviceId}/desired/configs/sysParams/disableTroubleInAutoArm`);
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    setSysRespSysEvent = async (deviceId: string, systemEvent: SystemEvent) => {
+        try {
+            await writeFirebase(`devices/${deviceId}/desired/configs/sysResp/sysEve`, systemEvent);
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    getSysRespSysEvent = async (deviceId: string) => {
+        try {
+            return await readFirebase(`devices/${deviceId}/desired/configs/sysResp/sysEve`) as SystemEvent;
         } catch (err) {
             Alert.alert(err.message);
         } finally {

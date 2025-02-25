@@ -21,7 +21,7 @@ import {ShabbatModeScreen} from "../../screens/HubSettings/ShabbatMode.tsx";
 import {ReportToCMSScreen} from "../../screens/HubSettings/ReportToCMSScreen.tsx";
 import {SelectedCMSScreen} from "../../screens/HubSettings/SelectedCMSScreen.tsx";
 import {TitleScreenOptions} from "../options/TitleScreenOptions.tsx";
-import {HubsList} from "../../screens/Hubs/HubList.tsx";
+import {SystemResponses} from "../../screens/HubSettings/SystemResponses.tsx";
 
 export type MenuNavigatorParamList = {
     [USER_MENU_SCREENS.UserMenu]: undefined
@@ -91,6 +91,9 @@ export const UserMenuStack = (props) => {
 
             <Stack.Screen name={HUB_ADVANCED_SETTINGS_NAVIGATIONS.SelectedCMS as any} component={SelectedCMSScreen}
                           options={props => TitleScreenOptions(props, '', t)}/>
+
+            <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.SystemResponses} component={SystemResponses}
+                          options={props => TitleScreenOptions(props, hubName, t)}/>
 
 
         </Stack.Navigator>

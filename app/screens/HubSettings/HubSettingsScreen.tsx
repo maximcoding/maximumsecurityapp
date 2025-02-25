@@ -6,7 +6,7 @@ import {ScrollView} from 'react-native-gesture-handler';
 import {SystemInformation} from "./SystemInformation.tsx";
 import {useStore} from "../../store/app.store.ts";
 import {palette, spacing} from "../../theme";
-import {$accordionListItemIcon, $listItem} from "../../shared/styles.ts";
+import {$accordionListItemIcon, $listItem, $textSmallGray, $textSmallWhite, $textWhite} from "../../shared/styles.ts";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {navigate} from "../../navigators";
 import {IconName} from "../../assets";
@@ -14,7 +14,7 @@ import {IconSvg} from "../../components";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import {IconSize} from "../../theme/sizing.ts";
 import {SystemParams} from "../../types/systemParams.ts";
-import {Alert, Text, TouchableOpacity, View} from "react-native";
+import {Alert, Text, TextStyle, TouchableOpacity, View} from "react-native";
 import {ShabbatModeText} from "./ShabbatMode.tsx";
 import {HubFactoryResetMode, updateFirebase, useApiService, writeFirebase} from "../../services/api.service.ts";
 import {useTranslation} from "react-i18next";
@@ -25,6 +25,9 @@ import {ConfirmRemoveModal} from "../../components/Modal/ConfirmRemoveModal.tsx"
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import debounce from "../../utils/debounce.ts";
 import {TimersReportDelay} from "../../types/timersReportDelay.ts";
+import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
+import {BooleanType} from "../../types/device.ts";
+import {isRTL} from "../../i18n";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     Users = 'users',
@@ -42,6 +45,7 @@ export enum HUB_SETTINGS_NAVIGATIONS {
     Contacts = 'contacts',
     AutoArm = 'autoArm',
     ShabbatMode = 'shabbatMode',
+    SystemResponses = 'systemResponses',
 }
 
 
@@ -62,11 +66,18 @@ export const HubSettingsScreen = () => {
 
     const {selectedHubId, selectedHubName, logout} = useStore();
     const {t} = useTranslation();
-    const [expanded, setExpanded] = useState(false);
+    const [expandedTimers, setExpandedTimers] = useState(false);
+    const [expandedSchedulers, setExpandedSchedulers] = useState(false);
     const [shabbatMode, setShabbatMode] = useState<string>();
-    const {getSysParams, factoryResetHub, setConfigTimersReportDelay, getConfigTimersReportDelay} = useApiService();
+    const {
+        getSysParams,
+        factoryResetHub,
+        setConfigTimersReportDelay,
+        getConfigTimersReportDelay,
+        setSchedulers,
+        getSchedulers,
+    } = useApiService();
 
-    const iconColor = expanded ? palette.green : palette.gray1;
 
     const fetchShabbatConfig = async () => {
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
@@ -137,18 +148,27 @@ export const HubSettingsScreen = () => {
     }
 
     const [timersReportDelay, setTimersReportDelay] = useState<TimersReportDelay>(null)
-    const handleTimersChange = async (key: 'batFail' | 'commFail' | 'vinFail', value: number)  => {
+    const handleTimersChange = async (key: 'batFail' | 'commFail' | 'vinFail', value: number) => {
         const updatedObj = {...timersReportDelay, [key]: Number(value)};
         setTimersReportDelay(updatedObj);
         const call = async () => await setConfigTimersReportDelay(selectedHubId, updatedObj);
         debounce(call(), 500);
     }
 
+    const [disableTroubleInAutoArm, setDisableTroubleInAutoArm] = useState(false);
+
+    const handleDisableTroubleInAutoArm = async (value: boolean) => {
+        await setSchedulers(selectedHubId, Number(value) as BooleanType)
+        setDisableTroubleInAutoArm(value);
+    }
+
+
     useEffect(() => {
         if (selectedHubId) {
             getConfigTimersReportDelay(selectedHubId).then(res => {
                 setTimersReportDelay(res);
             });
+            getSchedulers(selectedHubId).then(res => setDisableTroubleInAutoArm(res));
             fetchShabbatConfig();
         }
     }, [selectedHubId]);
@@ -165,7 +185,7 @@ export const HubSettingsScreen = () => {
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Users}/></ListItem.Title>
                 </ListItem.Content>
-                <ChevronIcon size={IconSize.Button}/>
+                <ChevronIcon size={IconSize.Button} direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}/>
             </ListItem>}
             {selectedHubId && <DividerGradient/>}
 
@@ -176,7 +196,7 @@ export const HubSettingsScreen = () => {
                     <ListItem.Title><ListItemTitle
                         title={HUB_SETTINGS_NAVIGATIONS.AdvancedSettings}/></ListItem.Title>
                 </ListItem.Content>
-                <ChevronIcon size={IconSize.Button}/>
+                <ChevronIcon size={IconSize.Button} direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}/>
             </ListItem>
 
             <DividerGradient/>
@@ -217,7 +237,7 @@ export const HubSettingsScreen = () => {
                     <ListItem.Title><ListItemTitle
                         title={HUB_SETTINGS_NAVIGATIONS.NetworkSettings}/></ListItem.Title>
                 </ListItem.Content>
-                <ChevronIcon size={IconSize.Button}/>
+                <ChevronIcon size={IconSize.Button} direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}/>
             </ListItem>
             <DividerGradient/>
 
@@ -254,7 +274,7 @@ export const HubSettingsScreen = () => {
                     <ListItem.Title><ListItemTitle
                         title={HUB_SETTINGS_NAVIGATIONS.CentralStations}/></ListItem.Title>
                 </ListItem.Content>
-                <ChevronIcon size={IconSize.Button}/>
+                <ChevronIcon size={IconSize.Button} direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}/>
             </ListItem>
 
             <DividerGradient/>
@@ -266,7 +286,7 @@ export const HubSettingsScreen = () => {
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.Contacts}/></ListItem.Title>
                 </ListItem.Content>
-                <ChevronIcon size={IconSize.Button}/>
+                <ChevronIcon size={IconSize.Button} direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}/>
             </ListItem>
             <DividerGradient/>
 
@@ -278,10 +298,11 @@ export const HubSettingsScreen = () => {
                 <ListItem.Content>
                     <ListItem.Title><ListItemTitle title={HUB_SETTINGS_NAVIGATIONS.AutoArm}/></ListItem.Title>
                 </ListItem.Content>
-                <ChevronIcon size={IconSize.Button}/>
+                <ChevronIcon size={IconSize.Button} direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}/>
             </ListItem>
 
             <DividerGradient/>
+
             <ListItem.Accordion
                 icon={<ChevronIcon direction={ChevronIconDir.down} size={IconSize.Button}/>}
                 containerStyle={$listItem}
@@ -293,8 +314,8 @@ export const HubSettingsScreen = () => {
                         <ListItem.Title><ListItemTitle title={'timers'}/></ListItem.Title>
                     </ListItem.Content>
                 </>}
-                isExpanded={expanded}
-                onPress={() => setExpanded(!expanded)}>
+                isExpanded={expandedTimers}
+                onPress={() => setExpandedTimers(!expandedTimers)}>
                 <DividerGradient/>
 
                 <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
@@ -335,6 +356,46 @@ export const HubSettingsScreen = () => {
             </ListItem.Accordion>
 
             <DividerGradient/>
+            <ListItem.Accordion
+                icon={<ChevronIcon direction={ChevronIconDir.down} size={IconSize.Button}/>}
+                containerStyle={$listItem}
+                content={<>
+                    <View style={$accordionListItemIcon}>
+                        <SimpleLineIcon name={'calendar'} color={palette.white} size={IconSize.ListItem}/>
+                    </View>
+                    <ListItem.Content>
+                        <ListItem.Title><ListItemTitle title={'schedulers'}/></ListItem.Title>
+                    </ListItem.Content>
+                </>}
+                isExpanded={expandedSchedulers}
+                onPress={() => setExpandedSchedulers(!expandedSchedulers)}>
+                <DividerGradient/>
+                <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+                    <SwitchRow
+                        labelText={'disableTroubleInAutoArm'}
+                        showExclamation={false}
+                        isEnabled={disableTroubleInAutoArm}
+                        onValueChange={(value) => handleDisableTroubleInAutoArm(value)}
+                    />
+                </ListItem>
+                <DividerGradient/>
+            </ListItem.Accordion>
+
+            <DividerGradient/>
+
+            <ListItem
+                onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.SystemResponses, {hubId: selectedHubId})}
+                containerStyle={$listItem}>
+                <SimpleLineIcon name={'list'} color={palette.white} size={IconSize.ListItem}/>
+                <ListItem.Content>
+                    <ListItem.Title>
+                        <ListItemTitle title={'systemResponses'}/>
+                    </ListItem.Title>
+                </ListItem.Content>
+                <ChevronIcon size={IconSize.Button} direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}/>
+            </ListItem>
+
+            <DividerGradient/>
             <ListItem
                 onPress={() => navigate(HUB_SETTINGS_NAVIGATIONS.ShabbatMode, {hubId: selectedHubId})}
                 containerStyle={$listItem}>
@@ -345,7 +406,7 @@ export const HubSettingsScreen = () => {
                     </ListItem.Title>
                 </ListItem.Content>
                 <ListItem.Title><ListItemValue style={{color: palette.gray3}} value={shabbatMode}/></ListItem.Title>
-                <ChevronIcon size={IconSize.Button}/>
+                <ChevronIcon size={IconSize.Button} direction={isRTL ? ChevronIconDir.left : ChevronIconDir.right}/>
             </ListItem>
             <DividerGradient/>
 
