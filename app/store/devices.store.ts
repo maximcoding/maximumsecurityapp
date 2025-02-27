@@ -215,6 +215,13 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
                         state.hubs = hubs;
                         return state;
                     });
+                } else {
+                    set(state => {
+                        state.selectedHubId = null;
+                        state.selectedHubName = '';
+                        state.hubs = [];
+                        return state;
+                    });
                 }
             }
             return hubs;

@@ -152,6 +152,8 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 setUserAccess(res);
                 if (selectedUID === 'Installer') {
                     setUserRole(UserRole.Technician);
+                } else {
+                    setUserRole(res.role);
                 }
                 setUserCode(res?.code);
                 const normalExpiration = new Date(res?.expirationTime) > new Date();
@@ -243,6 +245,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 const res = await getUserFromHub(selectedHubId, foundUID);
                 if (res && params.isNew) {
                     Alert.alert('', t('messages.validation.userAlreadyExist'))
+                    setIsLoading(false);
                     return;
                 }
                 setUserUID(foundUID);
@@ -251,7 +254,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 setUserPhone(found.phone);
                 setIsUnverified(!found.phoneVerified);
                 await addUserToHub(selectedHubId, userRole, foundUID, code);
-                await saveUserName(uid, selectedHubId, foundUID, username);
+                if (username?.trim()) {
+                    await saveUserName(uid, selectedHubId, foundUID, username);
+                }
             }
             await saveExpiration(userExpiration, userCode);
             setIsLoading(false);
@@ -263,8 +268,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 showToast(t('userHasBeenUpdated'))
             }
         } catch (err) {
+            setIsLoading(false);
             Alert.alert('occurred while adding user err:', err?.message);
         }
+        setIsLoading(false);
         setIsDirty(false);
     }
 
@@ -326,9 +333,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         setIsEditable(!isEditable);
     }, [isEditable]);
 
-    const handleRoleChange = (role) => {
-        setUserRole(role);
-    }
+    const handleRoleChange = (role: UserRole) => setUserRole(UserRole[role]);
 
     useEffect(() => {
         if (role) {
@@ -372,48 +377,56 @@ export const UserDetailsScreen = ({route, navigation}) => {
         {!isTechnician && <ListItem containerStyle={[styles.inputContainer]} topDivider={false}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}
                   style={{paddingBottom: 2}}/>
-            {<ListItemInput maxLength={20}
-                            disabled={!isEditable}
-                            placeholder={'enterNickname'}
-                            value={username}
-                            onChange={value => handleNameChange(value)}
-                            title={''}/>}
+            <ListItem.Content>
+                <ListItemInput maxLength={20}
+                               disabled={!isEditable}
+                               placeholder={'enterNickname'}
+                               value={username}
+                               onChange={value => handleNameChange(value)}
+                               title={''}/>
+            </ListItem.Content>
         </ListItem>}
         {!isTechnician && <DividerGradient/>}
 
         {!isNewUser && !isTechnician && <ListItem containerStyle={styles.inputContainer} disabled={true}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
-            <ListItemInput maxLength={50}
-                           isEditable={false}
-                           disabled={true}
-                           inputStyle={styles.input}
-                           placeholder={'missingFirstname'}
-                           value={firstName}
-                           title={''}/>
+            <ListItem.Content>
+                <ListItemInput maxLength={50}
+                               isEditable={false}
+                               disabled={true}
+                               inputStyle={styles.input}
+                               placeholder={'missingFirstname'}
+                               value={firstName}
+                               title={''}/>
+            </ListItem.Content>
         </ListItem>}
         {!isNewUser && !isTechnician && <DividerGradient/>}
 
         {!isNewUser && !isTechnician && <ListItem containerStyle={styles.inputContainer} disabled={true}>
             <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
-            <ListItemInput maxLength={50}
-                           isEditable={false}
-                           disabled={true}
-                           inputStyle={styles.input}
-                           placeholder={'missingLastname'}
-                           value={lastName}
-                           title={''}/>
+            <ListItem.Content>
+                <ListItemInput maxLength={50}
+                               isEditable={false}
+                               disabled={true}
+                               inputStyle={styles.input}
+                               placeholder={'missingLastname'}
+                               value={lastName}
+                               title={''}/>
+            </ListItem.Content>
         </ListItem>}
         {!isNewUser && !isTechnician && <DividerGradient/>}
 
         {!isTechnician && <ListItem containerStyle={styles.inputContainer}>
             <Icon type={IconType.Feather} name={'mail'} size={IconSize.Button} color={palette.white}/>
-            <ListItemInput maxLength={50}
-                           keyboardType={'email-address'}
-                           inputStyle={styles.input}
-                           placeholder={'enterEmail'}
-                           value={userEmail}
-                           onChange={value => handleEmailChange(value)}
-                           title={''}/>
+            <ListItem.Content>
+                <ListItemInput maxLength={50}
+                               keyboardType={'email-address'}
+                               inputStyle={styles.input}
+                               placeholder={'enterEmail'}
+                               value={userEmail}
+                               onChange={value => handleEmailChange(value)}
+                               title={''}/>
+            </ListItem.Content>
         </ListItem>}
         {!isTechnician && <DividerGradient/>}
 
@@ -432,12 +445,14 @@ export const UserDetailsScreen = ({route, navigation}) => {
 
         {userUID && <ListItem containerStyle={styles.uidRow} topDivider={false}>
             <Icon type={IconType.Feather} name={'hash'} size={IconSize.Button} color={palette.white}/>
-            <TouchableOpacity onLongPress={handleLongPress}>
-                <ListItem.Title numberOfLines={1}>
-                    <ListItemValue style={{fontSize: fontSize.mini}}
-                                   value={!userUID ? t('pastFromClipboard') : userUID}/>
-                </ListItem.Title>
-            </TouchableOpacity>
+            <ListItem.Content>
+                <TouchableOpacity onLongPress={handleLongPress}>
+                    <ListItem.Title numberOfLines={1}>
+                        <ListItemValue style={{fontSize: fontSize.mini}}
+                                       value={!userUID ? t('pastFromClipboard') : userUID}/>
+                    </ListItem.Title>
+                </TouchableOpacity>
+            </ListItem.Content>
         </ListItem>}
         {userUID && <DividerGradient/>}
 
@@ -476,17 +491,16 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 userUID={userUID} userCode={userCode} userRole={userRole}/>}
             <ListItem containerStyle={$listItem} topDivider={false}>
                 <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
+                <ListItem.Title><ListItemTitle title={'expiration'}/></ListItem.Title>
                 <ListItem.Content>
-                    <ListItem.Title><ListItemTitle title={'expiration'}/></ListItem.Title>
+                    <TouchableOpacity
+                        disabled={false}
+                        onPress={handleExpirationTimePress}>
+                        <ListItem.Title><ListItemValue
+                            disabled={role === UserRole.Technician}
+                            value={displayTime || t('nonExpiring')}/></ListItem.Title>
+                    </TouchableOpacity>
                 </ListItem.Content>
-                <TouchableOpacity
-                    disabled={false}
-                    style={{width: 126}}
-                    onPress={handleExpirationTimePress}>
-                    <ListItem.Title><ListItemValue
-                        disabled={role === UserRole.Technician}
-                        value={displayTime || t('nonExpiring')}/></ListItem.Title>
-                </TouchableOpacity>
             </ListItem>
             <DividerGradient/>
         </View>}
@@ -518,7 +532,7 @@ const styles = StyleSheet.create({
     phonePress: {flexDirection: 'row', alignContent: 'center', justifyContent: 'flex-start', alignItems: 'center'},
     phone: {flexDirection: 'row', paddingRight: spacing.xs},
     enabledContainer: {flexDirection: 'row', justifyContent: 'center', alignContent: 'center'},
-    enabled: {...$textSmallWhite, top: 8, minWidth: 64, left: 20, height: 50},
+    enabled: {...$textSmallWhite, minWidth: 64, left: 20},
     unverified: {padding: 0, ...$textSmallGray, bottom: 1},
     uidRow: {backgroundColor: palette.black, paddingVertical: 10},
     nameRow: {paddingVertical: 0, ...$listItem},
@@ -628,9 +642,9 @@ const RoleSelection: FC<{
     const {t} = useTranslation();
     const [visibleList, setVisibleList] = useState(false);
     const roles = [
-        {label: t("Technician"), value: "Technician", enabled: role === "Owner" ? false : true},
-        {label: t("Owner"), value: "Owner", enabled: true},
-        {label: t("Operator"), value: "Operator", enabled: true},
+        {label: t("Technician"), value: UserRole.Technician, enabled: role === UserRole.Owner ? false : true},
+        {label: t("Owner"), value: UserRole.Owner, enabled: true},
+        {label: t("Operator"), value: UserRole.Operator, enabled: true},
     ];
     const handleRolePress = () => {
         if (!disableRole) setVisibleList(true);
@@ -640,39 +654,39 @@ const RoleSelection: FC<{
         setVisibleList(false);
     };
     return (<View>
-            <TouchableOpacity
-                onPress={handleRolePress}
-                style={[styles.buttonContainer]}
-                disabled={disableRole}
-            >
-                <Text style={[styles.selectedRoleText, disableRole && styles.disabledSelectedRoleText]}>{t(userRole)}</Text>
-            </TouchableOpacity>
-            <Modal
-                visible={visibleList}
-                transparent={true}
-                animationType="slide"
-                onRequestClose={() => setVisibleList(false)}
-            >
-                <View style={styles.modalContainer}>
-                    <View style={styles.modalContent}>
-                        <FlatList
-                            data={roles.filter((r) => r.enabled)}
-                            keyExtractor={(item) => item.value}
-                            renderItem={({item}) => (
-                                <TouchableOpacity
-                                    style={item.value === userRole ? styles.selectedItem : styles.listItem}
-                                    onPress={() => handleRoleChange(item.value)}
-                                >
-                                    <Text style={styles.listItemText}>{item.label}</Text>
-                                </TouchableOpacity>
-                            )}
-                        />
-                        <TouchableOpacity onPress={() => setVisibleList(false)} style={styles.closeButton}>
-                            <Text style={styles.closeButtonText}>{t("Close")}</Text>
-                        </TouchableOpacity>
-                    </View>
+        <TouchableOpacity
+            onPress={handleRolePress}
+            style={[styles.buttonContainer]}
+            disabled={disableRole}
+        >
+            <Text style={[styles.selectedRoleText, disableRole && styles.disabledSelectedRoleText]}>{t(userRole)}</Text>
+        </TouchableOpacity>
+        <Modal
+            visible={visibleList}
+            transparent={true}
+            animationType="slide"
+            onRequestClose={() => setVisibleList(false)}
+        >
+            <View style={styles.modalContainer}>
+                <View style={styles.modalContent}>
+                    <FlatList
+                        data={roles.filter((r) => r.enabled)}
+                        keyExtractor={(item) => item.value}
+                        renderItem={({item}) => (
+                            <TouchableOpacity
+                                style={item.value === userRole ? styles.selectedItem : styles.listItem}
+                                onPress={() => handleRoleChange(item.value)}
+                            >
+                                <Text style={styles.listItemText}>{item.label}</Text>
+                            </TouchableOpacity>
+                        )}
+                    />
+                    <TouchableOpacity onPress={() => setVisibleList(false)} style={styles.closeButton}>
+                        <Text style={styles.closeButtonText}>{t("Close")}</Text>
+                    </TouchableOpacity>
                 </View>
-            </Modal>
-        </View>);
+            </View>
+        </Modal>
+    </View>);
 };
 

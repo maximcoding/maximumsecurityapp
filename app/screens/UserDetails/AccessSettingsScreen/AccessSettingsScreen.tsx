@@ -87,7 +87,8 @@ export const AccessSettingsScreen = ({hubId}: AccessSettingsProps) => {
                             <Text adjustsFontSizeToFit={true} numberOfLines={1}
                                   style={[{
                                       position: 'absolute',
-                                      right: 1, ...$textSmallGray
+                                      right: 1,
+                                      ...$textSmallGray
                                   }]}>
                                 {hubName}</Text>
                         </ListItem.Content>

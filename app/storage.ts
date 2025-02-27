@@ -1,7 +1,6 @@
 import {Platform} from 'react-native';
 const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 
-
 if (Platform.OS === 'windows') {
 }
 

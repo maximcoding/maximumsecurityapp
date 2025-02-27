@@ -94,7 +94,7 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode, autoSave, o
         if (value.length === 4 && autoSave) {
             try {
                 if (userRole === UserRole.Technician) {
-                    await updateTechCode( selectedHubId, value);
+                    await updateTechCode(selectedHubId, value);
                 } else {
                     await updateUserCode(uid, role, selectedHubId, userUID, +value);
                 }
@@ -140,13 +140,16 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode, autoSave, o
         {/*</ListItem>*/}
 
         {showCode && <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
-            <Icon type={IconType.Feather} name={'lock'} size={IconSize.Button} color={palette.white}/>
-            <ListItemInput keyboardType={'numeric'}
-                           value={code + ""}
-                           inputStyle={{paddingVertical: spacing.md, width: 134}}
-                           maxLength={4}
-                           onChange={changeUserCode}
-                           title={'pinCodeLow'}/>
+            <Icon style={{width: 20}} type={IconType.Feather} name={'lock'} size={IconSize.Button}
+                  color={palette.white}/>
+            <ListItem.Content>
+                <ListItemInput keyboardType={'numeric'}
+                               value={code + ""}
+                               inputStyle={{paddingVertical: spacing.md, width: 60}}
+                               maxLength={4}
+                               onChange={changeUserCode}
+                               title={'pinCodeLow'}/>
+            </ListItem.Content>
         </ListItem>}
         <DividerGradient/>
     </View>)

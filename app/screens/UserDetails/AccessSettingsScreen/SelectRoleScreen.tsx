@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         borderRadius: $borderRadius,
         alignItems: 'center',
-        shadowColor: '#000',
+        shadowColor: palette.black,
         shadowOffset: {
             width: 0,
             height: 2,
