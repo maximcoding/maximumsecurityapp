@@ -1,0 +1,8 @@
+<svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Black Stripe (Top) -->
+    <rect width="22" height="5.33" fill="#000000"/>
+    <!-- Red Stripe (Middle) -->
+    <rect y="5.33" width="22" height="5.33" fill="#DD0000"/>
+    <!-- Gold Stripe (Bottom) -->
+    <rect y="10.66" width="22" height="5.34" fill="#FFCC00"/>
+</svg>

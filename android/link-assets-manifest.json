@@ -2,16 +2,28 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "app/assets/flags/france.svg",
+      "sha1": "a0a4b17c3fe35760f03330869e0144ea66f601d8"
+    },
+    {
+      "path": "app/assets/flags/germany.svg",
+      "sha1": "1b2e675fba0341e438a22361fbce436590af0066"
+    },
+    {
       "path": "app/assets/flags/israel.svg",
-      "sha1": "8a0988fd122225a319f6512eaffe1013a4f232c9"
+      "sha1": "9310793840118a078899f9236a9b91216f94ebb0"
+    },
+    {
+      "path": "app/assets/flags/russia.svg",
+      "sha1": "765b4a51708ae6084ab06cf42e1f2e18893f03db"
     },
     {
       "path": "app/assets/flags/spain.svg",
-      "sha1": "c4667e2ea28e234117f3cd70f90ff80fb8b1a0e6"
+      "sha1": "01f2adeaac94932a9d848d2047cd54ab452be2f4"
     },
     {
       "path": "app/assets/flags/usa.svg",
-      "sha1": "72ead64a59a43070d1c0d8fb6605aefdcc721e9b"
+      "sha1": "635b227ae63b374aa83143c3edf65c3ff59d247e"
     },
     {
       "path": "app/assets/fonts/SF-Pro-Display-Black.otf",
