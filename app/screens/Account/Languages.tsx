@@ -6,7 +6,7 @@ import {SearchItemList} from "../../components/SearchItemList.tsx";
 import {currentLocale, i18n, LanguageKey} from "../../i18n";
 import {PageTitle} from "../../components/Titles/PageTitle.tsx";
 import {spacing} from "../../theme";
-import { NativeModules } from "react-native";
+import {NativeModules} from "react-native";
 import {Button, IconSvg, ScreenX} from "../../components";
 import {FlagName, ImageName} from "../../assets";
 import {$bottomButton, $screenWithPadding} from "../../shared/styles.ts";
@@ -18,18 +18,33 @@ import {ZoneFeaturesPropsParams} from "../Hubs/ZoneFeatures/ZoneFeatures.tsx";
 
 
 export const LANGUAGES = [{
-    title: 'english',
-    key: LanguageKey.english,
-    image: <IconSvg name={FlagName.Usa} width={30} height={30}/>,
+    title: 'french',
+    key: LanguageKey.french,
+    image: <IconSvg name={FlagName.France} width={30} height={30}/>,
 }, {
-    title: 'spanish',
-    key: LanguageKey.spanish,
-    image: <IconSvg name={FlagName.Spain} width={30} height={30}/>,
-}, {
-    title: 'hebrew',
-    key: LanguageKey.hebrew,
-    image: <IconSvg name={FlagName.Israel} width={30} height={30}/>,
-}];
+    title: 'germany',
+    key: LanguageKey.germany,
+    image: <IconSvg name={FlagName.Germany} width={30} height={30}/>,
+},
+    {
+        title: 'israel',
+        key: LanguageKey.hebrew,
+        image: <IconSvg name={FlagName.Israel} width={30} height={30}/>,
+    },
+    {
+        title: 'russia',
+        key: LanguageKey.rus,
+        image: <IconSvg name={FlagName.Russia} width={30} height={30}/>,
+    },
+    {
+        title: 'spanish',
+        key: LanguageKey.spanish,
+        image: <IconSvg name={FlagName.Spain} width={30} height={30}/>,
+    }, {
+        title: 'english',
+        key: LanguageKey.english,
+        image: <IconSvg name={FlagName.Usa} width={30} height={30}/>,
+    }];
 
 
 interface LanguagesPropsRoute extends RouteProp<any, any> {

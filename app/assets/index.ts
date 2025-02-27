@@ -89,6 +89,10 @@ import TermsOfService from './icons/terms_of_service.svg';
 import Usa from "./flags/usa.svg";
 import Israel from "./flags/israel.svg";
 import Spain from "./flags/spain.svg";
+import France from "./flags/france.svg";
+import Germany from "./flags/germany.svg";
+import Russia from "./flags/russia.svg";
+
 
 import Logo from "./images/logo.svg"
 import Brand from './images/brand.svg';
@@ -308,7 +312,10 @@ export enum IconName {
 export enum FlagName {
     Usa = 'Usa',
     Israel = 'Israel',
-    Spain = 'Spain'
+    Spain = 'Spain',
+    France = 'France',
+    Germany = 'Germany',
+    Russia = 'Russia',
 }
 
 
@@ -333,6 +340,9 @@ export const AppIcon = {
     [FlagName.Usa]: Usa,
     [FlagName.Israel]: Israel,
     [FlagName.Spain]: Spain,
+    [FlagName.France]: France,
+    [FlagName.Germany]: Germany,
+    [FlagName.Russia]: Russia,
     [IconName.Rooms]: Rooms,
     [IconName.Plus]: Plus,
     [IconName.PlusSmall]: PlusSmall,

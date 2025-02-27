@@ -10,7 +10,6 @@ import {AuthStack} from "./AuthStack";
 // import BootSplash from 'react-native-bootsplash';
 import {Loader} from "../components/Loader";
 import {StatusBar, View, ViewStyle} from "react-native";
-import {useTranslation} from "react-i18next";
 import {palette} from "../theme";
 
 /**
@@ -36,8 +35,6 @@ export type AppStackParamList = {
  */
 const exitRoutes = Config.exitRoutes;
 
-// Documentation: https://reactnavigation.org/docs/stack-navigator/
-// const Stack = createNativeStackNavigator<AppStackParamList>();
 export interface AppStackProps extends Partial<React.ComponentProps<typeof NavigationContainer>> {
 }
 
@@ -49,10 +46,10 @@ import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {GestureHandlerRootView} from "react-native-gesture-handler";
 
 export const AppStack = (props: AppStackProps) => {
-
-    const {t} = useTranslation();
-    const {isAuthenticated, theme, error} = useStore();
-    const {initialState, onStateChange, isRestored} = useNavigationPersistence(PERSISTENCE_KEY);
+    // Directly select isAuthenticated from Zustand store
+    const isAuthenticated = useStore(state => state.isAuthenticated);
+    const { theme } = useStore();
+    const { initialState, onStateChange, isRestored } = useNavigationPersistence(PERSISTENCE_KEY);
     useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
     const onReady = () => {
@@ -60,15 +57,15 @@ export const AppStack = (props: AppStackProps) => {
     }
 
     if (!isRestored) {
-        return <Loader/>;
+        return <Loader />;
     }
 
-
     return (
-        <GestureHandlerRootView style={{flex: 1}}>
+        <GestureHandlerRootView style={{ flex: 1 }}>
             <SafeAreaProvider>
-                <StatusBar barStyle="light-content" backgroundColor={palette.black}/>
+                <StatusBar barStyle="light-content" backgroundColor={palette.black} />
                 <NavigationContainer
+                    key={isAuthenticated?.toString()} // Forces re-render when isAuthenticated changes
                     ref={navigationRef}
                     initialState={initialState}
                     onStateChange={onStateChange}
@@ -76,11 +73,12 @@ export const AppStack = (props: AppStackProps) => {
                     theme={theme}
                     {...props}
                 >
-                    {isAuthenticated ? <HomeStack/> : <AuthStack/>}
+                    {isAuthenticated ? <HomeStack /> : <AuthStack />}
                 </NavigationContainer>
             </SafeAreaProvider>
         </GestureHandlerRootView>
     );
 };
+
 
 const root$: ViewStyle = {flex: 1}

@@ -8,7 +8,7 @@ import {
     $textCenter,
     $textSmallWhite,
 } from "../../shared/styles";
-import React from "react";
+import React, {useEffect} from "react";
 import {useStore} from "../../store/app.store";
 import {ImagePng, ImageSvg} from "../../assets";
 import {Avatar} from "../../components/Avatar/Avatar";
@@ -19,11 +19,13 @@ import {NAVIGATIONS} from "../index";
 
 export const SignupSuccess = () => {
 
-    const {userProfile} = useStore();
+    const {userProfile, isAuthenticated} = useStore();
     const {t} = useTranslation();
 
     const handleContinue = () => {
-        navigate(NAVIGATIONS.OnBoarding);
+        if (isAuthenticated) {
+            navigate(NAVIGATIONS.OnBoarding);
+        }
     }
 
     return <ScreenX preset={'auto'} style={$screenWithPadding}>

@@ -3,15 +3,15 @@
   "data": [
     {
       "path": "app/assets/flags/israel.svg",
-      "sha1": "e6fc0d58df2cf4b9abb2db10578ea5038f5ec000"
+      "sha1": "8a0988fd122225a319f6512eaffe1013a4f232c9"
     },
     {
       "path": "app/assets/flags/spain.svg",
-      "sha1": "e1c104fe7f50883ef2bd3ca16fe0777dce2b7193"
+      "sha1": "c4667e2ea28e234117f3cd70f90ff80fb8b1a0e6"
     },
     {
       "path": "app/assets/flags/usa.svg",
-      "sha1": "e24f401cdb892d773e09523a808951b1d10e122c"
+      "sha1": "72ead64a59a43070d1c0d8fb6605aefdcc721e9b"
     },
     {
       "path": "app/assets/fonts/SF-Pro-Display-Black.otf",
@@ -135,7 +135,7 @@
     },
     {
       "path": "app/assets/icons/account.svg",
-      "sha1": "4aa5346865cad4b2b0ba7763abd6442a049fd4bf"
+      "sha1": "e84a7f4abf71e28873cbf392cae5584f1bf4a18e"
     },
     {
       "path": "app/assets/icons/advanced_settings.svg",
@@ -191,7 +191,7 @@
     },
     {
       "path": "app/assets/icons/candles.svg",
-      "sha1": "89d0d7e87edc6b9e37d7b7d9f52836d397186095"
+      "sha1": "b7de4f3b209b9b1f0a1f4f3cbbc96d066357d1e2"
     },
     {
       "path": "app/assets/icons/clock.svg",
@@ -219,7 +219,7 @@
     },
     {
       "path": "app/assets/icons/exclamation.svg",
-      "sha1": "f5fd665bfb4d924c3a41e6358eed11bc9834b07c"
+      "sha1": "cfb403e5e76a465395d8748c577a9734273ae194"
     },
     {
       "path": "app/assets/icons/eye.svg",
@@ -227,7 +227,7 @@
     },
     {
       "path": "app/assets/icons/eye_close.svg",
-      "sha1": "7bb163930f0ae1bee993262f23b85dafdd095aa2"
+      "sha1": "2b2126662564ae46c1c38ef64b6f538634c5d546"
     },
     {
       "path": "app/assets/icons/file.svg",
@@ -235,11 +235,23 @@
     },
     {
       "path": "app/assets/icons/gsm.svg",
-      "sha1": "efb91b700717f209e94cd488493257f73ebebeab"
+      "sha1": "5f50043b374a1ebcf1273115993b68bd22d57d9a"
+    },
+    {
+      "path": "app/assets/icons/helper.svg",
+      "sha1": "8a3c13d1087afaaaa4928774194b7acd7c918925"
+    },
+    {
+      "path": "app/assets/icons/hub_info.svg",
+      "sha1": "eec0f276bd7ce8e07a57acabc8376e5eeaacb041"
+    },
+    {
+      "path": "app/assets/icons/hub_list.svg",
+      "sha1": "af86091391b0da06fac950b8b13d7905cfd2a184"
     },
     {
       "path": "app/assets/icons/hub_password.svg",
-      "sha1": "0696f587f80a07b52c984dcf782a82eb79ec0ca7"
+      "sha1": "ed6a14e345518c7b24c6f670fe09b6a34fab7c21"
     },
     {
       "path": "app/assets/icons/humidity.svg",
@@ -267,7 +279,7 @@
     },
     {
       "path": "app/assets/icons/location.svg",
-      "sha1": "2f0a1097588c77c605ac72dd84745e45428ff093"
+      "sha1": "3953fcf4d8a297532f42728184bf9a403e522bb7"
     },
     {
       "path": "app/assets/icons/luna.svg",
@@ -275,7 +287,7 @@
     },
     {
       "path": "app/assets/icons/mail.svg",
-      "sha1": "bf3c5950e24fd60283a1e23071a3e178f27a406d"
+      "sha1": "91846712ac013778b68352e552b4bba9f31e918e"
     },
     {
       "path": "app/assets/icons/moked.svg",
@@ -326,6 +338,10 @@
       "sha1": "ca6688698de58bc084e2650dc5360c0bd54d97fc"
     },
     {
+      "path": "app/assets/icons/popup.svg",
+      "sha1": "89b1d81b05e8cb3b7c04ddcdf8b14e251f20e11a"
+    },
+    {
       "path": "app/assets/icons/push.svg",
       "sha1": "1e14c50645e2485af84fe24526fa22abc71345c6"
     },
@@ -334,8 +350,12 @@
       "sha1": "83b9e3d3ec7f4d0eb890326c5f9ac7b63197baa6"
     },
     {
+      "path": "app/assets/icons/report_problem.svg",
+      "sha1": "889585839006eda794bf3bc9aed53985c6088983"
+    },
+    {
       "path": "app/assets/icons/reset.svg",
-      "sha1": "24b633930fe91ba9804754cb5e9b2862e7055e3e"
+      "sha1": "1886e09ef21a804c9e37f9fc261bec526eb5dfb6"
     },
     {
       "path": "app/assets/icons/ring.svg",
@@ -363,15 +383,23 @@
     },
     {
       "path": "app/assets/icons/search_small.svg",
-      "sha1": "c4f7de5bdbfae9715dca530b223bcddf35960eac"
+      "sha1": "3cd575723ed319852e45b1d2a79028f3cde3b382"
     },
     {
       "path": "app/assets/icons/selected.svg",
-      "sha1": "4c025dbf3002de01fbde2f18a21ea1bd9851e9ef"
+      "sha1": "a72aea8a241120e970003f130cce9fa24e9ea787"
     },
     {
       "path": "app/assets/icons/settings.svg",
       "sha1": "76af70b333ce077845dbd10b73454a4d60255924"
+    },
+    {
+      "path": "app/assets/icons/shabbat.svg",
+      "sha1": "b2bc93a824f3922e2387a5b3271ef8cfd62944b4"
+    },
+    {
+      "path": "app/assets/icons/shabbat_status.svg",
+      "sha1": "576e4f40ec70c169a6a513dcdbaaf0f946200456"
     },
     {
       "path": "app/assets/icons/signal_0.svg",
@@ -406,8 +434,12 @@
       "sha1": "06359166ff4d38ab2877e37a0483f8b4cb2a512f"
     },
     {
+      "path": "app/assets/icons/terms_of_service.svg",
+      "sha1": "f06059196ec9be9501a5c7c37509e1c064eebb0f"
+    },
+    {
       "path": "app/assets/icons/tt.svg",
-      "sha1": "dbedfb6ad5048c22a7c6622d8716ed12c629d8c7"
+      "sha1": "6c6bf1b709d1f85654b89372abc206748c876614"
     },
     {
       "path": "app/assets/icons/updates.svg",
@@ -462,6 +494,10 @@
       "sha1": "d45a46d9a75249666f34abef343cd03f74d66fd8"
     },
     {
+      "path": "app/assets/images/brand_lg.svg",
+      "sha1": "b3de4aa885b6aeb12e42a13f870548f3a078a545"
+    },
+    {
       "path": "app/assets/images/confety.png",
       "sha1": "372936a0341b3765a7cebbe9536fc2811b5d10ce"
     },
@@ -490,48 +526,68 @@
       "sha1": "5710e7d6dfd1d4b5b86d77f1756ffb8a8df902bb"
     },
     {
-      "path": "app/assets/images/devices/corner_wireless.png",
+      "path": "app/assets/images/devices/corner_am_wl.png",
       "sha1": "ae3e6088a7678a4dd09b122e8353e152e6a7c062"
     },
     {
-      "path": "app/assets/images/devices/curtain_mini_wireless.png",
+      "path": "app/assets/images/devices/corner_wl.png",
+      "sha1": "ae3e6088a7678a4dd09b122e8353e152e6a7c062"
+    },
+    {
+      "path": "app/assets/images/devices/curtain_mini_wl.png",
       "sha1": "eee7e48b12db4b1e71f46f21d0c4d659948e23df"
     },
     {
-      "path": "app/assets/images/devices/curtain_pro_wireless.png",
+      "path": "app/assets/images/devices/curtain_pro_av_wl.png",
       "sha1": "6b4ff7c40bb2a88e8bc388d9e73a361395ae5799"
     },
     {
-      "path": "app/assets/images/devices/curtain_slim_wireless.png",
+      "path": "app/assets/images/devices/curtain_pro_wl.png",
+      "sha1": "6b4ff7c40bb2a88e8bc388d9e73a361395ae5799"
+    },
+    {
+      "path": "app/assets/images/devices/curtain_slim.png",
       "sha1": "e2782e4e7e06e56edf3e383b68db769c8c2bf6d8"
     },
     {
-      "path": "app/assets/images/devices/flood_wireless.png",
+      "path": "app/assets/images/devices/curtain_wl.png",
+      "sha1": "befec380dc43ae3fc4f21d2926e0bb37267c72f3"
+    },
+    {
+      "path": "app/assets/images/devices/flood_wl.png",
       "sha1": "7466a81c97d6151ba44bbc8a0f86b4d5b5ea4c24"
     },
     {
-      "path": "app/assets/images/devices/guard_wireless.png",
+      "path": "app/assets/images/devices/guard_wl.png",
       "sha1": "d9ff693e156229b3379aa7b5bf951e0506621c30"
     },
     {
-      "path": "app/assets/images/devices/magnet_wireless.png",
+      "path": "app/assets/images/devices/magnet_wl.png",
       "sha1": "f144928643cbd043385d2f5c01a903e6df5b23f3"
     },
     {
-      "path": "app/assets/images/devices/sig_750.png",
-      "sha1": "a881c21bd14febd4456e17232cd36603c40a9f1b"
+      "path": "app/assets/images/devices/out_smart_wl.png",
+      "sha1": "b5e8d010c7182496f724f1b376065ea72b1fc513"
     },
     {
-      "path": "app/assets/images/devices/smoke_heat.png",
+      "path": "app/assets/images/devices/siren_wl.png",
+      "sha1": "d0292947b953c32dd7e9d4a21e40938a9e22fc7f"
+    },
+    {
+      "path": "app/assets/images/devices/smoke_wl.png",
       "sha1": "ecfaf161480f0e06ac72c6d90d893c0ddb595f34"
     },
     {
-      "path": "app/assets/images/devices/smoke_wireless.png",
-      "sha1": "1b01fccdcfe000f3ffb7831be58323e47d2bb23c"
+      "path": "app/assets/images/devices/vibra_mag_wl.png",
+      "sha1": "8a91b962cb82742eceffa4b0ffb615866cfef5af"
     },
     {
-      "path": "app/assets/images/devices/wireless_siren.png",
-      "sha1": "d0292947b953c32dd7e9d4a21e40938a9e22fc7f"
+      "path": "app/assets/images/devices/vibrasens_wl.png",
+      "sha1": "3b683a61b2b2c7da3dd8a8b4f6783b8cf762d3af"
+    },
+    {
+      "path": "app/assets/images/devices/vip_wl.png",
+      "sha1": "a881c21bd14febd4456e17232cd36603c40a9f1b"
     },
     {
       "path": "app/assets/images/enterence.png",
@@ -632,6 +688,10 @@
     {
       "path": "app/assets/images/welcome.svg",
       "sha1": "6c91d1f07f6ca99fadf4d4a5c463f6cfdd1ec307"
+    },
+    {
+      "path": "app/assets/images/wi_fi_large.png",
+      "sha1": "62b19d8fd5dbbbf023b4ee7ae3b2bb11dc908d73"
     }
   ]
 }

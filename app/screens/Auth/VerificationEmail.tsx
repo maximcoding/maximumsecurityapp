@@ -25,7 +25,6 @@ import {Button} from "../../components";
 export const VerificationEmail = () => {
 
     const {t} = useTranslation();
-    const {isFirstTimeOpen} = useIsFirstTimeOpen();
     const {
         sendEmailVerification,
         checkEmailVerification,
@@ -35,7 +34,6 @@ export const VerificationEmail = () => {
         userProfile,
         setAuthUser,
         authUser,
-        setIsAuthenticated,
         updateUser,
     } = useStore();
 
@@ -49,12 +47,7 @@ export const VerificationEmail = () => {
         updateUser(uid, profile);
         const {phone, phoneVerified} = profile;
         if (phone && !phoneVerified) {
-            console.log('phonephone', phone);
             navigate(SCREENS.VerificationCode, {phone});
-        } else if (isFirstTimeOpen) {
-            navigate(SCREENS.SignupSuccess);
-        } else {
-            setIsAuthenticated(true);
         }
     }
 

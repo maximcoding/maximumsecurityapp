@@ -30,6 +30,7 @@ import {BooleanType} from "../../types/device.ts";
 import {isRTL} from "../../i18n";
 import {useUserAcl} from "../../hooks/useUserAcl.tsx";
 import {UserRole} from "../../types";
+import {NAVIGATIONS, SCREENS} from "../index.ts";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     Users = 'users',
@@ -100,24 +101,26 @@ export const HubSettingsScreen = () => {
     }
 
 
-    const [isModalVisible, setModalVisible] = useState(false);
+    const [modalFactoryResetWithoutZoneVisible, setModalFactoryResetWithoutZoneVisible] = useState(false);
+    const [modalFactoryResetVisible, setModalFactoryResetVisible] = useState(false);
     const [itemToRemove, setItemToRemove] = useState<string>();
 
     const hideModal = useCallback(() => {
-        setModalVisible(false);
+        setModalFactoryResetVisible(false);
+        setModalFactoryResetWithoutZoneVisible(false);
         setItemToRemove(null);
     }, []);
 
     const confirmFactoryResetHub = async () => {
         await factoryResetHub(itemToRemove, HubFactoryResetMode.FullReset);
         hideModal();
-        logout();
+        navigate(NAVIGATIONS.HomeTabs);
     }
 
     const confirmFactoryResetHubWithoutZones = async () => {
         await factoryResetHub(itemToRemove, HubFactoryResetMode.ResetWithoutZones);
         hideModal();
-        logout();
+        navigate(NAVIGATIONS.HomeTabs);
     }
     const renderConfirmFactoryResetHub = () => {
         if (role !== UserRole.Technician) {
@@ -125,7 +128,7 @@ export const HubSettingsScreen = () => {
         }
         return <ConfirmRemoveModal
             title={'hubReset'}
-            isVisible={isModalVisible}
+            isVisible={modalFactoryResetVisible}
             removeText={`${selectedHubName || selectedHubId}?`}
             areYouSureText={t('areYouSureYouWantToReset')}
             onDismiss={hideModal}
@@ -139,7 +142,7 @@ export const HubSettingsScreen = () => {
         }
         return <ConfirmRemoveModal
             title={'hubResetWithoutZones'}
-            isVisible={isModalVisible}
+            isVisible={modalFactoryResetWithoutZoneVisible}
             removeText={`${selectedHubName || selectedHubId}?`}
             areYouSureText={t('areYouSureYouWantToReset')}
             onDismiss={hideModal}
@@ -149,11 +152,11 @@ export const HubSettingsScreen = () => {
 
     const factoryResetOnPress = () => {
         setItemToRemove(selectedHubId);
-        setModalVisible(true);
+        setModalFactoryResetVisible(true);
     }
     const factoryResetWithoutZonesOnPress = () => {
         setItemToRemove(selectedHubId);
-        setModalVisible(true);
+        setModalFactoryResetWithoutZoneVisible(true);
     }
 
     const [timersReportDelay, setTimersReportDelay] = useState<TimersReportDelay>(null)

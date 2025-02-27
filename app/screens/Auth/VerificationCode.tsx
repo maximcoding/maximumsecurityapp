@@ -11,7 +11,7 @@ import {palette, spacing} from "../../theme";
 import React, {useEffect, useRef, useState} from "react";
 import {ImageSvg} from "../../assets";
 import {goBack, navigate} from "../../navigators";
-import {SCREENS, USER_MENU_SCREENS} from "../index";
+import {NAVIGATIONS, SCREENS, USER_MENU_SCREENS} from "../index";
 import {useStore} from "../../store/app.store";
 import {useAuthService} from "../../services/auth.service";
 import {VerificationMessage} from "../../types/error";
@@ -41,7 +41,6 @@ export const VerificationCode = ({route}) => {
     const {sendVerificationCode} = useAuthService();
 
     const {isKeyboardOpen} = useKeyboardListener();
-    const {isFirstTimeOpen} = useIsFirstTimeOpen();
     const {t} = useTranslation();
     const {showToast} = useAndroidToast();
     const [showResend, setShowResend] = useState(false);
@@ -134,12 +133,9 @@ export const VerificationCode = ({route}) => {
     const onContinue = () => {
         if (isPreferences && isVerified) {
             navigate(USER_MENU_SCREENS.AccountSettings);
+            return;
         }
-        if (isFirstTimeOpen) {
-            navigate(SCREENS.SignupSuccess);
-        } else {
-            setIsAuthenticated(true);
-        }
+        setIsAuthenticated(true);
     }
     const onSuccess = () => {
         setIsLoading(false);
@@ -180,7 +176,12 @@ export const VerificationCode = ({route}) => {
     }
     const resendCode = async () => {
         try {
-            const confirmation = await sendVerificationCode(userProfile?.phone);
+            let confirmation = null;
+            try {
+                confirmation = await sendVerificationCode(userProfile?.phone);
+            } catch (e) {
+                Alert.alert(t(VerificationMessage.CodeSentFailed), e.message);
+            }
             setConfirm(confirmation);
             await cacheStorage.set(confirmationKey, JSON.stringify(confirmation));
             setConfirmation(confirmation);
@@ -284,7 +285,7 @@ export const VerificationCode = ({route}) => {
             {!showResend && <CountdownTimer initialSeconds={60} onTimeout={onTimeout}/>}
             {!hasCode && showResend && <Button onPress={resendCode} title={t('resendCode')}/>}
             {!isLoading && hasCode && <Button onPress={handleOkPress} title={t('ok')}/>}
-            {!showResend && !hasCode && <Button title={t('verifyLater')} onPress={() => onContinue()}/>}
+            {!showResend && !hasCode && <Button title={t('verifyLater')} onPress={onContinue}/>}
         </View>
     </Screen>
 

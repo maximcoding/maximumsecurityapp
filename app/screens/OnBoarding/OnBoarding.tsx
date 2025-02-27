@@ -16,6 +16,7 @@ import {PageTitle} from "../../components/Titles/PageTitle";
 import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
 import {fontSize} from "../../theme";
 import {$headerHeight} from "../../shared/styles";
+import {useStore} from "../../store/app.store.ts";
 
 export type OnBoardingParamList = {
     [SCREENS.OnBoardingPages]: undefined
@@ -31,8 +32,8 @@ export const OnBoardingStack = (props) => {
     const {handleOnBoardingDone} = useIsFirstTimeOpen();
 
     useEffect(() => {
-        DeviceEventEmitter.addListener(DeviceEventName.BoardingDone, () => {
-            handleOnBoardingDone();
+        DeviceEventEmitter.addListener(DeviceEventName.BoardingDone, async () => {
+            await handleOnBoardingDone();
         });
         return () => DeviceEventEmitter.removeAllListeners(DeviceEventName.BoardingDone)
     }, []);
@@ -57,7 +58,9 @@ const OnBoardingPages = (props) => {
         props.navigation.goBack();
     }
 
-    const handleLastPage = () => DeviceEventEmitter.emit(DeviceEventName.BoardingDone);
+    const handleLastPage = () => {
+        DeviceEventEmitter.emit(DeviceEventName.BoardingDone);
+    }
 
     const pages = [{
         header: <Header

@@ -61,27 +61,21 @@
 		82B5267FEAE1499BA163D119 /* photo.svg in Resources */ = {isa = PBXBuildFile; fileRef = A3B3041084264F6CB25EFAE0 /* photo.svg */; };
 		4A3B079304A646F1989B4C38 /* quick.svg in Resources */ = {isa = PBXBuildFile; fileRef = E14B0CD0968D48358D8A15D0 /* quick.svg */; };
 		8CADBAAAA2ED4CACB4BC18D8 /* welcome.svg in Resources */ = {isa = PBXBuildFile; fileRef = 5284F6991BA144349837DD4F /* welcome.svg */; };
-		29A28847AB324578B130183B /* account.svg in Resources */ = {isa = PBXBuildFile; fileRef = 41EAE8970DF4418FA7D527FC /* account.svg */; };
 		D5A7D80276AE499F970D6156 /* alarm.svg in Resources */ = {isa = PBXBuildFile; fileRef = 218B1B5BCC89417EA3BA35CB /* alarm.svg */; };
 		7C58BFE128E34B4FB12D939B /* armed.svg in Resources */ = {isa = PBXBuildFile; fileRef = 55984995E1D54E1986231C1E /* armed.svg */; };
 		23774C9FCCCF47D8A7B9C7E0 /* battery2.svg in Resources */ = {isa = PBXBuildFile; fileRef = 509F2F4C5AE74150BBA2DA38 /* battery2.svg */; };
 		EE549E3A8CF94EA78C1499E6 /* bell.svg in Resources */ = {isa = PBXBuildFile; fileRef = E39C21912F8D40CDB9A6B3B8 /* bell.svg */; };
 		E8FBFDFA44E24ECF8F28B69A /* camera.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3E08031501704E5EBCDAD5C3 /* camera.svg */; };
 		A65D82391AA0489B9C2CEAB1 /* cameras.svg in Resources */ = {isa = PBXBuildFile; fileRef = 6624B36C8F894CB8898794CE /* cameras.svg */; };
-		0EAA14D5EF2945F5ACB070C4 /* candles.svg in Resources */ = {isa = PBXBuildFile; fileRef = C274599C505E46DBBA39C275 /* candles.svg */; };
 		AF45AA502C594FAA81A1D97B /* clock.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7007D8F6D11645199403D0A8 /* clock.svg */; };
 		CFB7519F005447A2AE277AA0 /* dial.svg in Resources */ = {isa = PBXBuildFile; fileRef = 53D693FA265F4B1E8B007892 /* dial.svg */; };
 		E1309363ADB44E0293FA79C0 /* disarmed.svg in Resources */ = {isa = PBXBuildFile; fileRef = 54A4DDE63BE743E0970E8F50 /* disarmed.svg */; };
-		FB75DC2B9F21472DBB2429F3 /* exclamation.svg in Resources */ = {isa = PBXBuildFile; fileRef = 29B83D82183B4232A1D13579 /* exclamation.svg */; };
 		496FFFE182D14FC0B565BFB1 /* eye.svg in Resources */ = {isa = PBXBuildFile; fileRef = F410C4D6FBDE430493FE152E /* eye.svg */; };
 		3F3311689B54432B99475C25 /* file.svg in Resources */ = {isa = PBXBuildFile; fileRef = 65C6DB57D3EA46FC8EEA85F9 /* file.svg */; };
-		2AACBA5E799D4C1BA9470458 /* gsm.svg in Resources */ = {isa = PBXBuildFile; fileRef = CEC6A99A4B13412FB9B945A5 /* gsm.svg */; };
 		57A8FA7472A04F32B4B42266 /* humidity.svg in Resources */ = {isa = PBXBuildFile; fileRef = 248001398C9042798759E170 /* humidity.svg */; };
 		67E35EE2A45B4E5293E89AF1 /* keyboard.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8C3F0EFDC9FC4817B05D9762 /* keyboard.svg */; };
 		CB38AFA2321D4741AF33C7A3 /* lan.svg in Resources */ = {isa = PBXBuildFile; fileRef = 88EEFD51E1904866B8AA9675 /* lan.svg */; };
-		8ACFF888667B47A2A0EEFB84 /* location.svg in Resources */ = {isa = PBXBuildFile; fileRef = F6BB44D8CF5C491CB1947229 /* location.svg */; };
 		F69B2473CAE94C089EE66D67 /* luna.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0BA2EB093DCF488AA2F88C2B /* luna.svg */; };
-		46AD2AD1EC294A7588F4D0B3 /* mail.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8292149094BE407DBF0EE2A1 /* mail.svg */; };
 		04F9677CD5C341D4B580AD62 /* moked.svg in Resources */ = {isa = PBXBuildFile; fileRef = 295A3598B8E0402EA4B42F14 /* moked.svg */; };
 		1029B00B8D374128AFA7C8F7 /* motion.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8D13C80FD3DE4B288F486564 /* motion.svg */; };
 		C257B462CB714800BD7A1124 /* network.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0A9F5627168E4C1BB53D5040 /* network.svg */; };
@@ -93,27 +87,21 @@
 		7395CB9DBB8148E6B41FBF49 /* plus.svg in Resources */ = {isa = PBXBuildFile; fileRef = 2605D99096D149D08EB5A185 /* plus.svg */; };
 		5911D5442CA54B2E921AD706 /* push.svg in Resources */ = {isa = PBXBuildFile; fileRef = BBAF38B7F5BC4958BD43CB02 /* push.svg */; };
 		5B90A6A4647F4ED6BA9FF26A /* report.svg in Resources */ = {isa = PBXBuildFile; fileRef = E159190ABEDB4F7CA9551278 /* report.svg */; };
-		8A77DE15E36D4CC68F13D209 /* reset.svg in Resources */ = {isa = PBXBuildFile; fileRef = 9A1968AAD5DD4950B775C855 /* reset.svg */; };
 		FE7C0F2FFFF14C7F84ECB899 /* ring.svg in Resources */ = {isa = PBXBuildFile; fileRef = 416CB85987BD494BBBDC444E /* ring.svg */; };
 		87416FCBA7D74D0191857A5F /* rooms.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1AA562A443BA449B9FA90198 /* rooms.svg */; };
 		1926D9C5AAF94F7CA311D9DA /* sandwich.svg in Resources */ = {isa = PBXBuildFile; fileRef = 42F2B0BFC6884C24929BD810 /* sandwich.svg */; };
 		B2C6B47D30544017B4219C26 /* scan-wifi.svg in Resources */ = {isa = PBXBuildFile; fileRef = 686DA8A213DA40B992D55417 /* scan-wifi.svg */; };
 		CD3A369258214D4FBD468458 /* scheduler.svg in Resources */ = {isa = PBXBuildFile; fileRef = A7BF3FD9962F4B59A56D8147 /* scheduler.svg */; };
 		000FC68EFDF64926BB9874DA /* search.svg in Resources */ = {isa = PBXBuildFile; fileRef = 058B83654CEF4BD88144DD04 /* search.svg */; };
-		4F096C1C973E4B1FA5FA31B8 /* selected.svg in Resources */ = {isa = PBXBuildFile; fileRef = 37FA5EE95739496BB42346B9 /* selected.svg */; };
 		45397670E1064EDDACB7B0E3 /* settings.svg in Resources */ = {isa = PBXBuildFile; fileRef = 75D0E27EDAFE47A68D5F020E /* settings.svg */; };
 		19933313FFCA4940BD7475A9 /* sms.svg in Resources */ = {isa = PBXBuildFile; fileRef = 84B88C4C64984ED79E9518FB /* sms.svg */; };
 		61488218283A4F7886FB3ABA /* tag.svg in Resources */ = {isa = PBXBuildFile; fileRef = 231ACEA8646F465893751EF6 /* tag.svg */; };
 		A36C214D828B4A11BF001B82 /* temperature.svg in Resources */ = {isa = PBXBuildFile; fileRef = 2707858E5F3B4E65B3F4367D /* temperature.svg */; };
-		A0C9AD78387941559760178F /* tt.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4CEA49042241429AA3C45776 /* tt.svg */; };
 		244937FBBE2A4FF79B760069 /* updates.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4A6B9CCA36B94D68935F50B7 /* updates.svg */; };
 		B1C33B5B25E344A085A2D545 /* user.svg in Resources */ = {isa = PBXBuildFile; fileRef = 48EFC5B186FF471AB9E1ED9B /* user.svg */; };
 		8E2E291268044280A5E063A0 /* users.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7CB490D228ED4C58BD546CEC /* users.svg */; };
 		31C3241CAD294E13BE99E2B8 /* wifi.svg in Resources */ = {isa = PBXBuildFile; fileRef = 9D0B025F630E4CAB8A149ADF /* wifi.svg */; };
 		F3A2B92BBC124462877963D9 /* youtube.svg in Resources */ = {isa = PBXBuildFile; fileRef = E2E08784F58C41398602851C /* youtube.svg */; };
-		33D05D0C88F548EEB73342C7 /* israel.svg in Resources */ = {isa = PBXBuildFile; fileRef = 859EA3E7797E40FB8D54FD4A /* israel.svg */; };
-		662035C999BF4E75880ED5FC /* spain.svg in Resources */ = {isa = PBXBuildFile; fileRef = 0E45BAF0BAC541829F2784BE /* spain.svg */; };
-		06D9AFF9845D4001B443152C /* usa.svg in Resources */ = {isa = PBXBuildFile; fileRef = A9D7C32C55D94D8CA30A295C /* usa.svg */; };
 		345DDE8E4E1E46CAAAFD8E30 /* advanced_settings.svg in Resources */ = {isa = PBXBuildFile; fileRef = F09D8042504B457A940904B4 /* advanced_settings.svg */; };
 		20A5D914DDAC4AE1B0FD9DE9 /* armed_hub.png in Resources */ = {isa = PBXBuildFile; fileRef = 0B1B4DC63A1A4BEFA06108DE /* armed_hub.png */; };
 		C08AB22D84E9445DBF5A801C /* battery_0.svg in Resources */ = {isa = PBXBuildFile; fileRef = C92110DB538C4127A67EDF21 /* battery_0.svg */; };
@@ -122,13 +110,10 @@
 		C4720447029A41E9BD527E78 /* battery_50.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8C3B5541583B4A5DBB1E6285 /* battery_50.svg */; };
 		433627D7719141C58D1BC246 /* delete_cross.svg in Resources */ = {isa = PBXBuildFile; fileRef = 018CFE88E5414AAB9B2DDD0B /* delete_cross.svg */; };
 		B76576B1C2CC4806A4D006DA /* disarmed_hub.png in Resources */ = {isa = PBXBuildFile; fileRef = 24497D02FF1D44428FF21FA7 /* disarmed_hub.png */; };
-		996DB00B47CA4A789906FD39 /* eye_close.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7FB5453A143E4E539C4FD9FD /* eye_close.svg */; };
-		8F8CC598AA364444B7EA33A1 /* hub_password.svg in Resources */ = {isa = PBXBuildFile; fileRef = F83343C0CA6B479E95933FD0 /* hub_password.svg */; };
 		5A2B5CC307164A20B092F28B /* join_system.svg in Resources */ = {isa = PBXBuildFile; fileRef = A7045B13556046A385E37933 /* join_system.svg */; };
 		939FC41873B94B6BBCD71E23 /* join_technician.svg in Resources */ = {isa = PBXBuildFile; fileRef = C7252DFE434648FDB496577E /* join_technician.svg */; };
 		2F24F89A0A40427699A7C97A /* join_user.svg in Resources */ = {isa = PBXBuildFile; fileRef = D005CF30FDAE41F9B202C616 /* join_user.svg */; };
 		B41ECB1EB3A54540A9DC7435 /* plug_small.svg in Resources */ = {isa = PBXBuildFile; fileRef = BC33FDB3D17B43029A5650D8 /* plug_small.svg */; };
-		1E8B177E7FF74DEF80D86992 /* search_small.svg in Resources */ = {isa = PBXBuildFile; fileRef = 069217C4F0BA442B9618E0D8 /* search_small.svg */; };
 		62025785BE3642148B46EF78 /* signal_0.svg in Resources */ = {isa = PBXBuildFile; fileRef = FBBEFE4681254B7C8ED0AC89 /* signal_0.svg */; };
 		BAEA6E9757D5427587866620 /* signal_100.svg in Resources */ = {isa = PBXBuildFile; fileRef = FA3595EA2B82470CBAD26FB4 /* signal_100.svg */; };
 		694F56A914E2488C8F9B290A /* signal_2.svg in Resources */ = {isa = PBXBuildFile; fileRef = 8FCA2199058643D9A63EFDAA /* signal_2.svg */; };
@@ -142,17 +127,6 @@
 		FDE19929026043929410941D /* confety_cub1.png in Resources */ = {isa = PBXBuildFile; fileRef = 9264CAD36A2B4B2AA92D45F5 /* confety_cub1.png */; };
 		BDBCB51F21124A3F9CCD986B /* confety_cub2.png in Resources */ = {isa = PBXBuildFile; fileRef = 5574FDDA04934E4E90FA904C /* confety_cub2.png */; };
 		81358032180D4C0AA2A6D9AA /* convenient_left.svg in Resources */ = {isa = PBXBuildFile; fileRef = 3451F00310454847A4A5B0BB /* convenient_left.svg */; };
-		8E187C03C5F54738A37D2494 /* corner_wireless.png in Resources */ = {isa = PBXBuildFile; fileRef = 776CD3BE8B334039A33B7AE0 /* corner_wireless.png */; };
-		694FC14FEFFB4DF19E7B58EF /* curtain_mini_wireless.png in Resources */ = {isa = PBXBuildFile; fileRef = B39FC37E500246F18B1F47FD /* curtain_mini_wireless.png */; };
-		9CBA6528D72F429A8908D24C /* curtain_pro_wireless.png in Resources */ = {isa = PBXBuildFile; fileRef = 060CDB9CD3004630A6E71A79 /* curtain_pro_wireless.png */; };
-		7C8629E912A14884AD07E3E7 /* curtain_slim_wireless.png in Resources */ = {isa = PBXBuildFile; fileRef = D24EF83B5DF54B28AE3CD927 /* curtain_slim_wireless.png */; };
-		505B8A2B679045ED8606E8BA /* flood_wireless.png in Resources */ = {isa = PBXBuildFile; fileRef = 4254F8247E2F4DAFA04AC633 /* flood_wireless.png */; };
-		B813F5851ED4454D87A558A2 /* guard_wireless.png in Resources */ = {isa = PBXBuildFile; fileRef = AB89E31E8E05447CA6566572 /* guard_wireless.png */; };
-		52A1DB00A16042CFBD75F552 /* magnet_wireless.png in Resources */ = {isa = PBXBuildFile; fileRef = B11072180EAC48F0B6127B0B /* magnet_wireless.png */; };
-		9D56C7535048440792F9FAAB /* sig_750.png in Resources */ = {isa = PBXBuildFile; fileRef = BB7017F90335444A9917E06E /* sig_750.png */; };
-		FCD692C3D3654F38841796DD /* smoke_heat.png in Resources */ = {isa = PBXBuildFile; fileRef = F65FB69D0CDF4AE09F29C4B1 /* smoke_heat.png */; };
-		D667EEE877274EE09F0E97E3 /* smoke_wireless.png in Resources */ = {isa = PBXBuildFile; fileRef = 209D96E44FA844F289535748 /* smoke_wireless.png */; };
-		B68A243C6A984792AABFE56C /* wireless_siren.png in Resources */ = {isa = PBXBuildFile; fileRef = 9AB7D7946BC044D9934D600D /* wireless_siren.png */; };
 		E2741DAD14CC411FB9AC0EA8 /* ethernet_cable.svg in Resources */ = {isa = PBXBuildFile; fileRef = C9B4FE67AE1341848185B1F8 /* ethernet_cable.svg */; };
 		B367793E6ECE4CEEA66477B1 /* exclamation_mark.svg in Resources */ = {isa = PBXBuildFile; fileRef = AFC9BA03689D4DE180B99C33 /* exclamation_mark.svg */; };
 		BA4213ADE7DC4FB19190B135 /* hub_black.png in Resources */ = {isa = PBXBuildFile; fileRef = 8056FF1F86CF4DE9B4778444 /* hub_black.png */; };
@@ -175,6 +149,47 @@
 		0CF2969374D74D8F83967CAF /* disarm.svg in Resources */ = {isa = PBXBuildFile; fileRef = 34686F567EC44199BCF72F0F /* disarm.svg */; };
 		50D56C96EA614FBFA7FDBF2F /* night.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1191E0E2A2474A94A731446F /* night.svg */; };
 		008B5EE5CBAB44A0B4413466 /* partial.svg in Resources */ = {isa = PBXBuildFile; fileRef = 7BEE2CE77A504176998F16D2 /* partial.svg */; };
+		8CCF980EE148439085658FA7 /* israel.svg in Resources */ = {isa = PBXBuildFile; fileRef = 693A60F2D1BC4E6ABF83CCE0 /* israel.svg */; };
+		057BFAF4D48C462DADCB0119 /* spain.svg in Resources */ = {isa = PBXBuildFile; fileRef = 1445E98BEE344A4697E6C26C /* spain.svg */; };
+		4F1F41C359244DECA623E188 /* usa.svg in Resources */ = {isa = PBXBuildFile; fileRef = 569B7487995F441CBD837F72 /* usa.svg */; };
+		34CAA67CE73F4C8AAC4504A7 /* account.svg in Resources */ = {isa = PBXBuildFile; fileRef = 01A3C3EB601C4FA88D23A936 /* account.svg */; };
+		021D4693110344CF933CB2E9 /* candles.svg in Resources */ = {isa = PBXBuildFile; fileRef = 5A9CC845F37C4E7A9C51449B /* candles.svg */; };
+		06756D104B064E3AA411862F /* exclamation.svg in Resources */ = {isa = PBXBuildFile; fileRef = E75AB46270914D02BF4854FD /* exclamation.svg */; };
+		06A2DDC6C944402DB55CD21D /* eye_close.svg in Resources */ = {isa = PBXBuildFile; fileRef = 029F0D0E27B24F2D85DBDAB1 /* eye_close.svg */; };
+		EB78BAC04A9F46EEBD4719D9 /* gsm.svg in Resources */ = {isa = PBXBuildFile; fileRef = 696E53C43B4B4846AEA6145C /* gsm.svg */; };
+		84CF6E9ABDCA45FFA300DC8F /* helper.svg in Resources */ = {isa = PBXBuildFile; fileRef = 4696CA5FAED44DE6878B785E /* helper.svg */; };
+		45F61ECCC2154D268494C538 /* hub_info.svg in Resources */ = {isa = PBXBuildFile; fileRef = 44B53C5956CD43C8AB4CC3E2 /* hub_info.svg */; };
+		F43F3076959049FA905FC2B7 /* hub_list.svg in Resources */ = {isa = PBXBuildFile; fileRef = 296933E2BFB84CFD939445C1 /* hub_list.svg */; };
+		3EDDA7E7B6124156A5304334 /* hub_password.svg in Resources */ = {isa = PBXBuildFile; fileRef = 714B1044F7C6492AB1D4C418 /* hub_password.svg */; };
+		BA9E089A4B7F4CDC91C3EB40 /* location.svg in Resources */ = {isa = PBXBuildFile; fileRef = A7F5A6008D3E46E2ABF63A97 /* location.svg */; };
+		E405AD4D17054F84A06D9AED /* mail.svg in Resources */ = {isa = PBXBuildFile; fileRef = B0780829101D4C679B9E9913 /* mail.svg */; };
+		52C78430579241BAB4D49D60 /* popup.svg in Resources */ = {isa = PBXBuildFile; fileRef = F56D537D926D41269E3AAAA5 /* popup.svg */; };
+		AA949A2AD38D4637B4350A6B /* report_problem.svg in Resources */ = {isa = PBXBuildFile; fileRef = CDEF62573D0C410EA74EE3BA /* report_problem.svg */; };
+		8376731CDC86424D911717D4 /* reset.svg in Resources */ = {isa = PBXBuildFile; fileRef = DB8604E9FF0043FFA0B459B3 /* reset.svg */; };
+		5CFB27DDB7E34DC4BA3CA37A /* search_small.svg in Resources */ = {isa = PBXBuildFile; fileRef = F5A94940611B4A4EA4DE96BD /* search_small.svg */; };
+		C6407F631EB34F3E8CE53B29 /* selected.svg in Resources */ = {isa = PBXBuildFile; fileRef = 37AE852583044EA392862853 /* selected.svg */; };
+		737F315F891E45538D2E25B8 /* shabbat.svg in Resources */ = {isa = PBXBuildFile; fileRef = 64DEFCDFD9E94B0E890EA05B /* shabbat.svg */; };
+		89ED69E0CDF0408280D810E4 /* shabbat_status.svg in Resources */ = {isa = PBXBuildFile; fileRef = 89FBD53F50FF4CB5B2497E22 /* shabbat_status.svg */; };
+		5028E813DE0F4B6B9EB63647 /* terms_of_service.svg in Resources */ = {isa = PBXBuildFile; fileRef = 297956B87B95437BA0CF3269 /* terms_of_service.svg */; };
+		0E597141E8BE436EB425E20C /* tt.svg in Resources */ = {isa = PBXBuildFile; fileRef = D521E94B9BB241AAB0908602 /* tt.svg */; };
+		9C812B916475409EAD1107DD /* brand_lg.svg in Resources */ = {isa = PBXBuildFile; fileRef = B6623A8FEE0D4C2C80ED1FC0 /* brand_lg.svg */; };
+		EEA81FD534AD45809A50DBAA /* corner_am_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 47232362AB6D4FE59B0DF88F /* corner_am_wl.png */; };
+		760D7BDFD5B64B0F9C25B7F5 /* corner_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BFB4CBEE96B48429C68A3A7 /* corner_wl.png */; };
+		058524A3712A415FB0463387 /* curtain_mini_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 702575995F1140F1ADB925EC /* curtain_mini_wl.png */; };
+		AA15E9B5464F4AD7A0886A60 /* curtain_pro_av_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 14FDC200E16B47D4BDA28CA8 /* curtain_pro_av_wl.png */; };
+		7B71804528CC4EF2B520E3B8 /* curtain_pro_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 35BD4AE4626B4C4CADD8DB63 /* curtain_pro_wl.png */; };
+		C13EE477317C47F7B975DF86 /* curtain_slim.png in Resources */ = {isa = PBXBuildFile; fileRef = 4B606600E6654624A2A6EA9E /* curtain_slim.png */; };
+		EFFBA845C35C44DE966D9C92 /* curtain_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = CBA6B917C00A4E80AD156A4B /* curtain_wl.png */; };
+		267DABAE8D144D1FA9C99767 /* flood_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 24A89AA6C5F74B04AFBD0EEB /* flood_wl.png */; };
+		2703FB5746D84BF58C8971A5 /* guard_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 2A4C85458F3941B7A55EC0DF /* guard_wl.png */; };
+		A5FA46A26E4F4AA281ECD411 /* magnet_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 49D5A0FC01F740B2850857DC /* magnet_wl.png */; };
+		3AF88A291173489484AF8047 /* out_smart_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 61B76F2D92204F90BA1DCBA3 /* out_smart_wl.png */; };
+		BEBC7EA8EE0E4077890F8375 /* siren_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 1A38720B05AD4C1FBAD60CB0 /* siren_wl.png */; };
+		08BFA1FDD0FB4CE5826FA41A /* smoke_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = B673C0EC6F3F4F2194344AA6 /* smoke_wl.png */; };
+		D0064500EB994A02BCFFFECA /* vibra_mag_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = B988B78692FF4797A2EAF5D0 /* vibra_mag_wl.png */; };
+		831D576E34174784ABA48D5C /* vibrasens_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 5B430CC9B06A427B8CB237DB /* vibrasens_wl.png */; };
+		C9EAB733FD7046DEBD615ECE /* vip_wl.png in Resources */ = {isa = PBXBuildFile; fileRef = 58E3D952DBFE4A0D80AFD1CC /* vip_wl.png */; };
+		5464F61C33664571B53539CD /* wi_fi_large.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C5E9A896894403AA7455B2A /* wi_fi_large.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -272,27 +287,21 @@
 		A3B3041084264F6CB25EFAE0 /* photo.svg */ = {isa = PBXFileReference; name = "photo.svg"; path = "../app/assets/images/photo.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		E14B0CD0968D48358D8A15D0 /* quick.svg */ = {isa = PBXFileReference; name = "quick.svg"; path = "../app/assets/images/quick.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		5284F6991BA144349837DD4F /* welcome.svg */ = {isa = PBXFileReference; name = "welcome.svg"; path = "../app/assets/images/welcome.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		41EAE8970DF4418FA7D527FC /* account.svg */ = {isa = PBXFileReference; name = "account.svg"; path = "../app/assets/icons/account.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		218B1B5BCC89417EA3BA35CB /* alarm.svg */ = {isa = PBXFileReference; name = "alarm.svg"; path = "../app/assets/icons/alarm.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		55984995E1D54E1986231C1E /* armed.svg */ = {isa = PBXFileReference; name = "armed.svg"; path = "../app/assets/icons/armed.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		509F2F4C5AE74150BBA2DA38 /* battery2.svg */ = {isa = PBXFileReference; name = "battery2.svg"; path = "../app/assets/icons/battery2.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		E39C21912F8D40CDB9A6B3B8 /* bell.svg */ = {isa = PBXFileReference; name = "bell.svg"; path = "../app/assets/icons/bell.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		3E08031501704E5EBCDAD5C3 /* camera.svg */ = {isa = PBXFileReference; name = "camera.svg"; path = "../app/assets/icons/camera.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		6624B36C8F894CB8898794CE /* cameras.svg */ = {isa = PBXFileReference; name = "cameras.svg"; path = "../app/assets/icons/cameras.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		C274599C505E46DBBA39C275 /* candles.svg */ = {isa = PBXFileReference; name = "candles.svg"; path = "../app/assets/icons/candles.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		7007D8F6D11645199403D0A8 /* clock.svg */ = {isa = PBXFileReference; name = "clock.svg"; path = "../app/assets/icons/clock.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		53D693FA265F4B1E8B007892 /* dial.svg */ = {isa = PBXFileReference; name = "dial.svg"; path = "../app/assets/icons/dial.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		54A4DDE63BE743E0970E8F50 /* disarmed.svg */ = {isa = PBXFileReference; name = "disarmed.svg"; path = "../app/assets/icons/disarmed.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		29B83D82183B4232A1D13579 /* exclamation.svg */ = {isa = PBXFileReference; name = "exclamation.svg"; path = "../app/assets/icons/exclamation.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		F410C4D6FBDE430493FE152E /* eye.svg */ = {isa = PBXFileReference; name = "eye.svg"; path = "../app/assets/icons/eye.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		65C6DB57D3EA46FC8EEA85F9 /* file.svg */ = {isa = PBXFileReference; name = "file.svg"; path = "../app/assets/icons/file.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		CEC6A99A4B13412FB9B945A5 /* gsm.svg */ = {isa = PBXFileReference; name = "gsm.svg"; path = "../app/assets/icons/gsm.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		248001398C9042798759E170 /* humidity.svg */ = {isa = PBXFileReference; name = "humidity.svg"; path = "../app/assets/icons/humidity.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		8C3F0EFDC9FC4817B05D9762 /* keyboard.svg */ = {isa = PBXFileReference; name = "keyboard.svg"; path = "../app/assets/icons/keyboard.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		88EEFD51E1904866B8AA9675 /* lan.svg */ = {isa = PBXFileReference; name = "lan.svg"; path = "../app/assets/icons/lan.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		F6BB44D8CF5C491CB1947229 /* location.svg */ = {isa = PBXFileReference; name = "location.svg"; path = "../app/assets/icons/location.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		0BA2EB093DCF488AA2F88C2B /* luna.svg */ = {isa = PBXFileReference; name = "luna.svg"; path = "../app/assets/icons/luna.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		8292149094BE407DBF0EE2A1 /* mail.svg */ = {isa = PBXFileReference; name = "mail.svg"; path = "../app/assets/icons/mail.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		295A3598B8E0402EA4B42F14 /* moked.svg */ = {isa = PBXFileReference; name = "moked.svg"; path = "../app/assets/icons/moked.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		8D13C80FD3DE4B288F486564 /* motion.svg */ = {isa = PBXFileReference; name = "motion.svg"; path = "../app/assets/icons/motion.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		0A9F5627168E4C1BB53D5040 /* network.svg */ = {isa = PBXFileReference; name = "network.svg"; path = "../app/assets/icons/network.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
@@ -304,27 +313,21 @@
 		2605D99096D149D08EB5A185 /* plus.svg */ = {isa = PBXFileReference; name = "plus.svg"; path = "../app/assets/icons/plus.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		BBAF38B7F5BC4958BD43CB02 /* push.svg */ = {isa = PBXFileReference; name = "push.svg"; path = "../app/assets/icons/push.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		E159190ABEDB4F7CA9551278 /* report.svg */ = {isa = PBXFileReference; name = "report.svg"; path = "../app/assets/icons/report.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		9A1968AAD5DD4950B775C855 /* reset.svg */ = {isa = PBXFileReference; name = "reset.svg"; path = "../app/assets/icons/reset.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		416CB85987BD494BBBDC444E /* ring.svg */ = {isa = PBXFileReference; name = "ring.svg"; path = "../app/assets/icons/ring.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		1AA562A443BA449B9FA90198 /* rooms.svg */ = {isa = PBXFileReference; name = "rooms.svg"; path = "../app/assets/icons/rooms.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		42F2B0BFC6884C24929BD810 /* sandwich.svg */ = {isa = PBXFileReference; name = "sandwich.svg"; path = "../app/assets/icons/sandwich.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		686DA8A213DA40B992D55417 /* scan-wifi.svg */ = {isa = PBXFileReference; name = "scan-wifi.svg"; path = "../app/assets/icons/scan-wifi.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		A7BF3FD9962F4B59A56D8147 /* scheduler.svg */ = {isa = PBXFileReference; name = "scheduler.svg"; path = "../app/assets/icons/scheduler.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		058B83654CEF4BD88144DD04 /* search.svg */ = {isa = PBXFileReference; name = "search.svg"; path = "../app/assets/icons/search.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		37FA5EE95739496BB42346B9 /* selected.svg */ = {isa = PBXFileReference; name = "selected.svg"; path = "../app/assets/icons/selected.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		75D0E27EDAFE47A68D5F020E /* settings.svg */ = {isa = PBXFileReference; name = "settings.svg"; path = "../app/assets/icons/settings.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		84B88C4C64984ED79E9518FB /* sms.svg */ = {isa = PBXFileReference; name = "sms.svg"; path = "../app/assets/icons/sms.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		231ACEA8646F465893751EF6 /* tag.svg */ = {isa = PBXFileReference; name = "tag.svg"; path = "../app/assets/icons/tag.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		2707858E5F3B4E65B3F4367D /* temperature.svg */ = {isa = PBXFileReference; name = "temperature.svg"; path = "../app/assets/icons/temperature.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		4CEA49042241429AA3C45776 /* tt.svg */ = {isa = PBXFileReference; name = "tt.svg"; path = "../app/assets/icons/tt.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		4A6B9CCA36B94D68935F50B7 /* updates.svg */ = {isa = PBXFileReference; name = "updates.svg"; path = "../app/assets/icons/updates.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		48EFC5B186FF471AB9E1ED9B /* user.svg */ = {isa = PBXFileReference; name = "user.svg"; path = "../app/assets/icons/user.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		7CB490D228ED4C58BD546CEC /* users.svg */ = {isa = PBXFileReference; name = "users.svg"; path = "../app/assets/icons/users.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		9D0B025F630E4CAB8A149ADF /* wifi.svg */ = {isa = PBXFileReference; name = "wifi.svg"; path = "../app/assets/icons/wifi.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		E2E08784F58C41398602851C /* youtube.svg */ = {isa = PBXFileReference; name = "youtube.svg"; path = "../app/assets/icons/youtube.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		859EA3E7797E40FB8D54FD4A /* israel.svg */ = {isa = PBXFileReference; name = "israel.svg"; path = "../app/assets/flags/israel.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		0E45BAF0BAC541829F2784BE /* spain.svg */ = {isa = PBXFileReference; name = "spain.svg"; path = "../app/assets/flags/spain.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A9D7C32C55D94D8CA30A295C /* usa.svg */ = {isa = PBXFileReference; name = "usa.svg"; path = "../app/assets/flags/usa.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		F09D8042504B457A940904B4 /* advanced_settings.svg */ = {isa = PBXFileReference; name = "advanced_settings.svg"; path = "../app/assets/icons/advanced_settings.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		0B1B4DC63A1A4BEFA06108DE /* armed_hub.png */ = {isa = PBXFileReference; name = "armed_hub.png"; path = "../app/assets/icons/armed_hub.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		C92110DB538C4127A67EDF21 /* battery_0.svg */ = {isa = PBXFileReference; name = "battery_0.svg"; path = "../app/assets/icons/battery_0.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
@@ -333,13 +336,10 @@
 		8C3B5541583B4A5DBB1E6285 /* battery_50.svg */ = {isa = PBXFileReference; name = "battery_50.svg"; path = "../app/assets/icons/battery_50.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		018CFE88E5414AAB9B2DDD0B /* delete_cross.svg */ = {isa = PBXFileReference; name = "delete_cross.svg"; path = "../app/assets/icons/delete_cross.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		24497D02FF1D44428FF21FA7 /* disarmed_hub.png */ = {isa = PBXFileReference; name = "disarmed_hub.png"; path = "../app/assets/icons/disarmed_hub.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		7FB5453A143E4E539C4FD9FD /* eye_close.svg */ = {isa = PBXFileReference; name = "eye_close.svg"; path = "../app/assets/icons/eye_close.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		F83343C0CA6B479E95933FD0 /* hub_password.svg */ = {isa = PBXFileReference; name = "hub_password.svg"; path = "../app/assets/icons/hub_password.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		A7045B13556046A385E37933 /* join_system.svg */ = {isa = PBXFileReference; name = "join_system.svg"; path = "../app/assets/icons/join_system.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		C7252DFE434648FDB496577E /* join_technician.svg */ = {isa = PBXFileReference; name = "join_technician.svg"; path = "../app/assets/icons/join_technician.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		D005CF30FDAE41F9B202C616 /* join_user.svg */ = {isa = PBXFileReference; name = "join_user.svg"; path = "../app/assets/icons/join_user.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		BC33FDB3D17B43029A5650D8 /* plug_small.svg */ = {isa = PBXFileReference; name = "plug_small.svg"; path = "../app/assets/icons/plug_small.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		069217C4F0BA442B9618E0D8 /* search_small.svg */ = {isa = PBXFileReference; name = "search_small.svg"; path = "../app/assets/icons/search_small.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		FBBEFE4681254B7C8ED0AC89 /* signal_0.svg */ = {isa = PBXFileReference; name = "signal_0.svg"; path = "../app/assets/icons/signal_0.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		FA3595EA2B82470CBAD26FB4 /* signal_100.svg */ = {isa = PBXFileReference; name = "signal_100.svg"; path = "../app/assets/icons/signal_100.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		8FCA2199058643D9A63EFDAA /* signal_2.svg */ = {isa = PBXFileReference; name = "signal_2.svg"; path = "../app/assets/icons/signal_2.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
@@ -353,17 +353,6 @@
 		9264CAD36A2B4B2AA92D45F5 /* confety_cub1.png */ = {isa = PBXFileReference; name = "confety_cub1.png"; path = "../app/assets/images/confety_cub1.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		5574FDDA04934E4E90FA904C /* confety_cub2.png */ = {isa = PBXFileReference; name = "confety_cub2.png"; path = "../app/assets/images/confety_cub2.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		3451F00310454847A4A5B0BB /* convenient_left.svg */ = {isa = PBXFileReference; name = "convenient_left.svg"; path = "../app/assets/images/convenient_left.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		776CD3BE8B334039A33B7AE0 /* corner_wireless.png */ = {isa = PBXFileReference; name = "corner_wireless.png"; path = "../app/assets/images/devices/corner_wireless.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B39FC37E500246F18B1F47FD /* curtain_mini_wireless.png */ = {isa = PBXFileReference; name = "curtain_mini_wireless.png"; path = "../app/assets/images/devices/curtain_mini_wireless.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		060CDB9CD3004630A6E71A79 /* curtain_pro_wireless.png */ = {isa = PBXFileReference; name = "curtain_pro_wireless.png"; path = "../app/assets/images/devices/curtain_pro_wireless.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		D24EF83B5DF54B28AE3CD927 /* curtain_slim_wireless.png */ = {isa = PBXFileReference; name = "curtain_slim_wireless.png"; path = "../app/assets/images/devices/curtain_slim_wireless.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		4254F8247E2F4DAFA04AC633 /* flood_wireless.png */ = {isa = PBXFileReference; name = "flood_wireless.png"; path = "../app/assets/images/devices/flood_wireless.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		AB89E31E8E05447CA6566572 /* guard_wireless.png */ = {isa = PBXFileReference; name = "guard_wireless.png"; path = "../app/assets/images/devices/guard_wireless.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B11072180EAC48F0B6127B0B /* magnet_wireless.png */ = {isa = PBXFileReference; name = "magnet_wireless.png"; path = "../app/assets/images/devices/magnet_wireless.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		BB7017F90335444A9917E06E /* sig_750.png */ = {isa = PBXFileReference; name = "sig_750.png"; path = "../app/assets/images/devices/sig_750.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		F65FB69D0CDF4AE09F29C4B1 /* smoke_heat.png */ = {isa = PBXFileReference; name = "smoke_heat.png"; path = "../app/assets/images/devices/smoke_heat.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		209D96E44FA844F289535748 /* smoke_wireless.png */ = {isa = PBXFileReference; name = "smoke_wireless.png"; path = "../app/assets/images/devices/smoke_wireless.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		9AB7D7946BC044D9934D600D /* wireless_siren.png */ = {isa = PBXFileReference; name = "wireless_siren.png"; path = "../app/assets/images/devices/wireless_siren.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		C9B4FE67AE1341848185B1F8 /* ethernet_cable.svg */ = {isa = PBXFileReference; name = "ethernet_cable.svg"; path = "../app/assets/images/ethernet_cable.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		AFC9BA03689D4DE180B99C33 /* exclamation_mark.svg */ = {isa = PBXFileReference; name = "exclamation_mark.svg"; path = "../app/assets/images/exclamation_mark.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		8056FF1F86CF4DE9B4778444 /* hub_black.png */ = {isa = PBXFileReference; name = "hub_black.png"; path = "../app/assets/images/hub_black.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
@@ -386,6 +375,47 @@
 		34686F567EC44199BCF72F0F /* disarm.svg */ = {isa = PBXFileReference; name = "disarm.svg"; path = "../app/assets/icons/disarm.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		1191E0E2A2474A94A731446F /* night.svg */ = {isa = PBXFileReference; name = "night.svg"; path = "../app/assets/icons/night.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		7BEE2CE77A504176998F16D2 /* partial.svg */ = {isa = PBXFileReference; name = "partial.svg"; path = "../app/assets/icons/partial.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		693A60F2D1BC4E6ABF83CCE0 /* israel.svg */ = {isa = PBXFileReference; name = "israel.svg"; path = "../app/assets/flags/israel.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		1445E98BEE344A4697E6C26C /* spain.svg */ = {isa = PBXFileReference; name = "spain.svg"; path = "../app/assets/flags/spain.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		569B7487995F441CBD837F72 /* usa.svg */ = {isa = PBXFileReference; name = "usa.svg"; path = "../app/assets/flags/usa.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		01A3C3EB601C4FA88D23A936 /* account.svg */ = {isa = PBXFileReference; name = "account.svg"; path = "../app/assets/icons/account.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5A9CC845F37C4E7A9C51449B /* candles.svg */ = {isa = PBXFileReference; name = "candles.svg"; path = "../app/assets/icons/candles.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E75AB46270914D02BF4854FD /* exclamation.svg */ = {isa = PBXFileReference; name = "exclamation.svg"; path = "../app/assets/icons/exclamation.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		029F0D0E27B24F2D85DBDAB1 /* eye_close.svg */ = {isa = PBXFileReference; name = "eye_close.svg"; path = "../app/assets/icons/eye_close.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		696E53C43B4B4846AEA6145C /* gsm.svg */ = {isa = PBXFileReference; name = "gsm.svg"; path = "../app/assets/icons/gsm.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4696CA5FAED44DE6878B785E /* helper.svg */ = {isa = PBXFileReference; name = "helper.svg"; path = "../app/assets/icons/helper.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		44B53C5956CD43C8AB4CC3E2 /* hub_info.svg */ = {isa = PBXFileReference; name = "hub_info.svg"; path = "../app/assets/icons/hub_info.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		296933E2BFB84CFD939445C1 /* hub_list.svg */ = {isa = PBXFileReference; name = "hub_list.svg"; path = "../app/assets/icons/hub_list.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		714B1044F7C6492AB1D4C418 /* hub_password.svg */ = {isa = PBXFileReference; name = "hub_password.svg"; path = "../app/assets/icons/hub_password.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A7F5A6008D3E46E2ABF63A97 /* location.svg */ = {isa = PBXFileReference; name = "location.svg"; path = "../app/assets/icons/location.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B0780829101D4C679B9E9913 /* mail.svg */ = {isa = PBXFileReference; name = "mail.svg"; path = "../app/assets/icons/mail.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F56D537D926D41269E3AAAA5 /* popup.svg */ = {isa = PBXFileReference; name = "popup.svg"; path = "../app/assets/icons/popup.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		CDEF62573D0C410EA74EE3BA /* report_problem.svg */ = {isa = PBXFileReference; name = "report_problem.svg"; path = "../app/assets/icons/report_problem.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		DB8604E9FF0043FFA0B459B3 /* reset.svg */ = {isa = PBXFileReference; name = "reset.svg"; path = "../app/assets/icons/reset.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F5A94940611B4A4EA4DE96BD /* search_small.svg */ = {isa = PBXFileReference; name = "search_small.svg"; path = "../app/assets/icons/search_small.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		37AE852583044EA392862853 /* selected.svg */ = {isa = PBXFileReference; name = "selected.svg"; path = "../app/assets/icons/selected.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		64DEFCDFD9E94B0E890EA05B /* shabbat.svg */ = {isa = PBXFileReference; name = "shabbat.svg"; path = "../app/assets/icons/shabbat.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		89FBD53F50FF4CB5B2497E22 /* shabbat_status.svg */ = {isa = PBXFileReference; name = "shabbat_status.svg"; path = "../app/assets/icons/shabbat_status.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		297956B87B95437BA0CF3269 /* terms_of_service.svg */ = {isa = PBXFileReference; name = "terms_of_service.svg"; path = "../app/assets/icons/terms_of_service.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D521E94B9BB241AAB0908602 /* tt.svg */ = {isa = PBXFileReference; name = "tt.svg"; path = "../app/assets/icons/tt.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B6623A8FEE0D4C2C80ED1FC0 /* brand_lg.svg */ = {isa = PBXFileReference; name = "brand_lg.svg"; path = "../app/assets/images/brand_lg.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		47232362AB6D4FE59B0DF88F /* corner_am_wl.png */ = {isa = PBXFileReference; name = "corner_am_wl.png"; path = "../app/assets/images/devices/corner_am_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3BFB4CBEE96B48429C68A3A7 /* corner_wl.png */ = {isa = PBXFileReference; name = "corner_wl.png"; path = "../app/assets/images/devices/corner_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		702575995F1140F1ADB925EC /* curtain_mini_wl.png */ = {isa = PBXFileReference; name = "curtain_mini_wl.png"; path = "../app/assets/images/devices/curtain_mini_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		14FDC200E16B47D4BDA28CA8 /* curtain_pro_av_wl.png */ = {isa = PBXFileReference; name = "curtain_pro_av_wl.png"; path = "../app/assets/images/devices/curtain_pro_av_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		35BD4AE4626B4C4CADD8DB63 /* curtain_pro_wl.png */ = {isa = PBXFileReference; name = "curtain_pro_wl.png"; path = "../app/assets/images/devices/curtain_pro_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4B606600E6654624A2A6EA9E /* curtain_slim.png */ = {isa = PBXFileReference; name = "curtain_slim.png"; path = "../app/assets/images/devices/curtain_slim.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		CBA6B917C00A4E80AD156A4B /* curtain_wl.png */ = {isa = PBXFileReference; name = "curtain_wl.png"; path = "../app/assets/images/devices/curtain_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		24A89AA6C5F74B04AFBD0EEB /* flood_wl.png */ = {isa = PBXFileReference; name = "flood_wl.png"; path = "../app/assets/images/devices/flood_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		2A4C85458F3941B7A55EC0DF /* guard_wl.png */ = {isa = PBXFileReference; name = "guard_wl.png"; path = "../app/assets/images/devices/guard_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		49D5A0FC01F740B2850857DC /* magnet_wl.png */ = {isa = PBXFileReference; name = "magnet_wl.png"; path = "../app/assets/images/devices/magnet_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		61B76F2D92204F90BA1DCBA3 /* out_smart_wl.png */ = {isa = PBXFileReference; name = "out_smart_wl.png"; path = "../app/assets/images/devices/out_smart_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		1A38720B05AD4C1FBAD60CB0 /* siren_wl.png */ = {isa = PBXFileReference; name = "siren_wl.png"; path = "../app/assets/images/devices/siren_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B673C0EC6F3F4F2194344AA6 /* smoke_wl.png */ = {isa = PBXFileReference; name = "smoke_wl.png"; path = "../app/assets/images/devices/smoke_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B988B78692FF4797A2EAF5D0 /* vibra_mag_wl.png */ = {isa = PBXFileReference; name = "vibra_mag_wl.png"; path = "../app/assets/images/devices/vibra_mag_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5B430CC9B06A427B8CB237DB /* vibrasens_wl.png */ = {isa = PBXFileReference; name = "vibrasens_wl.png"; path = "../app/assets/images/devices/vibrasens_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		58E3D952DBFE4A0D80AFD1CC /* vip_wl.png */ = {isa = PBXFileReference; name = "vip_wl.png"; path = "../app/assets/images/devices/vip_wl.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9C5E9A896894403AA7455B2A /* wi_fi_large.png */ = {isa = PBXFileReference; name = "wi_fi_large.png"; path = "../app/assets/images/wi_fi_large.png"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -569,27 +599,21 @@
 				A3B3041084264F6CB25EFAE0 /* photo.svg */,
 				E14B0CD0968D48358D8A15D0 /* quick.svg */,
 				5284F6991BA144349837DD4F /* welcome.svg */,
-				41EAE8970DF4418FA7D527FC /* account.svg */,
 				218B1B5BCC89417EA3BA35CB /* alarm.svg */,
 				55984995E1D54E1986231C1E /* armed.svg */,
 				509F2F4C5AE74150BBA2DA38 /* battery2.svg */,
 				E39C21912F8D40CDB9A6B3B8 /* bell.svg */,
 				3E08031501704E5EBCDAD5C3 /* camera.svg */,
 				6624B36C8F894CB8898794CE /* cameras.svg */,
-				C274599C505E46DBBA39C275 /* candles.svg */,
 				7007D8F6D11645199403D0A8 /* clock.svg */,
 				53D693FA265F4B1E8B007892 /* dial.svg */,
 				54A4DDE63BE743E0970E8F50 /* disarmed.svg */,
-				29B83D82183B4232A1D13579 /* exclamation.svg */,
 				F410C4D6FBDE430493FE152E /* eye.svg */,
 				65C6DB57D3EA46FC8EEA85F9 /* file.svg */,
-				CEC6A99A4B13412FB9B945A5 /* gsm.svg */,
 				248001398C9042798759E170 /* humidity.svg */,
 				8C3F0EFDC9FC4817B05D9762 /* keyboard.svg */,
 				88EEFD51E1904866B8AA9675 /* lan.svg */,
-				F6BB44D8CF5C491CB1947229 /* location.svg */,
 				0BA2EB093DCF488AA2F88C2B /* luna.svg */,
-				8292149094BE407DBF0EE2A1 /* mail.svg */,
 				295A3598B8E0402EA4B42F14 /* moked.svg */,
 				8D13C80FD3DE4B288F486564 /* motion.svg */,
 				0A9F5627168E4C1BB53D5040 /* network.svg */,
@@ -601,27 +625,21 @@
 				2605D99096D149D08EB5A185 /* plus.svg */,
 				BBAF38B7F5BC4958BD43CB02 /* push.svg */,
 				E159190ABEDB4F7CA9551278 /* report.svg */,
-				9A1968AAD5DD4950B775C855 /* reset.svg */,
 				416CB85987BD494BBBDC444E /* ring.svg */,
 				1AA562A443BA449B9FA90198 /* rooms.svg */,
 				42F2B0BFC6884C24929BD810 /* sandwich.svg */,
 				686DA8A213DA40B992D55417 /* scan-wifi.svg */,
 				A7BF3FD9962F4B59A56D8147 /* scheduler.svg */,
 				058B83654CEF4BD88144DD04 /* search.svg */,
-				37FA5EE95739496BB42346B9 /* selected.svg */,
 				75D0E27EDAFE47A68D5F020E /* settings.svg */,
 				84B88C4C64984ED79E9518FB /* sms.svg */,
 				231ACEA8646F465893751EF6 /* tag.svg */,
 				2707858E5F3B4E65B3F4367D /* temperature.svg */,
-				4CEA49042241429AA3C45776 /* tt.svg */,
 				4A6B9CCA36B94D68935F50B7 /* updates.svg */,
 				48EFC5B186FF471AB9E1ED9B /* user.svg */,
 				7CB490D228ED4C58BD546CEC /* users.svg */,
 				9D0B025F630E4CAB8A149ADF /* wifi.svg */,
 				E2E08784F58C41398602851C /* youtube.svg */,
-				859EA3E7797E40FB8D54FD4A /* israel.svg */,
-				0E45BAF0BAC541829F2784BE /* spain.svg */,
-				A9D7C32C55D94D8CA30A295C /* usa.svg */,
 				F09D8042504B457A940904B4 /* advanced_settings.svg */,
 				0B1B4DC63A1A4BEFA06108DE /* armed_hub.png */,
 				C92110DB538C4127A67EDF21 /* battery_0.svg */,
@@ -630,13 +648,10 @@
 				8C3B5541583B4A5DBB1E6285 /* battery_50.svg */,
 				018CFE88E5414AAB9B2DDD0B /* delete_cross.svg */,
 				24497D02FF1D44428FF21FA7 /* disarmed_hub.png */,
-				7FB5453A143E4E539C4FD9FD /* eye_close.svg */,
-				F83343C0CA6B479E95933FD0 /* hub_password.svg */,
 				A7045B13556046A385E37933 /* join_system.svg */,
 				C7252DFE434648FDB496577E /* join_technician.svg */,
 				D005CF30FDAE41F9B202C616 /* join_user.svg */,
 				BC33FDB3D17B43029A5650D8 /* plug_small.svg */,
-				069217C4F0BA442B9618E0D8 /* search_small.svg */,
 				FBBEFE4681254B7C8ED0AC89 /* signal_0.svg */,
 				FA3595EA2B82470CBAD26FB4 /* signal_100.svg */,
 				8FCA2199058643D9A63EFDAA /* signal_2.svg */,
@@ -650,17 +665,6 @@
 				9264CAD36A2B4B2AA92D45F5 /* confety_cub1.png */,
 				5574FDDA04934E4E90FA904C /* confety_cub2.png */,
 				3451F00310454847A4A5B0BB /* convenient_left.svg */,
-				776CD3BE8B334039A33B7AE0 /* corner_wireless.png */,
-				B39FC37E500246F18B1F47FD /* curtain_mini_wireless.png */,
-				060CDB9CD3004630A6E71A79 /* curtain_pro_wireless.png */,
-				D24EF83B5DF54B28AE3CD927 /* curtain_slim_wireless.png */,
-				4254F8247E2F4DAFA04AC633 /* flood_wireless.png */,
-				AB89E31E8E05447CA6566572 /* guard_wireless.png */,
-				B11072180EAC48F0B6127B0B /* magnet_wireless.png */,
-				BB7017F90335444A9917E06E /* sig_750.png */,
-				F65FB69D0CDF4AE09F29C4B1 /* smoke_heat.png */,
-				209D96E44FA844F289535748 /* smoke_wireless.png */,
-				9AB7D7946BC044D9934D600D /* wireless_siren.png */,
 				C9B4FE67AE1341848185B1F8 /* ethernet_cable.svg */,
 				AFC9BA03689D4DE180B99C33 /* exclamation_mark.svg */,
 				8056FF1F86CF4DE9B4778444 /* hub_black.png */,
@@ -683,6 +687,47 @@
 				34686F567EC44199BCF72F0F /* disarm.svg */,
 				1191E0E2A2474A94A731446F /* night.svg */,
 				7BEE2CE77A504176998F16D2 /* partial.svg */,
+				693A60F2D1BC4E6ABF83CCE0 /* israel.svg */,
+				1445E98BEE344A4697E6C26C /* spain.svg */,
+				569B7487995F441CBD837F72 /* usa.svg */,
+				01A3C3EB601C4FA88D23A936 /* account.svg */,
+				5A9CC845F37C4E7A9C51449B /* candles.svg */,
+				E75AB46270914D02BF4854FD /* exclamation.svg */,
+				029F0D0E27B24F2D85DBDAB1 /* eye_close.svg */,
+				696E53C43B4B4846AEA6145C /* gsm.svg */,
+				4696CA5FAED44DE6878B785E /* helper.svg */,
+				44B53C5956CD43C8AB4CC3E2 /* hub_info.svg */,
+				296933E2BFB84CFD939445C1 /* hub_list.svg */,
+				714B1044F7C6492AB1D4C418 /* hub_password.svg */,
+				A7F5A6008D3E46E2ABF63A97 /* location.svg */,
+				B0780829101D4C679B9E9913 /* mail.svg */,
+				F56D537D926D41269E3AAAA5 /* popup.svg */,
+				CDEF62573D0C410EA74EE3BA /* report_problem.svg */,
+				DB8604E9FF0043FFA0B459B3 /* reset.svg */,
+				F5A94940611B4A4EA4DE96BD /* search_small.svg */,
+				37AE852583044EA392862853 /* selected.svg */,
+				64DEFCDFD9E94B0E890EA05B /* shabbat.svg */,
+				89FBD53F50FF4CB5B2497E22 /* shabbat_status.svg */,
+				297956B87B95437BA0CF3269 /* terms_of_service.svg */,
+				D521E94B9BB241AAB0908602 /* tt.svg */,
+				B6623A8FEE0D4C2C80ED1FC0 /* brand_lg.svg */,
+				47232362AB6D4FE59B0DF88F /* corner_am_wl.png */,
+				3BFB4CBEE96B48429C68A3A7 /* corner_wl.png */,
+				702575995F1140F1ADB925EC /* curtain_mini_wl.png */,
+				14FDC200E16B47D4BDA28CA8 /* curtain_pro_av_wl.png */,
+				35BD4AE4626B4C4CADD8DB63 /* curtain_pro_wl.png */,
+				4B606600E6654624A2A6EA9E /* curtain_slim.png */,
+				CBA6B917C00A4E80AD156A4B /* curtain_wl.png */,
+				24A89AA6C5F74B04AFBD0EEB /* flood_wl.png */,
+				2A4C85458F3941B7A55EC0DF /* guard_wl.png */,
+				49D5A0FC01F740B2850857DC /* magnet_wl.png */,
+				61B76F2D92204F90BA1DCBA3 /* out_smart_wl.png */,
+				1A38720B05AD4C1FBAD60CB0 /* siren_wl.png */,
+				B673C0EC6F3F4F2194344AA6 /* smoke_wl.png */,
+				B988B78692FF4797A2EAF5D0 /* vibra_mag_wl.png */,
+				5B430CC9B06A427B8CB237DB /* vibrasens_wl.png */,
+				58E3D952DBFE4A0D80AFD1CC /* vip_wl.png */,
+				9C5E9A896894403AA7455B2A /* wi_fi_large.png */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -832,27 +877,21 @@
 				82B5267FEAE1499BA163D119 /* photo.svg in Resources */,
 				4A3B079304A646F1989B4C38 /* quick.svg in Resources */,
 				8CADBAAAA2ED4CACB4BC18D8 /* welcome.svg in Resources */,
-				29A28847AB324578B130183B /* account.svg in Resources */,
 				D5A7D80276AE499F970D6156 /* alarm.svg in Resources */,
 				7C58BFE128E34B4FB12D939B /* armed.svg in Resources */,
 				23774C9FCCCF47D8A7B9C7E0 /* battery2.svg in Resources */,
 				EE549E3A8CF94EA78C1499E6 /* bell.svg in Resources */,
 				E8FBFDFA44E24ECF8F28B69A /* camera.svg in Resources */,
 				A65D82391AA0489B9C2CEAB1 /* cameras.svg in Resources */,
-				0EAA14D5EF2945F5ACB070C4 /* candles.svg in Resources */,
 				AF45AA502C594FAA81A1D97B /* clock.svg in Resources */,
 				CFB7519F005447A2AE277AA0 /* dial.svg in Resources */,
 				E1309363ADB44E0293FA79C0 /* disarmed.svg in Resources */,
-				FB75DC2B9F21472DBB2429F3 /* exclamation.svg in Resources */,
 				496FFFE182D14FC0B565BFB1 /* eye.svg in Resources */,
 				3F3311689B54432B99475C25 /* file.svg in Resources */,
-				2AACBA5E799D4C1BA9470458 /* gsm.svg in Resources */,
 				57A8FA7472A04F32B4B42266 /* humidity.svg in Resources */,
 				67E35EE2A45B4E5293E89AF1 /* keyboard.svg in Resources */,
 				CB38AFA2321D4741AF33C7A3 /* lan.svg in Resources */,
-				8ACFF888667B47A2A0EEFB84 /* location.svg in Resources */,
 				F69B2473CAE94C089EE66D67 /* luna.svg in Resources */,
-				46AD2AD1EC294A7588F4D0B3 /* mail.svg in Resources */,
 				04F9677CD5C341D4B580AD62 /* moked.svg in Resources */,
 				1029B00B8D374128AFA7C8F7 /* motion.svg in Resources */,
 				C257B462CB714800BD7A1124 /* network.svg in Resources */,
@@ -864,27 +903,21 @@
 				7395CB9DBB8148E6B41FBF49 /* plus.svg in Resources */,
 				5911D5442CA54B2E921AD706 /* push.svg in Resources */,
 				5B90A6A4647F4ED6BA9FF26A /* report.svg in Resources */,
-				8A77DE15E36D4CC68F13D209 /* reset.svg in Resources */,
 				FE7C0F2FFFF14C7F84ECB899 /* ring.svg in Resources */,
 				87416FCBA7D74D0191857A5F /* rooms.svg in Resources */,
 				1926D9C5AAF94F7CA311D9DA /* sandwich.svg in Resources */,
 				B2C6B47D30544017B4219C26 /* scan-wifi.svg in Resources */,
 				CD3A369258214D4FBD468458 /* scheduler.svg in Resources */,
 				000FC68EFDF64926BB9874DA /* search.svg in Resources */,
-				4F096C1C973E4B1FA5FA31B8 /* selected.svg in Resources */,
 				45397670E1064EDDACB7B0E3 /* settings.svg in Resources */,
 				19933313FFCA4940BD7475A9 /* sms.svg in Resources */,
 				61488218283A4F7886FB3ABA /* tag.svg in Resources */,
 				A36C214D828B4A11BF001B82 /* temperature.svg in Resources */,
-				A0C9AD78387941559760178F /* tt.svg in Resources */,
 				244937FBBE2A4FF79B760069 /* updates.svg in Resources */,
 				B1C33B5B25E344A085A2D545 /* user.svg in Resources */,
 				8E2E291268044280A5E063A0 /* users.svg in Resources */,
 				31C3241CAD294E13BE99E2B8 /* wifi.svg in Resources */,
 				F3A2B92BBC124462877963D9 /* youtube.svg in Resources */,
-				33D05D0C88F548EEB73342C7 /* israel.svg in Resources */,
-				662035C999BF4E75880ED5FC /* spain.svg in Resources */,
-				06D9AFF9845D4001B443152C /* usa.svg in Resources */,
 				345DDE8E4E1E46CAAAFD8E30 /* advanced_settings.svg in Resources */,
 				20A5D914DDAC4AE1B0FD9DE9 /* armed_hub.png in Resources */,
 				C08AB22D84E9445DBF5A801C /* battery_0.svg in Resources */,
@@ -893,13 +926,10 @@
 				C4720447029A41E9BD527E78 /* battery_50.svg in Resources */,
 				433627D7719141C58D1BC246 /* delete_cross.svg in Resources */,
 				B76576B1C2CC4806A4D006DA /* disarmed_hub.png in Resources */,
-				996DB00B47CA4A789906FD39 /* eye_close.svg in Resources */,
-				8F8CC598AA364444B7EA33A1 /* hub_password.svg in Resources */,
 				5A2B5CC307164A20B092F28B /* join_system.svg in Resources */,
 				939FC41873B94B6BBCD71E23 /* join_technician.svg in Resources */,
 				2F24F89A0A40427699A7C97A /* join_user.svg in Resources */,
 				B41ECB1EB3A54540A9DC7435 /* plug_small.svg in Resources */,
-				1E8B177E7FF74DEF80D86992 /* search_small.svg in Resources */,
 				62025785BE3642148B46EF78 /* signal_0.svg in Resources */,
 				BAEA6E9757D5427587866620 /* signal_100.svg in Resources */,
 				694F56A914E2488C8F9B290A /* signal_2.svg in Resources */,
@@ -913,17 +943,6 @@
 				FDE19929026043929410941D /* confety_cub1.png in Resources */,
 				BDBCB51F21124A3F9CCD986B /* confety_cub2.png in Resources */,
 				81358032180D4C0AA2A6D9AA /* convenient_left.svg in Resources */,
-				8E187C03C5F54738A37D2494 /* corner_wireless.png in Resources */,
-				694FC14FEFFB4DF19E7B58EF /* curtain_mini_wireless.png in Resources */,
-				9CBA6528D72F429A8908D24C /* curtain_pro_wireless.png in Resources */,
-				7C8629E912A14884AD07E3E7 /* curtain_slim_wireless.png in Resources */,
-				505B8A2B679045ED8606E8BA /* flood_wireless.png in Resources */,
-				B813F5851ED4454D87A558A2 /* guard_wireless.png in Resources */,
-				52A1DB00A16042CFBD75F552 /* magnet_wireless.png in Resources */,
-				9D56C7535048440792F9FAAB /* sig_750.png in Resources */,
-				FCD692C3D3654F38841796DD /* smoke_heat.png in Resources */,
-				D667EEE877274EE09F0E97E3 /* smoke_wireless.png in Resources */,
-				B68A243C6A984792AABFE56C /* wireless_siren.png in Resources */,
 				E2741DAD14CC411FB9AC0EA8 /* ethernet_cable.svg in Resources */,
 				B367793E6ECE4CEEA66477B1 /* exclamation_mark.svg in Resources */,
 				BA4213ADE7DC4FB19190B135 /* hub_black.png in Resources */,
@@ -946,6 +965,47 @@
 				0CF2969374D74D8F83967CAF /* disarm.svg in Resources */,
 				50D56C96EA614FBFA7FDBF2F /* night.svg in Resources */,
 				008B5EE5CBAB44A0B4413466 /* partial.svg in Resources */,
+				8CCF980EE148439085658FA7 /* israel.svg in Resources */,
+				057BFAF4D48C462DADCB0119 /* spain.svg in Resources */,
+				4F1F41C359244DECA623E188 /* usa.svg in Resources */,
+				34CAA67CE73F4C8AAC4504A7 /* account.svg in Resources */,
+				021D4693110344CF933CB2E9 /* candles.svg in Resources */,
+				06756D104B064E3AA411862F /* exclamation.svg in Resources */,
+				06A2DDC6C944402DB55CD21D /* eye_close.svg in Resources */,
+				EB78BAC04A9F46EEBD4719D9 /* gsm.svg in Resources */,
+				84CF6E9ABDCA45FFA300DC8F /* helper.svg in Resources */,
+				45F61ECCC2154D268494C538 /* hub_info.svg in Resources */,
+				F43F3076959049FA905FC2B7 /* hub_list.svg in Resources */,
+				3EDDA7E7B6124156A5304334 /* hub_password.svg in Resources */,
+				BA9E089A4B7F4CDC91C3EB40 /* location.svg in Resources */,
+				E405AD4D17054F84A06D9AED /* mail.svg in Resources */,
+				52C78430579241BAB4D49D60 /* popup.svg in Resources */,
+				AA949A2AD38D4637B4350A6B /* report_problem.svg in Resources */,
+				8376731CDC86424D911717D4 /* reset.svg in Resources */,
+				5CFB27DDB7E34DC4BA3CA37A /* search_small.svg in Resources */,
+				C6407F631EB34F3E8CE53B29 /* selected.svg in Resources */,
+				737F315F891E45538D2E25B8 /* shabbat.svg in Resources */,
+				89ED69E0CDF0408280D810E4 /* shabbat_status.svg in Resources */,
+				5028E813DE0F4B6B9EB63647 /* terms_of_service.svg in Resources */,
+				0E597141E8BE436EB425E20C /* tt.svg in Resources */,
+				9C812B916475409EAD1107DD /* brand_lg.svg in Resources */,
+				EEA81FD534AD45809A50DBAA /* corner_am_wl.png in Resources */,
+				760D7BDFD5B64B0F9C25B7F5 /* corner_wl.png in Resources */,
+				058524A3712A415FB0463387 /* curtain_mini_wl.png in Resources */,
+				AA15E9B5464F4AD7A0886A60 /* curtain_pro_av_wl.png in Resources */,
+				7B71804528CC4EF2B520E3B8 /* curtain_pro_wl.png in Resources */,
+				C13EE477317C47F7B975DF86 /* curtain_slim.png in Resources */,
+				EFFBA845C35C44DE966D9C92 /* curtain_wl.png in Resources */,
+				267DABAE8D144D1FA9C99767 /* flood_wl.png in Resources */,
+				2703FB5746D84BF58C8971A5 /* guard_wl.png in Resources */,
+				A5FA46A26E4F4AA281ECD411 /* magnet_wl.png in Resources */,
+				3AF88A291173489484AF8047 /* out_smart_wl.png in Resources */,
+				BEBC7EA8EE0E4077890F8375 /* siren_wl.png in Resources */,
+				08BFA1FDD0FB4CE5826FA41A /* smoke_wl.png in Resources */,
+				D0064500EB994A02BCFFFECA /* vibra_mag_wl.png in Resources */,
+				831D576E34174784ABA48D5C /* vibrasens_wl.png in Resources */,
+				C9EAB733FD7046DEBD615ECE /* vip_wl.png in Resources */,
+				5464F61C33664571B53539CD /* wi_fi_large.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

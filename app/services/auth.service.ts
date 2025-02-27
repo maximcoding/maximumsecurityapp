@@ -18,6 +18,7 @@ class AuthService implements IAuthService {
         try {
             return await auth().createUserWithEmailAndPassword(email, password);
         } catch (err) {
+            Alert.alert('User registration failed', err.message);
             throw err;
         } finally {
         }
@@ -139,6 +140,7 @@ class AuthService implements IAuthService {
             // At this point, the code has been sent to the user's phone.
             return await auth().verifyPhoneNumber(phone);
         } catch (error) {
+            Alert.alert('Error sending verification code', error.message);
             throw error;
         }
     }

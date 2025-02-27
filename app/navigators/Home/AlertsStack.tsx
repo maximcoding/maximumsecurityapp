@@ -1,7 +1,7 @@
 import React from "react"
 import {createNativeStackNavigator} from "@react-navigation/native-stack"
 import {SCREENS} from "../../screens"
-import {HalfStackModalScreenOptions, StackModalScreenOptions, StackScreenOptions} from "../options/StackScreenOptions";
+import {StackModalScreenOptions, StackScreenOptions} from "../options/StackScreenOptions";
 import {AlertsScreen} from "../../screens/Alerts/AlertsScreen.tsx";
 import {HubListModal} from "../../screens/Hubs/HubListModal.tsx";
 

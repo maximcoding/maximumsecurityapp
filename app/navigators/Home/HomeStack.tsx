@@ -49,6 +49,9 @@ import {HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx
 import {HubsList} from "../../screens/Hubs/HubList.tsx";
 import {accountsKey, cacheStorage} from "../../storage.ts";
 import {SirenFeatures} from "../../screens/Hubs/SirenFeatures/SirenFeatures.tsx";
+import {SignupSuccess} from "../../screens/Auth/SignupSuccess.tsx";
+import {OnBoardingStack} from "../../screens/OnBoarding/OnBoarding.tsx";
+import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen.tsx";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -170,6 +173,7 @@ export type HomeStackParamList = {
     [SCREENS.QRCamera]: undefined
     [SCREENS.ShabbatStatusModal]: undefined;
     [SCREENS.ZoneTypeModal]: undefined;
+    [SCREENS.SignupSuccess]: undefined;
     [USER_MENU_SCREENS.SwitchAccount]: undefined;
 }
 const Stack = createStackNavigator<HomeStackParamList>();
@@ -177,11 +181,15 @@ const Stack = createStackNavigator<HomeStackParamList>();
 
 export const HomeStack = () => {
 
+    const {isFirstTimeOpen} = useIsFirstTimeOpen();
     const {t} = useTranslation();
 
     const {hubName} = useHubName();
 
-    return <Stack.Navigator initialRouteName={NAVIGATIONS.HomeTabs} screenOptions={StackScreenOptions}>
+    return <Stack.Navigator initialRouteName={isFirstTimeOpen ? SCREENS.SignupSuccess : NAVIGATIONS.HomeTabs}
+                            screenOptions={StackScreenOptions}>
+        <Stack.Screen name={SCREENS.SignupSuccess} component={SignupSuccess}/>
+        <Stack.Screen options={{headerShown: false}} name={NAVIGATIONS.OnBoarding} component={OnBoardingStack}/>
         <Stack.Screen name={NAVIGATIONS.HomeTabs} component={HomeTabs}/>
         <Stack.Screen name={NAVIGATIONS.AddHubStack} component={AddHubStack}/>
         <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}

@@ -1,4 +1,3 @@
-import {PressTamperScreen} from "./Devices/Instructions/PressTamber/PressTamperScreen.tsx";
 
 export * from "./Auth/Login"
 export * from "./Auth/Signup"

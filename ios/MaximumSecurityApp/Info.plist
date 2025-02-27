@@ -40,14 +40,13 @@
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
-		  <!-- Do not change NSAllowsArbitraryLoads to true, or you will risk app rejection! -->
-    		<key>NSAllowsArbitraryLoads</key>
-    		<false/>
-    		<key>NSAllowsLocalNetworking</key>
-    		<true/>
+		<key>NSAllowsArbitraryLoads</key>
+		<false/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string/>
+	<string>We need your location for hub location</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Ionicons.ttf</string>
@@ -104,9 +103,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>NSLocationWhenInUseUsageDescription</key>
-    <string>We need your location for hub location</string>
-    <key>NSLocationAlwaysUsageDescription</key>
-    <string>We need your location for hub purposes</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>We need your location for hub purposes</string>
 </dict>
 </plist>

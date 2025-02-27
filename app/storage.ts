@@ -4,6 +4,8 @@ const AsyncStorage = require('@react-native-async-storage/async-storage').defaul
 if (Platform.OS === 'windows') {
 }
 
+// AsyncStorage.clear();
+
 class Storage {
     private prefix: string;
 
