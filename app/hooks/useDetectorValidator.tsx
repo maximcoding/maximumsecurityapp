@@ -2,11 +2,13 @@ import {useStore} from "../store/app.store";
 import {useApiService} from "../services/api.service";
 import {useState} from "react";
 import {Detector, DetectorIdNameMap, DetectorType} from "../types/detectors";
-import {defaultZone, Zone} from "../types/zone";
+import {defaultSirenWireless, defaultZone, Zone} from "../types/zone";
 import {useRegexValidator} from "./useRegexValidator";
 import {hexTypeToDecimal} from "../utils/detector-utils";
 import {ErrorMessage, ValidationMessage} from "../types/error";
 import {useTranslation} from "react-i18next";
+import {SirenWireless} from "../types/sirens.ts";
+import {SystemParamPartition} from "../types/systemParams.ts";
 
 export const useDetectorValidator = () => {
 
@@ -24,7 +26,7 @@ export const useDetectorValidator = () => {
     // console.log(pattern.test("2-12345"));     // false (hex part is not 6 characters)
     // console.log(pattern.test("X-123456"));    // false (invalid detector type)
     // console.log(pattern.test("1D-12345G"));   // false (invalid hex character 'G')
-    const {getZones, addZone, updateZone} = useApiService();
+    const {getZones, addZone, updateZone, addSirenWireless} = useApiService();
     const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
     const [error, setErrorState] = useState<string>();
     // @ts-ignore
@@ -41,8 +43,7 @@ export const useDetectorValidator = () => {
             const isValid = await validate(value);
             if (isValid) {
                 const {hexType, hexId} = isValid;
-                const {zone, partition} = await saveData(hexType, hexId);
-                return {zone, partition};
+                return await saveData(hexType, hexId);
             }
             return isValid;
         } catch (error) {
@@ -52,17 +53,27 @@ export const useDetectorValidator = () => {
         }
     }
 
-    const saveData = async (hexType, hexId) => {
+    const saveData = async (hexType, hexId): Promise<{
+        siren?: SirenWireless,
+        zone?: Zone,
+        partition?: SystemParamPartition
+    }> => {
         try {
-            const detector = {id: hexId, type: hexTypeToDecimal(hexType), params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
-            const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
-            if (zone) {
-                const firstPartition = {...partitions[0]};
-                const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
-                zones.push(zone.id.toString());
-                firstPartition.zones = zones.join(',');
-                const partition = await updatePartition(firstPartition);
-                return {zone, partition}
+            const deviceType = hexTypeToDecimal(hexType);
+            if (deviceType === 80) {
+                const siren = await addSirenWireless(selectedHubId, defaultSirenWireless({sirenID: hexId} as SirenWireless));
+                return {siren};
+            } else {
+                const detector = {id: hexId, type: deviceType, params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
+                const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
+                if (zone) {
+                    const firstPartition = {...partitions[0]};
+                    const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
+                    zones.push(zone.id.toString());
+                    firstPartition.zones = zones.join(',');
+                    const partition = await updatePartition(firstPartition);
+                    return {zone, partition}
+                }
             }
         } catch (e) {
             throw e;
@@ -99,7 +110,7 @@ export const useDetectorValidator = () => {
     const _alreadyExist = async (hexId: string) => {
         const zones = await getZones(selectedHubId);
         const alreadyExist: Zone = zones?.find(zone => zone.detector.id === hexId);
-        setError(!!alreadyExist ? ValidationMessage.DeviceAlreadyExist : null, {zoneName: alreadyExist?.name});
+        setError(!!alreadyExist ? ValidationMessage.DeviceAlreadyAdded : null, {zoneName: alreadyExist?.name});
         return alreadyExist;
     }
 

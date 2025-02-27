@@ -25,7 +25,7 @@ export const $inputHeight: ViewStyle = {
   height: 38
 }
 
-export const $zoneFeaturesInput: TextStyle = {
+export const $featuresScreenInput: TextStyle = {
   borderRadius: $borderRadius,
   textAlign: 'center',
   paddingTop: 0,

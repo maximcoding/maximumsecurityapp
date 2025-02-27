@@ -12,14 +12,14 @@ import {
     $textWhite
 } from "../../../shared/styles";
 import {RouteProp} from "@react-navigation/native";
-import {HubStackScreenList, navigate} from "../../../navigators";
+import {goBack, HubStackScreenList, navigate} from "../../../navigators";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {HomeStackParamList} from "../../../navigators/Home/HomeStack";
 import React, {useEffect, useState} from "react";
 import {SwitchRow} from "./components/shared/SwitchRow";
 import {ZoneDelay} from "./components/ZoneDelay";
 import {TextLabelBold} from "./components/shared/TextLabel";
-import {$zoneFeaturesInput, $zoneFeaturesRow} from "./components/shared/styles";
+import {$featuresScreenInput, $zoneFeaturesRow} from "./components/shared/styles";
 import {useTranslation} from "react-i18next";
 import {palette, spacing, typography} from "../../../theme";
 import {useStore} from "../../../store/app.store";
@@ -109,6 +109,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         try {
             await removeZone(selectedHubId, selectedZone.id);
             await loadZones();
+            goBack();
         } catch (err) {
             Alert.alert("Could not remove zone from device", err?.message);
         }
@@ -766,16 +767,16 @@ const styles = StyleSheet.create({
         paddingVertical: spacing.sm,
         paddingHorizontal: spacing.xxs
     },
-    autoByPassInput: {...$zoneFeaturesInput, width: 60},
-    advancedSettingsInput: {...$zoneFeaturesInput, width: 75},
-    sleepTimeInput: {...$zoneFeaturesInput, width: 85},
+    autoByPassInput: {...$featuresScreenInput, width: 60},
+    advancedSettingsInput: {...$featuresScreenInput, width: 75},
+    sleepTimeInput: {...$featuresScreenInput, width: 85},
     svTrasmitt: {
         ...$listItem,
         padding: 0,
         paddingVertical: spacing.md,
         paddingBottom: spacing.xl
     },
-    svTransmittTimeInput: {...$zoneFeaturesInput, width: 90},
+    svTransmittTimeInput: {...$featuresScreenInput, width: 90},
     defaultDay: {
         width: 60,
         paddingHorizontal: spacing.xs,

@@ -1,5 +1,3 @@
-// path: ../../components/HubsList.tsx
-
 import {
     Alert,
     Image,

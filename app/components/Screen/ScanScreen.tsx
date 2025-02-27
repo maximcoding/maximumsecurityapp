@@ -24,13 +24,24 @@ export type ScanScreenProps = {
     onScan?: (data: any) => void;
     title?: string;
     subtitle?: string;
+    subtitle2?: string;
     counter?: number;
     children: ReactNode;
     isHub?: boolean;
 }
 export const ScanScreen = (props: ScanScreenProps) => {
 
-    const {showScanner, onScan, children, headerTitle, title, subtitle, hasPadding = true, isHub = false} = props;
+    const {
+        showScanner,
+        onScan,
+        children,
+        headerTitle,
+        title,
+        subtitle,
+        subtitle2,
+        hasPadding = true,
+        isHub = false
+    } = props;
 
     const {t} = useTranslation();
     const {scannedQR, setScannedQR} = useStore();
@@ -81,7 +92,6 @@ export const ScanScreen = (props: ScanScreenProps) => {
     }
 
     return (<ScreenX preset={'scroll'}>
-
         <View style={styles.avatarContainer}>
             <Avatar style={{height: 76, width: 76}}
                     placeholderTop={-16}
@@ -92,9 +102,10 @@ export const ScanScreen = (props: ScanScreenProps) => {
             {headerTitle && <View style={styles.headerTitle}>
                 <Text style={styles.headerTitle}>{t(headerTitle)}</Text>
             </View>}
-            {(title || subtitle) && <View style={styles.titleContainer}>
+            {(title || subtitle || subtitle2) && <View style={styles.titleContainer}>
                 {title && <Text style={styles.title}>{t(title)}</Text>}
                 {subtitle && <Text style={styles.subTitle}>{subtitle}</Text>}
+                {subtitle2 && <Text style={styles.subTitle2}>{subtitle2}</Text>}
             </View>}
             {showScanner && ScanButton()}
             {children}
@@ -108,10 +119,11 @@ const styles = StyleSheet.create({
         flex: 1,
         marginBottom: spacing.xs,
         backgroundColor: '#404447',
-        borderRadius: 8
+        borderRadius: 8,
+        justifyContent: 'center'
     },
     avatarContainer: {
-        zIndex: 1,
+        zIndex: 2,
         height: 42,
     },
     avatar: {
@@ -144,11 +156,18 @@ const styles = StyleSheet.create({
         fontWeight: '600',
         letterSpacing: 0.5,
         fontSize: normalize(30),
-        paddingTop: 22,
+        paddingTop: 20,
     },
     subTitle: {
         ...$subtitleStyle,
-        paddingTop: spacing.xxs,
+        alignSelf: 'center',
+        textAlign: 'center',
+        width: 250,
+        height: 26,
+        color: palette.white,
+    },
+    subTitle2: {
+        ...$subtitleStyle,
         alignSelf: 'center',
         textAlign: 'center',
         width: 250,

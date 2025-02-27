@@ -16,7 +16,6 @@ import {UserRole} from "../../../types";
 import useKeyboardListener from "../../../hooks/useKeyboardListener";
 import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {ValidationMessage} from "../../../types/error";
-import {Loader} from "../../../components/Loader";
 import {$borderRadius, $listItem, $textGray, $textSmallGray, $textSmallWhite, $textWhite} from "../../../shared/styles";
 import {useApiService} from "../../../services/api.service";
 
@@ -44,7 +43,6 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     const [code, setCode] = useState<string>('');
     const [hubId, setHubId] = useState<string>('');
     const [isEditable] = useState(true);
-    const [isLoading, setIsLoading] = useState(false);
     const [isValid, setIsValid] = useState(true);
     const [error, setError] = useState<ValidationMessage | string>();
     const [userRole, setUserRole] = useState(UserRole.Owner);
@@ -87,18 +85,15 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
     }
 
     const handleOnPressContinue = async () => {
-        setIsLoading(true);
         if (!isValid) {
             setError(t(ValidationMessage.InvalidSerialNumber))
-            setIsLoading(false);
             return;
         }
         setIsKeyboardOpen(false);
         const deviceId = hubId;
         let exist = await checkHubDeviceExist(deviceId);
         if (exist) {
-            setError(t(ValidationMessage.DeviceAlreadyExist));
-            setIsLoading(false);
+            setError(t(ValidationMessage.HubAlreadyAdded));
             return;
         }
         const userHub: HubUnit = {
@@ -108,13 +103,11 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
         }
         const deviceName = hubName;
         try {
-            setIsLoading(true);
             const res = await registerHubDevice(deviceId, userHub, hubName, uid, () => onSuccess(deviceId, deviceName))
         } catch (e) {
             Alert.alert(t(e.code), e.message);
             setError(t(e.code));
         } finally {
-            setIsLoading(false);
         }
     };
 
@@ -164,10 +157,10 @@ export const ScanHubQR: FC<ScanHubQRScreenProps> = ({onSuccess}: ScanHubQRScreen
                 <Text style={$error}>{error}</Text>
             </View>
             <View style={$scanButtons}>
-                <Button disabled={isLoading || !passcodeValid || !hubIdValid}
+                <Button disabled={!passcodeValid || !hubIdValid}
                         onPress={handleOnPressContinue} title={'continue'}/>
             </View>
-            {isLoading && <Loader/>}
+            {/*{isLoading && <Loader/>}*/}
         </ScanScreen>
     )
 }
@@ -210,7 +203,7 @@ const $error: TextStyle = {
     flexDirection: 'row',
     textAlign: 'center',
     justifyContent: 'center',
-    minHeight: 45,
+    paddingTop: spacing.sm,
     color: palette.orange,
 }
 

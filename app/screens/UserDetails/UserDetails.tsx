@@ -153,7 +153,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 if (selectedUID === 'Installer') {
                     setUserRole(UserRole.Technician);
                 }
-                setUserCode(res.code);
+                setUserCode(res?.code);
                 const normalExpiration = new Date(res?.expirationTime) > new Date();
                 const noExpiration = res?.expirationTime === 0;
                 setIsEnabled(normalExpiration || noExpiration);
@@ -222,7 +222,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         setUsername(value);
     }
 
-    const handleSave = async (userRole, userExpiration, userCode) => {
+    const handleSave = async (userRole: UserRole, userExpiration, userCode) => {
         let found = null;
         try {
             if (!userEmail && !isTechnician && !userCode) {

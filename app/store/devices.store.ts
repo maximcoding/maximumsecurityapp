@@ -5,6 +5,8 @@ import {UserRole} from "../types";
 import {Zone} from "../types/zone";
 import {SystemParamPartition} from "../types/systemParams";
 import {ShabbatStatusEnum} from "../screens/Hubs/ZoneFeatures/ShabbatStatusModal.tsx";
+import {SirenWireless} from "../types/sirens.ts";
+import {goBack} from "../navigators";
 
 export type UserAcl = {
     code: number;
@@ -41,6 +43,7 @@ type State = {
     selectedHubId?: string;
     selectedHubName?: string;
     zones?: Zone[];
+    sirens: SirenWireless[];
     scannedItems?: string[];
     scannedQR: any;
     deviceUIds: Record<number, number[]>;
@@ -66,7 +69,9 @@ type Actions = {
     loadHubs: (uid: string) => any;
     loadPartitions: () => Promise<any>;
     loadZones: () => Promise<Zone[]>;
+    loadSirens: () => Promise<SirenWireless[]>;
     updateZone: (hubId: string, zone: Zone, onSuccess?: () => any) => void;
+    updateSiren: (hubId: string, siren: SirenWireless, onSuccess?: () => any) => void;
     resetDevices: () => void;
     setScannedItems: (scannedItems: string[]) => void;
     resetScannedProducts: () => void;
@@ -85,6 +90,7 @@ const InitialState: State = {
     scannedQR: null,
     hubs: [],
     zones: [],
+    sirens: [],
     partitions: [],
     shabbatStatus: null,
     selectedHubId: null,
@@ -106,7 +112,9 @@ const {
     deletePartition,
     getPartitions,
     getZones,
+    getSirensWireless,
     updateZone,
+    updateSireWireless,
     addPartition,
     updatePartition,
     getDeviceName,
@@ -135,6 +143,29 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     },
     getDeviceUsers: (hubId: string) => {
         return get().deviceUsers[hubId] as DeviceUser[];
+    },
+    loadSirens: async () => {
+        const {setIsLoading, setError, selectedHubId} = useStore.getState();
+        try {
+            if (selectedHubId) {
+                setIsLoading(true);
+                const sirens = selectedHubId ? await getSirensWireless(selectedHubId) : [];
+                set(state => {
+                    state.sirens = sirens;
+                    return state;
+                });
+            }
+            return get().sirens;
+        } catch (e) {
+            setError(e);
+        } finally {
+            setIsLoading(false);
+        }
+    },
+    updateSiren: async (hubId: string, siren: SirenWireless, onSuccess?: () => any) => {
+        await updateSireWireless(hubId, siren);
+        await get().loadSirens();
+        onSuccess && onSuccess();
     },
     loadZones: async () => {
         const {setIsLoading, setError, selectedHubId} = useStore.getState();

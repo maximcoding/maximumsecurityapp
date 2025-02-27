@@ -33,7 +33,7 @@ export const AddHubSuccess = (props: HubAddedSuccessProps) => {
   }
 
   return (<ScanScreen title={'success'}
-                      subtitle={(hubName || hubId) + ' ' + t('hasBeenAdded')}>
+                      subtitle={(hubName || hubId)} subtitle2={t('hasBeenAdded')}>
 
       <View style={$imageContainer}>
         <Image source={ImagePng.HubWhite} style={$image}/>
@@ -61,7 +61,6 @@ const $image: ImageStyle = {
 }
 
 const $buttons: ViewStyle = {
-  flex: 1,
   justifyContent: 'flex-end',
 }
 

@@ -1,8 +1,7 @@
 import {FlatList, Text, TextStyle, TouchableOpacity, View} from "react-native";
 import {Screen} from "../../components/Screen/Screen.tsx";
-import {$listItem, $screenWithPadding, $textSmallGreen, $textSmallWhite, $textWhite} from "../../shared/styles.ts";
+import {$listItem} from "../../shared/styles.ts";
 import React, {useCallback, useLayoutEffect} from "react";
-import {ProductItem} from "../Devices/AddDetector/AllProducts.tsx";
 import {ListItem} from "@rneui/base";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";

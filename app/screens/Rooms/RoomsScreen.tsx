@@ -313,7 +313,6 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
                       keyExtractor={item => item.id}
             />
         </View>
-        {error && <Text style={styles.error}>{t(error)}</Text>}
         <ConfirmModal isVisible={modalOperation !== null}
                       showClose={true}
                       title={'enterPinCode'}

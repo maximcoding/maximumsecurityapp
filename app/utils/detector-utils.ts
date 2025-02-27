@@ -18,6 +18,8 @@ export const getDetectorImage = (zone: Zone) => {
     return DevicePng[detectorName];
 }
 
+export const getSirenImage = () => DevicePng[DetectorNameEnum.SirenWL];
+
 export const getDetectorName = (zone: Zone) => {
     return DetectorIdNameMap[decimalTypeToHex(zone.detector.type)];
 }

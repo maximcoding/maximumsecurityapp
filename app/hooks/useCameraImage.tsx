@@ -20,6 +20,7 @@ const useCameraImage = (path: string) => {
             const uri = await downloadImage(path);
             setUri(uri);
         } catch (error) {
+            setIsLoading(false);
         } finally {
             setIsLoading(false);
         }

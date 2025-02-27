@@ -10,7 +10,8 @@ export const ConfirmRemoveModal = ({
                                        isVisible,
                                        onDismiss,
                                        onConfirm,
-                                       removeText,
+                                       removeText = '',
+                                       areYouSureText = '',
                                    }) => {
 
     const {t} = useTranslation();
@@ -23,7 +24,7 @@ export const ConfirmRemoveModal = ({
             onDismiss={onDismiss}>
             <View style={[{alignSelf: 'center'}]}>
                 <Text style={styles.areYouSureText}>
-                    {t("areYouSureYouWantToRemove")}
+                    {areYouSureText || t("areYouSureYouWantToRemove")}
                 </Text>
                 <Text style={styles.removeItemText}>
                     {removeText}

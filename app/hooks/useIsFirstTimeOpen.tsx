@@ -17,6 +17,7 @@ export const useIsFirstTimeOpen = () => {
 
   const handleOnBoardingDone = async () => {
     setIsFirstTimeOpen(false);
+    await cacheStorage.set(isFirstTimeOpenKey, 'false');
     setIsAuthenticated(true);
   }
 

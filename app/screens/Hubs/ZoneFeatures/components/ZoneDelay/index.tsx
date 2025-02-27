@@ -4,7 +4,7 @@ import {TextLabel} from "../shared/TextLabel";
 import {$textSmallGray, $textSmallWhite, $textWhite} from "../../../../../shared/styles";
 import React, {forwardRef, Ref, useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {$inputWidth, $zoneFeaturesInput, $zoneFeaturesRow} from "../shared/styles";
+import {$inputWidth, $featuresScreenInput, $zoneFeaturesRow} from "../shared/styles";
 import {ChevronIcon, ChevronIconDir} from "../../../../../components/Header/ChevronIcon";
 import {IconSize} from "../../../../../theme/sizing";
 import {TextInput} from "react-native";
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
         alignItems: 'flex-start',
     },
     minSecContainer: {flexDirection: 'row', alignItems: 'center'},
-    input: $zoneFeaturesInput,
+    input: $featuresScreenInput,
     underInputLabel: {
         ...$textSmallGray,
         textAlign: 'center',

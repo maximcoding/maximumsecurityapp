@@ -12,6 +12,9 @@ import {ID, ID_SMALL, incrementId} from "../utils/detector-utils";
 import {ShabbatMode} from "../screens/HubSettings/ShabbatMode.tsx";
 import {Alert} from "react-native";
 import debounce from "../utils/debounce.ts";
+import {TimersReportDelay} from "../types/timersReportDelay.ts";
+import {SystemEvent} from "../types/sysResponse.ts";
+import {SirenWireless} from "../types/sirens.ts";
 
 export enum DBEventType {
     value = "value",
@@ -19,6 +22,11 @@ export enum DBEventType {
     childChanged = "child_changed",
     childMoved = "child_moved",
     childRemoved = "child_removed"
+}
+
+export enum HubFactoryResetMode {
+    FullReset = 1,
+    ResetWithoutZones = 2
 }
 
 // Persistence is disabled by default when using Realtime Database
@@ -240,6 +248,21 @@ class ApiService implements IApiService {
             throw error;
         }
     }
+    factoryResetHub = async (hubID: string, mode: HubFactoryResetMode) => {
+        try {
+            if (!auth().currentUser) {
+                throw new Error('User must be authenticated to perform this action');
+            }
+            const result = await functions().httpsCallable('factoryResetHub')({
+                hubID,
+                mode
+            });
+            return result.data['user'];
+        } catch (error) {
+            console.error('factoryResetHub err: ', error);
+            throw error;
+        }
+    }
 
     getUsersByHubID = async (hubId: string) => {
         try {
@@ -327,7 +350,8 @@ class ApiService implements IApiService {
         try {
             return await readFirebase(`devices/${hubId}/_cf`);
         } catch (err) {
-            throw err
+            console.log(err.message);
+            Alert.alert(hubId, err.message);
         } finally {
         }
     }
@@ -648,6 +672,60 @@ class ApiService implements IApiService {
         }
     }
 
+    getSirensWireless = async (deviceId: string) => {
+        try {
+            const sirensObj = await readFirebase(`devices/${deviceId}/desired/configs/sirens/wireless`);
+            if (!sirensObj) {
+                return [];
+            }
+            return Object.keys(sirensObj)?.reduce((res, id) => {
+                if (!res) {
+                    res = [];
+                }
+                if (id) {
+                    res.push({id, ...sirensObj[id]});
+                }
+                return res;
+            }, []).filter(obj => !!obj.sirenID);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+    addSirenWireless = async (deviceId: string, siren: SirenWireless) => {
+        try {
+            const sirens = await this.getSirensWireless(deviceId);
+            const sirenId = incrementId(sirens);
+            await writeFirebase(`devices/${deviceId}/desired/configs/sirens/wireless/${sirenId}`, siren);
+            return {...siren, id: sirenId} as SirenWireless;
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+    updateSireWireless = async (deviceId: string, siren: SirenWireless) => {
+        try {
+            if (siren.id === 'NaN') {
+                return;
+            }
+            const call = async () => updateFirebase(`devices/${deviceId}/desired/configs/sirens/wireless/${ID(+siren.id)}`, siren);
+            debounce(await call(), 300);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+
+    removeSiren = async (deviceId: string, siren: SirenWireless) => {
+        try {
+            const call = async () => removeFirebase(`devices/${deviceId}/desired/configs/sirens/wireless/${ID(+siren.id)}`);
+            debounce(await call(), 300);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+
     getDetectorParams = async (deviceId: string, zoneId: string) => {
         try {
             return await readFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zoneId)}/detector`);
@@ -757,6 +835,61 @@ class ApiService implements IApiService {
             throw err
         }
     }
+
+    setConfigTimersReportDelay = async (deviceId: string, reportDelay: TimersReportDelay) => {
+        try {
+            await updateFirebase(`devices/${deviceId}/desired/configs/timers`, {reportDelay});
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    getConfigTimersReportDelay = async (deviceId: string) => {
+        try {
+            return await readFirebase(`devices/${deviceId}/desired/configs/timers/reportDelay`) as TimersReportDelay;
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    setSchedulers = async (deviceId: string, disableTroubleInAutoArm: number) => {
+        try {
+            await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/disableTroubleInAutoArm/`, disableTroubleInAutoArm);
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    getSchedulers = async (deviceId: string) => {
+        try {
+            await readFirebase(`devices/${deviceId}/desired/configs/sysParams/disableTroubleInAutoArm`);
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    setSysRespSysEvent = async (deviceId: string, systemEvent: SystemEvent) => {
+        try {
+            await writeFirebase(`devices/${deviceId}/desired/configs/sysResp/sysEve`, systemEvent);
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
+    getSysRespSysEvent = async (deviceId: string) => {
+        try {
+            return await readFirebase(`devices/${deviceId}/desired/configs/sysResp/sysEve`) as SystemEvent;
+        } catch (err) {
+            Alert.alert(err.message);
+        } finally {
+        }
+    }
+
 }
 
 
