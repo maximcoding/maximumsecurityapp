@@ -90,6 +90,7 @@ export enum SCREENS {
     ClockSettings = "clockSettings",
     AddZone = 'addZone',
     ZoneFeatures = "zoneFeatures",
+    SirenFeatures = "sirenFeatures",
     ShabbatStatusModal = 'zoneFeaturesShabbat',
     ZoneTypeModal = 'zoneTypeModal',
     NetworkSettings = 'networkSettings',

@@ -6,7 +6,7 @@ import {ScrollView} from 'react-native-gesture-handler';
 import {SystemInformation} from "./SystemInformation.tsx";
 import {useStore} from "../../store/app.store.ts";
 import {palette, spacing} from "../../theme";
-import {$accordionListItemIcon, $listItem, $textSmallGray, $textSmallWhite, $textWhite} from "../../shared/styles.ts";
+import {$accordionListItemIcon, $listItem} from "../../shared/styles.ts";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {navigate} from "../../navigators";
 import {IconName} from "../../assets";
@@ -14,9 +14,9 @@ import {IconSvg} from "../../components";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import {IconSize} from "../../theme/sizing.ts";
 import {SystemParams} from "../../types/systemParams.ts";
-import {Alert, Text, TextStyle, TouchableOpacity, View} from "react-native";
+import {Alert, TouchableOpacity, View} from "react-native";
 import {ShabbatModeText} from "./ShabbatMode.tsx";
-import {HubFactoryResetMode, updateFirebase, useApiService, writeFirebase} from "../../services/api.service.ts";
+import {HubFactoryResetMode, useApiService} from "../../services/api.service.ts";
 import {useTranslation} from "react-i18next";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
@@ -28,6 +28,8 @@ import {TimersReportDelay} from "../../types/timersReportDelay.ts";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 import {BooleanType} from "../../types/device.ts";
 import {isRTL} from "../../i18n";
+import {useUserAcl} from "../../hooks/useUserAcl.tsx";
+import {UserRole} from "../../types";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     Users = 'users',
@@ -64,6 +66,7 @@ export const CONFIG_CACHE_KEY = "config_autoArm";
 
 export const HubSettingsScreen = () => {
 
+    const {role} = useUserAcl()
     const {selectedHubId, selectedHubName, logout} = useStore();
     const {t} = useTranslation();
     const [expandedTimers, setExpandedTimers] = useState(false);
@@ -117,6 +120,9 @@ export const HubSettingsScreen = () => {
         logout();
     }
     const renderConfirmFactoryResetHub = () => {
+        if (role !== UserRole.Technician) {
+            return <></>;
+        }
         return <ConfirmRemoveModal
             title={'hubReset'}
             isVisible={isModalVisible}
@@ -128,6 +134,9 @@ export const HubSettingsScreen = () => {
     }
 
     const renderConfirmFactoryResetHubWithoutZones = () => {
+        if (role !== UserRole.Technician) {
+            return <></>;
+        }
         return <ConfirmRemoveModal
             title={'hubResetWithoutZones'}
             isVisible={isModalVisible}

@@ -2,6 +2,7 @@ import {FailResponse} from "./types/zone";
 import {BooleanType, Location, NetworkCellular, NetworkLan, NetworkWifi} from "./types/device";
 import {CentralStations} from "./types/centralStations";
 import {SystemParams} from "./types/systemParams";
+import {SirenWireless} from "./types/sirens.ts";
 
 export const desiredConfigDefaults = {
     audio: {
@@ -70,4 +71,12 @@ export const networkWifiDefaults: NetworkWifi = {
 export const locationDefaults: Location = {
     lat: 0,
     lon: 0
+}
+
+export const sirenDefaults: SirenWireless = {
+    delay: 5,
+    duration: 10,
+    enabled: 1,
+    sirenID: '',
+    sound: 2
 }

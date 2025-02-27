@@ -4,8 +4,7 @@ import {ImageSvg} from "../../../../../assets";
 import React from "react";
 import {useTranslation} from "react-i18next";
 import {TextLabel} from "./TextLabel";
-import {$inputHeight, $zoneFeaturesRow} from "./styles";
-import {isEnabled} from "react-native/Libraries/Performance/Systrace";
+import {$zoneFeaturesRow} from "./styles";
 
 export interface SwitchRowProps {
     styles?: StyleProp<any>[];

@@ -552,5 +552,10 @@
   "robberyCode": "Robbery code",
   "rfJam": "RF jamming",
   "powerDrop": "Power drop",
-  "tamper": "Tamper"
+  "tamper": "Tamper",
+  "sirenFeatures": "Siren features",
+  "removeSiren": "Remove siren",
+  "delayInSecs": "Delay (seconds)",
+  "durationInSecs": "Duration (seconds)",
+  "sirenRemoval": "Siren removal"
 }

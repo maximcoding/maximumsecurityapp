@@ -14,6 +14,7 @@ import {Alert} from "react-native";
 import debounce from "../utils/debounce.ts";
 import {TimersReportDelay} from "../types/timersReportDelay.ts";
 import {SystemEvent} from "../types/sysResponse.ts";
+import {SirenWireless} from "../types/sirens.ts";
 
 export enum DBEventType {
     value = "value",
@@ -664,6 +665,60 @@ class ApiService implements IApiService {
     updateZone = async (deviceId: string, zone: Zone) => {
         try {
             const call = async () => updateFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zone.id)}`, zone);
+            debounce(await call(), 300);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+
+    getSirensWireless = async (deviceId: string) => {
+        try {
+            const sirensObj = await readFirebase(`devices/${deviceId}/desired/configs/sirens/wireless`);
+            if (!sirensObj) {
+                return [];
+            }
+            return Object.keys(sirensObj)?.reduce((res, id) => {
+                if (!res) {
+                    res = [];
+                }
+                if (id) {
+                    res.push({id, ...sirensObj[id]});
+                }
+                return res;
+            }, []).filter(obj => !!obj.sirenID);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+    addSirenWireless = async (deviceId: string, siren: SirenWireless) => {
+        try {
+            const sirens = await this.getSirensWireless(deviceId);
+            const sirenId = incrementId(sirens);
+            await writeFirebase(`devices/${deviceId}/desired/configs/sirens/wireless/${sirenId}`, siren);
+            return {...siren, id: sirenId} as SirenWireless;
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+    updateSireWireless = async (deviceId: string, siren: SirenWireless) => {
+        try {
+            if (siren.id === 'NaN') {
+                return;
+            }
+            const call = async () => updateFirebase(`devices/${deviceId}/desired/configs/sirens/wireless/${ID(+siren.id)}`, siren);
+            debounce(await call(), 300);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    }
+
+    removeSiren = async (deviceId: string, siren: SirenWireless) => {
+        try {
+            const call = async () => removeFirebase(`devices/${deviceId}/desired/configs/sirens/wireless/${ID(+siren.id)}`);
             debounce(await call(), 300);
         } catch (err) {
             throw err

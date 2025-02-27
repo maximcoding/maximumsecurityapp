@@ -48,6 +48,7 @@ import {useHubName} from "../../hooks/useHubName.tsx";
 import {HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx";
 import {HubsList} from "../../screens/Hubs/HubList.tsx";
 import {accountsKey, cacheStorage} from "../../storage.ts";
+import {SirenFeatures} from "../../screens/Hubs/SirenFeatures/SirenFeatures.tsx";
 
 export type HomeTabsParamList = {
     [NAVIGATIONS.RoomsStack]: undefined
@@ -186,7 +187,9 @@ export const HomeStack = () => {
         <Stack.Screen name={NAVIGATIONS.AddDeviceStack} component={AddDeviceStack}
                       options={{headerShown: false}}/>
         <Stack.Screen name={NAVIGATIONS.UserMenuStack} component={UserMenuStack}/>
-        <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={ZoneFeatureOptions}/>
+        <Stack.Screen name={SCREENS.ZoneFeatures} component={ZoneFeatures} options={DeviceFeatureOptions}/>
+        <Stack.Screen name={SCREENS.SirenFeatures} component={SirenFeatures} options={DeviceFeatureOptions}/>
+
         <Stack.Group screenOptions={HalfStackModalScreenOptions}>
             <Stack.Screen name={SCREENS.ShabbatStatusModal} component={ShabbatStatusModal}/>
             <Stack.Screen name={SCREENS.ZoneTypeModal} component={ZoneTypeModal}/>
@@ -225,7 +228,9 @@ export const HomeStack = () => {
         </Stack.Group>
     </Stack.Navigator>
 }
-export const ZoneFeatureOptions = (props: any) => {
+export const DeviceFeatureOptions = (props: any) => {
+
+    const title = props?.route?.name;
     return {
         ...StackScreenWithBackButtonOptions(props),
         headerStyle: {
@@ -234,7 +239,6 @@ export const ZoneFeatureOptions = (props: any) => {
             borderBottomWidth: 0,
         },
         headerBackImage: () => <BackButton style={{bottom: 0}} showTitle={false} {...props} />,
-        headerTitle: (props) => <HeaderTitle {...props} title={SCREENS.ZoneFeatures}/>,
-        headerRight: () => <SandwichButton/>,
+        headerTitle: (props) => <HeaderTitle {...props} title={title}/>
     }
 }

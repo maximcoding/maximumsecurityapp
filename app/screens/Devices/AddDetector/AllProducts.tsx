@@ -10,30 +10,31 @@ import {ScanScreen} from "../../../components/Screen/ScanScreen";
 import {navigate} from "../../../navigators";
 import {ImagePng} from "../../../assets";
 import {responsiveSize} from "../../../utils/responsive";
-import {$headerHeight, $screenPadding, $screenWithPadding, $textSmallWhite} from "../../../shared/styles";
+import {$screenPadding, $screenWithPadding, $textSmallWhite} from "../../../shared/styles";
 import {useStore} from "../../../store/app.store";
-import {Zone} from "../../../types/zone";
-import {getDetectorImage} from "../../../utils/detector-utils";
+import {getDetectorImage, getSirenImage} from "../../../utils/detector-utils";
 import {PageIndicator} from "react-native-page-indicator";
 import {$indicatorStyle} from "../../../components/PagesView/PagesView";
-import {Screen} from "../../../components/Screen/Screen.tsx";
 import {HorizontalScrollView} from "../../../components/HorizontalFlatList.tsx";
+import {SirenWireless} from "../../../types/sirens.ts";
+import {Zone} from "../../../types/zone.ts";
 
 interface AllProductsScreenProps extends AddDeviceStackScreenProps<SCREENS.AllProducts> {
     navigation: NativeStackNavigationProp<AddDeviceStackList, SCREENS.AllProducts>,
 }
 
 interface ProductItemProps {
-    zone: Zone;
+    product: Zone | SirenWireless;
     t: any;
 }
 
-export const ProductItem = ({zone}: ProductItemProps) => {
-    const name = (zone: Zone) => zone?.name;
-    const imageSource = getDetectorImage(zone);
+const ProductItem = ({product}: ProductItemProps) => {
+    const {t} = useTranslation();
+    const name = (product: any) => (product as Zone)?.name ||  t('siren') + ' ' + (product as SirenWireless)?.sirenID;
+    const imageSource = (product as Zone)?.name ? getDetectorImage(product as Zone) : getSirenImage();
     return <View style={$product}>
         <Image source={imageSource || ImagePng.HubBlack} style={imageSource ? $image : $hubImage}/>
-        <Text style={$textSmallWhite}>{name(zone)}</Text>
+        <Text style={$textSmallWhite}>{name(product)}</Text>
     </View>;
 }
 
@@ -46,14 +47,18 @@ const $product: ViewStyle = {
 export const AllProducts: FC<AllProductsScreenProps> = (props?: AllProductsScreenProps) => {
 
     const {t} = useTranslation();
-    const {zones, resetScannedProducts} = useStore();
-    const [products, setProducts] = useState<Zone[]>([]);
+    const {zones, sirens, resetScannedProducts, loadZones, loadSirens} = useStore();
+    const [products, setProducts] = useState<any[]>([]);
+
 
     useEffect(() => {
-        if (zones) {
-            setProducts(zones);
-        }
-    }, [zones]);
+        loadZones();
+        loadSirens();
+    }, []);
+
+    useEffect(() => {
+        setProducts(zones?.concat(sirens));
+    }, [zones, sirens]);
 
 
     const handleContinuePress = async () => {
@@ -61,7 +66,7 @@ export const AllProducts: FC<AllProductsScreenProps> = (props?: AllProductsScree
         navigate(NAVIGATIONS.HubsStack);
     }
 
-    const renderItem = ({item}) => <ProductItem zone={item} t={t}/>;
+    const renderItem = ({item}) => <ProductItem product={item} t={t}/>;
 
     return (<ScreenX
             style={$screenWithPadding}
@@ -84,6 +89,11 @@ export const AllProducts: FC<AllProductsScreenProps> = (props?: AllProductsScree
             />
         </ScreenX>
     )
+}
+
+const $sirenImage: ImageStyle = {
+    height: responsiveSize(60),
+    width: responsiveSize(60),
 }
 
 const $image: ImageStyle = {

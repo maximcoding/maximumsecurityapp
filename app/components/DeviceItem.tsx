@@ -28,7 +28,7 @@ import {DividerGradient} from "./DividerGradient.tsx";
 import {ConfirmRemoveModal} from "./Modal/ConfirmRemoveModal.tsx";
 
 export interface DeviceItemProps {
-    reportedZones: any;
+    items: any;
     item: any;
     status?: DeviceStatus,
     onPress: (event: any) => any;
@@ -40,7 +40,7 @@ export interface IZoneWithPartitions {
 }
 
 
-export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
+export const DeviceItem = ({item, items}: DeviceItemProps) => {
 
     const {t} = useTranslation();
     const [zoneId, setZoneId] = useState(ID(item.zone.id));
@@ -58,12 +58,12 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
     const detectorImage = getDetectorImage(item.zone);
     const partitionNames = item?.partitions?.map(p => p.name).join(',');
 
-    const renderBattery = () => {
+    const renderDetectorBattery = () => {
         const res = calculateBattery(battery);
         return <IconSvg name={IconName['Battery' + res]}/>
     }
 
-    const renderSignal = () => {
+    const renderDetectorSignal = () => {
         if (signal < -120) {
             return <IconSvg name={IconName.Signal0}/>;
         } else if (signal >= -120 && signal <= -100) {
@@ -88,14 +88,14 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
     }
 
     useEffect(() => {
-        if (reportedZones) {
-            const report = reportedZones[zoneId];
+        if (items) {
+            const report = items[zoneId];
             if (report) {
                 setBattery(report?.bat);
                 setSignal(report?.rssi);
             }
         }
-    }, [reportedZones, zoneId]);
+    }, [items, zoneId]);
 
     const handleRemove = async (zone: Zone) => {
         setModalVisible(!!zone.id);
@@ -135,10 +135,10 @@ export const DeviceItem = ({item, reportedZones}: DeviceItemProps) => {
                         </ListItem.Subtitle>
                         <View style={styles.icons}>
                             <View style={styles.battery}>
-                                {renderBattery()}
+                                {renderDetectorBattery()}
                             </View>
                             <View>
-                                {renderSignal()}
+                                {renderDetectorSignal()}
                             </View>
                         </View>
                     </ListItem.Content>
