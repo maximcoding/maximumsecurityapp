@@ -29,11 +29,11 @@ export const SystemResponses = () => {
 
 
     const multiButtonOptions = [
-        { label: 'report', value: 0 },
-        { label: 'siren', value: 1 },
-        { label: 'phoneSmall', value: 2 },
-        { label: 'smsGSM', value: 3 },
-        { label: 'relay', value: 4 },
+        { label: 'report', value: 1 },
+        { label: 'siren', value: 2 },
+        { label: 'phoneSmall', value: 3 },
+        { label: 'smsGSM', value: 4 },
+        // { label: 'relay', value: 5 },
     ];
 
     // Fetch System Event on Component Mount or when Hub ID Changes
