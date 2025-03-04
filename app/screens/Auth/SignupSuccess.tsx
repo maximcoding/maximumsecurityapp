@@ -16,14 +16,16 @@ import {spacing} from "../../theme";
 import {responsiveSize} from "../../utils/responsive";
 import {navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index";
+import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen.tsx";
 
 export const SignupSuccess = () => {
 
-    const {userProfile, isAuthenticated} = useStore();
+    const {userProfile} = useStore();
+    const {isFirstTimeOpen} = useIsFirstTimeOpen();
     const {t} = useTranslation();
 
     const handleContinue = () => {
-        if (isAuthenticated) {
+        if (isFirstTimeOpen) {
             navigate(NAVIGATIONS.OnBoarding);
         }
     }

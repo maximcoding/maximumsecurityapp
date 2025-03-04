@@ -1,10 +1,19 @@
-import {Platform} from 'react-native';
 const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 
-if (Platform.OS === 'windows') {
-}
 
-// AsyncStorage.clear();
+const clearAsyncStorage = async () => {
+    try {
+        await AsyncStorage.clear();
+        console.log('AsyncStorage cleared!');
+    } catch (error) {
+        console.error('Error clearing AsyncStorage:', error);
+    }
+};
+
+
+const clearAppStorage = async () => {
+    await clearAsyncStorage();  // Step 1
+};
 
 class Storage {
     private prefix: string;

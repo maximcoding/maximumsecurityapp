@@ -39,9 +39,6 @@ export const useLogin = () => {
         if (userProfile.email && !authUser?.emailVerified) {
             return navigate(SCREENS.VerificationEmail, {email: userProfile.email});
         }
-        if (isFirstTimeOpen) {
-            return navigate(NAVIGATIONS.OnBoarding);
-        }
         setIsAuthenticated(true);
     }, [isFirstTimeOpen, setIsAuthenticated]);
 
@@ -65,15 +62,12 @@ export const useLogin = () => {
         if (result.isCancelled) {
             throw 'User cancelled the login process';
         }
-
         const data = await AccessToken.getCurrentAccessToken();
         if (!data) {
             throw 'Something went wrong obtaining access token';
         }
-
         const facebookCredential = auth.FacebookAuthProvider.credential(data.accessToken);
-        const res = await auth().signInWithCredential(facebookCredential);
-        return res;
+        return await auth().signInWithCredential(facebookCredential);
     }, []);
 
     const handleGoogleLogin = useCallback(async () => {

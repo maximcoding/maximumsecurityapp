@@ -33,7 +33,7 @@ interface FormData {
 }
 
 export const Signup: FC<SignupScreenProps> = () => {
-    const {registerUser} = useStore((state) => state); // Assuming registerUser is available from the store.
+    const registerUser = useStore((state) => state.registerUser);
     const {cameraShot, shotUri, openCamera} = useCamera({
         cameraType: "front",
         mediaType: "photo",
@@ -103,18 +103,15 @@ export const Signup: FC<SignupScreenProps> = () => {
             if (phone) {
                 phone = formatPhoneNumberWithCountryCode(phone, "972");
             }
-            const onSuccess = () => {
-                navigate(SCREENS.VerificationEmail);
-            }
-            registerUser(
+            await registerUser(
                 data.email,
                 phone,
                 data.password,
                 cameraShot,
                 data.firstName,
-                data.lastName,
-                onSuccess
+                data.lastName
             );
+            navigate(SCREENS.VerificationEmail);
         } catch (error) {
             console.error(error);
         } finally {

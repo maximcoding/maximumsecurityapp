@@ -33,7 +33,6 @@ export const VerificationCode = ({route}) => {
         userProfile,
         isLoading,
         setIsLoading,
-        setIsAuthenticated,
         setAuthUser,
         updateUser
     } = useStore();
@@ -135,12 +134,15 @@ export const VerificationCode = ({route}) => {
             navigate(USER_MENU_SCREENS.AccountSettings);
             return;
         }
-        setIsAuthenticated(true);
     }
     const onSuccess = () => {
         setIsLoading(false);
         showToast(t(VerificationMessage.PhoneVerified));
         onContinue();
+    }
+
+    const onVerifyLater = () => {
+        navigate(SCREENS.SignupSuccess);
     }
 
     const verifyCode = async () => {
@@ -285,7 +287,7 @@ export const VerificationCode = ({route}) => {
             {!showResend && <CountdownTimer initialSeconds={60} onTimeout={onTimeout}/>}
             {!hasCode && showResend && <Button onPress={resendCode} title={t('resendCode')}/>}
             {!isLoading && hasCode && <Button onPress={handleOkPress} title={t('ok')}/>}
-            {!showResend && !hasCode && <Button title={t('verifyLater')} onPress={onContinue}/>}
+            {!showResend && !hasCode && <Button title={t('verifyLater')} onPress={onVerifyLater}/>}
         </View>
     </Screen>
 

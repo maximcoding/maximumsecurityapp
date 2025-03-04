@@ -16,7 +16,6 @@ import {useStore} from "../../store/app.store";
 import {useAuthService} from "../../services/auth.service";
 import {VerificationMessage} from "../../types/error";
 import {Screen} from "../../components/Screen/Screen";
-import {useIsFirstTimeOpen} from "../../hooks/useIsFirstTimeOpen";
 import {auth} from "../../../firebase.config";
 import CountdownTimer from "../../components/Countdown/Countdown";
 import {Button} from "../../components";

@@ -7,6 +7,7 @@ import {FirebaseErrorCode} from "../types/error";
 import {useAuthService} from "../services/auth.service";
 import {Alert} from "react-native";
 import {UserRole} from "../types";
+import auth from "@react-native-firebase/auth";
 
 export interface Credentials {
     email: string,
@@ -52,6 +53,7 @@ type Actions = {
     setEmailError: (emailError: string) => void;
     setPasswordError: (passwordError: string) => void;
     reset: () => void;
+    checkAuthState: () => void;
 }
 
 export type AuthState = State & Actions;
@@ -74,6 +76,7 @@ const InitialState: State = {
 const {
     updateUser,
     getUser,
+    isFirebaseUserExist,
 } = useApiService();
 
 const {
@@ -104,7 +107,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
             if (user) {
                 setAuthUser(user);
                 set({email});
-                set({password})
+                set({password});
                 const savedUser = await getUser(user.uid);
                 savedUser.language = userProfile.language;
                 savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
@@ -119,12 +122,12 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
         }
     },
     registerUser: async (email: string,
-                     phone: string,
-                     password: string,
-                     imageData: ImageData,
-                     firstName: string,
-                     lastName: string,
-                     onSuccess?: (email: string, phone: string) => any) => {
+                         phone: string,
+                         password: string,
+                         imageData: ImageData,
+                         firstName: string,
+                         lastName: string,
+                         onSuccess?: (email: string, phone: string) => any) => {
         const {createUser, uploadUserImage, userProfile, setAuthUser} = useStore.getState();
         try {
             const credential = await createUserWithEmailAndPassword(email, password);
@@ -147,7 +150,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
             }
             set({email});
             set({password});
-            onSuccess(email, phone);
+            return email;
         } catch (err: any) {
             get().setAuthError(err);
             throw err;
@@ -201,5 +204,35 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
         state.resetSettings();
         return set(InitialState);
     },
+    // Set user on app launch
+    checkAuthState: async () => {
+        const {setUserProfile, setAuthError} = useStore.getState();
+        const result = await isFirebaseUserExist();
+        const userExists = result.data['userExists'];
+        const disabled = result.data['disabled'];
+        const user = auth().currentUser;
+        if (user && userExists && !disabled) {
+            try {
+                const savedUser = await getUser(user.uid);
+                savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
+                await updateUser(user.uid, {
+                    ...savedUser,
+                    lastSignInTime: user['lastSignInTime'] || new Date().valueOf()
+                });
+                setUserProfile(savedUser);
+                set({uid: user.uid, email: user.email, authUser: user});
+            } catch (authError) {
+                setAuthError(authError);
+            }
+        } else {
+            get().setUserUid(null);
+            set({
+                email: null,
+                password: null,
+                authUser: null,
+                isAuthenticated: false,
+            });
+        }
+    }
 });
 

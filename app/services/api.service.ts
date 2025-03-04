@@ -15,6 +15,8 @@ import debounce from "../utils/debounce.ts";
 import {TimersReportDelay} from "../types/timersReportDelay.ts";
 import {SystemEvent} from "../types/sysResponse.ts";
 import {SirenWireless} from "../types/sirens.ts";
+import {FirebaseFunctionsTypes} from "@react-native-firebase/functions";
+import HttpsCallableResult = FirebaseFunctionsTypes.HttpsCallableResult;
 
 export enum DBEventType {
     value = "value",
@@ -245,6 +247,15 @@ class ApiService implements IApiService {
             return result.data['user'];
         } catch (error) {
             console.error('searchUserByEmail err: ', error);
+            throw error;
+        }
+    }
+
+    isFirebaseUserExist = async () => {
+        try {
+            return await functions().httpsCallable('isFirebaseUserExist')(null);
+        } catch (error) {
+            console.error('isAuthenticated err: ', error);
             throw error;
         }
     }

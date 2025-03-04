@@ -19,12 +19,15 @@ import {Spinner} from "../components/Spinner";
 import {StackScreenOptions} from "./options/StackScreenOptions";
 import {VerificationEmail} from "../screens/Auth/VerificationEmail";
 import ForgotPassword from "../screens/Auth/ForgotPassword";
+import {SignupSuccess} from "../screens/Auth/SignupSuccess.tsx";
+import {OnBoardingStack} from "../screens/OnBoarding/OnBoarding.tsx";
 
 export type AuthTabsScreen = {
     [SCREENS.Languages]: undefined
     [SCREENS.Login]: undefined,
     [SCREENS.Signup]: undefined
     [SCREENS.SignupSuccess]: undefined
+    [NAVIGATIONS.OnBoarding]: undefined,
 }
 
 const Stack = createStackNavigator<any>();
@@ -46,8 +49,10 @@ export const AuthStack = () => {
     return (<Stack.Navigator screenOptions={props => AuthStackOptions(props, t, isFirstTimeOpen)}
                              initialRouteName={initialRoute}>
         <Stack.Screen name={NAVIGATIONS.AuthTabsView} component={AuthTabsView}/>
+        <Stack.Screen options={{headerShown: false}} name={NAVIGATIONS.OnBoarding} component={OnBoardingStack}/>
         <Stack.Screen options={{headerShown: false}} name={SCREENS.Languages} component={Languages}/>
         <Stack.Group screenOptions={props => ModalAuthOptions(props)}>
+            <Stack.Screen name={SCREENS.SignupSuccess} component={SignupSuccess}/>
             <Stack.Screen name={SCREENS.VerificationCode} component={VerificationCode}/>
             <Stack.Screen name={SCREENS.VerificationEmail} component={VerificationEmail}/>
             <Stack.Screen name={SCREENS.ForgotPassword} component={ForgotPassword}/>

@@ -5,13 +5,12 @@ import {useIsFocused} from "@react-navigation/native";
 import {useIsForeground} from "../../hooks/useIsForeground";
 import {useStore} from "../../store/app.store";
 import {useDetectorValidator} from "../../hooks/useDetectorValidator";
-import {Gesture, GestureDetector} from "react-native-gesture-handler";
-import {runOnJS} from "react-native-reanimated";
 import {requestAndroidCameraPermission} from "../../utils/permissions";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {palette, spacing} from "../../theme";
 import {IconSize} from "../../theme/sizing";
 import {Alert, SafeAreaView, StyleSheet, TouchableOpacity, View} from "react-native";
+import { GestureDetector, Gesture } from 'react-native-gesture-handler';
 
 export const QRCamera = ({navigation, route}) => {
 
@@ -68,9 +67,9 @@ export const QRCamera = ({navigation, route}) => {
     };
 
     const gesture = Gesture.Tap()
-        .onEnd(({x, y}) => {
-            runOnJS(focus)({x, y})
-        })
+        .onEnd((event) => {
+            focus({ x: event.x, y: event.y });
+        });
 
     useEffect(() => {
         if (isIOS) {

@@ -8,16 +8,7 @@ export const useIsFirstTimeOpen = () => {
 
     const [isLoading, setIsLoading] = useState(true);
     const [isFirstTimeOpen, setIsFirstTimeOpen] = useState(true);
-    const navigation = useNavigation();
-
-    const restartNavigation = () => {
-        navigation.dispatch(
-            CommonActions.reset({
-                index: 0,
-                routes: [{ name: NAVIGATIONS.HomeTabs }],
-            })
-        );
-    };
+    const setIsAuthenticated = useStore(state => state.setIsAuthenticated)
     const init = async () => {
         const result = await cacheStorage.getString(isFirstTimeOpenKey);
         setIsFirstTimeOpen(result === null);
@@ -27,7 +18,7 @@ export const useIsFirstTimeOpen = () => {
     const handleOnBoardingDone = async () => {
         setIsFirstTimeOpen(false);
         await cacheStorage.set(isFirstTimeOpenKey, false);
-        restartNavigation();
+        setIsAuthenticated(true);
     }
 
     useEffect(() => {

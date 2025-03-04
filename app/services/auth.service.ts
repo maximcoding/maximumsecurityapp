@@ -1,5 +1,6 @@
-import {auth, messaging} from "../../firebase.config";
+import {messaging, auth} from "../../firebase.config";
 import {Alert} from "react-native";
+import {FirebaseErrorCode} from "../types/error.ts";
 
 
 interface IAuthService {
@@ -18,7 +19,7 @@ class AuthService implements IAuthService {
         try {
             return await auth().createUserWithEmailAndPassword(email, password);
         } catch (err) {
-            Alert.alert('User registration failed', err.message);
+            Alert.alert(err.code, err.message);
             throw err;
         } finally {
         }
@@ -29,6 +30,7 @@ class AuthService implements IAuthService {
         try {
             return await auth().signInWithEmailAndPassword(email, password);
         } catch (err) {
+            Alert.alert(err.code, err.message);
             throw err;
         } finally {
         }

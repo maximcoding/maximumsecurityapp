@@ -39,6 +39,20 @@ export const Login: FC<any> = (props) => {
         navigate(SCREENS.ForgotPassword);
     };
 
+    const handleFacebook = async () => {
+        if (isKeyboardOpen) {
+            return;
+        }
+        await handleFacebookLogin();
+    }
+
+    const handleGoogle = async () => {
+        if (isKeyboardOpen) {
+            return;
+        }
+        await handleGoogleLogin();
+    }
+
     return (<View style={$screenWithPadding}>
         <View style={[styles.login, $flex1]}>
             <EmailInput error={emailError} value={email} setValue={setEmail}/>
@@ -60,15 +74,15 @@ export const Login: FC<any> = (props) => {
         <View style={[styles.orContainer, $row, {paddingVertical: spacing.xl}, isKeyboardOpen && {opacity: 0}]}>
             <Text style={styles.orText}>{t('or')}</Text>
         </View>
-        <View  style={[styles.center, $row]}>
+        <View style={[styles.center, $row]}>
             <TouchableOpacity
                 style={[styles.socialIcons, isKeyboardOpen && {opacity: 0}]}
-                onPress={handleGoogleLogin}>
+                onPress={handleGoogle}>
                 <ImageSvg.Google height={70} width={70}></ImageSvg.Google>
             </TouchableOpacity>
             <TouchableOpacity
                 style={[styles.socialIcons, isKeyboardOpen && {opacity: 0}]}
-                onPress={handleFacebookLogin}>
+                onPress={handleFacebook}>
                 <ImageSvg.Facebook height={70} width={70}></ImageSvg.Facebook>
             </TouchableOpacity>
         </View>

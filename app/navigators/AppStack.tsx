@@ -9,7 +9,7 @@ import {useStore} from "../store/app.store";
 import {AuthStack} from "./AuthStack";
 // import BootSplash from 'react-native-bootsplash';
 import {Loader} from "../components/Loader";
-import {StatusBar, View, ViewStyle} from "react-native";
+import {StatusBar, ViewStyle} from "react-native";
 import {palette} from "../theme";
 
 /**
@@ -47,14 +47,20 @@ import {GestureHandlerRootView} from "react-native-gesture-handler";
 
 export const AppStack = (props: AppStackProps) => {
     // Directly select isAuthenticated from Zustand store
-    const isAuthenticated = useStore(state => state.isAuthenticated);
-    const { theme } = useStore();
+    const checkAuthState = useStore(state => state.checkAuthState);
+    const isAuthenticated = useStore((state) => state.isAuthenticated);
+    const theme = useStore((state) => state.theme);
     const { initialState, onStateChange, isRestored } = useNavigationPersistence(PERSISTENCE_KEY);
     useBackButtonHandler((routeName) => exitRoutes.includes(routeName));
 
     const onReady = () => {
         // BootSplash.hide({fade: true});
     }
+
+    useEffect(() => {
+        checkAuthState();
+    }, []);
+
 
     if (!isRestored) {
         return <Loader />;
