@@ -48,6 +48,7 @@ export const VerificationEmail = () => {
         if (phone && !phoneVerified) {
             navigate(SCREENS.VerificationCode, {phone});
         }
+        navigate(SCREENS.SignupSuccess);
     }
 
     const checkEmail = () => {
@@ -72,7 +73,7 @@ export const VerificationEmail = () => {
 
 
     useEffect(() => {
-        if (authUser?.emailVerified && userProfile && !userProfile?.emailVerified) {
+        if (authUser?.emailVerified) {
             onSuccess();
         }
     }, [authUser, userProfile]);

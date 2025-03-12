@@ -5,7 +5,6 @@ import {IconSvg} from "../../../../components";
 import {palette, spacing} from "../../../../theme";
 import {IconName} from "../../../../assets";
 import {IconSize} from "../../../../theme/sizing";
-import {RedButton} from "../../../../components/Buttons/RedButton";
 import {useTranslation} from "react-i18next";
 import {useStore} from "../../../../store/app.store";
 import {SearchItem} from "../../../../components/TextInput/SearchItem";
@@ -14,7 +13,6 @@ import {defaultPartition, SystemParamPartition} from "../../../../types/systemPa
 import {AddHubState} from "./AllDevices/AddHubState";
 import {incrementId} from "../../../../utils/detector-utils";
 import {Screen} from "../../../../components/Screen/Screen";
-import {ConfirmModal} from "../../../../components/Modal/ConfirmModal";
 import {navigate} from "../../../../navigators";
 import {SCREENS} from "../../../index";
 import {Loader} from "../../../../components/Loader";

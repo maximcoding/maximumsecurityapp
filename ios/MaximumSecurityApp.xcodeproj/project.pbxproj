@@ -193,6 +193,7 @@
 		A313332FA0E54817A2E40A62 /* russia.svg in Resources */ = {isa = PBXBuildFile; fileRef = 088A336ADE42483AB33E720F /* russia.svg */; };
 		AE58BE74CD734B4697EAD94C /* spain.svg in Resources */ = {isa = PBXBuildFile; fileRef = 25E1F3DD276F4C639E00CF5C /* spain.svg */; };
 		8D69AD5AD3D847949EA3EFED /* usa.svg in Resources */ = {isa = PBXBuildFile; fileRef = 356F8B2CCB5E48DEBA26E26D /* usa.svg */; };
+		FAEC67028A32465B80497C5B /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4DA1848EB40540ADA4F8BEF2 /* Colors.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -422,6 +423,7 @@
 		088A336ADE42483AB33E720F /* russia.svg */ = {isa = PBXFileReference; name = "russia.svg"; path = "../app/assets/flags/russia.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		25E1F3DD276F4C639E00CF5C /* spain.svg */ = {isa = PBXFileReference; name = "spain.svg"; path = "../app/assets/flags/spain.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		356F8B2CCB5E48DEBA26E26D /* usa.svg */ = {isa = PBXFileReference; name = "usa.svg"; path = "../app/assets/flags/usa.svg"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		4DA1848EB40540ADA4F8BEF2 /* Colors.xcassets */ = {isa = PBXFileReference; name = "Colors.xcassets"; path = "MaximumSecurityApp/Colors.xcassets"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = folder.assetcatalog; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -474,6 +476,7 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
+				4DA1848EB40540ADA4F8BEF2 /* Colors.xcassets */,
 			);
 			name = MaximumSecurityApp;
 			sourceTree = "<group>";
@@ -1018,6 +1021,7 @@
 				A313332FA0E54817A2E40A62 /* russia.svg in Resources */,
 				AE58BE74CD734B4697EAD94C /* spain.svg in Resources */,
 				8D69AD5AD3D847949EA3EFED /* usa.svg in Resources */,
+				FAEC67028A32465B80497C5B /* Colors.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
