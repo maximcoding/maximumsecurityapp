@@ -1,6 +1,6 @@
 {
   "name": "MaximumSecurityApp",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "private": true,
   "scripts": {
     "release": "standard-version",
@@ -13,7 +13,8 @@
     "android:prebuild:assets": "npx mkdirp android/app/src/main/assets/ && react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res/",
     "android:build": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res",
     "android:build:apk": "cd android && ./gradlew assembleDebug && cd .. && open android/app/build/outputs/apk",
-    "android:build:release": "npx react-native build-android --mode=release",
+    "android:biuld:release": "cd android && ./gradlew assembleRelease && cd .. && open android/app/build/outputs/apk",
+    "android:build:release:store": "npx react-native build-android --mode=release",
     "android:clean": "rm -rf ./android/app/.cxx Debug Release",
     "ios": "react-native run-ios",
     "lint": "eslint .",
@@ -37,7 +38,6 @@
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
     "test": "jest",
     "link": "npx react-native-asset",
-    "postinstall": "node scripts/install-platform-deps.js",
     "windows": "react-native run-windows"
   },
   "dependencies": {
@@ -66,7 +66,7 @@
     "react-hook-form": "^7.46.1",
     "react-i18next": "^13.2.2",
     "react-native": "0.74.7",
-    "react-native-bootsplash": "6.0.0-beta.8",
+    "react-native-bootsplash": "6.3.3",
     "react-native-date-picker": "^5.0.3",
     "react-native-devsettings": "^1.0.5",
     "react-native-dynamic-vector-icons": "2.0.0",

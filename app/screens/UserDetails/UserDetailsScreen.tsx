@@ -1,6 +1,6 @@
 import {useStore} from "../../store/app.store";
 import {useApiService} from "../../services/api.service";
-import React, {FC, useCallback, useEffect, useLayoutEffect, useState} from "react";
+import React, {FC, useCallback, useEffect, useLayoutEffect, useMemo, useState} from "react";
 import {
     $borderRadius,
     $grayedOut,
@@ -44,6 +44,8 @@ export interface IUserDetailsScreenProps {
     isNew: boolean;
     user: any;
 }
+
+const minDate = minimumDate();
 
 export const UserDetailsScreen = ({route, navigation}) => {
 
@@ -94,6 +96,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
 
     const [isEditable, setIsEditable] = useState(false);
 
+    const datePickerDate = useMemo(() => {
+        return userExpiration ? new Date(userExpiration) : new Date()
+    }, [userExpiration]);
+
     const isTechnician = (!userRole || userRole === UserRole.Technician) && userUID;
     const sendEmail = () => {
         const email = 'example@example.com';
@@ -123,20 +129,26 @@ export const UserDetailsScreen = ({route, navigation}) => {
         }
     }
     const saveExpiration = async (userExpiration, code) => {
-        setIsLoading(true);
-        const isTechnician = (!userRole || userRole === UserRole.Technician) && userUID;
         try {
-            const expiration = userExpiration === '' ? new Date(userExpiration).getTime() : 0;
-            if (isTechnician) {
-                await updateTechExpiration(selectedHubId, userExpiration);
-                await updateTechCode(selectedHubId, code?.toString());
-            } else {
-                await updateUserExpiration(selectedHubId, userUID, expiration);
+            let expirationTime = 0;
+            if (!!userExpiration) {
+                expirationTime = new Date(userExpiration).getTime();
+            }
+            switch (userRole) {
+                case UserRole.Technician:
+                    await updateTechExpiration(selectedHubId, userExpiration);
+                    if (code) {
+                        await updateTechCode(selectedHubId, code?.toString());
+                    }
+                    return;
+                case UserRole.Owner:
+                case UserRole.Operator:
+                default:
+                    await updateUserExpiration(selectedHubId, userUID, expirationTime);
             }
         } catch (e) {
             console.log('saveExpiration err :', e);
         }
-        setIsLoading(false);
     }
     const loadUserAccess = async (selectedUID: string, newUser?: boolean) => {
         try {
@@ -259,7 +271,6 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 }
             }
             await saveExpiration(userExpiration, userCode);
-            setIsLoading(false);
             if (isNewUser) {
                 showToast(t('userHasBeenAdded'))
                 setIsNewUser(false);
@@ -333,7 +344,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
         setIsEditable(!isEditable);
     }, [isEditable]);
 
-    const handleRoleChange = (role: UserRole) => setUserRole(UserRole[role]);
+    const handleRoleChange = (role: UserRole) => {
+        setUserRole(role);
+    }
 
     useEffect(() => {
         if (role) {
@@ -509,10 +522,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
             modal
             title={t('expirationTime')}
             mode={'datetime'}
-            minimumDate={minimumDate()}
+            minimumDate={minDate}
             open={openDatePicker}
             is24hourSource={'device'}
-            date={userExpiration ? new Date(userExpiration) : new Date()}
+            date={datePickerDate}
             onConfirm={(value) => handleConfirmDate(value)}
             onCancel={handleCancelDate}
         />
@@ -532,7 +545,7 @@ const styles = StyleSheet.create({
     phonePress: {flexDirection: 'row', alignContent: 'center', justifyContent: 'flex-start', alignItems: 'center'},
     phone: {flexDirection: 'row', paddingRight: spacing.xs},
     enabledContainer: {flexDirection: 'row', justifyContent: 'center', alignContent: 'center'},
-    enabled: {...$textSmallWhite, minWidth: 64, left: 20},
+    enabled: {...$textSmallWhite, minWidth: 64, left: 20, top: 10},
     unverified: {padding: 0, ...$textSmallGray, bottom: 1},
     uidRow: {backgroundColor: palette.black, paddingVertical: 10},
     nameRow: {paddingVertical: 0, ...$listItem},

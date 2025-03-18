@@ -207,24 +207,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
     // Set user on app launch
     checkAuthState: async () => {
         const {setUserProfile, setAuthError} = useStore.getState();
-        const result = await isFirebaseUserExist();
-        const userExists = result.data['userExists'];
-        const disabled = result.data['disabled'];
-        const user = auth().currentUser;
-        if (user && userExists && !disabled) {
-            try {
-                const savedUser = await getUser(user.uid);
-                savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
-                await updateUser(user.uid, {
-                    ...savedUser,
-                    lastSignInTime: user['lastSignInTime'] || new Date().valueOf()
-                });
-                setUserProfile(savedUser);
-                set({uid: user.uid, email: user.email, authUser: user});
-            } catch (authError) {
-                setAuthError(authError);
-            }
-        } else {
+        const logout = () => {
             get().setUserUid(null);
             set({
                 email: null,
@@ -232,6 +215,31 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
                 authUser: null,
                 isAuthenticated: false,
             });
+        }
+        try {
+            const result = await isFirebaseUserExist();
+            const userExists = result.data['userExists'];
+            const disabled = result.data['disabled'];
+            const user = auth().currentUser;
+            if (user && userExists && !disabled) {
+                try {
+                    const savedUser = await getUser(user.uid);
+                    savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
+                    await updateUser(user.uid, {
+                        ...savedUser,
+                        lastSignInTime: user['lastSignInTime'] || new Date().valueOf()
+                    });
+                    setUserProfile(savedUser);
+                    set({uid: user.uid, email: user.email, authUser: user});
+                } catch (authError) {
+                    setAuthError(authError);
+                }
+                return;
+            } else {
+                logout();
+            }
+        } catch (e) {
+            logout();
         }
     }
 });

@@ -55,7 +55,9 @@ const hub_shabbat = (hubId: string) => `devices/${hubId}/desired/configs/sysPara
 // https://rnfirebase.io/database/usage
 
 export const readFirebase = async (path: string) => {
-    console.info(`[req][read] ${path}`);
+    if (__DEV__) {
+        console.info(`[req][read] ${path}`);
+    }
     try {
         const res = await databaseRef(path).once('value');
         return res.val();
