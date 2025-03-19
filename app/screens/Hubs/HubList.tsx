@@ -126,13 +126,13 @@ export const HubsList = ({navigation, showSelected}: HubListProps) => {
     return (
         <ScreenX preset="scroll" contentContainerStyle={$flex1}
                  safeAreaEdges={["top", "bottom"]}>
-            <ConfirmRemoveModal
+            {itemToRemove && <ConfirmRemoveModal
                 title={'hubDeviceRemoval'}
                 isVisible={isModalVisible}
-                removeText={`${selectedHubName}?`}
+                removeText={`${itemToRemove?.id || itemToRemove.name}?`}
                 onDismiss={hideConfirmModal}
                 onConfirm={confirmRemove}
-            />
+            />}
             {showSelected && <SelectedHubSection
                 downloadUrl={downloadUrl}
                 isEditable={isEditable}
@@ -193,12 +193,12 @@ const SelectedHubSection = ({
 // Separate Component for RenderList
 const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
 
-    const swipeContent = () => {
+    const swipeContent = (hub) => {
         return <View style={$rowCenter}>
             {/*<View style={{paddingHorizontal: spacing.lg}}>*/}
             {/*    <IconSvg name={IconName.File}/>*/}
             {/*</View>*/}
-            <RemoveButton onPress={onRemoveHub}/>
+            <RemoveButton onPress={() => onRemoveHub(hub)}/>
         </View>
     }
 
@@ -208,7 +208,7 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
 
     return (<ScrollView style={[$flex1, $screenPadding]}>
             {hubList && hubList.map((hub: HubUnit) => (
-                <SwipeListItem key={hub.id} swipeContent={swipeContent()}>
+                <SwipeListItem key={hub.id} swipeContent={swipeContent(hub)}>
                     <View style={styles.hubItem}>
                         <TouchableOpacity onPress={() => onPressHub(hub)} style={styles.hubDetails}>
                             <Image source={ImagePng.HubBlack} style={styles.hubImage}/>
