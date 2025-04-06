@@ -4,7 +4,7 @@ import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {useTranslation} from "react-i18next";
 
 import {Avatar} from "../../../../components/Avatar/Avatar";
-import {Button, ScreenX} from "../../../../components";
+import {ScreenX} from "../../../../components";
 import {PageTitle} from "../../../../components/Titles/PageTitle";
 import {PressTamperAnimation} from "./PressTamperAnimation";
 import CountdownTimer from "../../../../components/Countdown/Countdown.tsx";
@@ -24,7 +24,7 @@ import {AddDeviceStackList, AddDeviceStackScreenProps} from "../../../../navigat
 import {Zone} from "../../../../types/zone";
 import {SystemParamPartition} from "../../../../types/systemParams";
 import {Loader} from "../../../../components/Loader.tsx";
-import {useIsFocused, useNavigation} from "@react-navigation/native";
+import {useIsFocused} from "@react-navigation/native";
 
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.PressTamperScreen> {
@@ -49,7 +49,6 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     const [commandListener, setCommandListener] = useState<any>(null);
     const [reportedDetectorRef, setReportedDetectorRef] = useState<any>(null);
     const [reportedDetectorCmdRef, setReportedDetectorCmdRef] = useState<any>(null);
-    const [learning, setLearning] = useState(false);
     const [commandTime, setCommandTime] = useState<string>();
 
     // Handlers
@@ -81,11 +80,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     };
 
     const zoneCommand = async () => {
-        if (learning) {
-            return; // Prevent duplicate calls if already learning
-        }
-        setLearning(true);
-        await removeReportedDetectors(selectedHubId);
+        removeReportedDetectors(selectedHubId);
         await cmdZoneLearnStart(uid, selectedHubId, commandResponse);
         setCommandTime(new Date().getTime().toString());
         if (__DEV__) showToast("Learn start");
@@ -153,11 +148,8 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         };
     }, [selectedHubId]);
 
-    useEffect(() => {
-        if (showPressTamper) {
-            zoneCommand();
-        }
-    }, [showPressTamper]);
+    useEffect(listenReportedCommand, [selectedHubId, reportedDetectorCmdRef]);
+    useEffect(listenReportedDetector, [selectedHubId, reportedDetectorRef]);
 
     useEffect(() => {
         if (inputValid && serialNumber) {
@@ -167,22 +159,16 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     }, [inputValid, serialNumber]);
 
     const onTimeout = async (intervalId: number) => {
-        removeReportedDetectors(selectedHubId);
         clearInterval(intervalId);
-        cmdZoneLearnStart(uid, selectedHubId, commandResponse);
+        await removeReportedDetectors(selectedHubId);
+        await cmdZoneLearnStop(uid, selectedHubId, commandResponse);
+        await cmdZoneLearnStart(uid, selectedHubId, commandResponse);
     };
-
-    useEffect(() => {
-        if (detectorListener && learning) {
-            cmdZoneLearnStart(uid, selectedHubId, commandResponse);
-        }
-    }, [detectorListener]);
-
 
     const isFocused = useIsFocused();
     useEffect(() => {
         if (isFocused) {
-            cmdZoneLearnStart(uid, selectedHubId, commandResponse);
+            zoneCommand();
         }
     }, [isFocused]);
 
