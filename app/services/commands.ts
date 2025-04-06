@@ -20,6 +20,13 @@ export const cmdZoneLearnStart = async (uid: string, selectedHubId: string, onRe
     debounce(call(), 500);
 }
 
+export const cmdZoneLearnStop = async (uid: string, selectedHubId: string, onResponse: (res: any) => any) => {
+    const time = new Date().getTime().toString();
+    const cmd = `zone learn stop :${time}:${uid}`;
+    const call = async () => writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    debounce(call(), 500);
+}
+
 export const cmdFullArm = async (selectedHubId: string, pinCode: string, uid: string, onResponse: any) => {
     const time = new Date().getTime().toString();
     const cmd = `full arm ${pinCode}:${time}:${uid}`;

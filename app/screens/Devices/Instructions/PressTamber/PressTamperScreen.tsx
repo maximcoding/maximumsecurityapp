@@ -13,7 +13,7 @@ import {$bottomButton, $screenWithPadding} from "../../../../shared/styles";
 import {SCREENS} from "../../../index";
 
 import {databaseRef, DBEventType, useApiService} from "../../../../services/api.service";
-import {cmdZoneLearnStart} from "../../../../services/commands";
+import {cmdZoneLearnStart, cmdZoneLearnStop} from "../../../../services/commands";
 import {useStore} from "../../../../store/app.store";
 import {useDetectorValidator} from "../../../../hooks/useDetectorValidator";
 import {useAndroidToast} from "../../../../hooks/useAndroidToast";
@@ -24,6 +24,7 @@ import {AddDeviceStackList, AddDeviceStackScreenProps} from "../../../../navigat
 import {Zone} from "../../../../types/zone";
 import {SystemParamPartition} from "../../../../types/systemParams";
 import {Loader} from "../../../../components/Loader.tsx";
+import {useIsFocused, useNavigation} from "@react-navigation/native";
 
 
 interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.PressTamperScreen> {
@@ -50,7 +51,6 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     const [reportedDetectorCmdRef, setReportedDetectorCmdRef] = useState<any>(null);
     const [learning, setLearning] = useState(false);
     const [commandTime, setCommandTime] = useState<string>();
-    const [showResend, setShowResend] = useState(false);
 
     // Handlers
     const handleDone = () => {
@@ -154,13 +154,10 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     }, [selectedHubId]);
 
     useEffect(() => {
-        if (!showPressTamper) {
+        if (showPressTamper) {
             zoneCommand();
         }
     }, [showPressTamper]);
-
-    useEffect(listenReportedCommand, [selectedHubId, reportedDetectorCmdRef]);
-    useEffect(listenReportedDetector, [selectedHubId, reportedDetectorRef]);
 
     useEffect(() => {
         if (inputValid && serialNumber) {
@@ -169,25 +166,31 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         }
     }, [inputValid, serialNumber]);
 
-    const onTimeout = (intervalId: number) => {
-        setLearning(false);
-        setShowPressTamper(false);
-        onRetryPress();
+    const onTimeout = async (intervalId: number) => {
+        removeReportedDetectors(selectedHubId);
         clearInterval(intervalId);
-    };
-
-    const onRetryPress = () => {
-        setShowPressTamper(true);
-        if (!learning) {
-            setShowResend(false);
-            zoneCommand();
-        }
+        cmdZoneLearnStart(uid, selectedHubId, commandResponse);
     };
 
     useEffect(() => {
-        // TODO for TEST Purposes
-        // listenCallBack({"CD5512": {"type": 10, "updated": "2024-01-02 14:40:35"}, "active": 1});
-    }, []);
+        if (detectorListener && learning) {
+            cmdZoneLearnStart(uid, selectedHubId, commandResponse);
+        }
+    }, [detectorListener]);
+
+
+    const isFocused = useIsFocused();
+    useEffect(() => {
+        if (isFocused) {
+            cmdZoneLearnStart(uid, selectedHubId, commandResponse);
+        }
+    }, [isFocused]);
+
+    // TODO for TEST Purposes
+    // useEffect(() => {
+    // listenCallBack({"CD5512": {"type": 10, "updated": "2024-01-02 14:40:35"}, "active": 1});
+    // }, [learning]);
+
 
     return (
         <ScreenX style={styles.screen} preset="scroll" contentContainerStyle={styles.container}

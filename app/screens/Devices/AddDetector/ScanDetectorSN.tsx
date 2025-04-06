@@ -1,11 +1,11 @@
-import React, {FC, useCallback, useEffect, useState} from "react"
+import React, {FC, useEffect, useLayoutEffect, useState} from "react"
 import {SCREENS} from "../../index";
 import {Button, ScreenX, TextInput} from "../../../components";
 import {$row, $screenWithPadding, $textCenter, $textSmallWhite, $textWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
 import {Text, TextStyle, TouchableOpacity, View, ViewStyle} from "react-native";
 import {fontSize, palette, spacing} from "../../../theme";
-import {RouteProp} from "@react-navigation/native";
+import {RouteProp, useIsFocused, useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {onNavigationLeave} from "../../../hooks/onNavigationLeave";
 import {normalize} from "@rneui/themed";
@@ -23,6 +23,7 @@ import {ErrorMessage, ValidationMessage} from "../../../types/error";
 import {PageIndicator} from "react-native-page-indicator";
 import {$indicatorStyle} from "../../../components/PagesView/PagesView.tsx";
 import {dontShowAgainKey, cacheStorage} from "../../../storage.ts";
+import {cmdZoneLearnStop} from "../../../services/commands.ts";
 
 export interface ScanDeviceSNRouteParams {
     code?: string;
@@ -56,6 +57,9 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
         setError,
         error,
     } = useDetectorValidator();
+
+    const {uid, selectedHubId, loadZones} = useStore();
+
 
     const onSuccess = (zone, partition) => {
         const {onContinue} = props;
@@ -155,6 +159,18 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
         setIsLoading(false);
     }, [error]);
 
+
+    const isFocused = useIsFocused();
+    useEffect(() => {
+        if (isFocused) {
+            cmdZoneLearnStop(uid, selectedHubId, (res) => {
+                if (res) {
+                    setIsLoading(false);
+                }
+            });
+        }
+    }, [isFocused]);
+
     return (
         <ScreenX
             style={$screenWithPadding}
@@ -186,7 +202,7 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
                         style={$otherOptionsStyle(isKeyboardOpen)}
                         onPress={handleOtherOptionsPress}>
                         <Text style={$otherOptionsText}>{t('otherOption')}</Text>
-                        <ChevronIcon size={24} styles={$otherOptionsBackIcon} direction={ChevronIconDir.right}/>
+                        <ChevronIcon size={24} direction={ChevronIconDir.right}/>
                     </TouchableOpacity>
                     <Button
                         onPress={handleFinish}
