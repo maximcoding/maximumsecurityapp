@@ -33,7 +33,7 @@ const CountdownTimer = ({initialSeconds, onTimeout}) => {
         setSeconds(initialSeconds);
     }, [initialSeconds]);
 
-    return (<Text style={$text}>{t('retryAfterSeconds', {seconds: formatTime(seconds)})}</Text>);
+    return (<Text style={$text}>{t('timeRemaining', {seconds: formatTime(seconds)})}</Text>);
 };
 
 export default CountdownTimer;

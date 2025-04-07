@@ -409,7 +409,7 @@
   "cameras": "Cameras",
   "retry": "Retry",
   "verifyLater": "Verify Later",
-  "retryAfterSeconds": "Retry after {{seconds}} seconds",
+  "timeRemaining": "Time remaining: {{seconds}}",
   "resendCode": "Resend code",
   "transferSystem": "Transfer System",
   "sensors": "Sensors",

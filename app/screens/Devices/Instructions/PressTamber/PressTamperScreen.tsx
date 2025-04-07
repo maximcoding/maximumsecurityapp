@@ -35,7 +35,7 @@ interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.Press
 
 
 export const PressTamperScreen = (props: PressTamperScreenProps) => {
-    const RETRY_TIMOUT_SEC = 90;
+    const RETRY_TIMOUT_SEC = 10;
     const {t} = useTranslation();
     const {uid, selectedHubId, loadZones} = useStore();
     const {removeReportedDetectors} = useApiService();
@@ -95,7 +95,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     // Listeners
     const listenReportedCommand = () => {
-        if (!commandListener && reportedDetectorCmdRef) {
+        if (reportedDetectorCmdRef) {
             const listener = reportedDetectorCmdRef.on(DBEventType.value, (snapshot) => retryZoneCommand(snapshot?.val()));
             setCommandListener(listener);
         }
@@ -109,7 +109,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         }
     };
     const listenReportedDetector = () => {
-        if (!detectorListener && reportedDetectorRef) {
+        if (reportedDetectorRef) {
             const listener = reportedDetectorRef.on(DBEventType.value, snapshot => listenCallBack(snapshot?.val()));
             setDetectorListener(listener);
         }
@@ -160,9 +160,10 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     const onTimeout = async (intervalId: number) => {
         clearInterval(intervalId);
-        await removeReportedDetectors(selectedHubId);
-        await cmdZoneLearnStop(uid, selectedHubId, commandResponse);
-        await cmdZoneLearnStart(uid, selectedHubId, commandResponse);
+        removeReportedDetectors(selectedHubId);
+        unListenReportedDetector();
+        unListenReportedCommand();
+        props.navigation.goBack();
     };
 
     const isFocused = useIsFocused();
@@ -174,8 +175,8 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     // TODO for TEST Purposes
     // useEffect(() => {
-    // listenCallBack({"CD5512": {"type": 10, "updated": "2024-01-02 14:40:35"}, "active": 1});
-    // }, [learning]);
+        // listenCallBack({"CD5512": {"type": 10, "updated": "2024-01-02 14:40:35"}, "active": 1});
+    // }, []);
 
 
     return (
