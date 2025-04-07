@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
         fontWeight: '600',
         letterSpacing: 0.5,
         fontSize: normalize(30),
-        paddingTop: 20,
+        paddingTop: 10,
     },
     subTitle: {
         ...$subtitleStyle,

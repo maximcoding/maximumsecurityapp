@@ -32,16 +32,17 @@ const isHex = (str: string) => {
 
 export const getSerialFromReportedDetector = (res) => {
     if (!res) {
-        return;
+        return null;
     }
-    const serial = Object.keys(res)[0];
-    if (!isHex(serial)) {
-        return;
+    const supportedToBeSerial = Object.keys(res).filter(isHex)[0];
+    if (!isHex(supportedToBeSerial)) {
+        console.log('getSerialFromReportedDetector : serial is not hex', supportedToBeSerial);
+        return null;
     }
-    const decType = Number(res[serial]?.type) || null;
-    if (serial && decType) {
+    const decType = Number(res[supportedToBeSerial]?.type) || null;
+    if (supportedToBeSerial && decType) {
         const hexType = decimalTypeToHex(decType);
-        return `${hexType}-${serial.trim()}`;
+        return `${hexType}-${supportedToBeSerial.trim()}`;
     }
 };
 

@@ -61,11 +61,8 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         try {
             const succeed: any = await validateAndSave(serialNumber);
             if (succeed) {
-                unListenReportedDetector();
-                unListenReportedCommand();
-                setShowPressTamper(true);
-                setSerialNumber(null);
-                navigate(SCREENS.AddDetectorSuccess, succeed);
+                showToast('deviceAdded');
+                finishScanning(succeed);
             } else {
                 const [_, hexId] = parseValue(serialNumber);
                 _alreadyExist(hexId);
@@ -75,15 +72,25 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         }
     };
 
+    const finishScanning = (succeed) => {
+        unListenReportedDetector();
+        unListenReportedCommand();
+        setShowPressTamper(true);
+        setSerialNumber(null);
+        navigate(SCREENS.AddDetectorSuccess, succeed);
+    }
+
     const commandResponse = (res) => {
-        if (res) showToast(res);
+        if (res) {
+            // showToast(res);
+        }
     };
 
     const zoneCommand = async () => {
         removeReportedDetectors(selectedHubId);
         await cmdZoneLearnStart(uid, selectedHubId, commandResponse);
         setCommandTime(new Date().getTime().toString());
-        if (__DEV__) showToast("Learn start");
+        // if (__DEV__) showToast("Learn start");
     };
 
     const retryZoneCommand = (res) => {
@@ -100,20 +107,31 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             setCommandListener(listener);
         }
     };
-
-    const listenCallBack = (response) => {
-        const sn = getSerialFromReportedDetector(response);
-        if (!serialNumber && sn) {
-            validateValue(sn);
-            setSerialNumber(sn);
-        }
-    };
     const listenReportedDetector = () => {
         if (reportedDetectorRef) {
             const listener = reportedDetectorRef.on(DBEventType.value, snapshot => listenCallBack(snapshot?.val()));
             setDetectorListener(listener);
         }
     };
+
+    const listenCallBack = (response) => {
+        // {"68318E": {"cfg": 1, "parameters": "0A,02,00,00,00,00,00,00,01,00,00,", "sts": 3, "type": 2, "updated": "2025-04-07 10:51:28"}, "active": 1}
+        // console.log('response', response);
+        const serialFromReported = getSerialFromReportedDetector(response);
+        // console.log('serialFromReported', serialFromReported);
+        if (!serialNumber && serialFromReported) {
+            setSerialNumber(serialFromReported);
+            validateValue(serialFromReported);
+        }
+    };
+
+    useEffect(() => {
+        // console.log('valid and save', inputValid, serialNumber);
+        if (inputValid && serialNumber) {
+            saveData(serialNumber);
+            setShowPressTamper(false);
+        }
+    }, [inputValid, serialNumber]);
 
     const unListenReportedDetector = () => {
         if (reportedDetectorRef && detectorListener) {
@@ -151,13 +169,6 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     useEffect(listenReportedCommand, [selectedHubId, reportedDetectorCmdRef]);
     useEffect(listenReportedDetector, [selectedHubId, reportedDetectorRef]);
 
-    useEffect(() => {
-        if (inputValid && serialNumber) {
-            setShowPressTamper(false);
-            saveData(serialNumber);
-        }
-    }, [inputValid, serialNumber]);
-
     const onTimeout = async (intervalId: number) => {
         clearInterval(intervalId);
         removeReportedDetectors(selectedHubId);
@@ -172,11 +183,6 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             zoneCommand();
         }
     }, [isFocused]);
-
-    // TODO for TEST Purposes
-    // useEffect(() => {
-        // listenCallBack({"CD5512": {"type": 10, "updated": "2024-01-02 14:40:35"}, "active": 1});
-    // }, []);
 
 
     return (
