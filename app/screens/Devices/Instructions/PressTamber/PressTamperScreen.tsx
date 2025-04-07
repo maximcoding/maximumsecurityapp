@@ -35,7 +35,7 @@ interface PressTamperScreenProps extends AddDeviceStackScreenProps<SCREENS.Press
 
 
 export const PressTamperScreen = (props: PressTamperScreenProps) => {
-    const RETRY_TIMOUT_SEC = 10;
+    const RETRY_TIMOUT_SEC = 90;
     const {t} = useTranslation();
     const {uid, selectedHubId, loadZones} = useStore();
     const {removeReportedDetectors} = useApiService();
