@@ -59,6 +59,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
 
     const onTimeout = async (intervalId: number) => {
         clearInterval(intervalId);
+        setReportedToSave([]);
         props.navigation.goBack();
     };
     const reportedCallBack = async (snapshot) => {
@@ -138,6 +139,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             return () => {
                 setShowPressTamper(false);
                 cmdZoneLearnStop(uid, selectedHubId);
+                setReportedToSave([]);
                 ref.off('value', reportedCallBack);
             };
         }
