@@ -31,8 +31,8 @@ export const useDetectorValidator = () => {
     // console.log(pattern.test("2-12345"));     // false (hex part is not 6 characters)
     // console.log(pattern.test("X-123456"));    // false (invalid detector type)
     // console.log(pattern.test("1D-12345G"));   // false (invalid hex character 'G')
-    const {getZones, addZone, updateZone, addSirenWireless} = useApiService();
-    const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
+    const {getZones, addZone, updateZone, addSirenWireless, getPartitions} = useApiService();
+    const {selectedHubId, partitions, setIsLoading, updatePartition} = useStore();
     const [error, setErrorState] = useState<string>();
     const [alreadyExistState, setAlreadyExistState] = useState<string>();
     // @ts-ignore
@@ -74,11 +74,13 @@ export const useDetectorValidator = () => {
                 const detector = {id: hexId, type: deviceType, params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
                 const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
                 if (zone) {
-                    const firstPartition = {...partitions[0]};
-                    const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
-                    zones.push(zone.id.toString());
-                    firstPartition.zones = zones.join(',');
-                    const partition = await updatePartition(firstPartition);
+                    const partitions = await getPartitions(selectedHubId);
+                    const zones = partitions[0]?.zones?.length ? partitions[0]?.zones.split(',') : [];
+                    if (!zones.includes(zone.id.toString())) {
+                        zones.push(zone.id.toString());
+                    }
+                    const updatedPartition = {...partitions[0], zones: zones.join(',')}
+                    const partition = await updatePartition(updatedPartition);
                     return {zone, partition}
                 }
             }
@@ -91,7 +93,10 @@ export const useDetectorValidator = () => {
         const zones = await getZones(selectedHubId);
         const zoneExist: Zone = zones?.find(zone => zone.detector.id === hexId);
         if (!inputValid) {
-            setError(!!zoneExist ? ValidationMessage.DeviceAlreadyAdded : null, {zoneName: zoneExist?.name, deviceId: hexId});
+            setError(!!zoneExist ? ValidationMessage.DeviceAlreadyAdded : null, {
+                zoneName: zoneExist?.name,
+                deviceId: hexId
+            });
         }
         return zoneExist;
     }

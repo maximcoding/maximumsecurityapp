@@ -193,6 +193,7 @@
   "minutes": "Minutes",
   "own": "Owner",
   "loading": "Loading...",
+  "saving": "Saving...",
   "updating": "Updating...",
   "processing": "Processing...",
   "pinCodeLow": "Pin code",

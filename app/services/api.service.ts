@@ -668,7 +668,7 @@ class ApiService implements IApiService {
             const zones = await this.getZones(deviceId);
             const zoneId = incrementId(zones);
             zone.name = zone.name || 'Zone ' + zoneId;
-            await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`, zone);
+            const done = await writeFirebase(`devices/${deviceId}/desired/configs/zones/${zoneId}`, zone);
             return {...zone, id: zoneId};
         } catch (err) {
             throw err

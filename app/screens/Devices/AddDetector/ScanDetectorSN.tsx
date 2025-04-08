@@ -71,7 +71,7 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
         if (isValid) {
             setIsLoading(true);
             validateAndSave(serialNumber)
-                .then(result => {
+                .then((result: { data: any, isValid: boolean }) => {
                     if (result.isValid) {
                         setIsLoading(false);
                         navigate(SCREENS.AddDetectorSuccess, result.data);
@@ -83,19 +83,37 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
     };
 
     const saveAutoScanned = async () => {
-        let response = null;
-        for (const item of scannedItems) {
-            const isValid = await validate(item);
-            if (isValid) {
-                setIsLoading(true);
-                response = await validateAndSave(item);
+        try {
+            setIsLoading(true);
+            // 1. Validate all in parallel
+            const validations = await Promise.all(scannedItems.map(async (item) => {
+                    const isValid = await validate(item);
+                    return isValid ? item : null;
+                })
+            );
+            // 2. Filter only valid items
+            const validItems = validations.filter(Boolean);
+            if (validItems.length === 0) {
+                setIsLoading(false);
+                return;
             }
-        }
-        if (response) {
+            // 3. Save all valid items in parallel
+            const saves = [];
+            for (const item of validItems) {
+                const result = await validateAndSave(item);
+                saves.push(result);
+            }
+            const successful = saves.filter(r => r?.data);
+            if (successful.length > 0) {
+                navigate(SCREENS.AddDetectorSuccess, successful[0].data);
+            }
             setIsLoading(false);
-            navigate(SCREENS.AddDetectorSuccess, response);
+        } catch (err) {
+            console.error('Bulk save failed', err);
+            setIsLoading(false);
         }
     };
+
 
     const handleScan = (value: string) => {
         setTimeout(() => {
