@@ -26,6 +26,7 @@ export enum ErrorMessage {
     DeviceError = 'messages.error.devicePermissionDenied',
     CouldNotSaveSN = `messages.error.couldNotSaveSN`,
     CouldNotSaveScannedSN = 'messages.error.couldNotSaveScannedSN',
+    CouldNotSaveReportedDevice = 'messages.error.couldNotSaveReportedDevice',
 }
 
 export enum ValidationMessage {
@@ -41,6 +42,7 @@ export enum ValidationMessage {
 
 export enum InfoMessage {
     retryZoneLearn = 'messages.retryZoneLearn',
+    alreadyExist = 'messages.alreadyExist'
 }
 
 export enum VerificationMessage {

@@ -426,7 +426,7 @@
   "auth/user-not-found'": "משתמש לא נמצא",
   "messaging/unknown": "שגיאת הודעות",
   "messages.error.devicePermissionDenied": "למכשיר {{device}} אין גישה",
-  "messages.error.couldNotSaveSN": "לא ניתן לשמור מספר סידורי",
+  "messages.error.couldNotSaveSN": "לא ניתן לשמור את הדיוויס",
   "messages.error.couldNotSaveScannedSN": "לא ניתן לשמור מספר סידורי נסרק",
   "messages.validation.cannotBeEmpty": "לא יכול להיות ריק",
   "messages.validation.deviceLocked": "המכשיר נעול",

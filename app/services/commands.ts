@@ -13,18 +13,18 @@ export const cmdLogUpload = async (uid: string, onResponse: any) => {
     await writeFirebase(cmd, (res) => onResponse(res));
 }
 
-export const cmdZoneLearnStart = async (uid: string, selectedHubId: string, onResponse: (res: any) => any) => {
+export const cmdZoneLearnStart = async (uid: string, selectedHubId: string) => {
     const time = new Date().getTime().toString();
     const cmd = `zone learn start :${time}:${uid}`;
-    const call = async () => writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    const call = async () => writeFirebase(path(selectedHubId), cmd, () => {});
     debounce(call(), 400);
     return Promise.resolve(true);
 }
 
-export const cmdZoneLearnStop = async (uid: string, selectedHubId: string, onResponse: (res: any) => any) => {
+export const cmdZoneLearnStop = async (uid: string, selectedHubId: string) => {
     const time = new Date().getTime().toString();
     const cmd = `zone learn stop :${time}:${uid}`;
-    const call = async () => await writeFirebase(path(selectedHubId), cmd, (res) => onResponse(res));
+    const call = async () => await writeFirebase(path(selectedHubId), cmd, () => {});
     debounce(call(), 400);
     return Promise.resolve(true);
 }

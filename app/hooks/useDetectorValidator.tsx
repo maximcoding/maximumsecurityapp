@@ -4,7 +4,12 @@ import {useState} from "react";
 import {Detector, DetectorIdNameMap, DetectorType} from "../types/detectors";
 import {defaultSirenWireless, defaultZone, Zone} from "../types/zone";
 import {useRegexValidator} from "./useRegexValidator";
-import {hexTypeToDecimal} from "../utils/detector-utils";
+import {
+    buildSerialFromReported,
+    hexTypeToDecimal,
+    ISerialWithReported,
+    IValidSerialWithReport
+} from "../utils/detector-utils";
 import {ErrorMessage, ValidationMessage} from "../types/error";
 import {useTranslation} from "react-i18next";
 import {SirenWireless} from "../types/sirens.ts";
@@ -26,9 +31,10 @@ export const useDetectorValidator = () => {
     // console.log(pattern.test("2-12345"));     // false (hex part is not 6 characters)
     // console.log(pattern.test("X-123456"));    // false (invalid detector type)
     // console.log(pattern.test("1D-12345G"));   // false (invalid hex character 'G')
-    const {getZones, addZone, updateZone, addSirenWireless} = useApiService();
-    const {selectedHubId, updatePartition, partitions, setIsLoading} = useStore();
+    const {getZones, addZone, updateZone, addSirenWireless, getPartitions} = useApiService();
+    const {selectedHubId, partitions, setIsLoading, updatePartition} = useStore();
     const [error, setErrorState] = useState<string>();
+    const [alreadyExistState, setAlreadyExistState] = useState<string>();
     // @ts-ignore
     const setError = (errorMessage: ValidationMessage | ErrorMessage, params?: any) => setErrorState(t(errorMessage, params))
 
@@ -38,16 +44,17 @@ export const useDetectorValidator = () => {
 
     const parseValue = (value: string) => value?.toLocaleUpperCase().split('-');
 
-    const validateAndSave = async (value: string) => {
+    const validateAndSave = async (serial: string) => {
         try {
-            const isValid = await validate(value);
-            if (isValid) {
-                const {hexType, hexId} = isValid;
-                return await saveData(hexType, hexId);
+            const result = await validate(serial);
+            if (result.isValid && !result.isExist) {
+                const [hexType, hexId] = parseValue(serial);
+                const data = await saveData(hexType, hexId);
+                return {data, isValid: true};
             }
-            return isValid;
+            return result;
         } catch (error) {
-            throw error
+            throw error;
         } finally {
             setIsLoading(false);
         }
@@ -55,7 +62,7 @@ export const useDetectorValidator = () => {
 
     const saveData = async (hexType, hexId): Promise<{
         siren?: SirenWireless,
-        zone?: Zone,
+        zone?: Zone | any,
         partition?: SystemParamPartition
     }> => {
         try {
@@ -67,11 +74,13 @@ export const useDetectorValidator = () => {
                 const detector = {id: hexId, type: deviceType, params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
                 const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
                 if (zone) {
-                    const firstPartition = {...partitions[0]};
-                    const zones = firstPartition.zones?.length ? firstPartition.zones.split(',') : [];
-                    zones.push(zone.id.toString());
-                    firstPartition.zones = zones.join(',');
-                    const partition = await updatePartition(firstPartition);
+                    const partitions = await getPartitions(selectedHubId);
+                    const zones = partitions[0]?.zones?.length ? partitions[0]?.zones.split(',') : [];
+                    if (!zones.includes(zone.id.toString())) {
+                        zones.push(zone.id.toString());
+                    }
+                    const updatedPartition = {...partitions[0], zones: zones.join(',')}
+                    const partition = await updatePartition(updatedPartition);
                     return {zone, partition}
                 }
             }
@@ -80,25 +89,24 @@ export const useDetectorValidator = () => {
         }
     }
 
-    const validate = async (value: string) => {
-
-        if (!_validateSN()) {
-            return false;
+    const _alreadyExist = async (hexId: string, inputValid: boolean) => {
+        const zones = await getZones(selectedHubId);
+        const zoneExist: Zone = zones?.find(zone => zone.detector.id === hexId);
+        if (!inputValid) {
+            setError(!!zoneExist ? ValidationMessage.DeviceAlreadyAdded : null, {
+                zoneName: zoneExist?.name,
+                deviceId: hexId
+            });
         }
+        return zoneExist;
+    }
 
-        const [hexType, hexId] = parseValue(value);
-
-        const typeIsValid = _validateType(hexType as DetectorType);
-        if (!typeIsValid) {
-            return false;
-        }
-
-        const alreadyExist = await _alreadyExist(hexId);
-        if (alreadyExist) {
-            return false;
-        }
-
-        return {hexType, hexId};
+    const validate = async (serial: string) => {
+        const [hexType, hexId] = parseValue(serial);
+        const isValid = _validateType(hexType as DetectorType);
+        const isValidHex = validatePattern(serial, regexPattern);
+        const zoneExist = await _alreadyExist(hexId, inputValid);
+        return {result: serial, isValid, isExist: zoneExist};
     }
 
     const _validateType = (hexType: DetectorType) => {
@@ -107,28 +115,29 @@ export const useDetectorValidator = () => {
         return !unknownName;
     }
 
-    const _alreadyExist = async (hexId: string) => {
-        const zones = await getZones(selectedHubId);
-        const alreadyExist: Zone = zones?.find(zone => zone.detector.id === hexId);
-        setError(!!alreadyExist ? ValidationMessage.DeviceAlreadyAdded : null, {zoneName: alreadyExist?.name});
-        return alreadyExist;
-    }
-
-    const _validateSN = () => {
-        setError(inputValid ? null : ValidationMessage.InvalidSerialNumber);
-        return inputValid;
-    }
-
     const validateValue = (value: string) => {
-        setInputValid(validatePattern(value, regexPattern));
+        const isValid = validatePattern(value, regexPattern);
+        setError(isValid ? null : ValidationMessage.InvalidSerialNumber);
+        setInputValid(isValid);
+    }
+
+    const validateValues = (reported, commandTime) => {
+        const withSerials: ISerialWithReported[] = buildSerialFromReported(reported);
+        const relevantByTime: IValidSerialWithReport[] = withSerials?.filter(obj => {
+            const serialReportTime = new Date(reported[obj.reportedDetectorId]?.updated?.replace(" ", "T"));
+            const timeIsOk = serialReportTime > commandTime;
+            const valueIsOk = validatePattern(obj.serial, regexPattern);
+            return timeIsOk && valueIsOk;
+        }).map(obj => ({...obj, valid: true}));
+        return relevantByTime;
     }
 
     return {
         inputValid,
         maxLength: serialNLength,
-        _alreadyExist,
         validate,
         validateValue,
+        validateValues,
         validateAndSave,
         error,
         parseValue,
