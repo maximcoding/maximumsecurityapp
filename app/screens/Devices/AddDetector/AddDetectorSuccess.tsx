@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useEffect, useState} from "react"
 import {SCREENS} from "../../index";
 import {$headerTitle, $screenWithPadding, $subtitleStyle, $textSmallWhite} from "../../../shared/styles";
 import {useTranslation} from "react-i18next";
@@ -17,6 +17,7 @@ import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {$indicatorStyle} from "../../../components/PagesView/PagesView.tsx";
 import {PageIndicator} from "react-native-page-indicator";
 import {useHubName} from "../../../hooks/useHubName.tsx";
+import {DetectorIdNameMap, DetectorNameTypeMap} from "../../../types/detectors.ts";
 
 export interface AddDetectorSuccessParams {
     zone: Zone;
@@ -63,8 +64,17 @@ export const AddDetectorSuccess = (props: AddDetectorSuccessProps) => {
     const handlePartitionPress = () => {
     }
 
-    const subTitle = hubName && t('theDeviceHasBeenAddedTo') + ' ' + (hubName || selectedHubId);
-
+    const [subTitle, setSubTitle] = useState<string>();
+    useEffect(() => {
+        if (hubName || selectedHubId) {
+            const detectorName = t(DetectorIdNameMap[zone?.detector?.type]);
+            let text = `${t('theDevice')} ${t('hasBeenAddedTo')} ${hubName || selectedHubId}`;
+            if (detectorName) {
+                text = `${t('theDevice')} ${detectorName} ${t('hasBeenAddedTo')} ${hubName || selectedHubId}`;
+            }
+            setSubTitle(text);
+        }
+    }, [selectedHubId, hubName]);
     return (
         <ScreenX
             style={$screenWithPadding}
@@ -75,7 +85,8 @@ export const AddDetectorSuccess = (props: AddDetectorSuccessProps) => {
                 title={'success'}
                 subtitle={subTitle}>
                 <View style={$imageContainer}>
-                    {zone?.detector && getDetectorImage(zone) && <Image source={getDetectorImage(zone)} style={$image}/>}
+                    {zone?.detector && getDetectorImage(zone) &&
+                        <Image source={getDetectorImage(zone)} style={$image}/>}
                     {siren && getSirenImage() && <Image source={getSirenImage()} style={$sirenImage}/>}
                 </View>
                 <View style={$buttons}>

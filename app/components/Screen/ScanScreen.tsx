@@ -104,7 +104,7 @@ export const ScanScreen = (props: ScanScreenProps) => {
             </View>}
             {(title || subtitle || subtitle2) && <View style={styles.titleContainer}>
                 {title && <Text style={styles.title}>{t(title)}</Text>}
-                {subtitle && <Text style={styles.subTitle}>{subtitle}</Text>}
+                {subtitle && <Text numberOfLines={3} style={styles.subTitle}>{subtitle}</Text>}
                 {subtitle2 && <Text style={styles.subTitle2}>{subtitle2}</Text>}
             </View>}
             {showScanner && ScanButton()}
@@ -162,15 +162,12 @@ const styles = StyleSheet.create({
         ...$subtitleStyle,
         alignSelf: 'center',
         textAlign: 'center',
-        width: 250,
-        height: 26,
         color: palette.white,
     },
     subTitle2: {
         ...$subtitleStyle,
         alignSelf: 'center',
         textAlign: 'center',
-        width: 250,
         color: palette.white,
     }
 })

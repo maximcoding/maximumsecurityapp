@@ -71,10 +71,10 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
         if (isValid) {
             setIsLoading(true);
             validateAndSave(serialNumber)
-                .then(succeed => {
-                    if (succeed) {
+                .then(result => {
+                    if (result.isValid) {
                         setIsLoading(false);
-                        navigate(SCREENS.AddDetectorSuccess, succeed);
+                        navigate(SCREENS.AddDetectorSuccess, result.data);
                     }
                 }).catch(err => {
                 setError(ErrorMessage.CouldNotSaveSN);
@@ -159,17 +159,6 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
         setIsLoading(false);
     }, [error]);
 
-
-    const isFocused = useIsFocused();
-    useEffect(() => {
-        if (isFocused) {
-            cmdZoneLearnStop(uid, selectedHubId, (res) => {
-                if (res) {
-                    setIsLoading(false);
-                }
-            });
-        }
-    }, [isFocused]);
 
     return (
         <ScreenX
