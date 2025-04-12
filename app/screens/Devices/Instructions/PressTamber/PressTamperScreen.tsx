@@ -80,14 +80,11 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         }
         if (withValidValues.length) {
             const zones: Zone[] = await getZones(selectedHubId);
-            const existingIds = zones.map(zone => zone.detector.id)
-            if (withValidValues.length) {
-                const newValues = withValidValues.map(obj => obj.reportedDetectorId);
-                const hasNewValues = newValues.filter(reportedDetectorId => !existingIds.includes(reportedDetectorId));
-                console.log('has new reported values from save :', !!hasNewValues.length);
-                if (hasNewValues?.length) {
-                    setReportedToSave(withValidValues);
-                }
+            const newValues = withValidValues.map(obj => obj.reportedDetectorId);
+            const existingIds = zones?.length ? zones.map(zone => zone.detector.id) : [];
+            const hasNewValues = existingIds?.length ? newValues.filter(reportedDetectorId => !existingIds.includes(reportedDetectorId)) : newValues;
+            if (hasNewValues?.length) {
+                setReportedToSave(withValidValues);
             }
         }
     };
