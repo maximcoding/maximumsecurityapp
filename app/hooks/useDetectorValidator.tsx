@@ -121,11 +121,14 @@ export const useDetectorValidator = () => {
         setInputValid(isValid);
     }
 
-    const validateValues = (reported, commandTime) => {
+    const validateValues = (reported, commandTimeUTC) => {
         const withSerials: ISerialWithReported[] = buildSerialFromReported(reported);
         const relevantByTime: IValidSerialWithReport[] = withSerials?.filter(obj => {
-            const serialReportTime = new Date(reported[obj.reportedDetectorId]?.updated?.replace(" ", "T"));
-            const timeIsOk = serialReportTime > commandTime;
+            const reportedTimeUTC = reported[obj.reportedDetectorId]?.updated?.replace(" ", "T");
+            const timeIsOk = reportedTimeUTC > commandTimeUTC;
+            console.log('timeIsOk', timeIsOk);
+            console.log('reportedTimeUTC', reportedTimeUTC);
+            console.log('commandTimeUTC',commandTimeUTC);
             const valueIsOk = validatePattern(obj.serial, regexPattern);
             return timeIsOk && valueIsOk;
         }).map(obj => ({...obj, valid: true}));

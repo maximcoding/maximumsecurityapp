@@ -453,7 +453,7 @@ class ApiService implements IApiService {
         }
     };
 
-    updateUserExpiration = async (hubId: string, userUID: string, expirationTime: number) => {
+    updateUserExpiration = async (hubId: string, userUID: string, expirationTime: any) => {
         try {
             await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime`, expirationTime);
         } catch (err) {

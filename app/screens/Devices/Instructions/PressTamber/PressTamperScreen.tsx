@@ -45,17 +45,17 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
     const {removeReportedDetectors, getZones} = useApiService();
     const {uid, selectedHubId, loadZones} = useStore();
 
-    const commandTime = new Date();
+    const commandTimeUTC = new Date().toISOString();
 
     const [showPressTamper, setShowPressTamper] = useState(true);
     const [reportedToSave, setReportedToSave] = useState<any>();
 
-    const retryZoneCommand = (res) => {
-        if (res && commandTime && !res.includes("OK") && !res.includes(commandTime?.getTime()?.toString())) {
-            showToast(t(InfoMessage.retryZoneLearn));
-            cmdZoneLearnStart(uid, selectedHubId);
-        }
-    };
+    // const retryZoneCommand = (res) => {
+    //     if (res && commandTime && !res.includes("OK") && !res.includes(commandTime?.getTime()?.toString())) {
+    //         showToast(t(InfoMessage.retryZoneLearn));
+    //         cmdZoneLearnStart(uid, selectedHubId);
+    //     }
+    // };
 
     const onTimeout = async (intervalId: number) => {
         clearInterval(intervalId);
@@ -70,7 +70,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
         }
         const hasActive = Object.keys(reported)?.some(key => key === "active");
         const hasDetectorIds = Object.keys(reported)?.some(isHex);
-        const withValidValues: IValidSerialWithReport[] = validateValues(reported, commandTime);
+        const withValidValues: IValidSerialWithReport[] = validateValues(reported, commandTimeUTC);
         if (!hasActive || !hasDetectorIds || !withValidValues.length) {
             return;
         }

@@ -24,7 +24,7 @@ import {useTranslation} from "react-i18next";
 import {DividerGradient} from "../../components/DividerGradient";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {IconSize} from "../../theme/sizing";
-import {createRandom4DigitPinCode} from "../../utils/expirationTime";
+import {createRandom4DigitPinCode, getISOTimeString} from "../../utils/expirationTime";
 import {UsersPinCode} from "./UsersPinCode";
 import {useUserAcl} from "../../hooks/useUserAcl";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
@@ -130,10 +130,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
     }
     const saveExpiration = async (userExpiration, code) => {
         try {
-            let expirationTime = 0;
-            if (!!userExpiration) {
-                expirationTime = new Date(userExpiration).getTime();
-            }
+            const expirationTime = userExpiration ? getISOTimeString(userExpiration) : 0;
             switch (userRole) {
                 case UserRole.Technician:
                     await updateTechExpiration(selectedHubId, userExpiration);
