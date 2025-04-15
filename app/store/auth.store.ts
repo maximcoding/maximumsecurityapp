@@ -110,7 +110,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
                 set({password});
                 const savedUser = await getUser(user.uid);
                 savedUser.language = userProfile.language;
-                savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
+                savedUser.lastSignInTime = user['lastSignInTime'] || new Date().toISOString().valueOf();
                 await updateUser(user.uid, savedUser);
                 setUserProfile(savedUser);
                 get().setUserUid(user.uid);
@@ -224,10 +224,10 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
             if (user && userExists && !disabled) {
                 try {
                     const savedUser = await getUser(user.uid);
-                    savedUser.lastSignInTime = user['lastSignInTime'] || new Date().valueOf();
+                    savedUser.lastSignInTime = user['lastSignInTime'] || new Date().toISOString().valueOf();
                     await updateUser(user.uid, {
                         ...savedUser,
-                        lastSignInTime: user['lastSignInTime'] || new Date().valueOf()
+                        lastSignInTime: user['lastSignInTime'] || new Date().toISOString().valueOf()
                     });
                     setUserProfile(savedUser);
                     set({uid: user.uid, email: user.email, authUser: user});
