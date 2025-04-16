@@ -179,12 +179,20 @@ export const AlertsScreen: FC<any> = ({route}) => {
 
         // LISTENING TO DB
         const snapshotCallback = (snapshot) => {
-            const res = snapshot.val();
-            const messageKeys = Object.keys(res).filter(key => key !== '(push)');
-            const messages = messageKeys.map(key => {
-                return res[key] && res[key].message ? JSON.parse(res[key].message) : ''
-            });
-            setAlerts(messages);
+            if (snapshot) {
+                const res = snapshot.val();
+                if (res) {
+                    const messageKeys = Object.keys(res).filter(key => key !== '(push)');
+                    if (messageKeys) {
+                        const messages = messageKeys?.map(key => {
+                            return res[key] && res[key].message ? JSON.parse(res[key].message) : ''
+                        });
+                        if (messages.length) {
+                            setAlerts(messages);
+                        }
+                    }
+                }
+            }
         }
         const ref = databaseRef(`users/${uid}/alerts/${selectedHubId}`);
         ref.on(DBEventType.value, snapshotCallback);
