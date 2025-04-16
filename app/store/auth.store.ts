@@ -210,6 +210,7 @@ export const createAuthState: StateCreator<AuthState> = (set, get, api) => ({
         const logout = () => {
             get().setUserUid(null);
             set({
+                uid: null,
                 email: null,
                 password: null,
                 authUser: null,

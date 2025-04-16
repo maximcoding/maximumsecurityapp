@@ -3,7 +3,7 @@ import {
     $listItem,
     $rowCenter,
     $screenPadding,
-    $textBold,
+    $textBold, $textMiniGray, $textMiniWhite,
     $textSmallGray, $textSmallWhite,
     $textWhite
 } from "../../shared/styles";
@@ -14,7 +14,7 @@ import {IconName, ImagePng} from "../../assets";
 import {DividerGradient} from "../../components/DividerGradient";
 import {Image, ImageStyle, ScrollView, Text, View} from "react-native";
 import {SegmentedControl} from "../../components/SegmentedControl/SegmentedControl";
-import {useApiService} from "../../services/api.service.ts";
+import {databaseRef, DBEventType, useApiService} from "../../services/api.service.ts";
 import {useStore} from "../../store/app.store.ts";
 import {flatMap, groupByProperty} from "../../utils";
 import {useTranslation} from "react-i18next";
@@ -31,6 +31,7 @@ import {Avatar} from "../../components/Avatar/Avatar.tsx";
 import moment from "moment";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import HubSelection from "./HubSelection.tsx";
+import {isHex} from "../../utils/detector-utils.ts";
 
 const enum SegmentEnum {
     allActivity = 'allActivity',
@@ -118,15 +119,15 @@ export const AlertsScreen: FC<any> = ({route}) => {
         }
     }
 
-    const buildSortedList = (alertsData) => {
-        const buildList = alertsData?.map(alert => {
-            const user = users.find(user => user.id.startsWith(alert.message.userName));
+    const buildSortedList = (messages) => {
+        const buildList = messages?.map(message => {
+            const user = users.find(user => user.id.startsWith(message.userName));
             return {
                 user,
-                selectedHubId: alert.message.userName === selectedHubId ? selectedHubId : null,
-                ...alert.message,
-                daysAgo: getDaysAgoLabel(alert?.message.timeStamp, t),
-                timestamp: alert?.message.timeStamp,
+                selectedHubId: message.userName === selectedHubId ? selectedHubId : null,
+                ...message,
+                daysAgo: getDaysAgoLabel(message.timeStamp, t),
+                timestamp: message.timeStamp,
             };
         });
         const sortedList = buildList.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
@@ -162,18 +163,35 @@ export const AlertsScreen: FC<any> = ({route}) => {
     }, [selectedHubId]);
 
     useEffect(() => {
-        if (alerts.length) {
+        if (alerts.length || !uid || !selectedHubId) {
             return;
         }
-        getHubAlerts(uid, selectedHubId)
-            .then(res => setAlerts(flatMap(res)
-                .map(alert => {
-                    if (alert?.message) {
-                        alert.message = JSON.parse(alert.message);
-                    }
-                    return alert;
-                })))
-            .catch(err => console.log('getHubAlerts error ->', err));
+        // NOT LISTENING TO DB
+        // getHubAlerts(uid, selectedHubId)
+        //     .then(res => {
+        //         const messageKeys = Object.keys(res).filter(key => key !== '(push)');
+        //         const messages = messageKeys.map(key => {
+        //             return res[key] && res[key].message ? JSON.parse(res[key].message) : ''
+        //         });
+        //         setAlerts(messages);
+        //     })
+        //     .catch(err => console.log('getHubAlerts error ->', err));
+
+        // LISTENING TO DB
+        const snapshotCallback = (snapshot) => {
+            const res = snapshot.val();
+            const messageKeys = Object.keys(res).filter(key => key !== '(push)');
+            const messages = messageKeys.map(key => {
+                return res[key] && res[key].message ? JSON.parse(res[key].message) : ''
+            });
+            setAlerts(messages);
+        }
+        const ref = databaseRef(`users/${uid}/alerts/${selectedHubId}`);
+        ref.on(DBEventType.value, snapshotCallback);
+        return () => {
+            ref.off(DBEventType.value, snapshotCallback);
+        }
+
     }, [uid, selectedHubId]);
 
     useEffect(() => {
@@ -192,7 +210,6 @@ export const AlertsScreen: FC<any> = ({route}) => {
                 break;
         }
     }, [selectedSegment]);
-
 
     if (!selectedHubId) {
         return <Screen style={{flex: 1, alignItems: 'center', alignContent: 'center', justifyContent: 'center'}}>
@@ -241,9 +258,9 @@ export const AlertsScreen: FC<any> = ({route}) => {
             </View>
         }
         if (alert.eveQual === 'Alarm') {
-            return <SimpleLineIcon name={'exclamation'} color={palette.orange} size={30}/>;
+            return <SimpleLineIcon name={'exclamation'} color={palette.orange} size={18}/>;
         } else {
-            return <SimpleLineIcon name={'cursor-move'} color={palette.white} size={30}/>;
+            return <SimpleLineIcon name={'cursor-move'} color={palette.white} size={18}/>;
         }
     }
 
@@ -271,20 +288,17 @@ export const AlertsScreen: FC<any> = ({route}) => {
                                         <View style={$rowCenter}>
                                             {alert.selectedHubId ?
                                                 <Image source={ImagePng.HubBlack} style={$alertImage}/> :
-                                                <Avatar disableUpload={true}
-                                                        showCircle={false}
-                                                        userUrl={alert.image}
-                                                        style={$alertImage}
-                                                        placeholderHeight={73}
-                                                        placeholderWidth={73}/>
+                                                <Avatar disableUpload={true} showCircle={false} userUrl={alert.image}
+                                                        style={$alertImage} placeholderHeight={67}
+                                                        placeholderWidth={67}/>
                                             }
                                             <View>
                                                 <View style={$rowCenter}>
                                                     <Text
-                                                        style={[$textSmallGray]}>{moment(alert.timestamp).format('hh:mm A')}</Text></View>
+                                                        style={$textSmallGray}>{moment(alert.timestamp).format('hh:mm A')}</Text></View>
                                                 <View style={$rowCenter}>
                                                     <Text
-                                                        style={$textSmallWhite}>{alert.eveQual + ' | ' + alert.msgText}</Text></View>
+                                                        style={$textMiniWhite}>{alert.eveQual + ' | ' + alert.msgText}</Text></View>
                                             </View>
                                         </View>
                                     </ListItem.Content>

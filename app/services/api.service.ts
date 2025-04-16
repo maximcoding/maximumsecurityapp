@@ -16,7 +16,6 @@ import {TimersReportDelay} from "../types/timersReportDelay.ts";
 import {SystemEvent} from "../types/sysResponse.ts";
 import {SirenWireless} from "../types/sirens.ts";
 import {FirebaseFunctionsTypes} from "@react-native-firebase/functions";
-import HttpsCallableResult = FirebaseFunctionsTypes.HttpsCallableResult;
 
 export enum DBEventType {
     value = "value",
@@ -58,6 +57,7 @@ export const readFirebase = async (path: string) => {
     if (__DEV__) {
         console.info(`[req][read] ${path}`);
     }
+    console.log('path',path);
     try {
         const res = await databaseRef(path).once('value');
         return res.val();
@@ -251,6 +251,8 @@ class ApiService implements IApiService {
             console.error('searchUserByEmail err: ', error);
             throw error;
         }
+
+
     }
 
     isFirebaseUserExist = async () => {
@@ -570,7 +572,7 @@ class ApiService implements IApiService {
     }
     removeHubDevice = async (uid: string, deviceId: string) => {
         try {
-            console.log('removeHub', deviceId);
+            const res = await functions().httpsCallable('removeMeFromHub')({devID: deviceId});
             await removeFirebase(`users/${uid}/acl/${deviceId}`, null);
             // await removeFirebase(`devices/${deviceId}/acl/${uid}`, null);
         } catch (err) {
