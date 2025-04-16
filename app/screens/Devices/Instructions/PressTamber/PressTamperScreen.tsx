@@ -137,7 +137,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
                 setShowPressTamper(false);
                 cmdZoneLearnStop(uid, selectedHubId);
                 setReportedToSave([]);
-                ref.off('value', reportedCallBack);
+                ref.off(DBEventType.value, reportedCallBack);
             };
         }
     }, [selectedHubId]);

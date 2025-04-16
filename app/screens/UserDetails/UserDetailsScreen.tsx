@@ -128,7 +128,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
             setUsername(res.username);
         }
     }
-    const saveExpiration = async (userExpiration, code) => {
+    const saveUserExpiration = async (userUID: string, userExpiration: any, code: number) => {
         try {
             const expirationTime = userExpiration ? getISOTimeString(userExpiration) : 0;
             switch (userRole) {
@@ -250,7 +250,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                     Alert.alert(t('wrongEmailAddress'), email);
                     return;
                 }
-                const foundUID = found?.uid;
+                const foundUID: string = found?.uid;
                 const res = await getUserFromHub(selectedHubId, foundUID);
                 if (res && params.isNew) {
                     Alert.alert('', t('messages.validation.userAlreadyExist'))
@@ -258,16 +258,16 @@ export const UserDetailsScreen = ({route, navigation}) => {
                     return;
                 }
                 setUserUID(foundUID);
-                setFirstName(found.firstName);
+                setFirstName(found.firstName || found.displayName);
                 setLastName(found.lastName);
-                setUserPhone(found.phone);
+                setUserPhone(found.phone || found.phoneNumber);
                 setIsUnverified(!found.phoneVerified);
                 await addUserToHub(selectedHubId, userRole, foundUID, code);
                 if (username?.trim()) {
                     await saveUserName(uid, selectedHubId, foundUID, username);
                 }
+                await saveUserExpiration(foundUID, userExpiration, userCode);
             }
-            await saveExpiration(userExpiration, userCode);
             if (isNewUser) {
                 showToast(t('userHasBeenAdded'))
                 setIsNewUser(false);
@@ -398,33 +398,33 @@ export const UserDetailsScreen = ({route, navigation}) => {
         </ListItem>}
         {!isTechnician && <DividerGradient/>}
 
-        {!isNewUser && !isTechnician && <ListItem containerStyle={styles.inputContainer} disabled={true}>
-            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
-            <ListItem.Content>
-                <ListItemInput maxLength={50}
-                               isEditable={false}
-                               disabled={true}
-                               inputStyle={styles.input}
-                               placeholder={'missingFirstname'}
-                               value={firstName}
-                               title={''}/>
-            </ListItem.Content>
-        </ListItem>}
-        {!isNewUser && !isTechnician && <DividerGradient/>}
+        {/*{!isNewUser && !isTechnician && <ListItem containerStyle={styles.inputContainer} disabled={true}>*/}
+        {/*    <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>*/}
+        {/*    <ListItem.Content>*/}
+        {/*        <ListItemInput maxLength={50}*/}
+        {/*                       isEditable={false}*/}
+        {/*                       disabled={true}*/}
+        {/*                       inputStyle={styles.input}*/}
+        {/*                       placeholder={'missingFirstname'}*/}
+        {/*                       value={firstName}*/}
+        {/*                       title={''}/>*/}
+        {/*    </ListItem.Content>*/}
+        {/*</ListItem>}*/}
+        {/*{!isNewUser && !isTechnician && <DividerGradient/>}*/}
 
-        {!isNewUser && !isTechnician && <ListItem containerStyle={styles.inputContainer} disabled={true}>
-            <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
-            <ListItem.Content>
-                <ListItemInput maxLength={50}
-                               isEditable={false}
-                               disabled={true}
-                               inputStyle={styles.input}
-                               placeholder={'missingLastname'}
-                               value={lastName}
-                               title={''}/>
-            </ListItem.Content>
-        </ListItem>}
-        {!isNewUser && !isTechnician && <DividerGradient/>}
+        {/*{!isNewUser && !isTechnician && <ListItem containerStyle={styles.inputContainer} disabled={true}>*/}
+        {/*    <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>*/}
+        {/*    <ListItem.Content>*/}
+        {/*        <ListItemInput maxLength={50}*/}
+        {/*                       isEditable={false}*/}
+        {/*                       disabled={true}*/}
+        {/*                       inputStyle={styles.input}*/}
+        {/*                       placeholder={'missingLastname'}*/}
+        {/*                       value={lastName}*/}
+        {/*                       title={''}/>*/}
+        {/*    </ListItem.Content>*/}
+        {/*</ListItem>}*/}
+        {/*{!isNewUser && !isTechnician && <DividerGradient/>}*/}
 
         {!isTechnician && <ListItem containerStyle={styles.inputContainer}>
             <Icon type={IconType.Feather} name={'mail'} size={IconSize.Button} color={palette.white}/>
