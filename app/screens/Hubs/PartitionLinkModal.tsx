@@ -60,7 +60,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
     const [isModalVisible, setModalVisible] = useState(false);
     const [itemToRemove, setItemToRemove] = useState<any>();
     const [isLoading, setIsLoading] = useState(false);
-    const {updatePartition, selectedHubId, partitions} = useStore();
+    const {updatePartition, selectedHubId, partitions, loadZones, loadPartitions, zones} = useStore();
 
     const downloadUrl = (deviceId: string, zone) => `images/devices/${deviceId}/${zone.name}`;
 
@@ -72,7 +72,9 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
         setZoneList(zonesWithPartitions);
     }, [zonesWithPartitions]);
 
-    const zoneHasOnePartition = (partitions) => partitions?.length === 1;
+    const zoneHasOnePartition = (partitions) => {
+        return partitions?.length === 1;
+    }
 
     const zonePartitionsNames = useCallback((zone: Zone) => {
         return partitions?.filter(p => !!p.zones)?.map(p => {
@@ -118,7 +120,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
         const obj = {...selectedPartition, zones};
         updatePartition(obj);
         setSelectedPartition(obj);
-    }, [selectedPartition]);
+    }, [selectedPartition, zones, partitions]);
 
     const togglePencilClick = useCallback(() => {
         setIsEditable(!isEditable);
@@ -177,24 +179,30 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
 
     const dynamicOpacity = (zone) => [$styles.contentText, opacityForLinked(zone)];
     const renderItem = ({item}) => {
-        const {zone, partitions} = item as IZoneWithPartitions;
+        const obj = item as IZoneWithPartitions;
+        if (!obj) {
+            return <></>
+        }
         return (
             <View style={$styles.item}>
                 <View style={$styles.containerDivider}>
                     <View style={$styles.content}>
                         <View style={$styles.imageContainer}>
-                            <CameraImage downloadUrl={downloadUrl(selectedHubId, zone)} style={opacityForLinked(zone)}/>
+                            <CameraImage downloadUrl={downloadUrl(selectedHubId, obj.zone)}
+                                         style={opacityForLinked(obj.zone)}/>
                         </View>
-                        <View style={dynamicOpacity(zone)}>
+                        <View style={dynamicOpacity(obj.zone)}>
                             <View style={$flex1}>
-                                <ListItemValue value={zone.name} style={{...$textSmallWhite, lineHeight: 20}}/>
-                                <Text style={$textSmallGray}>{zonePartitionsNames(zone)}</Text>
+                                <ListItemValue value={obj.zone.name} style={{...$textSmallWhite, lineHeight: 20}}/>
+                                <Text style={$textSmallGray}>{zonePartitionsNames(obj.zone)}</Text>
                             </View>
                         </View>
                         <View style={$styles.flexEnd}>
-                            {isLinked(zone) && <RedButton disabled={zoneHasOnePartition(partitions)} title={t('remove')}
-                                                          onPress={() => handleRemove(zone)}/>}
-                            {!isLinked(zone) && <GreenButton title={t('link')} onPress={() => handleLink(zone)}/>}
+                            {isLinked(obj.zone) &&
+                                <RedButton disabled={zoneHasOnePartition(obj.partitions)} title={t('remove')}
+                                           onPress={() => handleRemove(obj.zone)}/>}
+                            {!isLinked(obj.zone) &&
+                                <GreenButton title={t('link')} onPress={() => handleLink(obj.zone)}/>}
                         </View>
                     </View>
                 </View>

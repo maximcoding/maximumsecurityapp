@@ -20,7 +20,6 @@ import {useUserAcl} from "../../../../hooks/useUserAcl.tsx";
 import {UserRole} from "../../../../types";
 import {DividerGradient} from "../../../../components/DividerGradient.tsx";
 import {isRTL} from "../../../../i18n";
-import SwipeListItem from "../../../../components/SwipeListItem.tsx";
 import {RemoveButton} from "../../../../components/Buttons/RemoveButton.tsx";
 import {ConfirmRemoveModal} from "../../../../components/Modal/ConfirmRemoveModal.tsx";
 
