@@ -70,7 +70,7 @@ type Actions = {
     loadPartitions: () => Promise<any>;
     loadZones: () => Promise<Zone[]>;
     loadSirens: () => Promise<SirenWireless[]>;
-    updateZone: (hubId: string, zone: Zone, onSuccess?: () => any) => void;
+    updateZone: (hubId: string, zone: Zone, onSuccess?: () => any, silent?: boolean) => void;
     updateSiren: (hubId: string, siren: SirenWireless, onSuccess?: () => any) => void;
     resetDevices: () => void;
     setScannedItems: (scannedItems: string[]) => void;
@@ -185,10 +185,20 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             setIsLoading(false);
         }
     },
-    updateZone: async (hubId: string, zone: Zone, onSuccess?: () => any) => {
+    updateZone: async (hubId: string, zone: Zone, onSuccess?: () => any, silent?: boolean) => {
         await updateZone(hubId, zone);
-        await get().loadZones();
-        onSuccess && onSuccess();
+        if (silent) {
+            set(state => {
+                const index = state.zones.findIndex(z => z.id === zone.id);
+                if (index > -1) {
+                    state.zones[index] = zone;
+                }
+                return state;
+            })
+        } else {
+            await get().loadZones();
+            onSuccess && onSuccess();
+        }
     },
     loadHubs: async (uid: string) => {
         const {setIsLoading, setError, selectedHubId} = useStore.getState();
