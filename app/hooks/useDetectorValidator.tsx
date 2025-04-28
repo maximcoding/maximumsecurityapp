@@ -49,7 +49,7 @@ export const useDetectorValidator = () => {
             const result = await validate(serial);
             if (result.isValid && !result.isExist) {
                 const [hexType, hexId] = parseValue(serial);
-                const data = await saveData(hexType, hexId);
+                const data = await _saveData(hexType, hexId);
                 return {data, isValid: true};
             }
             return result;
@@ -60,7 +60,7 @@ export const useDetectorValidator = () => {
         }
     }
 
-    const saveData = async (hexType, hexId): Promise<{
+    const _saveData = async (hexType, hexId): Promise<{
         siren?: SirenWireless,
         zone?: Zone | any,
         partition?: SystemParamPartition
@@ -71,13 +71,14 @@ export const useDetectorValidator = () => {
                 const siren = await addSirenWireless(selectedHubId, defaultSirenWireless({sirenID: hexId} as SirenWireless));
                 return {siren};
             } else {
-                const detector = {id: hexId, type: deviceType, params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
+                const detector = {id: hexId, type: hexType, params: '0,0,0,0,0,0,0,0,0,0,0'} as Detector;
                 const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
                 if (zone) {
                     const partitions = await getPartitions(selectedHubId);
                     const zones = partitions[0]?.zones?.length ? partitions[0]?.zones.split(',') : [];
-                    if (!zones.includes(zone.id.toString())) {
-                        zones.push(zone.id.toString());
+                    const zoneNumber = Number(zone?.id)?.toString();
+                    if (!zones.includes(zoneNumber)) {
+                        zones.push(zoneNumber);
                     }
                     const updatedPartition = {...partitions[0], zones: zones.join(',')}
                     const partition = await updatePartition(updatedPartition);
@@ -128,7 +129,7 @@ export const useDetectorValidator = () => {
             const timeIsOk = reportedTimeUTC > commandTimeUTC;
             console.log('timeIsOk', timeIsOk);
             console.log('reportedTimeUTC', reportedTimeUTC);
-            console.log('commandTimeUTC',commandTimeUTC);
+            console.log('commandTimeUTC', commandTimeUTC);
             const valueIsOk = validatePattern(obj.serial, regexPattern);
             return timeIsOk && valueIsOk;
         }).map(obj => ({...obj, valid: true}));
