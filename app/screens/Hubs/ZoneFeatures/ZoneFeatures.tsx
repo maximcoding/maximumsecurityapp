@@ -636,6 +636,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         if (zoneId && zones) {
             const foundZone = zones.find(zone => zone.id === zoneId);
             setSelectedZone(foundZone);
+            setAutoByPass(foundZone?.autoDisableCount);
             setZoneType(foundZone?.counterEventNum ? ZoneTypeEnum.Delay : ZoneTypeEnum.Instant)
             setZoneId(zoneId);
         }
