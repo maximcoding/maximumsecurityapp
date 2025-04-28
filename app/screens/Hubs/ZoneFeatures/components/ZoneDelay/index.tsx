@@ -4,7 +4,7 @@ import {TextLabel} from "../shared/TextLabel";
 import {$textSmallGray, $textSmallWhite, $textWhite} from "../../../../../shared/styles";
 import React, {forwardRef, Ref, useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {$inputWidth, $featuresScreenInput, $zoneFeaturesRow} from "../shared/styles";
+import {$featuresScreenInput, $zoneFeaturesRow} from "../shared/styles";
 import {ChevronIcon, ChevronIconDir} from "../../../../../components/Header/ChevronIcon";
 import {IconSize} from "../../../../../theme/sizing";
 import {TextInput} from "react-native";
@@ -19,11 +19,14 @@ const min = 0;
 
 const parseValue = (value) => {
     let parsed = value;
+    if (parsed === '') {
+        return 0;
+    }
     if (value <= min) {
         parsed = max - Math.abs(value);
     }
     if (parsed > max) {
-        parsed = min;
+        parsed = max;
     }
     if (isNaN(Number(parsed))) {
         parsed = min;
@@ -46,6 +49,9 @@ export interface EntryInputProps {
 export const EntryMinRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<any>) => {
 
     const {t} = useTranslation();
+    const handleChange = (value) => {
+        onChange && onChange(value);
+    }
     return <View style={styles.inputContainer}>
         <TextInput
             ref={ref}
@@ -53,7 +59,7 @@ export const EntryMinRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<a
             value={value + ''}
             keyboardType={'numeric'}
             maxLength={2}
-            onChange={onChange}/>
+            onChangeText={handleChange}/>
         <Text style={styles.underInputLabel} numberOfLines={1}>{t('min')}</Text>
     </View>
 });
@@ -68,7 +74,7 @@ export const EntrySecRef = forwardRef(({value, onChange}: EntryProps, ref: Ref<a
             value={value + ''}
             keyboardType={'numeric'}
             maxLength={2}
-            onChange={onChange}/>
+            onChangeText={onChange}/>
         <Text style={styles.underInputLabel} numberOfLines={1}>{t('sec')}</Text>
     </View>)
 })
@@ -136,23 +142,15 @@ export const ExitDelay = ({onSecChange, onMinChange, sec, min}: EntryInputProps)
         const parsed = parseValue(value);
         onMinChange && onMinChange(parsed);
     }
-    const handleSecChange = (value) => {
+    const handleSecChange = (value, scroll?: boolean) => {
         const parsed = parseValue(value);
         onSecChange && onSecChange(parsed);
     }
     const scrollUp = () => {
-        if (isMinInFocus()) {
-            handleMinChange(min + 1);
-        } else {
-            handleSecChange(sec + 1);
-        }
+        handleSecChange(sec + 1, true);
     }
     const scrollDown = () => {
-        if (isMinInFocus()) {
-            handleMinChange(min - 1);
-        } else {
-            handleSecChange(sec - 1);
-        }
+        handleSecChange(sec - 1, true);
     }
 
     return (<View>
@@ -163,12 +161,12 @@ export const ExitDelay = ({onSecChange, onMinChange, sec, min}: EntryInputProps)
                     <EntryMinRef
                         ref={entryMinRef}
                         value={min}
-                        onChange={onMinChange}/>
+                        onChange={handleMinChange}/>
                     <Text style={styles.semiColumn}>:</Text>
                     <EntrySecRef
                         ref={entrySecRef}
                         value={sec}
-                        onChange={onSecChange}/>
+                        onChange={handleSecChange}/>
                 </View>
             </View>
             <DelayScroller value={11} onDown={scrollDown} onUp={scrollUp}/>
@@ -245,31 +243,31 @@ export const ZoneDelay = ({enterDelaySeconds, exitDelaySeconds, onUpdate}: ZoneD
 
     useEffect(() => {
         const {minutes, seconds} = secondsToMinutesAndSeconds(enterDelaySeconds);
-        setEntryDelayMin(minutes);
-        setEntryDelaySec(seconds);
+        setEntryDelayMin(minutes || 0);
+        setEntryDelaySec(seconds || 0);
     }, [enterDelaySeconds]);
 
     useEffect(() => {
         const {minutes, seconds} = secondsToMinutesAndSeconds(exitDelaySeconds);
-        setExitDelayMin(minutes);
-        setExitDelaySec(seconds);
+        setExitDelayMin(minutes || 0);
+        setExitDelaySec(seconds || 0);
     }, [exitDelaySeconds])
 
-    const enterMinChange = (minutes) => {
-        onUpdate({enterDelay: minutesAndSecondsToSeconds(minutes, entryDelaySec)})
+    const enterMinChange = (mins) => {
+        onUpdate({enterDelay: minutesAndSecondsToSeconds(mins, entryDelaySec)})
     }
-    const enterSecChange = (seconds) => {
-        onUpdate({enterDelay: minutesAndSecondsToSeconds(entryDelayMin, seconds)})
+    const enterSecChange = (secs) => {
+        onUpdate({enterDelay: minutesAndSecondsToSeconds(entryDelayMin, secs)})
     }
-    const exitMinChange = (minutes) => {
-        onUpdate({exitDelay: minutesAndSecondsToSeconds(minutes, exitDelaySec)})
-    }
-
-    const exitSecChange = (seconds) => {
-        onUpdate({exitDelay: minutesAndSecondsToSeconds(exitDelayMin, seconds)})
+    const exitMinChange = (mins) => {
+        onUpdate({exitDelay: minutesAndSecondsToSeconds(mins, exitDelaySec)})
     }
 
-    return (<View style={[$zoneFeaturesRow,{paddingVertical: 0}]}>
+    const exitSecChange = (secs) => {
+        onUpdate({exitDelay: minutesAndSecondsToSeconds(exitDelayMin, secs)})
+    }
+
+    return (<View style={[$zoneFeaturesRow, {paddingVertical: 0}]}>
 
         <View style={{flexDirection: 'row', alignItems: 'center', flex: 1}}>
             <EntryDelay min={entryDelayMin}

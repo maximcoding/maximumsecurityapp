@@ -26,20 +26,20 @@ export const formatDate = (date: string, dateFormat?: string, options?: Options)
 };
 
 
-export const secondsToMinutesAndSeconds = (seconds) => {
+export const secondsToMinutesAndSeconds = (secs) => {
     // Calculate minutes (floor division)
-    const minutes = seconds ? Math.floor(seconds / 60) : 0;
+    const minutes = secs ? Math.floor(secs / 60) : 0;
     // Get remaining seconds (modulo)
-    const remainingSeconds = seconds ? seconds % 60 : 0;
+    const remainingSeconds = !isNaN(+secs) ? secs % 60 : 0;
 
     return {minutes, seconds: remainingSeconds};
 }
 
-export const minutesAndSecondsToSeconds = (minutes, seconds) => {
+export const minutesAndSecondsToSeconds = (mins, secs) => {
     // Calculate total seconds from minutes
-    const secondsFromMinutes = minutes ? minutes * 60 : 0;
+    const secondsFromMinutes = !isNaN(+mins) ? mins * 60 : 0;
     // Add the individual seconds
-    return secondsFromMinutes + (seconds || 0);
+    return secondsFromMinutes + (secs || 0);
 }
 
 export const getTimeFormatted = (value?: Date) => {

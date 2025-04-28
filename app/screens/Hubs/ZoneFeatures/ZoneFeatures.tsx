@@ -67,8 +67,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
 
     const {role} = useUserAcl()
     const {zoneId} = route.params;
-    const {selectedHubId, zones, setIsLoading, uid, loadZones, isLoading} = useStore();
-    const {updateZone, saveDetectorParams, removeZone, getDetectorParams} = useApiService();
+    const {selectedHubId, zones, setIsLoading, uid, loadZones, isLoading, updateZone} = useStore();
+    const {saveDetectorParams, removeZone, getDetectorParams} = useApiService();
     const [isModalVisible, setModalVisible] = useState(false);
     const [itemToRemove, setItemToRemove] = useState<Zone>();
     const {selectedZone, setSelectedZone, shabbatStatus, setZoneId, setShabbatStatus} = useShabbatStatus();
@@ -130,7 +130,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const updateZoneFeature = async (part: Partial<Zone>) => {
         const zone = {...selectedZone, id: zoneId, ...part};
         setSelectedZone(zone);
-        await updateZone(selectedHubId, zone);
+        updateZone(selectedHubId, zone, null, true);
     }
     const updateZoneEnable = (value) => updateZoneFeature({disabled: Number(!value)})
     const updateUserDisabled = (value) => updateZoneFeature({userDisabled: Number(!value)})
@@ -636,6 +636,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         if (zoneId && zones) {
             const foundZone = zones.find(zone => zone.id === zoneId);
             setSelectedZone(foundZone);
+            setAutoByPass(foundZone?.autoDisableCount);
             setZoneType(foundZone?.counterEventNum ? ZoneTypeEnum.Delay : ZoneTypeEnum.Instant)
             setZoneId(zoneId);
         }
