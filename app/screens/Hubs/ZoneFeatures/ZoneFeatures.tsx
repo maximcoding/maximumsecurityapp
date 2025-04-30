@@ -206,7 +206,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         setSleepTime(value);
         const detector = await getDetector();
         const params = convertParamsToDecimals(detector.params);
-        params[DetectorParamIndex[DetectorFeatureType.SleepTime]] = value;
+        params[DetectorParamIndex[DetectorFeatureType.SleepTime]] = Number(value);
         await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
         await cmdParamsWrite();
     }
@@ -215,7 +215,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         setSleepTimeResolution(value);
         const detector = await getDetector();
         const params = convertParamsToDecimals(detector.params);
-        params[DetectorParamIndex[DetectorFeatureType.SleepTimeSec]] = value;
+        params[DetectorParamIndex[DetectorFeatureType.SleepTimeSec]] = Number(value);
         await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
         await cmdParamsWrite();
     }
