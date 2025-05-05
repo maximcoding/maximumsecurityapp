@@ -6,7 +6,7 @@ import {defaultSirenWireless, defaultZone, Zone} from "../types/zone";
 import {useRegexValidator} from "./useRegexValidator";
 import {
     buildSerialFromReported,
-    hexTypeToDecimal,
+    hexTypeToDecimal, ID,
     ISerialWithReported,
     IValidSerialWithReport
 } from "../utils/detector-utils";
@@ -73,7 +73,7 @@ export const useDetectorValidator = () => {
             } else {
                 const detector = {
                     id: hexId,
-                    type: hexType,
+                    type: Number(hexType),
                     params: reportedObj['parameters'] || '0,0,0,0,0,0,0,0,0,0,0'
                 } as Detector;
                 const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
@@ -84,7 +84,9 @@ export const useDetectorValidator = () => {
                     if (!zones.includes(zoneNumber)) {
                         zones.push(zoneNumber);
                     }
-                    const updatedPartition = {...partitions[0], zones: zones.join(',')}
+                    const zonesInPartition = zones.map(ID)?.toString();
+                    console.log('zonesInPartition ', zones);
+                    const updatedPartition = {...partitions[0], zones: zonesInPartition}
                     const partition = await updatePartition(updatedPartition);
                     return {zone, partition}
                 }

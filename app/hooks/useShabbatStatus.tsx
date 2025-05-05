@@ -20,7 +20,7 @@ export const useShabbatStatus = () => {
             setShabbatStatus(ShabbatStatusEnum.DoesNotWorkSystemIsDisarm);
             return;
         }
-        setSelectedZone(zone);
+        setSelectedZone({...zone, id: zoneId});
         const sysParams: SystemParams = await getSysParams(selectedHubId);
         if (Boolean(zone['24H'])) {
             if (sysParams.shabbat?.fullSleepZones?.includes(zoneId)) {
@@ -41,5 +41,13 @@ export const useShabbatStatus = () => {
     }, [zoneId]);
 
 
-    return {shabbatMode, selectedZone, setSelectedZone, getShabbatStatus: getZoneShabbatStatus, setZoneId, setShabbatStatus, shabbatStatus};
+    return {
+        shabbatMode,
+        selectedZone,
+        setSelectedZone,
+        getShabbatStatus: getZoneShabbatStatus,
+        setZoneId,
+        setShabbatStatus,
+        shabbatStatus
+    };
 }
