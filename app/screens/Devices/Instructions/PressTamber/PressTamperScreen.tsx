@@ -94,7 +94,7 @@ export const PressTamperScreen = (props: PressTamperScreenProps) => {
             const results = [];
             for (const obj of newData) {
                 try {
-                    const result = await validateAndSave(obj.serial);
+                    const result = await validateAndSave(obj.serial, obj);
                     results.push({obj, result});
                 } catch (err) {
                     results.push({obj, result: {data: null, isValid: false, error: err}});
