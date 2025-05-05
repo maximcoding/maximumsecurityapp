@@ -57,7 +57,7 @@ export const readFirebase = async (path: string) => {
     if (__DEV__) {
         console.info(`[req][read] ${path}`);
     }
-    console.log('path',path);
+    console.log('path', path);
     try {
         const res = await databaseRef(path).once('value');
         return res.val();
@@ -760,11 +760,28 @@ class ApiService implements IApiService {
 
     removeZone = async (deviceId: string, zoneId: string) => {
         try {
-            return await removeFirebase(`devices/${deviceId}/desired/configs/zones/${ID(+zoneId)}`, null);
+            const removedZoneId = ID(+zoneId);
+            const done = await removeFirebase(`devices/${deviceId}/desired/configs/zones/${removedZoneId}`, null);
+            await this._cleanPartitionsAfterZoneRemoved(deviceId, removedZoneId as string);
+            return done;
         } catch (err) {
             throw err
         } finally {
         }
+    }
+
+    _cleanPartitionsAfterZoneRemoved = async (deviceId: string, removedZoneId: string) => {
+        const response = await readFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions`);
+        const partitions = Object.values(response).filter(obj => !!obj);
+        partitions.forEach((partition: SystemParamPartition) => {
+            let zonesStr = partition.zones;
+            if (zonesStr.includes(removedZoneId)) {
+                zonesStr = zonesStr.replace(`${removedZoneId}`, '');
+                const zones = zonesStr.split(',').filter(Boolean).map(Number).map(ID)?.toString();
+                partition = {...partition, zones: zones};
+                this.updatePartition(deviceId, partition)
+            }
+        });
     }
 
     // DEVICE PARTITIONS
