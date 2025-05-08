@@ -74,7 +74,7 @@ export const useDetectorValidator = () => {
                 const detector = {
                     id: hexId,
                     type: Number(hexType),
-                    params: reportedObj['parameters'] || '0,0,0,0,0,0,0,0,0,0,0'
+                    params: reportedObj ? reportedObj['parameters'] : '0,0,0,0,0,0,0,0,0,0,0'
                 } as Detector;
                 const zone = await addZone(selectedHubId, defaultZone({detector} as Zone));
                 if (zone) {
