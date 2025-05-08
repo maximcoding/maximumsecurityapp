@@ -38,6 +38,7 @@ import {
     $textWhite
 } from "../../shared/styles.ts";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
+import {ID} from "../../utils/detector-utils.ts";
 
 interface PartitionModalRoute {
     params: any
@@ -115,7 +116,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
     const handleLink = useCallback((zone: Zone) => {
         selectedPartition?.zones?.split(',')?.push(zone.id);
         let zones = selectedPartition?.zones?.length ? selectedPartition?.zones?.split(',') : [];
-        zones.push(zone.id);
+        zones.push(ID(+zone.id));
         zones = zones.join(',');
         const obj = {...selectedPartition, zones};
         updatePartition(obj);
