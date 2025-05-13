@@ -37,6 +37,9 @@ import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {BatteryWidget} from "./BatteryWidget.tsx";
 import {databaseRef, DBEventType, readFirebase, useApiService} from "../../services/api.service.ts";
 import debounce from "../../utils/debounce.ts";
+import {navigate} from "../../navigators";
+import {HUB_SETTINGS_NAVIGATIONS} from "../HubSettings/HubSettingsScreen.tsx";
+import {PicCodeMode} from "../UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";
 
 interface RoomsScreenProps {
 }
@@ -111,6 +114,14 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
         opacity: Number(isRoomsViewGrid),
         ...$textSmallWhite,
         ...$textSemiBold,
+    }
+
+    const showPinCodeScreen = () => {
+        // TODO: check if pin code is required
+        navigate(HUB_SETTINGS_NAVIGATIONS.PinCode, {
+            mode: PicCodeMode.enter,
+            hubId: selectedHubId
+        });
     }
 
     const onSwitch = (partitionId: string, arm: number) => {
@@ -239,9 +250,8 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
     const [pinCodeValid, setPinCodeValid] = useState(false);
 
     const call = async (value) => {
-        const trimmed = value?.trim();
-        if (trimmed?.length === 4 && !isNaN(trimmed)) {
-            setPinCode(trimmed);
+        setPinCode(value);
+        if (value?.length === 4 && !isNaN(value)) {
             const res = await checkUserCode(selectedHubId, value);
             setPinCodeValid(res);
         }
@@ -342,6 +352,7 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
                     placeholderTextColor={palette.gray4}
                     placeholder={'pinCode'}
                     value={pinCode}
+                    autoComplete={'off'}
                     setValue={handlePinCode}
                     error={''}/>
             </View>

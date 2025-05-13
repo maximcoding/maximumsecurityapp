@@ -37,6 +37,9 @@ import {ScrollView} from 'react-native-gesture-handler';
 import {IconName, ImageSvg} from "../../assets";
 import formatPhoneNumber from "../../utils/formatPhone.ts";
 import {useAndroidToast} from "../../hooks/useAndroidToast.tsx";
+import {navigate} from "../../navigators";
+import {HUB_SETTINGS_NAVIGATIONS} from "../HubSettings/HubSettingsScreen.tsx";
+import {PicCodeMode} from "./AccessSettingsScreen/PinCodeScreen.tsx";
 
 
 export interface IUserDetailsScreenProps {
@@ -204,12 +207,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
             setUserExpiration(new Date(Date.now()))
         }
     }
-
     const handleCodeChange = (value: string) => {
         markAsDirty();
         setUserCode(+value);
     }
-
     const handleEnable = async (value: boolean) => {
         let expiredDate = null;
         if (value) {
@@ -294,6 +295,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
             setUserImage(res);
             addToCacheImage(userUID, res);
         }).catch(err => console.log('getUserImage err : ', err))
+
     }, [userUID]);
 
     useEffect(() => {
@@ -349,7 +351,6 @@ export const UserDetailsScreen = ({route, navigation}) => {
             setIsEditable(value);
         }
     }, [role]);
-
 
     return (<ScrollView style={$screenWithPadding}>
 
@@ -516,7 +517,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         <DatePicker
             modal
             title={t('expirationTime')}
-            mode={'datetime'}
+            mode={'date'}
             minimumDate={minimumDate}
             open={openDatePicker}
             is24hourSource={'device'}
