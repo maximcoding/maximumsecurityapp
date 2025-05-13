@@ -18,12 +18,13 @@ import {Button, IconSvg, ScreenX} from "../../components";
 import {UserName} from "../../components/Avatar/AvatarUserName";
 import {DividerGradient} from "../../components/DividerGradient";
 import {IconName} from "../../assets";
-import {navigate} from "../../navigators";
+import {goBack, navigate} from "../../navigators";
 import {NAVIGATIONS} from "../index";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {IconSize} from "../../theme/sizing.ts";
 import {ChevronIcon} from "../../components/Header/ChevronIcon.tsx";
 import {ScrollView} from "react-native-gesture-handler";
+import {BackButton} from "../../components/Buttons/BackButton.tsx";
 
 interface UserMenuScreenProps {
     navigation: any;
@@ -50,6 +51,7 @@ export enum USER_MENU_SCREENS {
 }
 
 export const UserMenuScreen: FC<UserMenuScreenProps> = ({navigation}) => {
+
 
     const {uid, logout, selectedHubId, loadHubs} = useStore();
     const {t} = useTranslation();

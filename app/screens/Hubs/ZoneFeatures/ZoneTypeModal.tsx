@@ -35,8 +35,8 @@ export const ZoneTypeModal = (props) => {
         setIsLoading(true);
         const updatedZone = {...selectedZone, counterEventNum: Number(newValue)};
         setSelectedZone(updatedZone);
-        setIsDelaySelected(selectedZone?.counterEventNum > 0);
-        setIsInstantSelected(selectedZone?.counterEventNum === 0);
+        setIsDelaySelected(updatedZone?.counterEventNum > 0);
+        setIsInstantSelected(updatedZone?.counterEventNum === 0);
         updateZone(selectedHubId, updatedZone, () => setIsLoading(false));
     }
 

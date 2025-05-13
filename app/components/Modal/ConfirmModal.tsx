@@ -4,8 +4,9 @@ import {Modal, Text, TextStyle, TouchableOpacity, TouchableWithoutFeedback, View
 import {fontSize, palette, spacing} from "../../theme";
 import {$borderRadius, $flex1, $text, $textGray, $textSmallGray} from "../../shared/styles";
 import {Button} from "../Buttons/Button";
-import {IconSvg} from "../IconSvg";
-import {IconName} from "../../assets";
+import {isRTL} from "../../i18n";
+import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
+import {IconSize} from "../../theme/sizing.ts";
 
 export type ConfirmModalProps = {
     title: string;
@@ -19,6 +20,7 @@ export type ConfirmModalProps = {
     rightButtonTextStyle?: TextStyle;
     disableRightButton?: boolean;
     rightButtonStyle?: ViewStyle;
+    buttonsContainer?: ViewStyle;
     modalStyle?: ViewStyle | ViewStyle[];
     onShow?: (data?: any) => any;
     animationType?: ModalAnimationType
@@ -63,16 +65,18 @@ export const ConfirmModal = (props: ConfirmModalProps) => {
                animationType={animationType} transparent={true} onRequestClose={handleLeft}>
 
             <View style={[$modalStyle, modalStyle]}>
-                {showClose && <TouchableOpacity onPress={handleLeft}>
-                    <Text style={$textGray}>X</Text>
-                </TouchableOpacity>}
+                {showClose && <View style={{alignItems: isRTL ? 'flex-start' : 'flex-end'}}>
+                    <TouchableOpacity style={{alignItems: 'center'}} onPress={handleLeft}>
+                        <SimpleLineIcon name={'close'} color={palette.gray2} size={IconSize.RoundButton}/>
+                    </TouchableOpacity>
+                </View>}
                 <Text style={$modalTitle}>{t(title)}</Text>
 
                 <View style={{flex: 1, alignItems: 'flex-start'}}>
                     {children}
                 </View>
 
-                <View style={$bottomButtons}>
+                <View style={[$bottomButtons, props.buttonsContainer]}>
 
                     {leftText && <Button style={$buttonLeft}
                                          textStyle={$buttonLeftText}
@@ -92,26 +96,30 @@ export const ConfirmModal = (props: ConfirmModalProps) => {
 
 const $modalStyle: ViewStyle = {
     width: '85%',
-    top: '40%',
+    top: '30%',
     alignSelf: 'center',
     backgroundColor: 'white',
-    padding: spacing.md,
+    padding: spacing.xs,
     borderRadius: $borderRadius,
     height: 220
 };
 
 const $modalTitle: TextStyle = {
     ...$text,
-    fontSize: fontSize.medium,
+    fontSize: fontSize.normal,
     textAlign: 'center',
     fontWeight: 'bold',
     paddingBottom: spacing.xs,
 };
-const $bottomButtons: ViewStyle = {flexDirection: 'row', width: '100%', justifyContent: 'space-between'};
+const $bottomButtons: ViewStyle = {
+    flexDirection: 'row', width: '100%',
+    justifyContent: 'space-between',
+    paddingBottom: spacing.md
+};
 const $buttonLeft: ViewStyle = {width: '46%', height: 32, borderColor: palette.blackLight};
 const $buttonLeftText: TextStyle = {...$textSmallGray, color: palette.black};
 const $buttonRight: ViewStyle = {
-    ...$buttonLeft,
+    height: 40,
     backgroundColor: palette.orange,
     borderColor: palette.transparent
 };

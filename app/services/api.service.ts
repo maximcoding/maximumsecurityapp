@@ -922,6 +922,15 @@ class ApiService implements IApiService {
         }
     }
 
+    checkUserCode = async (hubID: string, code: number) => {
+        try {
+            const res = await functions().httpsCallable('checkUserCode')({hubID, code});
+            return res?.data['code'];
+        } catch (err) {
+            throw err;
+        }
+    }
+
 }
 
 

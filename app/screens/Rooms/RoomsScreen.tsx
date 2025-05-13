@@ -35,7 +35,8 @@ import {cmdFullArm, cmdFullDisarm, cmdPartArm, cmdPartDisarm} from "../../servic
 import RoomImage from "./RoomImage.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {BatteryWidget} from "./BatteryWidget.tsx";
-import {databaseRef, DBEventType, readFirebase} from "../../services/api.service.ts";
+import {databaseRef, DBEventType, readFirebase, useApiService} from "../../services/api.service.ts";
+import debounce from "../../utils/debounce.ts";
 
 interface RoomsScreenProps {
 }
@@ -62,7 +63,7 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
         isRoomsViewGrid,
         setIsRoomsViewGrid,
     } = useStore();
-
+    const {checkUserCode} = useApiService();
     const [direction, setDirection] = useState(isRoomsViewGrid ? ChevronIconDir.down : ChevronIconDir.up);
     const [modalOperation, setModalOperation] = useState(null);
     const [pinCode, setPinCode] = useState(null);
@@ -206,7 +207,6 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
 
     const onModalOk = async () => {
         const onResponse = (res) => hideModal(res);
-
         try {
             switch (modalOperation) {
                 case ModalOperationType.arm:
@@ -236,7 +236,17 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
         setPartitionId(null);
     };
 
-    const handlePinCode = (value) => setPinCode(value)
+    const [pinCodeValid, setPinCodeValid] = useState(false);
+
+    const call = async (value) => {
+        const trimmed = value?.trim();
+        if (trimmed?.length === 4 && !isNaN(trimmed)) {
+            setPinCode(trimmed);
+            const res = await checkUserCode(selectedHubId, value);
+            setPinCodeValid(res);
+        }
+    }
+    const handlePinCode = async (value) => debounce(call(value), 300);
 
     if (!selectedHubId) {
         return <Screen style={{flex: 1, alignItems: 'center', alignContent: 'center', justifyContent: 'center'}}>
@@ -319,15 +329,16 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
                       leftText={null}
                       rightText={'ok'}
                       rightButtonStyle={styles.rightButtonStyle}
+                      buttonsContainer={styles.buttonsContainer}
                       rightButtonTextStyle={styles.rightButtonTextStyle}
-                      disableRightButton={!pinCode?.trim()}
+                      disableRightButton={!pinCodeValid}
                       onConfirm={onModalOk}
                       onDismiss={hideModal}>
 
             <View style={styles.enterPin}>
                 <PasswordInput
-                    maxLength={4}
                     inputStyle={styles.input}
+                    keyboardType={'numeric'}
                     placeholderTextColor={palette.gray4}
                     placeholder={'pinCode'}
                     value={pinCode}
@@ -338,6 +349,7 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
         </ConfirmModal>
 
     </Screen>)
+
 }
 
 const $imageLarge: ImageStyle = {
@@ -368,10 +380,14 @@ const styles = StyleSheet.create({
         width: 250,
     },
     rightButtonTextStyle: {
-        color: palette.black
+        color: palette.black,
     },
     rightButtonStyle: {
-        backgroundColor: palette.green
+        backgroundColor: palette.green,
+    },
+    buttonsContainer: {
+        width: 200,
+        alignSelf: 'center'
     },
     error: {
         flexDirection: 'row',
@@ -380,7 +396,12 @@ const styles = StyleSheet.create({
         height: 20,
         color: palette.orange,
     },
-    input: {color: palette.black, height: 50},
+    input: {
+        color: palette.black,
+        height: 50,
+        width: 200,
+        alignSelf: 'center'
+    },
     enterPin: {width: '80%', alignSelf: 'center'},
     scroll: {
         alignSelf: 'center',
@@ -396,3 +417,5 @@ const styles = StyleSheet.create({
 })
 
 export default React.memo(RoomsScreen);
+
+
