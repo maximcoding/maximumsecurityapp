@@ -2,8 +2,8 @@ import React, {useCallback, useLayoutEffect, useState} from "react";
 import {Alert, FlatList, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {Screen} from "../../components/Screen/Screen";
 import {ListItem} from "@rneui/base";
-import {navigate} from "../../navigators";
-import {SCREENS} from "../index";
+import {goBack, navigate} from "../../navigators";
+import {NAVIGATIONS, SCREENS} from "../index";
 import {IconSvg} from "../../components";
 import {IconName} from "../../assets";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
@@ -24,10 +24,10 @@ import {
     $listItem,
     $screenWithPadding,
     $textBold,
-    $textSemiBold,
+    $textSemiBold, $textSmallGray,
     $textWhite,
 } from "../../shared/styles";
-import {palette, spacing} from "../../theme";
+import {fontSize, palette, spacing} from "../../theme";
 import {Loader} from "../../components/Loader.tsx";
 import {ChevronIcon, ChevronIconDir} from "../../components/Header/ChevronIcon.tsx";
 import {isRTL} from "../../i18n";
@@ -35,8 +35,25 @@ import {IconSize} from "../../theme/sizing.ts";
 import {UserProfile} from "../../types/userProfile.tsx";
 import {RemoveButton} from "../../components/Buttons/RemoveButton.tsx";
 import {ConfirmRemoveModal} from "../../components/Modal/ConfirmRemoveModal.tsx";
+import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
+import {BackButton} from "../../components/Buttons/BackButton.tsx";
 
 export const UsersScreen = ({navigation}) => {
+
+    // useLayoutEffect(() => {
+    //     navigation.setOptions({
+    //         headerLeft: () => <BackButton onPress={() => {
+    //             navigate(NAVIGATIONS.HubsStack);
+    //         }}/>,
+    //         headerRight: () => (
+    //             <TouchableOpacity style={{padding: spacing.sm}}>
+    //                 <SimpleLineIcon name={'cloud-download'} color={palette.green} size={IconSize.RoundButton}/>
+    //                 <Text style={[$textSmallGray, {fontSize: fontSize.tiny}]}>Sync</Text>
+    //             </TouchableOpacity>
+    //         ),
+    //     })
+    // }, [navigation]);
+
     const {role, myUID} = useUserAcl();
 
     const {t} = useTranslation();

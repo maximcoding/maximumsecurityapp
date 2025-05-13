@@ -30,7 +30,6 @@ import {useUserAcl} from "../../hooks/useUserAcl";
 import SimpleLineIcon from "react-native-vector-icons/SimpleLineIcons";
 import {ListItemValue} from "../../components/ListItem/ListItemValue.tsx";
 import DatePicker from "react-native-date-picker";
-import {minimumDate} from "../../utils/minimumDate.ts";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {Avatar} from "../../components/Avatar/Avatar.tsx";
@@ -45,7 +44,6 @@ export interface IUserDetailsScreenProps {
     user: any;
 }
 
-const minDate = minimumDate();
 
 export const UserDetailsScreen = ({route, navigation}) => {
 
@@ -85,7 +83,6 @@ export const UserDetailsScreen = ({route, navigation}) => {
     const [userCode, setUserCode] = useState<number>(params?.user?.deviceInfo?.code || '');
     const [userRole, setUserRole] = useState<UserRole>(params?.user?.role);
     const [disableRole, setDisableRole] = useState(!params.isNew);
-    const [openDatePicker, setOpenDatePicker] = useState(false);
     const [userExpiration, setUserExpiration] = useState<any>(''); // don't set expiration !!!
     const [isModalVisible, setModalVisible] = useState(false);
     const [isDirty, setIsDirty] = useState(false);
@@ -96,9 +93,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
 
     const [isEditable, setIsEditable] = useState(false);
 
-    const datePickerDate = useMemo(() => {
-        return userExpiration ? new Date(userExpiration) : new Date()
-    }, [userExpiration]);
+    const [openDatePicker, setOpenDatePicker] = useState(false);
+    const [datePickerDate, setDatePickerDate] = useState(new Date());
+    const minimumDate = new Date(); // ensure this isn't recreated on every render unnecessarily
 
     const isTechnician = (!userRole || userRole === UserRole.Technician) && userUID;
     const sendEmail = () => {
@@ -170,6 +167,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 setIsEnabled(normalExpiration || noExpiration);
                 if (res?.expirationTime) {
                     setUserExpiration(res?.expirationTime);
+                    setDatePickerDate(new Date(res?.expirationTime));
                 }
             }
         } catch (e) {
@@ -187,9 +185,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
         }
     };
     const handleConfirmDate = async (value: Date) => {
+        setDatePickerDate(value);
         markAsDirty();
-        const d = new Date(value);
-        setUserExpiration(d.getTime());
+        setUserExpiration(value.getTime());
         setOpenDatePicker(false);
     };
     const handleCancelDate = () => {
@@ -519,7 +517,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
             modal
             title={t('expirationTime')}
             mode={'datetime'}
-            minimumDate={minDate}
+            minimumDate={minimumDate}
             open={openDatePicker}
             is24hourSource={'device'}
             date={datePickerDate}

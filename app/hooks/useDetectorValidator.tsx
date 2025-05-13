@@ -85,7 +85,6 @@ export const useDetectorValidator = () => {
                         zones.push(zoneNumber);
                     }
                     const zonesInPartition = zones.map(ID)?.toString();
-                    console.log('zonesInPartition ', zones);
                     const updatedPartition = {...partitions[0], zones: zonesInPartition}
                     const partition = await updatePartition(updatedPartition);
                     return {zone, partition}
