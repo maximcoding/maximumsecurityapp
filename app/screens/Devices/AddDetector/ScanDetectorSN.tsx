@@ -70,7 +70,7 @@ export const ScanDetectorSN: FC<ScanDeviceSNScreenProps> = (props?: ScanDeviceSN
         const isValid = await validate(serialNumber);
         if (isValid) {
             setIsLoading(true);
-            validateAndSave(serialNumber)
+            validateAndSave(serialNumber, null)
                 .then((result: { data: any, isValid: boolean }) => {
                     if (result.isValid) {
                         setIsLoading(false);

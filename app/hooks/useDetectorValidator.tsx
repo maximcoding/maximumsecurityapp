@@ -44,7 +44,7 @@ export const useDetectorValidator = () => {
 
     const parseValue = (value: string) => value?.toLocaleUpperCase().split('-');
 
-    const validateAndSave = async (serial: string, reportedObj?: any) => {
+    const validateAndSave = async (serial: string, reportedObj: any) => {
         try {
             const result = await validate(serial);
             if (result.isValid && !result.isExist) {
