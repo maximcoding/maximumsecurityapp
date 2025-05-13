@@ -517,7 +517,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         <DatePicker
             modal
             title={t('expirationTime')}
-            mode={'datetime'}
+            mode={'date'}
             minimumDate={minimumDate}
             open={openDatePicker}
             is24hourSource={'device'}
