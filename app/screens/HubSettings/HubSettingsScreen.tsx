@@ -30,7 +30,7 @@ import {BooleanType} from "../../types/device.ts";
 import {isRTL} from "../../i18n";
 import {useUserAcl} from "../../hooks/useUserAcl.tsx";
 import {UserRole} from "../../types";
-import {NAVIGATIONS, SCREENS} from "../index.ts";
+import {NAVIGATIONS} from "../index.ts";
 
 export enum HUB_SETTINGS_NAVIGATIONS {
     Users = 'users',
