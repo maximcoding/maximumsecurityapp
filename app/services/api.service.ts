@@ -803,6 +803,10 @@ class ApiService implements IApiService {
             const nextId = incrementId(partitions);
             const id = ID(+nextId) || '001';
             const partition = part || defaultPartition(id as any);
+            if (isNaN(+nextId)) {
+                Alert.alert('Error', 'No more partitions available');
+                return;
+            }
             await writeFirebase(`devices/${deviceId}/desired/configs/sysParams/partitions/${id}`, partition);
             return {...partition, id};
         } catch (err) {

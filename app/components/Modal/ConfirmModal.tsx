@@ -84,7 +84,10 @@ export const ConfirmModal = (props: ConfirmModalProps) => {
 
                     <Button
                         disabled={props.disableRightButton}
-                        style={[$buttonRight, !leftText && $flex1, props.rightButtonStyle]}
+                        style={[$buttonLeft ? {
+                            ...$buttonRight,
+                            width: '47%'
+                        } : $buttonRight, !leftText && $flex1, props.rightButtonStyle]}
                         textStyle={[$buttonRightText, props.rightButtonTextStyle]}
                         title={t(rightText)}
                         onPress={handleRight}/>
@@ -116,11 +119,21 @@ const $bottomButtons: ViewStyle = {
     justifyContent: 'space-between',
     paddingBottom: spacing.md
 };
-const $buttonLeft: ViewStyle = {width: '46%', height: 32, borderColor: palette.blackLight};
-const $buttonLeftText: TextStyle = {...$textSmallGray, color: palette.black};
+const $buttonLeft: ViewStyle = {
+    width: '46%',
+    height: 40,
+    borderColor: palette.blackLight
+};
+const $buttonLeftText: TextStyle = {
+    ...$textSmallGray,
+    color: palette.black
+};
 const $buttonRight: ViewStyle = {
     height: 40,
     backgroundColor: palette.orange,
     borderColor: palette.transparent
 };
-const $buttonRightText: TextStyle = {...$textSmallGray, color: palette.white};
+const $buttonRightText: TextStyle = {
+    ...$textSmallGray,
+    color: palette.white
+};
