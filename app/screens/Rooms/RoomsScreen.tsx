@@ -233,6 +233,8 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
                     await cmdPartDisarm(selectedHubId, partitionId, pinCode, uid, onResponse);
                     break;
             }
+            setPinCode(null);
+            setPinCodeValid(false);
             setTimeout(() => {
                 loadPartitions();
             }, 2000);
@@ -244,6 +246,7 @@ const RoomsScreen: FC<RoomsScreenProps> = () => {
     const hideModal = (partitionId?: any) => {
         setModalOperation(null);
         setPinCode(null);
+        setPinCodeValid(false);
         setPartitionId(null);
     };
 
