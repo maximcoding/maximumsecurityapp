@@ -85,11 +85,11 @@ export const ID_SMALL = (index: number) => {
 
 
 export const calculateBattery = (battery: number) => {
-    if (battery >= 3950 && battery <= 4300) {
+    if (battery > 3200) {
         return 100;
-    } else if (battery >= 3650 && battery < 3950) {
+    } else if (battery > 2900 && battery < 3200) {
         return 50;
-    } else if (battery >= 3000 && battery < 3650) {
+    } else if (battery <= 2900) {
         return 20;
     } else {
         return 0;
