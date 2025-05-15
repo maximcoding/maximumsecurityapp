@@ -95,7 +95,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
     const removeItem = () => {
         if (selectedPartition.zones.includes(itemToRemove.id)) {
             let zones = selectedPartition.zones.split(',');
-            zones = zones.filter(zoneId => zoneId !== itemToRemove.id).join(',');
+            zones = zones.filter(zoneId => zoneId !== ID(itemToRemove.id)).join(',');
             const obj = {...selectedPartition, zones};
             updatePartition(obj);
             setSelectedPartition(obj);
@@ -166,7 +166,7 @@ export const PartitionLinkModal = (props: PartitionLinkModalProps) => {
             flex: 1,
             lineHeight: 20,
             justifyContent: 'center',
-            paddingTop: spacing.xs,
+            padding: spacing.md,
             fontWeight: '500',
         } as TextStyle,
         pencilEditable: {
