@@ -15,7 +15,6 @@ import {ListItemSubtitle} from "./ListItem/ListItemSubTitle";
 import {ChevronIcon, ChevronIconDir} from "./Header/ChevronIcon";
 import {SystemParamPartition} from "../types/systemParams";
 import {calculateBattery, getDetectorImage, ID} from "../utils/detector-utils";
-import {Divider} from "./Divider";
 import SwipeListItem from "./SwipeListItem.tsx";
 import {useApiService} from "../services/api.service.ts";
 import {useStore} from "../store/app.store.ts";
@@ -71,7 +70,7 @@ export const DeviceItem = ({item, items}: DeviceItemProps) => {
         } else if (signal > -100 && signal <= -60) {
             return <IconSvg name={IconName.Signal50}/>;
         } else {
-            return <IconSvg name={IconName.Signal0}/>;
+            return <IconSvg name={IconName.Signal100}/>;
         }
     }
 
