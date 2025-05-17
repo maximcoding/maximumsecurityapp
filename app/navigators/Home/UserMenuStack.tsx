@@ -8,7 +8,7 @@ import {HubStackScreenList} from "./HubsStack";
 import {useTranslation} from "react-i18next";
 import {useHubName} from "../../hooks/useHubName";
 import {UsersScreen} from "../../screens/UserMenu/UsersScreen";
-import {HUB_SETTINGS_NAVIGATIONS, HubSettingsScreen} from "../../screens/HubSettings/HubSettingsScreen.tsx";
+import {HUB_SETTINGS_NAVIGATIONS} from "../../screens/HubSettings/HubSettingsScreen.tsx";
 import {UserDetailsScreen} from "../../screens/UserDetails/UserDetailsScreen.tsx";
 import {SelectRoleScreen} from "../../screens/UserDetails/AccessSettingsScreen/SelectRoleScreen.tsx";
 import {PinCodeScreen} from "../../screens/UserDetails/AccessSettingsScreen/PinCodeScreen.tsx";

@@ -162,6 +162,7 @@ interface IApiService {
     downloadImage: (uid: string, deviceId: string, zone: Zone) => any;
     uploadImage: (url: string, deviceId: string, zone: Zone, image: ImageData) => any;
     logDevice: (deviceId: string, userName: string) => void;
+    updateUserExpiration: (hubId: string, userUID: string, expirationTime: number) => void;
 
 }
 
@@ -173,9 +174,9 @@ class ApiService implements IApiService {
     constructor() {
     }
 
-    logDevice = async (devide_id: string, userName: string) => {
+    logDevice = async (hubId: string, userName: string) => {
         try {
-            await writeFirebase(`devices/${devide_id}/desired/_logged`, userName);
+            await writeFirebase(`devices/${hubId}/desired/_logged`, userName);
         } catch (e) {
             throw e;
         }
@@ -382,7 +383,10 @@ class ApiService implements IApiService {
             }, onResponse);
             // switch (hubDevice.role) {
             //     case UserRole.Technician:
-            await writeFirebase(`devices/${deviceId}/acl/${UserRole.Technician}`, {code, expirationTime}, onResponse);
+            await writeFirebase(`devices/${deviceId}/acl/${UserRole.Technician}`, {
+                code,
+                expirationTime: +expirationTime
+            }, onResponse);
             // break;
             // case UserRole.Owner:
             // case UserRole.Operator:
@@ -439,35 +443,35 @@ class ApiService implements IApiService {
         }
     };
 
-    updateUserCode = async (uid: string, role: UserRole, hubId: string, selectedUID: string, code: number) => {
+    updateTechCode = async (hubId: string, uid: string, code: number) => {
         try {
-            if (role === UserRole.Owner) {
-                await writeFirebase(`devices/${hubId}/acl/${selectedUID}/code`, code);
-                // await updateFirebase(`users/${uid}/acl/${hubId}/code`, code);
-            }
-            if (role === UserRole.Operator) {
-                await writeFirebase(`users/${uid}/acl/${hubId}/code`, code);
-                // await updateFirebase(`users/${uid}/acl/${hubId}/code`, code);
-            }
+            // WORKS OK
+            await writeFirebase(`devices/${hubId}/acl/tech/code/`, code);
+
+            // NOT WORKING !!
+            await writeFirebase(`users/${uid}/acl/${hubId}/code/`, code);
+            // It adds technician uid to hub , instead update the technician code in users !!
+            // try manually update technician code in users , see -> entry added with UID added to hub ( SHOULD NOT HAPPEN )
         } catch (err) {
             throw err
         } finally {
         }
     };
 
-    updateUserExpiration = async (hubId: string, userUID: string, expirationTime: any) => {
+    updateUserCode = async (uid: string, hubId: string, code: number) => {
         try {
-            await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime`, expirationTime);
+            await writeFirebase(`devices/${hubId}/acl/${uid}/code/`, code);
+            // await updateFirebase(`users/${uid}/acl/${hubId}/code`, code);
         } catch (err) {
             throw err
         } finally {
         }
     };
-
-    updateTechCode = async (hubId: string, code: string) => {
+    updateUserExpiration = async (hubId: string, userUID: string, expirationTime: number) => {
         try {
-            await writeFirebase(`devices/${hubId}/acl/tech/code`, +code);
-            // await updateFirebase(`users/acl/${hubId}/tech/code`, +code);
+            console.log('expirationTime', expirationTime);
+            await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime/`, +expirationTime);
+            // await writeFirebase(`users/${userUID}/acl/${hubId}/expirationTime/`, +expirationTime);
         } catch (err) {
             throw err
         } finally {
@@ -564,7 +568,10 @@ class ApiService implements IApiService {
     updateHubDevice = async (uid: string, deviceId: string, hubDevice: Partial<HubUnit>, onResponse?: any) => {
         const {code, expirationTime} = hubDevice;
         try {
-            await updateFirebase(`devices/${deviceId}/acl/${hubDevice.role}`, {code, expirationTime}, onResponse);
+            await updateFirebase(`devices/${deviceId}/acl/${hubDevice.role}`, {
+                code,
+                expirationTime: +expirationTime
+            }, onResponse);
             await updateFirebase(`users/${uid}/acl/${deviceId}`, hubDevice, onResponse);
         } catch (err) {
             throw err;

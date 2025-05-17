@@ -1,16 +1,17 @@
 import {useStore} from "../../store/app.store";
 import {useApiService} from "../../services/api.service";
-import React, {FC, useCallback, useEffect, useLayoutEffect, useMemo, useState} from "react";
+import React, {FC, useCallback, useEffect, useLayoutEffect, useState} from "react";
 import {
     $borderRadius,
-    $grayedOut,
+    $disabled,
     $listItem,
     $listItemValue,
     $screenPadding,
-    $screenWithPadding, $text, $textBold,
+    $screenWithPadding,
+    $text,
     $textSmall,
     $textSmallGray,
-    $textSmallWhite,
+    $textSmallWhite, $textWhite,
 } from "../../shared/styles";
 import {ListItem} from "@rneui/base";
 import {ListItemTitle} from "../../components/ListItem/ListItemTitle";
@@ -37,9 +38,6 @@ import {ScrollView} from 'react-native-gesture-handler';
 import {IconName, ImageSvg} from "../../assets";
 import formatPhoneNumber from "../../utils/formatPhone.ts";
 import {useAndroidToast} from "../../hooks/useAndroidToast.tsx";
-import {navigate} from "../../navigators";
-import {HUB_SETTINGS_NAVIGATIONS} from "../HubSettings/HubSettingsScreen.tsx";
-import {PicCodeMode} from "./AccessSettingsScreen/PinCodeScreen.tsx";
 
 
 export interface IUserDetailsScreenProps {
@@ -61,6 +59,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         updateUserExpiration,
         updateTechExpiration,
         updateTechCode,
+        updateUserCode,
         searchUserByEmail,
         downloadImage,
         saveUserName,
@@ -85,7 +84,6 @@ export const UserDetailsScreen = ({route, navigation}) => {
     const [userImage, setUserImage] = useState<string>();
     const [userCode, setUserCode] = useState<number>(params?.user?.deviceInfo?.code || '');
     const [userRole, setUserRole] = useState<UserRole>(params?.user?.role);
-    const [disableRole, setDisableRole] = useState(!params.isNew);
     const [userExpiration, setUserExpiration] = useState<any>(''); // don't set expiration !!!
     const [isModalVisible, setModalVisible] = useState(false);
     const [isDirty, setIsDirty] = useState(false);
@@ -95,6 +93,10 @@ export const UserDetailsScreen = ({route, navigation}) => {
     const [isLoading, setIsLoading] = useState(false);
 
     const [isEditable, setIsEditable] = useState(false);
+    const [isPinCodeVisible, setIsPinCodeVisible] = useState(false);
+    const [canChangeAccessSettings, setCanChangeAccessSettings] = useState(false);
+    const [canChangeRole, setCanChangeRole] = useState(false);
+    const [canChangeExpiration, setCanChangeExpiration] = useState(false);
 
     const [openDatePicker, setOpenDatePicker] = useState(false);
     const [datePickerDate, setDatePickerDate] = useState(new Date());
@@ -116,9 +118,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
             .catch(err => Alert.alert('Error', 'An error occurred while trying to make the call', err?.message));
     };
     const markAsDirty = () => setIsDirty(true);
-
     const hideModal = () => setModalVisible(false);
-
     const getUserImage = async (userUID: string) => await downloadImage(`images/users/${userUID}`);
     const searchByEmail = async (selectedHubId: string, text: string) => await searchUserByEmail(selectedHubId, text);
 
@@ -128,20 +128,17 @@ export const UserDetailsScreen = ({route, navigation}) => {
             setUsername(res.username);
         }
     }
-    const saveUserExpiration = async (userUID: string, userExpiration: any, code: number) => {
+    const updateUserExp = async (userUID: string, userExpiration: any, code: number) => {
         try {
             const expirationTime = userExpiration ? getISOTimeString(userExpiration) : 0;
             switch (userRole) {
                 case UserRole.Technician:
-                    await updateTechExpiration(selectedHubId, userExpiration);
-                    if (code) {
-                        await updateTechCode(selectedHubId, code?.toString());
-                    }
-                    return;
+                    await updateTechExpiration(selectedHubId, +userExpiration);
+                    break
                 case UserRole.Owner:
                 case UserRole.Operator:
                 default:
-                    await updateUserExpiration(selectedHubId, userUID, expirationTime);
+                    await updateUserExpiration(selectedHubId, userUID, +expirationTime);
             }
         } catch (e) {
             console.log('saveExpiration err :', e);
@@ -152,18 +149,11 @@ export const UserDetailsScreen = ({route, navigation}) => {
             if (newUser) {
                 return;
             }
-            if (selectedUID === 'Installer') {
-                selectedUID = UserRole.Technician;
-            }
             setIsLoading(true);
             const res = await getUserFromHub(selectedHubId, selectedUID);
             if (res) {
                 setUserAccess(res);
-                if (selectedUID === 'Installer') {
-                    setUserRole(UserRole.Technician);
-                } else {
-                    setUserRole(res.role);
-                }
+                setUserRole(res.role);
                 setUserCode(res?.code);
                 const normalExpiration = new Date(res?.expirationTime) > new Date();
                 const noExpiration = res?.expirationTime === 0;
@@ -201,6 +191,9 @@ export const UserDetailsScreen = ({route, navigation}) => {
         setOpenDatePicker(false)
     };
     const handleExpirationTimePress = () => {
+        if (!isEditable) {
+            return
+        }
         markAsDirty();
         setOpenDatePicker(true);
         if (!displayTime) {
@@ -265,14 +258,16 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 if (username?.trim()) {
                     await saveUserName(uid, selectedHubId, foundUID, username);
                 }
-                await saveUserExpiration(foundUID, userExpiration, userCode);
+                await updateUserExp(foundUID, userExpiration, userCode);
             }
             if (isNewUser) {
                 showToast(t('userHasBeenAdded'))
                 setIsNewUser(false);
-                setDisableRole(true);
             } else {
                 showToast(t('userHasBeenUpdated'))
+            }
+            if (role !== UserRole.Operator) {
+                setIsEnabled(true);
             }
         } catch (err) {
             setIsLoading(false);
@@ -299,16 +294,11 @@ export const UserDetailsScreen = ({route, navigation}) => {
     }, [userUID]);
 
     useEffect(() => {
-        if (userUID === "Installer") {
-            setDisableRole(true);
-        }
-    }, [userUID]);
-
-    useEffect(() => {
         if (!!userUID && selectedHubId) {
             // TODO
             loadUserAccess(userUID);
             loadUsername(uid, selectedHubId, userUID);
+            setIsEnabled(role === UserRole.Owner);
         }
     }, [selectedHubId, params, isNewUser, userUID]);
 
@@ -343,14 +333,39 @@ export const UserDetailsScreen = ({route, navigation}) => {
 
     const handleRoleChange = (role: UserRole) => {
         setUserRole(role);
+        markAsDirty();
     }
 
     useEffect(() => {
         if (role) {
-            const value = role !== UserRole.Operator;
-            setIsEditable(value);
+            const selfChange = userUID === uid;
+            switch (role) {
+                case UserRole.Operator:
+                    setIsEditable(selfChange);
+                    setCanChangeRole(false);
+                    setCanChangeAccessSettings(selfChange);
+                    setCanChangeExpiration(false);
+                    setIsPinCodeVisible(selfChange);
+                    break;
+                case UserRole.Technician:
+                    const forOper = userRole === UserRole.Operator;
+                    setIsEditable(selfChange || forOper);
+                    setCanChangeRole(selfChange || forOper);
+                    setCanChangeAccessSettings(selfChange || forOper);
+                    setCanChangeExpiration(selfChange || forOper);
+                    setIsPinCodeVisible(selfChange || forOper);
+                    break;
+                case UserRole.Owner:
+                    const forOperAndTech = [UserRole.Operator, UserRole.Technician].includes(userRole);
+                    setIsEditable(selfChange || forOperAndTech);
+                    setCanChangeRole(forOperAndTech);
+                    setCanChangeAccessSettings(selfChange || forOperAndTech);
+                    setCanChangeExpiration(selfChange || forOperAndTech);
+                    setIsPinCodeVisible(selfChange || forOperAndTech);
+                    break;
+            }
         }
-    }, [role]);
+    }, [role, uid, userUID, userRole]);
 
     return (<ScrollView style={$screenWithPadding}>
 
@@ -471,17 +486,18 @@ export const UserDetailsScreen = ({route, navigation}) => {
             <ListItem.Title style={{flex: 1}}><ListItemTitle title={t('accessSettings')}/></ListItem.Title>
             <ListItem.Content>
                 <View style={styles.enabledContainer}>
-                    <Text style={styles.enabled}>{t(isEnabled ? 'enabled' : 'disabled')}</Text>
-                    {isEditable && <SwitchRow labelText={' '}
-                                              styles={[styles.switch]}
-                                              showExclamation={false} isEnabled={isEnabled}
-                                              onValueChange={value => handleEnable(value)}/>}
+                    {<Text style={styles.enabled}>{t(isEnabled ? 'enabled' : 'disabled')}</Text>}
+                    {canChangeAccessSettings && <SwitchRow labelText={('')}
+                                                           styles={[styles.switch]}
+                                                           showExclamation={false}
+                                                           isEnabled={isEnabled}
+                                                           onValueChange={value => handleEnable(value)}/>}
                 </View>
             </ListItem.Content>
         </ListItem>
         <DividerGradient/>
 
-        {isEnabled && <View>
+        <View>
             <ListItem containerStyle={[{padding: 0}, $listItem, $screenPadding]} topDivider={false}>
                 <Icon type={IconType.Feather} name={'user'} size={IconSize.Button} color={palette.white}/>
                 <ListItem.Content>
@@ -489,30 +505,35 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 </ListItem.Content>
                 <RoleSelection userRole={userRole}
                                role={role}
-                               disableRole={disableRole}
+                               disableRole={!isEditable || !canChangeRole}
                                onRoleChange={handleRoleChange}/>
             </ListItem>
             <DividerGradient/>
             {<UsersPinCode
                 onChange={handleCodeChange}
-                autoSave={false}
-                showCode={!params.isNew}
-                userUID={userUID} userCode={userCode} userRole={userRole}/>}
-            <ListItem containerStyle={$listItem} topDivider={false}>
+                autoSave={true}
+                disabled={!canChangeAccessSettings}
+                showCode={isPinCodeVisible}
+                userUID={userUID}
+                userCode={userCode}
+                userRole={userRole}/>}
+
+            {<ListItem containerStyle={$listItem} topDivider={false}>
                 <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
                 <ListItem.Title><ListItemTitle title={'expiration'}/></ListItem.Title>
                 <ListItem.Content>
                     <TouchableOpacity
-                        disabled={false}
+                        disabled={role === UserRole.Operator}
                         onPress={handleExpirationTimePress}>
                         <ListItem.Title><ListItemValue
-                            disabled={role === UserRole.Technician}
+                            disabled={!canChangeExpiration || !isEditable}
                             value={displayTime || t('nonExpiring')}/></ListItem.Title>
                     </TouchableOpacity>
                 </ListItem.Content>
-            </ListItem>
+            </ListItem>}
+
             <DividerGradient/>
-        </View>}
+        </View>
 
         <DatePicker
             modal
@@ -540,8 +561,8 @@ const styles = StyleSheet.create({
     phoneContainer: {flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', alignContent: 'center'},
     phonePress: {flexDirection: 'row', alignContent: 'center', justifyContent: 'flex-start', alignItems: 'center'},
     phone: {flexDirection: 'row', paddingRight: spacing.xs},
-    enabledContainer: {flexDirection: 'row', justifyContent: 'center', alignContent: 'center'},
-    enabled: {...$textSmallWhite, minWidth: 64, left: 20, top: 10},
+    enabledContainer: {flexDirection: 'row', alignItems: 'center'},
+    enabled: {...$textSmallWhite, minWidth: 64, left: 20, top: 0},
     unverified: {padding: 0, ...$textSmallGray, bottom: 1},
     uidRow: {backgroundColor: palette.black, paddingVertical: 10},
     nameRow: {paddingVertical: 0, ...$listItem},
@@ -603,6 +624,7 @@ const styles = StyleSheet.create({
     },
     selectedRoleText: {
         paddingVertical: spacing.xs,
+        // width: 115,
         color: palette.white,
     },
     disabledSelectedRoleText: {
@@ -668,7 +690,7 @@ const RoleSelection: FC<{
             style={[styles.buttonContainer]}
             disabled={disableRole}
         >
-            <Text style={[styles.selectedRoleText, disableRole && styles.disabledSelectedRoleText]}>{t(userRole)}</Text>
+            <Text style={[styles.selectedRoleText, disableRole && $disabled]}>{t(userRole)}</Text>
         </TouchableOpacity>
         <Modal
             visible={visibleList}

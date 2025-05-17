@@ -11,7 +11,7 @@ export interface LeftLabelProps {
 export const TextLabel = (props: LeftLabelProps) => {
   const {t} = useTranslation();
   const {text, style} = props;
-  return <Text style={[$textLabel, style]}>{t(text)}</Text>
+  return <Text numberOfLines={1} style={[$textLabel, style]}>{t(text)}</Text>
 }
 
 export const TextLabelBold = (props: LeftLabelProps) => {

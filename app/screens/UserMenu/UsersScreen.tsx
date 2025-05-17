@@ -155,7 +155,7 @@ export const UsersScreen = ({navigation}) => {
 
 
     useLayoutEffect(() => {
-        if (role === UserRole.Operator) {
+        if (role === UserRole.Operator || !role) {
             return;
         }
         navigation.setOptions({
@@ -167,7 +167,8 @@ export const UsersScreen = ({navigation}) => {
                              color={palette.green}/>
                 </TouchableOpacity>
             ),
-        })
+        });
+        console.log('role',role);
 
     }, [navigation, role]);
 

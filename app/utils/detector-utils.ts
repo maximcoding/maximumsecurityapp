@@ -83,13 +83,15 @@ export const ID_SMALL = (index: number) => {
     return index?.toString().padStart(2, '0');
 }
 
-
+// high: 3.2 - 4
+// Medium: 3-3.15
+// low: <2.95
 export const calculateBattery = (battery: number) => {
-    if (battery > 3200) {
+    if (battery >= 3200) {
         return 100;
-    } else if (battery > 2900 && battery < 3200) {
+    } else if (battery >= 2950 && battery < 3200) {
         return 50;
-    } else if (battery <= 2900) {
+    } else if (battery < 2950) {
         return 20;
     } else {
         return 0;

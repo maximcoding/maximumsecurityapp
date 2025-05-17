@@ -1,20 +1,20 @@
 import {ListItem} from "@rneui/base";
-import {$borderRadius, $listItem} from "../../shared/styles";
+import {$borderRadius, $disabled, $listItem, $textSmallGray} from "../../shared/styles";
 import Icon, {IconType} from "react-native-dynamic-vector-icons";
 import {IconSize} from "../../theme/sizing";
 import {palette, spacing} from "../../theme";
-import {Alert, Clipboard, Share, View, ViewStyle} from "react-native";
+import {Alert, Clipboard, Share, Text, TouchableOpacity, View, ViewStyle} from "react-native";
 import {DividerGradient} from "../../components/DividerGradient";
 import React, {useEffect, useState} from "react";
 import {createRandom4DigitPinCode} from "../../utils/expirationTime";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {useTranslation} from "react-i18next";
-import {useUserAcl} from "../../hooks/useUserAcl";
 import {UserRole} from "../../types";
 import {Loader} from "../../components/Loader.tsx";
 import {useApiService} from "../../services/api.service.ts";
 import {useStore} from "../../store/app.store.ts";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 
 
 export interface IHubPinCode {
@@ -23,19 +23,29 @@ export interface IHubPinCode {
     userUID: string;
     userRole: UserRole;
     showCode: boolean;
+    userUid?: string;
+    disabled?: boolean
     onChange?: (value: string) => void;
 }
 
-export const UsersPinCode = ({userUID, userCode, userRole, showCode, autoSave, onChange}: IHubPinCode) => {
+export const UsersPinCode = ({
+                                 userUID,
+                                 userCode,
+                                 userRole,
+                                 userUid,
+                                 showCode,
+                                 autoSave,
+                                 onChange,
+                                 disabled
+                             }: IHubPinCode) => {
 
     const {addUserToHub, updateTechCode, updateUserCode} = useApiService();
     const [isLoading, setIsLoading] = useState(false);
-    const {selectedHubId, uid} = useStore();
+    const {selectedHubId} = useStore();
     const {showToast} = useAndroidToast();
     const {t} = useTranslation();
     const [code, setUserCode] = useState<any>(userCode);
-    const {role} = useUserAcl();
-    const [showPinCode, setShowPinCode] = useState(showCode);
+
     const handleGenerateCode = () => {
         if (userCode) {
             const copyToClipboard = () => {
@@ -47,26 +57,6 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode, autoSave, o
             generateCode();
         }
     }
-
-    const generateCode = async () => {
-        try {
-            setIsLoading(true);
-            const code = createRandom4DigitPinCode();
-            setUserCode(code);
-            await addUserToHub(selectedHubId, userRole, userUID, code);
-        } catch (err) {
-            Alert.alert('failedToUpdate');
-        } finally {
-            setIsLoading(false);
-            Alert.alert('', t('userHasBeenUpdated'));
-        }
-    }
-
-    useEffect(() => {
-        if (userCode) {
-            setUserCode(userCode);
-        }
-    }, [userCode]);
 
     const handleShareButton = async () => {
         try {
@@ -88,15 +78,32 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode, autoSave, o
         }
     }
 
+    const generateCode = async () => {
+        try {
+            setIsLoading(true);
+            const code = createRandom4DigitPinCode();
+            setUserCode(code);
+            await addUserToHub(selectedHubId, userRole, userUID, code);
+        } catch (err) {
+            Alert.alert('failedToUpdate');
+        } finally {
+            setIsLoading(false);
+            Alert.alert('', t('userHasBeenUpdated'));
+        }
+    }
+
     const changeUserCode = async (value: string) => {
         setUserCode(value);
         onChange && onChange(value);
         if (value.length === 4 && autoSave) {
             try {
-                if (userRole === UserRole.Technician) {
-                    await updateTechCode(selectedHubId, value);
-                } else {
-                    await updateUserCode(uid, role, selectedHubId, userUID, +value);
+                switch (userRole) {
+                    case UserRole.Technician:
+                        await updateTechCode(selectedHubId, userUid, +value);
+                        break;
+                    case UserRole.Owner:
+                        await updateUserCode(userUid, selectedHubId, +value);
+                        break;
                 }
             } catch (e) {
                 Alert.alert('', e.message)
@@ -107,46 +114,50 @@ export const UsersPinCode = ({userUID, userCode, userRole, showCode, autoSave, o
     }
 
     useEffect(() => {
-        if (role === UserRole.Owner) {
-            setShowPinCode(true);
+        if (userCode) {
+            setUserCode(userCode);
         }
-    }, [role]);
+    }, [userCode]);
 
 
     if (isLoading) {
         return <Loader/>
     }
 
-    if (!showPinCode) {
-        return <></>
+    const showGeneratePinCode = () => {
+        return <ListItem containerStyle={$listItem} topDivider={false}>
+            <Icon
+                type={IconType.Feather}
+                name={'lock'}
+                size={IconSize.Button}
+                color={palette.white}
+            />
+            <ListItem.Content>
+                <ListItem.Title><ListItemTitle title={'pinCodeLow'}/></ListItem.Title>
+            </ListItem.Content>
+            <TouchableOpacity
+                onLongPress={handleGenerateCode}
+                style={$generateButton}>
+                <Text style={$textSmallGray}>{t('pressToGenerate')}</Text>
+            </TouchableOpacity>
+        </ListItem>
     }
-
     return (<View>
-        {/*<ListItem containerStyle={$listItem} topDivider={false}>*/}
-        {/*    <Icon*/}
-        {/*        type={IconType.Feather}*/}
-        {/*        name={'lock'}*/}
-        {/*        size={IconSize.Button}*/}
-        {/*        color={palette.white}*/}
-        {/*    />*/}
-        {/*    <ListItem.Content>*/}
-        {/*        <ListItem.Title><ListItemTitle title={'pinCodeLow'}/></ListItem.Title>*/}
-        {/*    </ListItem.Content>*/}
-        {/*    <TouchableOpacity*/}
-        {/*        onLongPress={handleGenerateCode}*/}
-        {/*        style={$generateButton}>*/}
-        {/*        <Text style={$textSmallGray}>{t('pressToGenerate')}</Text>*/}
-        {/*    </TouchableOpacity>*/}
-        {/*</ListItem>*/}
 
-        {showCode && <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
+        {<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
             <Icon style={{width: 20}} type={IconType.Feather} name={'lock'} size={IconSize.Button}
                   color={palette.white}/>
             <ListItem.Content>
                 <ListItemInput keyboardType={'numeric'}
-                               value={code + ""}
-                               inputStyle={{paddingVertical: spacing.md, width: 60}}
+                               value={showCode ? code + "" : '****'}
+                               inputStyle={disabled ? {
+                                   ...$disabled,
+                                   paddingVertical: spacing.md,
+                                   width: 60
+                               } : {paddingVertical: spacing.md, width: 60}}
                                maxLength={4}
+                               isEditable={!disabled}
+                               disabled={disabled}
                                onChange={changeUserCode}
                                title={'pinCodeLow'}/>
             </ListItem.Content>
