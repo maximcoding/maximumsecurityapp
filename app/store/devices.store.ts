@@ -322,7 +322,7 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
             set(state => {
                 const updateName = state.selectedHubId === hubId ? name : state.selectedHubName;
                 state.selectedHubName = updateName;
-                updated[index].name = updateName;
+                updated[index] = {...updated[index], name: updateName};
                 state.hubs = updated;
                 return state;
             });

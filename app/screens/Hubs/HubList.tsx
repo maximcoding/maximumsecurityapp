@@ -43,6 +43,7 @@ import {RemoveButton} from "../../components/Buttons/RemoveButton.tsx";
 import {ConfirmRemoveModal} from "../../components/Modal/ConfirmRemoveModal.tsx";
 import {getTimeAgoLabel} from "../../utils/formatDate.ts";
 import {StatusColorMap, StatusDot, StatusEnum} from "../../components/StatusDot.tsx";
+import debounce from "../../utils/debounce.ts";
 
 export interface HubListProps {
     navigation: any;
@@ -67,7 +68,9 @@ export const HubsList = ({navigation, showSelected}: HubListProps) => {
     }, [hubName]);
 
     useEffect(() => {
-        if (hubs?.length) setHubList(hubs);
+        if (hubs?.length) {
+            setHubList(hubs);
+        }
     }, [hubs]);
 
     useEffect(() => {
@@ -113,14 +116,17 @@ export const HubsList = ({navigation, showSelected}: HubListProps) => {
 
     const changeHubName = async (value: string) => {
         const trimmed = value.trim();
-        setSelectedHubName(trimmed);
-        try {
-            await setDeviceName(uid, selectedHubId, trimmed);
-            updateHubName(selectedHubId, trimmed);
-            selectHub(selectedHubId);
-        } catch (err) {
-            console.log("setDeviceName error: ", err.message);
+        const call = async () => {
+            setSelectedHubName(trimmed);
+            try {
+                await setDeviceName(uid, selectedHubId, trimmed);
+                updateHubName(selectedHubId, trimmed);
+                selectHub(selectedHubId);
+            } catch (err) {
+                console.log("setDeviceName error: ", err.message);
+            }
         }
+        debounce(call(), 300);
     };
 
     return (
@@ -143,7 +149,9 @@ export const HubsList = ({navigation, showSelected}: HubListProps) => {
                 t={t}
             />}
             <DividerGradient/>
-            <HubList hubList={hubList} onPressHub={handleOnPressHub} onRemoveHub={handleRemoveHub} t={t}/>
+            <HubList hubList={hubList}
+                     onPressHub={handleOnPressHub}
+                     onRemoveHub={handleRemoveHub} t={t}/>
         </ScreenX>
     );
 };
@@ -207,27 +215,27 @@ const HubList = ({hubList, onPressHub, onRemoveHub, t}) => {
     const colorHubName = (hub: HubUnit) => ({color: isHubDisconnected(hub) ? StatusColorMap[StatusEnum.Offline] : StatusColorMap[StatusEnum.Online]})
 
     return (<ScrollView style={[$flex1, $screenPadding]}>
-            {hubList && hubList.map((hub: HubUnit) => (
-                <SwipeListItem key={hub.id} swipeContent={swipeContent(hub)}>
-                    <View style={styles.hubItem}>
-                        <TouchableOpacity onPress={() => onPressHub(hub)} style={styles.hubDetails}>
-                            <Image source={ImagePng.HubBlack} style={styles.hubImage}/>
-                            <View style={{top: 20, left: 60, position: 'absolute'}}>
-                                {<StatusDot status={isHubDisconnected(hub) ? StatusEnum.Offline : StatusEnum.Online}/>}
-                            </View>
-                            <View>
-                                <Text
-                                    style={[styles.hubText, colorHubName(hub)]}>{hub.name || "..." + showLast4Digits(hub.id)}</Text>
-                                {isHubDisconnected(hub) && <Text
-                                    style={[styles.hubText, $textTiny, {color: palette.gray1}]}>{t('offlineSince')} {displayTime(hub)}</Text>}
-                            </View>
-                        </TouchableOpacity>
-                        <IconSvg name={IconName.File}/>
-                    </View>
-                    <DividerGradient/>
-                </SwipeListItem>
-            ))}
-        </ScrollView>);
+        {hubList && hubList.map((hub: HubUnit) => (
+            <SwipeListItem key={hub.id} swipeContent={swipeContent(hub)}>
+                <View style={styles.hubItem}>
+                    <TouchableOpacity onPress={() => onPressHub(hub)} style={styles.hubDetails}>
+                        <Image source={ImagePng.HubBlack} style={styles.hubImage}/>
+                        <View style={{top: 20, left: 60, position: 'absolute'}}>
+                            {<StatusDot status={isHubDisconnected(hub) ? StatusEnum.Offline : StatusEnum.Online}/>}
+                        </View>
+                        <View>
+                            <Text
+                                style={[styles.hubText, colorHubName(hub)]}>{hub.name || "..." + showLast4Digits(hub.id)}</Text>
+                            {isHubDisconnected(hub) && <Text
+                                style={[styles.hubText, $textTiny, {color: palette.gray1}]}>{t('offlineSince')} {displayTime(hub)}</Text>}
+                        </View>
+                    </TouchableOpacity>
+                    <IconSvg name={IconName.File}/>
+                </View>
+                <DividerGradient/>
+            </SwipeListItem>
+        ))}
+    </ScrollView>);
 };
 
 // Separate Component for RenderConfirmModal

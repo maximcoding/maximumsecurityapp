@@ -45,7 +45,6 @@ import {DetectorParamIndex, DetectorFeatureType, detectorSupportsFeature} from "
 import {cmdDetectorLedON, cmdWriteDetParams, cmdDetParamsAntiMask} from "../../../services/commands.ts";
 import {ZoneTypeEnum} from "./ZoneTypeModal.tsx";
 import {ConfirmRemoveModal} from "../../../components/Modal/ConfirmRemoveModal.tsx";
-import {Spinner} from "../../../components/Spinner.tsx";
 import {UserRole} from "../../../types";
 import {useUserAcl} from "../../../hooks/useUserAcl.tsx";
 
@@ -73,6 +72,7 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     const [itemToRemove, setItemToRemove] = useState<Zone>();
     const {selectedZone, setSelectedZone, shabbatStatus, setZoneId, setShabbatStatus} = useShabbatStatus();
     const {t} = useTranslation();
+    const [supportParams, hasSupportParams] = useState<boolean>(false);
     const [downloadUrl, setDownloadUrl] = useState('');
     const [expanded, setExpanded] = useState(true);
     const [autoBypass, setAutoByPass] = useState(selectedZone?.autoDisableCount);
@@ -116,7 +116,16 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     };
     const hideConfirmModal = () => setModalVisible(false);
 
-    let getDetector = async () => getDetectorParams(selectedHubId, zoneId)
+    let getDetector = async () => {
+        return getDetectorParams(selectedHubId, zoneId);
+    }
+
+    useEffect(() => {
+        getDetector().then(res => hasSupportParams(!!res.params))
+            .catch(err => {
+                console.log('hasSupportParams', err);
+            });
+    }, [selectedHubId, zoneId]);
 
     const cmdParamsWrite = async () => await cmdWriteDetParams(uid, selectedHubId, selectedZone?.detector?.id, (res) => {
     });
@@ -124,7 +133,11 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
     });
     const cmdResetAntimask = async () => {
     }
-    const convertParamsToDecimals = (params: string) => params?.split(',')?.map((value => parseInt(value, 16)));
+    const convertParamsToDecimals = (params: string) => {
+        return (params ? params : '0,0,0,0,0,0,0,0,0,0,0')
+            ?.split(',')
+            ?.map((value => parseInt(value, 16)))
+    }
     const convertParamsToHex = (params: number[]) => params?.map(value => value.toString(16)?.toUpperCase()).join(',').toString();
     const detectorId = decimalTypeToHex(selectedZone?.detector?.type) + selectedZone?.detector?.id;
     const updateZoneFeature = async (part: Partial<Zone>) => {
@@ -227,7 +240,6 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
         params[DetectorParamIndex[DetectorFeatureType.Led]] = Number(value);
         await saveDetectorParams(selectedHubId, zoneId, detectorId, convertParamsToHex(params));
         await cmdParamsWrite();
-        await cmdLedOn();
     }
     const updateAntiMaskClass = (value) => {
         setAntimaskClass(Number(value)); // TODO save to Cloud
@@ -647,7 +659,8 @@ export const ZoneFeatures = ({navigation, route}: ZoneFeaturesProps) => {
             return;
         }
         setIsLoading(false);
-        setDetectorName(getDetectorName(selectedZone));
+        const detectorName = getDetectorName(selectedZone);
+        setDetectorName(detectorName);
         setDeviceID(selectedZone.detector.id);
         setDownloadUrl(`images/devices/${selectedHubId}/${selectedZone?.name}`);
     }, [selectedHubId, selectedZone]);

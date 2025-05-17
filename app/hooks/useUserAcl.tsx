@@ -13,48 +13,46 @@ export const useUserAcl = () => {
     const [role, setRole] = useState<UserRole>();
     const [code, setCode] = useState<number>();
     const [expirationTime, setExpirationTime] = useState<number>();
-    const [user, setUser] = useState();
 
     useEffect(() => {
         if (!selectedHubId || !uid) {
             return;
         }
-        const fetchData = async () => {
-            let user = null;
+        const fetchUserFromHub = async () => {
+            let userInHub = await getUserFromHub(selectedHubId, uid);
             try {
-                user = await getUserFromHub(selectedHubId, uid);
+                if (userInHub?.role) {
+                    setRole(userInHub.role);
+                }
+                if (userInHub?.code) {
+                    setCode(userInHub.code);
+                }
+                if (userInHub?.expirationTime) {
+                    setExpirationTime(userInHub.expirationTime);
+                }
             } catch (e) {
                 if (e) {
                     console.error('Error fetching getUserFromHub', e);
                 }
             }
-            if (user) {
-                if (user.role) {
-                    setRole(user?.role);
-                }
-                if (user.code) {
-                    setCode(user?.code);
-                }
-                if (user?.expirationTime) {
-                    setExpirationTime(user?.expirationTime);
-                }
-            } else {
+            if (!userInHub) {
                 try {
                     const tech = await getTechFromHub(selectedHubId);
-                    user = await getUserAclFromUsers(selectedHubId, uid);
                     if (tech) {
                         setRole(UserRole.Technician);
                         setCode(tech.code);
                         setExpirationTime(tech.expirationTime);
                     }
-                    setUser(user);
+                    const user = await getUserAclFromUsers(selectedHubId, uid);
+                    if (user.code !== tech.code) {
+                        Alert.alert('Error', `The user ${uid} code does not match the technician code for hub ${selectedHubId}`);
+                    }
                 } catch (e) {
                     console.log('error fetching getTechFromHub', e);
                 }
             }
-
         };
-        fetchData();
+        fetchUserFromHub();
         return () => {
         };
     }, [selectedHubId, uid, getUserFromHub, getTechFromHub]);
