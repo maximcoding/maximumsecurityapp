@@ -935,18 +935,13 @@ class ApiService implements IApiService {
         }
     }
 
-    addUserToHub = async (hubId: string, role: UserRole, uid: string, code: number) => {
+    addUserToHub = async (hubID: string, role: UserRole, uid: string, code: number) => {
         try {
-            const object = {
-                hubId: hubId,
-                uid: uid,
-                code: code,
-                role: role,
-                expirationTime: 0
-            }
-            const res = await functions().httpsCallable('addUserToHub')(object);
-            // await writeFirebase(`devices/${hubId}/acl/${userUID}`, object);
+            console.log('addUserToHub object', {hubID, uid, code, role, expirationTime: 0});
+            const res = await functions().httpsCallable('addUserToHub')({hubID, uid, code, role, expirationTime: 0});
+            console.log('addUserToHub res', res);
         } catch (err) {
+            console.log('addUserToHub err', err);
             throw err
         } finally {
         }

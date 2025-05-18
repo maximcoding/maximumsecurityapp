@@ -253,13 +253,14 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 setLastName(found.lastName);
                 setUserPhone(found.phone || found.phoneNumber);
                 setIsUnverified(!found.phoneVerified);
-                await addUserToHub(selectedHubId, userRole, foundUID, code);
-                if (username?.trim()) {
-                    await saveUserName(uid, selectedHubId, foundUID, username);
+                if (params.isNew) {
+                    await addUserToHub(selectedHubId, userRole, foundUID, code);
+                    if (username?.trim()) {
+                        await saveUserName(uid, selectedHubId, foundUID, username);
+                    }
+                } else {
+                    const response = await changeUserAccess(selectedHubId, userUID, userRole, userCode, userExpiration);
                 }
-                console.log('user details: changeUserCode : ', selectedHubId, foundUID, userRole, code, userExpiration);
-                const response = await changeUserAccess(selectedHubId, userUID, userRole, userCode, userExpiration);
-                console.log('changeUserAccess -> res', response);
                 // wait updateUserExp(foundUID, userExpiration, userCode);
             }
             if (isNewUser) {
