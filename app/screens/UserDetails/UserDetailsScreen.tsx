@@ -58,8 +58,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         getUserFromHub,
         updateUserExpiration,
         updateTechExpiration,
-        updateTechCode,
-        updateUserCode,
+        changeUserAccess,
         searchUserByEmail,
         downloadImage,
         saveUserName,
@@ -258,7 +257,14 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 if (username?.trim()) {
                     await saveUserName(uid, selectedHubId, foundUID, username);
                 }
-                await updateUserExp(foundUID, userExpiration, userCode);
+                console.log('selectedHubId', selectedHubId);
+                console.log('userUID', selectedHubId);
+                console.log('userRole', selectedHubId);
+                console.log('userCode', selectedHubId);
+                console.log('userExpiration', userExpiration);
+                const response = await changeUserAccess(selectedHubId, userUID, userRole, userCode, userExpiration);
+                console.log('changeUserAccess -> res', response);
+                // wait updateUserExp(foundUID, userExpiration, userCode);
             }
             if (isNewUser) {
                 showToast(t('userHasBeenAdded'))
@@ -509,16 +515,17 @@ export const UserDetailsScreen = ({route, navigation}) => {
                                onRoleChange={handleRoleChange}/>
             </ListItem>
             <DividerGradient/>
-            {<UsersPinCode
+            <UsersPinCode
                 onChange={handleCodeChange}
                 autoSave={true}
                 disabled={!canChangeAccessSettings}
                 showCode={isPinCodeVisible}
                 userUID={userUID}
+                expirationTime={userExpiration}
                 userCode={userCode}
-                userRole={userRole}/>}
+                userRole={userRole}/>
 
-            {<ListItem containerStyle={$listItem} topDivider={false}>
+            <ListItem containerStyle={$listItem} topDivider={false}>
                 <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
                 <ListItem.Title><ListItemTitle title={'expiration'}/></ListItem.Title>
                 <ListItem.Content>
@@ -530,7 +537,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                             value={displayTime || t('nonExpiring')}/></ListItem.Title>
                     </TouchableOpacity>
                 </ListItem.Content>
-            </ListItem>}
+            </ListItem>
 
             <DividerGradient/>
         </View>

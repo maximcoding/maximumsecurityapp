@@ -35,9 +35,13 @@ export const useUserAcl = () => {
                     console.error('Error fetching getUserFromHub', e);
                 }
             }
+            if (userInHub && !userInHub.role) {
+                Alert.alert('Error', `The user ${uid} does not have a role in hub ${selectedHubId}`);
+            }
             if (!userInHub) {
                 try {
                     const tech = await getTechFromHub(selectedHubId);
+                    console.log('tech', tech);
                     if (tech) {
                         setRole(UserRole.Technician);
                         setCode(tech.code);

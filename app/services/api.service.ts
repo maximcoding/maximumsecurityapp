@@ -469,7 +469,6 @@ class ApiService implements IApiService {
     };
     updateUserExpiration = async (hubId: string, userUID: string, expirationTime: number) => {
         try {
-            console.log('expirationTime', expirationTime);
             await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime/`, +expirationTime);
             // await writeFirebase(`users/${userUID}/acl/${hubId}/expirationTime/`, +expirationTime);
         } catch (err) {
@@ -937,6 +936,15 @@ class ApiService implements IApiService {
         try {
             const res = await functions().httpsCallable('checkUserCode')({hubID, code});
             return res?.data['code'];
+        } catch (err) {
+            throw err;
+        }
+    }
+
+    changeUserAccess = async (hubID: string, uid: string, role: UserRole, code: number, expirationTime: any) => {
+        try {
+            const res = await functions().httpsCallable('changeUserAccess')({hubID, uid, code, role, expirationTime});
+            return res;
         } catch (err) {
             throw err;
         }
