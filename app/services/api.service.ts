@@ -428,20 +428,6 @@ class ApiService implements IApiService {
         }
     }
 
-    addUserToHub = async (hubId: string, role: UserRole, userUID: string, code: number) => {
-        try {
-            const object = {
-                code: code,
-                role: role,
-                expirationTime: 0
-            }
-            await writeFirebase(`devices/${hubId}/acl/${userUID}`, object);
-        } catch (err) {
-            throw err
-        } finally {
-        }
-    };
-
     updateTechCode = async (hubId: string, uid: string, code: number) => {
         try {
             // WORKS OK
@@ -948,6 +934,23 @@ class ApiService implements IApiService {
             throw err;
         }
     }
+
+    addUserToHub = async (hubId: string, role: UserRole, uid: string, code: number) => {
+        try {
+            const object = {
+                hubId: hubId,
+                uid: uid,
+                code: code,
+                role: role,
+                expirationTime: 0
+            }
+            const res = await functions().httpsCallable('addUserToHub')(object);
+            // await writeFirebase(`devices/${hubId}/acl/${userUID}`, object);
+        } catch (err) {
+            throw err
+        } finally {
+        }
+    };
 
 }
 
