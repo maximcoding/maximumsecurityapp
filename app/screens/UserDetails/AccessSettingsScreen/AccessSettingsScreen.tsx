@@ -121,6 +121,7 @@ export const AccessSettingsScreen = ({hubId}: AccessSettingsProps) => {
                     disabled={role === UserRole.Operator}
                     userRole={role}
                     userCode={code}
+                    expirationTime={expirationTime}
                     userUID={uid}
                     showCode={true}/>
 

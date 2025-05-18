@@ -58,8 +58,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
         getUserFromHub,
         updateUserExpiration,
         updateTechExpiration,
-        updateTechCode,
-        updateUserCode,
+        changeUserAccess,
         searchUserByEmail,
         downloadImage,
         saveUserName,
@@ -254,11 +253,15 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 setLastName(found.lastName);
                 setUserPhone(found.phone || found.phoneNumber);
                 setIsUnverified(!found.phoneVerified);
-                await addUserToHub(selectedHubId, userRole, foundUID, code);
-                if (username?.trim()) {
-                    await saveUserName(uid, selectedHubId, foundUID, username);
+                if (params.isNew) {
+                    await addUserToHub(selectedHubId, userRole, foundUID, code);
+                    if (username?.trim()) {
+                        await saveUserName(uid, selectedHubId, foundUID, username);
+                    }
+                } else {
+                    const response = await changeUserAccess(selectedHubId, userUID, userRole, userCode, userExpiration);
                 }
-                await updateUserExp(foundUID, userExpiration, userCode);
+                // wait updateUserExp(foundUID, userExpiration, userCode);
             }
             if (isNewUser) {
                 showToast(t('userHasBeenAdded'))
@@ -509,16 +512,17 @@ export const UserDetailsScreen = ({route, navigation}) => {
                                onRoleChange={handleRoleChange}/>
             </ListItem>
             <DividerGradient/>
-            {<UsersPinCode
+            <UsersPinCode
                 onChange={handleCodeChange}
                 autoSave={true}
                 disabled={!canChangeAccessSettings}
                 showCode={isPinCodeVisible}
                 userUID={userUID}
+                expirationTime={userExpiration}
                 userCode={userCode}
-                userRole={userRole}/>}
+                userRole={userRole}/>
 
-            {<ListItem containerStyle={$listItem} topDivider={false}>
+            <ListItem containerStyle={$listItem} topDivider={false}>
                 <SimpleLineIcon name={'clock'} color={palette.green} size={IconSize.ListItem}/>
                 <ListItem.Title><ListItemTitle title={'expiration'}/></ListItem.Title>
                 <ListItem.Content>
@@ -530,7 +534,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                             value={displayTime || t('nonExpiring')}/></ListItem.Title>
                     </TouchableOpacity>
                 </ListItem.Content>
-            </ListItem>}
+            </ListItem>
 
             <DividerGradient/>
         </View>

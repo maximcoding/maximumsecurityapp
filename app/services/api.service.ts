@@ -15,7 +15,6 @@ import debounce from "../utils/debounce.ts";
 import {TimersReportDelay} from "../types/timersReportDelay.ts";
 import {SystemEvent} from "../types/sysResponse.ts";
 import {SirenWireless} from "../types/sirens.ts";
-import {FirebaseFunctionsTypes} from "@react-native-firebase/functions";
 
 export enum DBEventType {
     value = "value",
@@ -429,20 +428,6 @@ class ApiService implements IApiService {
         }
     }
 
-    addUserToHub = async (hubId: string, role: UserRole, userUID: string, code: number) => {
-        try {
-            const object = {
-                code: code,
-                role: role,
-                expirationTime: 0
-            }
-            await writeFirebase(`devices/${hubId}/acl/${userUID}`, object);
-        } catch (err) {
-            throw err
-        } finally {
-        }
-    };
-
     updateTechCode = async (hubId: string, uid: string, code: number) => {
         try {
             // WORKS OK
@@ -469,7 +454,6 @@ class ApiService implements IApiService {
     };
     updateUserExpiration = async (hubId: string, userUID: string, expirationTime: number) => {
         try {
-            console.log('expirationTime', expirationTime);
             await writeFirebase(`devices/${hubId}/acl/${userUID}/expirationTime/`, +expirationTime);
             // await writeFirebase(`users/${userUID}/acl/${hubId}/expirationTime/`, +expirationTime);
         } catch (err) {
@@ -941,6 +925,27 @@ class ApiService implements IApiService {
             throw err;
         }
     }
+
+    changeUserAccess = async (hubID: string, uid: string, role: UserRole, code: number, expirationTime: any) => {
+        try {
+            const res = await functions().httpsCallable('changeUserAccess')({hubID, uid, code, role, expirationTime});
+            return res;
+        } catch (err) {
+            throw err;
+        }
+    }
+
+    addUserToHub = async (hubID: string, role: UserRole, uid: string, code: number) => {
+        try {
+            console.log('addUserToHub object', {hubID, uid, code, role, expirationTime: 0});
+            const res = await functions().httpsCallable('addUserToHub')({hubID, uid, code, role, expirationTime: 0});
+            console.log('addUserToHub res', res);
+        } catch (err) {
+            console.log('addUserToHub err', err);
+            throw err
+        } finally {
+        }
+    };
 
 }
 

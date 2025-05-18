@@ -7,7 +7,7 @@ import {Alert} from "react-native";
 import {ca} from "date-fns/locale";
 
 export const useUserAcl = () => {
-    const {getUserFromHub, getUserAclFromUsers, getTechFromHub, updateHubDevice} = useApiService();
+    const {getUserFromHub, getUserAclFromUsers, getTechFromHub, changeUserAccess} = useApiService();
     const {uid, selectedHubId} = useStore();
 
     const [role, setRole] = useState<UserRole>();
@@ -35,9 +35,13 @@ export const useUserAcl = () => {
                     console.error('Error fetching getUserFromHub', e);
                 }
             }
+            if (userInHub && !userInHub.role) {
+                Alert.alert('Error', `The user ${uid} does not have a role in hub ${selectedHubId}`);
+            }
             if (!userInHub) {
                 try {
                     const tech = await getTechFromHub(selectedHubId);
+                    console.log('tech', tech);
                     if (tech) {
                         setRole(UserRole.Technician);
                         setCode(tech.code);
@@ -60,7 +64,8 @@ export const useUserAcl = () => {
 
     const updateAccess = async (hubId: string, data: Partial<HubUnit>) => {
         try {
-            await updateHubDevice(uid, hubId, data);
+            // await updateHubDevice(uid, hubId, data);
+            await changeUserAccess(hubId, uid, data.role, data.code, data.expirationTime);
             setExpirationTime(data.expirationTime);
             setCode(data.code);
             setRole(data.role);

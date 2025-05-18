@@ -23,8 +23,8 @@ export interface IHubPinCode {
     userUID: string;
     userRole: UserRole;
     showCode: boolean;
-    userUid?: string;
     disabled?: boolean
+    expirationTime: any,
     onChange?: (value: string) => void;
 }
 
@@ -32,14 +32,14 @@ export const UsersPinCode = ({
                                  userUID,
                                  userCode,
                                  userRole,
-                                 userUid,
+                                 expirationTime,
                                  showCode,
                                  autoSave,
                                  onChange,
                                  disabled
                              }: IHubPinCode) => {
 
-    const {addUserToHub, updateTechCode, updateUserCode} = useApiService();
+    const {addUserToHub, updateTechCode, updateUserCode, changeUserAccess} = useApiService();
     const [isLoading, setIsLoading] = useState(false);
     const {selectedHubId} = useStore();
     const {showToast} = useAndroidToast();
@@ -97,12 +97,17 @@ export const UsersPinCode = ({
         onChange && onChange(value);
         if (value.length === 4 && autoSave) {
             try {
+                console.log('changeUserCode : ', selectedHubId, userUID, userRole, value, expirationTime);
+                const res = await changeUserAccess(selectedHubId, userUID, userRole,  +value, expirationTime);
+                console.log('changeUserAccess response', res);
                 switch (userRole) {
                     case UserRole.Technician:
-                        await updateTechCode(selectedHubId, userUid, +value);
+                        // await changeUserAccess(selectedHubId, code, userRole, userUID, expirationTime);
+                        // await updateTechCode(selectedHubId, userUid, +value);
                         break;
                     case UserRole.Owner:
-                        await updateUserCode(userUid, selectedHubId, +value);
+                        // await changeUserAccess(selectedHubId, code, userRole, userUID, expirationTime);
+                        // await updateUserCode(userUid, selectedHubId, +value);
                         break;
                 }
             } catch (e) {
