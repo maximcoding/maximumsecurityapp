@@ -97,6 +97,7 @@ export const UsersPinCode = ({
         onChange && onChange(value);
         if (value.length === 4 && autoSave) {
             try {
+                console.log('changeUserCode : ', selectedHubId, userUID, userRole, value, expirationTime);
                 const res = await changeUserAccess(selectedHubId, userUID, userRole,  +value, expirationTime);
                 console.log('changeUserAccess response', res);
                 switch (userRole) {

@@ -257,11 +257,7 @@ export const UserDetailsScreen = ({route, navigation}) => {
                 if (username?.trim()) {
                     await saveUserName(uid, selectedHubId, foundUID, username);
                 }
-                console.log('selectedHubId', selectedHubId);
-                console.log('userUID', selectedHubId);
-                console.log('userRole', selectedHubId);
-                console.log('userCode', selectedHubId);
-                console.log('userExpiration', userExpiration);
+                console.log('user details: changeUserCode : ', selectedHubId, foundUID, userRole, code, userExpiration);
                 const response = await changeUserAccess(selectedHubId, userUID, userRole, userCode, userExpiration);
                 console.log('changeUserAccess -> res', response);
                 // wait updateUserExp(foundUID, userExpiration, userCode);
