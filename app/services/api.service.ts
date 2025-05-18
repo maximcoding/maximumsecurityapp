@@ -15,7 +15,6 @@ import debounce from "../utils/debounce.ts";
 import {TimersReportDelay} from "../types/timersReportDelay.ts";
 import {SystemEvent} from "../types/sysResponse.ts";
 import {SirenWireless} from "../types/sirens.ts";
-import {FirebaseFunctionsTypes} from "@react-native-firebase/functions";
 
 export enum DBEventType {
     value = "value",
