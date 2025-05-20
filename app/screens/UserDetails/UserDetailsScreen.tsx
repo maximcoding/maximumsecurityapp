@@ -127,12 +127,11 @@ export const UserDetailsScreen = ({route, navigation}) => {
             setUsername(res.username);
         }
     }
-    const updateUserExp = async (userUID: string, userExpiration: any, code: number) => {
+    const updateUserExp = async (userUID: string, expirationTime: any, code: number) => {
         try {
-            const expirationTime = userExpiration ? getISOTimeString(userExpiration) : 0;
             switch (userRole) {
                 case UserRole.Technician:
-                    await updateTechExpiration(selectedHubId, +userExpiration);
+                    await updateTechExpiration(selectedHubId, +expirationTime);
                     break
                 case UserRole.Owner:
                 case UserRole.Operator:
@@ -259,7 +258,8 @@ export const UserDetailsScreen = ({route, navigation}) => {
                         await saveUserName(uid, selectedHubId, foundUID, username);
                     }
                 } else {
-                    const response = await changeUserAccess(selectedHubId, userUID, userRole, userCode, userExpiration);
+                    const expirationTime = userExpiration ? getISOTimeString(userExpiration) : 0;
+                    const response = await changeUserAccess(selectedHubId, userUID, userRole, userCode, +expirationTime);
                 }
                 // wait updateUserExp(foundUID, userExpiration, userCode);
             }

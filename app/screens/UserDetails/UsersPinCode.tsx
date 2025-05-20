@@ -6,7 +6,7 @@ import {palette, spacing} from "../../theme";
 import {Alert, Clipboard, Share, Text, TouchableOpacity, View, ViewStyle} from "react-native";
 import {DividerGradient} from "../../components/DividerGradient";
 import React, {useEffect, useState} from "react";
-import {createRandom4DigitPinCode} from "../../utils/expirationTime";
+import {createRandom4DigitPinCode, getISOTimeString} from "../../utils/expirationTime";
 import {useAndroidToast} from "../../hooks/useAndroidToast";
 import {useTranslation} from "react-i18next";
 import {UserRole} from "../../types";
@@ -97,9 +97,8 @@ export const UsersPinCode = ({
         onChange && onChange(value);
         if (value.length === 4 && autoSave) {
             try {
-                console.log('changeUserCode : ', selectedHubId, userUID, userRole, value, expirationTime);
-                const res = await changeUserAccess(selectedHubId, userUID, userRole,  +value, expirationTime);
-                console.log('changeUserAccess response', res);
+                const expirationT = expirationTime ? getISOTimeString(expirationTime) : 0;
+                const res = await changeUserAccess(selectedHubId, userUID, userRole,  +value, +expirationT);
                 switch (userRole) {
                     case UserRole.Technician:
                         // await changeUserAccess(selectedHubId, code, userRole, userUID, expirationTime);
