@@ -417,7 +417,6 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
     removePartition: async (partitionId: string) => {
         const {setError, selectedHubId, partitions, setIsLoading} = useStore.getState();
         try {
-            setIsLoading(true);
             await deletePartition(selectedHubId, partitionId);
             if (partitions) {
                 const updated = [...partitions.filter(obj => +obj.id !== +partitionId)];
@@ -429,7 +428,6 @@ export const createDevicesState: StateCreator<DevicesState> = (set, get, api) =>
         } catch (error) {
             setError(error)
         } finally {
-            setIsLoading(false)
         }
     },
     updatePartition: async (partition?: SystemParamPartition) => {

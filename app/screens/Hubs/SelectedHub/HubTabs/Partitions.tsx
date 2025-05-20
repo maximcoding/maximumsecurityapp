@@ -82,7 +82,9 @@ export const Partitions = () => {
     }
 
     const renderLeft = useCallback((item: SystemParamPartition, isLast?: boolean) => (
-        <TouchableOpacity style={[$rowCenter, $flex1]} onPress={() => handleEdit(item?.id)}>
+        <TouchableOpacity style={[$rowCenter, $flex1]}
+                          disabled={isLast}
+                          onPress={() => handleEdit(item?.id)}>
             <Text style={[isLast ? $textGray : $textWhite, $flex1]} numberOfLines={1}>{item?.name}</Text>
             {!isRTL && !isLast && (
                 <View style={$pencil}>
@@ -99,7 +101,10 @@ export const Partitions = () => {
                     <IconSvg name={IconName.Pencil} size={IconSize.Button} fillColor={palette.gray0}/>
                 </View>
             )}
-            {item && !isLast && (<RemoveButton title={t("remove")} onPress={() => handleRemove(item?.id)}/>)}
+            {item && !isLast && (<RemoveButton
+                disabled={partitions.length === 1}
+                title={t("remove")}
+                onPress={() => handleRemove(item?.id)}/>)}
             {isLast && <GreenButton title={t("add")} onPress={handleAdd}/>}
         </View>
     ), [handleEdit, handleRemove, handleAdd, t]);
