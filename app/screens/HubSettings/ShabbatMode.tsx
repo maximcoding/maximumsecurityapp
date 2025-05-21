@@ -93,7 +93,6 @@ export const ShabbatModeScreen = ({route}) => {
                 if (sysParams) {
                     setConfigState(sysParams.shabbat);
                 }
-                return;
             }
             const sysParams: SystemParams = await getSysParams(selectedHubId);
             if (sysParams) {

@@ -12,17 +12,14 @@ import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {$listItem} from "../../shared/styles.ts";
 import {ScrollView} from "react-native-gesture-handler";
 
-import {ListItemInput as UnmemoizedListItemInput} from "../../components/ListItem/ListItemInput.tsx";
+import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {cacheStorage} from "../../storage.ts";
+import debounce from "../../utils/debounce.ts";
 
 
 const CACHE_KEY_PREFIX = "centralStations_";
 
 export const CentralStationsScreen = () => {
-
-    // Memoize ListItemInput to avoid unnecessary re-renders
-    const ListItemInput = React.memo(UnmemoizedListItemInput);
-
 
     const objectId = "01";
     const {selectedHubId, setIsLoading, isLoading} = useStore();
@@ -36,13 +33,11 @@ export const CentralStationsScreen = () => {
             setIsLoading(true);
 
             // 1️⃣ Try to get cached data
-            const cachedData = await cacheStorage.getString(cacheKey); // ✅ Await directly
+            const cachedData: CentralStations = await cacheStorage.getString(cacheKey); // ✅ Await directly
 
             if (cachedData) {
-                const parsedData = JSON.parse(cachedData);
-                setData(parsedData);
-                setObject(parsedData[objectId]);
-                return;
+                setData(cachedData);
+                setObject(cachedData[objectId]);
             }
 
             // 2️⃣ Fetch from Firebase if no cache
@@ -61,14 +56,11 @@ export const CentralStationsScreen = () => {
     };
 
 
-
     const updateCentralStations = async (updatedData: CentralStations) => {
         try {
             setData(updatedData);
-            await updateFirebase(
-                `devices/${selectedHubId}/desired/configs/centralStations`,
-                updatedData
-            );
+            const call = async () => await updateFirebase(`devices/${selectedHubId}/desired/configs/centralStations`, updatedData);
+            debounce(call(), 400);
         } catch (error) {
             console.error("Error updating central stations:", error.message);
         }
@@ -79,10 +71,8 @@ export const CentralStationsScreen = () => {
             const updatedData = {...data, [objectId]: updatedStation};
             setData(updatedData);
             setObject(updatedStation);
-            await updateFirebase(
-                `devices/${selectedHubId}/desired/configs/centralStations/${objectId}`,
-                updatedStation
-            );
+            const call = async () => await  updateFirebase(`devices/${selectedHubId}/desired/configs/centralStations/${objectId}`, updatedStation);
+            debounce(call(), 400);
         } catch (error) {
             console.error("Error updating central station:", error.message);
         }
