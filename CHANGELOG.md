@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.3.34](https://github.com/maximcoding/maximumsecurityapp/compare/v0.3.33...v0.3.34) (2025-05-21)
+
 ### [0.3.33](https://github.com/maximcoding/maximumsecurityapp/compare/v0.3.32...v0.3.33) (2025-05-20)
 
 ### [0.3.32](https://github.com/maximcoding/maximumsecurityapp/compare/v0.3.29...v0.3.32) (2025-05-20)
