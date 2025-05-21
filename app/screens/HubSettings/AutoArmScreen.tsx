@@ -77,21 +77,20 @@ const AutoArmScreen = () => {
     };
 
     const fetchConfig = async () => {
-        if (!selectedHubId) return;
+        if (!selectedHubId) {
+            return
+        }
 
         const cacheKey = `${CONFIG_CACHE_KEY}_${selectedHubId}`;
 
         try {
             setIsLoading(true);
 
-            // ✅ Ensure proper async handling for MMKV & AsyncStorage
+            // Ensure proper async handling for MMKV & AsyncStorage
             const cachedData = await cacheStorage.getString(cacheKey);
 
             if (cachedData) {
-                const parsedData = JSON.parse(cachedData);
-                setConfigState(parsedData);
-                console.log('✅ Loaded config from cache:', parsedData);
-                return;
+                setConfigState(cachedData);
             }
 
             // 2️⃣ Fetch from Firebase if no cache
@@ -99,7 +98,7 @@ const AutoArmScreen = () => {
             setConfigState(res);
             await cacheStorage.set(cacheKey, res);
         } catch (error) {
-            console.error("❌ Error fetching or caching config:", error);
+            console.error("Error fetching or caching config:", error);
         } finally {
             setIsLoading(false);
         }

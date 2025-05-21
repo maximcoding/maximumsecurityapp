@@ -39,7 +39,6 @@ const useUserProfile = (uid: string) => {
                 const cachedData = await cacheStorage.getString(cacheKey);
                 if (cachedData) {
                     setUserProfile(cachedData);
-                    return;
                 }
                 // 2️⃣ Fetch from API if no cache
                 const res = await getUser(uid);

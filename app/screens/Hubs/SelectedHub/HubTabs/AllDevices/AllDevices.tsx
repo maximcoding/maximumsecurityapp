@@ -51,7 +51,6 @@ export const AllDevices = () => {
                 if (cachedData) {
                     setReportedZones(cachedData);
                     // console.log('✅ Loaded reported zones from cache:', cachedData);
-                    return;
                 }
                 const res = await getReportedZones(selectedHubId);
                 setReportedZones(res);
