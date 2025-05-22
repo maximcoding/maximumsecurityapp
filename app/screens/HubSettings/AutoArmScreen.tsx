@@ -262,7 +262,7 @@ const AutoArmScreen = () => {
                         <DateTimePicker
                             testID="dateTimePicker"
                             value={parseDateTime(config.startDateTime)}
-                            mode={"date"}
+                            mode={"datetime"}
                             is24Hour={true}
                             display="default"
                             onChange={onChangeDateTime}
