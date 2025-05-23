@@ -27,6 +27,7 @@ import {
 } from "../../shared/styles.ts";
 import {CONFIG_CACHE_KEY} from "./HubSettingsScreen.tsx";
 import {cacheStorage} from "../../storage.ts";
+import {isIOS} from "../../utils";
 
 
 interface Daily {
@@ -43,12 +44,6 @@ interface OneTime {
 const AutoArmScreen = () => {
     const {t} = useTranslation();
     const {selectedHubId, setIsLoading, isLoading} = useStore();
-
-    const [expanded, setExpanded] = useState({
-        daily: true,
-        oneTime: true,
-    });
-
     const [config, setConfig] = useState({
         daily: {} as Daily,
         oneTime: {} as OneTime,
@@ -56,7 +51,12 @@ const AutoArmScreen = () => {
         startDateTime: "",
         selectedDays: [] as string[],
     });
+    const [datePickerMode, setDatePickerMode] = useState('date');
 
+    const [expanded, setExpanded] = useState({
+        daily: true,
+        oneTime: true,
+    });
     const [showPicker, setShowPicker] = useState({
         time: false,
         dateTime: false,
@@ -165,7 +165,15 @@ const AutoArmScreen = () => {
         updateDaily({...config.daily, startTime: updatedStartTime});
     };
 
-    const onChangeDateTime = (event: DateTimePickerEvent, value: Date) => {
+    const onChangeDateTime = (event: DateTimePickerEvent, selectedDate: Date) => {
+        let value = selectedDate;
+        if (datePickerMode === "date") {
+            setDatePickerMode('time');
+        } else {
+            const updatedDate = new Date(config.startDateTime);
+            updatedDate.setHours(selectedDate.getHours());
+            updatedDate.setMinutes(selectedDate.getMinutes());
+        }
         setShowPicker(prevShowPicker => ({
             ...prevShowPicker,
             dateTime: Platform.OS === "ios",
@@ -180,6 +188,10 @@ const AutoArmScreen = () => {
             },
         }));
         updateOneTime({...config.oneTime, startDateTime: updatedStartDateTime});
+        if (datePickerMode === "date") {
+        } else {
+            setDatePickerMode('date');
+        }
     };
 
     const showTimepicker = () => setShowPicker(prevShowPicker => ({
@@ -191,6 +203,8 @@ const AutoArmScreen = () => {
         ...prevShowPicker,
         dateTime: true,
     }));
+
+    const datepickerValue = () => parseDateTime(config.startDateTime)
 
 
     return (
@@ -261,8 +275,8 @@ const AutoArmScreen = () => {
                     {showPicker.dateTime && (
                         <DateTimePicker
                             testID="dateTimePicker"
-                            value={parseDateTime(config.startDateTime)}
-                            mode={"datetime"}
+                            value={datepickerValue()}
+                            mode={datePickerMode}
                             is24Hour={true}
                             display="default"
                             onChange={onChangeDateTime}
