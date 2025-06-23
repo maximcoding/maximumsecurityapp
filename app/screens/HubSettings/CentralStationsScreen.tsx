@@ -15,6 +15,7 @@ import {ScrollView} from "react-native-gesture-handler";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
 import {cacheStorage} from "../../storage.ts";
 import debounce from "../../utils/debounce.ts";
+import {Screen} from "../../components/Screen/Screen.tsx";
 
 
 const CACHE_KEY_PREFIX = "centralStations_";
@@ -145,27 +146,125 @@ export const CentralStationsScreen = () => {
 
     return (<ScrollView>
             {isLoading && <Loader/>}
-            {renderListItemInput('eventCloseTime', 'eventCloseTime', 'numeric', 3, false, '', data?.eventCloseTime, handleStationsFieldUpdate)}
+            <View>
+                <ListItem containerStyle={styles.listItem}>
+                    <ListItemInput
+                        keyboardType={'numeric'}
+                        maxLength={3}
+                        placeholder={''}
+                        value={data?.eventCloseTime + ''}
+                        onChange={(value) => handleStationsFieldUpdate('eventCloseTime', Number(value))}
+                        title={'eventCloseTime'}
+                    />
+                </ListItem>
+                <DividerGradient/>
+
+                <ListItem containerStyle={styles.listItem}>
+                    <ListItemInput
+                        keyboardType={'numeric'}
+                        maxLength={3}
+                        placeholder={''}
+                        value={data?.retryCount + ''}
+                        onChange={(value) => handleStationsFieldUpdate('retryCount', Number(value))}
+                        title={'retryCount'}
+                    />
+                </ListItem>
+                <DividerGradient/>
+
+                <ListItem containerStyle={styles.listItem}>
+                    <ListItemInput
+                        keyboardType={'numeric'}
+                        maxLength={3}
+                        placeholder={''}
+                        value={data?.retryInterval ? data?.retryInterval + '' : ''}
+                        onChange={(value) => handleStationsFieldUpdate('retryInterval', Number(value))}
+                        title={'retryInterval'}
+                    />
+                </ListItem>
+                <DividerGradient/>
+            </View>
+
+            <ListItem containerStyle={styles.listItem}>
+                <SwitchRow
+                    labelText={'enabled'}
+                    showExclamation={false}
+                    isEnabled={object?.enabled === 1}
+                    onValueChange={(value) => handleFieldUpdate('enabled', value ? 1 : 0 as BooleanType)}
+                />
+            </ListItem>
             <DividerGradient/>
-            {renderListItemInput('retryCount', 'retryCount', 'numeric', 3, false, '', data?.retryCount, handleStationsFieldUpdate)}
+
+            <ListItem containerStyle={styles.listItem}>
+                <ListItemInput
+                    placeholder={'account'}
+                    value={object?.account}
+                    onChange={(value) => handleFieldUpdate('account', value)}
+                    title={'account'}
+                />
+            </ListItem>
             <DividerGradient/>
-            {renderListItemInput('retryInterval', 'retryInterval', 'numeric', 3, false, '', data?.retryInterval, handleStationsFieldUpdate)}
+
+            <ListItem containerStyle={styles.listItem}>
+                <SwitchRow
+                    labelText={'encryptedAES'}
+                    showExclamation={false}
+                    isEnabled={object?.encryptedAES === 1}
+                    onValueChange={(value) => handleFieldUpdate('encryptedAES', value ? 1 : 0 as BooleanType)}
+                />
+            </ListItem>
             <DividerGradient/>
-            {renderSwitchRow('enabled', 'enabled')}
+
+            <ListItem containerStyle={styles.listItem}>
+                <SwitchRow
+                    labelText={'incTimeStamp'}
+                    showExclamation={false}
+                    isEnabled={object?.incTimeStamp === 1}
+                    onValueChange={(value) => handleFieldUpdate('incTimeStamp', value ? 1 : 0 as BooleanType)}
+                />
+            </ListItem>
             <DividerGradient/>
-            {renderListItemInput('account', 'account', 'default', 0, false, 'account', object?.account, handleFieldUpdate)}
+
+            <ListItem containerStyle={styles.listItem}>
+                <ListItemInput
+                    placeholder={'ipAddr'}
+                    value={object?.ipAddr}
+                    onChange={(value) => handleFieldUpdate('ipAddr', value)}
+                    title={'address'}
+                />
+            </ListItem>
             <DividerGradient/>
-            {renderSwitchRow('encryptedAES', 'encryptedAES')}
+
+            <ListItem containerStyle={styles.listItem}>
+                <ListItemInput
+                    placeholder={'nameLow'}
+                    value={object?.name || ''}
+                    onChange={(value) => handleFieldUpdate('name', value)}
+                    title={'nameLow'}
+                />
+            </ListItem>
             <DividerGradient/>
-            {renderSwitchRow('incTimeStamp', 'incTimeStamp')}
+
+            <ListItem containerStyle={styles.listItem}>
+                <ListItemInput
+                    keyboardType={'numeric'}
+                    placeholder={'port'}
+                    value={object?.port ? object?.port + '' : ''}
+                    onChange={(value) => handleFieldUpdate('port', Number(value))}
+                    title={'port'}
+                />
+            </ListItem>
             <DividerGradient/>
-            {renderListItemInput('address', 'ipAddr', 'default', 0, false, 'ipAddr', object?.ipAddr, handleFieldUpdate)}
-            <DividerGradient/>
-            {renderListItemInput('nameLow', 'name', 'default', 0, false, 'nameLow', object?.name, handleFieldUpdate)}
-            <DividerGradient/>
-            {renderListItemInput('port', 'port', 'numeric', 0, false, 'port', object?.port, handleFieldUpdate)}
-            <DividerGradient/>
-            {renderListItemInput('pswAES', 'pswAES', 'numeric', 0, true, '****', object?.pswAES, handleFieldUpdate)}
+
+            <ListItem containerStyle={styles.listItem}>
+                <ListItemInput
+                    placeholder={'****'}
+                    isPassword={true}
+                    keyboardType={'numeric'}
+                    value={object?.pswAES}
+                    onChange={(value) => handleFieldUpdate('pswAES', value)}
+                    title={'pswAES'}
+                />
+            </ListItem>
             <DividerGradient/>
         </ScrollView>
     );

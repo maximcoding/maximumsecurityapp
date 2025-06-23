@@ -48,7 +48,6 @@ export const ContactsScreen = () => {
             const updatedContacts = {...contacts, [objectId]: updatedContact};
             setContacts(updatedContacts);
             setContact(updatedContact);
-            console.log('updatedContact', updatedContact);
             await updateFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`, updatedContact);
         } catch (error) {
             console.error('Error updating contact:', error);
