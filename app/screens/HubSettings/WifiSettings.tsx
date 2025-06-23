@@ -8,20 +8,18 @@ import {ListItemTitle} from "../../components/ListItem/ListItemTitle.tsx";
 import {DividerGradient} from "../../components/DividerGradient.tsx";
 import {palette, spacing} from "../../theme";
 import {ListItemInput} from "../../components/ListItem/ListItemInput.tsx";
-import React, {useEffect, useState} from "react";
+import React, {useEffect, useLayoutEffect, useState} from "react";
 import {NETWORK_SETTINGS_NAVIGATIONS} from "./NetworkSettings.tsx";
 import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 import {readFirebase, updateFirebase} from "../../services/api.service.ts";
 import {useStore} from "../../store/app.store.ts";
 import {BooleanType, NetworkWifi} from "../../types/device.ts";
+import {TouchableOpacity} from "react-native";
 
-export const WifiSettings = () => {
-
-    const fetch = async (hubId: string) => readFirebase(`devices/${hubId}/desired/configs/networks/wifi`);
-
-    const update = (hubId: string, obj: NetworkWifi) => updateFirebase(`devices/${hubId}/desired/configs/networks/wifi`, obj);
+export const WifiSettings = ({navigation}) => {
 
 
+    const [isDirty, setIsDirty] = useState(false);
     const {selectedHubId, setIsLoading} = useStore();
 
     const [expanded, setExpanded] = useState(false);
@@ -29,33 +27,56 @@ export const WifiSettings = () => {
 
     const [wifiSettings, setWifiSettings] = useState<NetworkWifi>(null);
 
+    useLayoutEffect(() => {
+        if (isDirty) {
+            navigation.setOptions({
+                headerRight: () => (
+                    <TouchableOpacity
+                        style={{padding: spacing.sm}}
+                        onPress={() => {
+                            updateFirebase(`devices/${selectedHubId}/desired/configs/networks/wifi`, wifiSettings);
+                            setIsDirty(false);
+                        }}>
+                        <IconSvg name={IconName.Selected} color={palette.green} fillColor={palette.green}/>
+                    </TouchableOpacity>
+                ),
+            })
+        } else {
+            navigation.setOptions({
+                headerRight: () => <></>,
+            })
+        }
+    }, [navigation, isDirty, selectedHubId, wifiSettings]);
+    const fetch = async (hubId: string) => readFirebase(`devices/${hubId}/desired/configs/networks/wifi`);
+
+    const update = (hubId: string, obj: NetworkWifi) => {
+        setIsDirty(true);
+        setWifiSettings(obj);
+    }
+
+
     const handleEnabled = async (val: number) => {
         const obj = {...wifiSettings, enabled: val ? 1 : 0 as BooleanType};
-        setWifiSettings(obj);
         await update(selectedHubId, obj);
     }
 
     const handlePrio = async (val: number) => {
         const obj = {...wifiSettings, prio: +val};
-        setWifiSettings(obj);
         await update(selectedHubId, obj);
     }
 
     const handlePsw = async (psw: string) => {
         const obj = {...wifiSettings, psw};
-        setWifiSettings(obj);
         await update(selectedHubId, obj);
     }
 
     const handleSsid = async (ssid: string) => {
         const obj = {...wifiSettings, ssid};
-        setWifiSettings(obj);
         await update(selectedHubId, obj)
     }
 
     const handleStaticIp = async (staticIP: string) => {
         const obj = {...wifiSettings, staticIP};
-        setWifiSettings(obj);
         await update(selectedHubId, obj);
     }
 
@@ -93,20 +114,25 @@ export const WifiSettings = () => {
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput keyboardType={'numeric'}
                            placeholder={'priority'}
-                           value={wifiSettings?.prio ? wifiSettings?.prio + '' : ''} onChange={handlePrio} title={'prio'}/>
+                           value={wifiSettings?.prio ? wifiSettings?.prio + '' : ''}
+                           onChange={handlePrio}
+                           title={'prio'}/>
         </ListItem>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput
                 placeholder={'****'}
                 isPassword={true}
-                keyboardType={'numeric'} value={wifiSettings?.psw} onChange={handlePsw} title={'passwordLow'}/>
+                value={wifiSettings?.psw}
+                onChange={handlePsw}
+                title={'passwordLow'}/>
         </ListItem>
 
         <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>
             <ListItemInput
                 placeholder={'ssid'}
-                keyboardType={'numeric'} value={wifiSettings?.ssid} onChange={handleSsid} title={'ssid'}/>
+                value={wifiSettings?.ssid}
+                onChange={handleSsid} title={'ssid'}/>
         </ListItem>
 
         {/*<ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]} bottomDivider={true} topDivider={false}>*/}

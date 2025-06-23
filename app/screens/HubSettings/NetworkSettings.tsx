@@ -12,13 +12,13 @@ export enum NETWORK_SETTINGS_NAVIGATIONS {
     GSM = 'gsm'
 }
 
-export const NetworkSettings = () => {
+export const NetworkSettings = (props) => {
     const [expanded, setExpanded] = useState(false);
 
     const iconColor = expanded ? palette.green : palette.gray1;
 
     return (<ScrollView>
-        <WifiSettings/>
+        <WifiSettings {...props}/>
         <DividerGradient/>
 
         <LanSettings/>

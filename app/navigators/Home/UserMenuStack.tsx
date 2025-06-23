@@ -72,7 +72,7 @@ export const UserMenuStack = (props) => {
                           options={props => TitleScreenOptions(props, hubName, t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.NetworkSettings} component={NetworkSettings}
-                          options={props => TitleScreenOptions(props, hubName, t)}/>
+                          options={props => TitleScreenOptions(props, '', t)}/>
 
             <Stack.Screen name={HUB_SETTINGS_NAVIGATIONS.CentralStations} component={CentralStationsScreen}
                           options={props => TitleScreenOptions(props, hubName, t)}/>
