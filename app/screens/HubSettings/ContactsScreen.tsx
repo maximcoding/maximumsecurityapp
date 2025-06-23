@@ -13,8 +13,9 @@ import {SwitchRow} from "../Hubs/ZoneFeatures/components/shared/SwitchRow.tsx";
 
 export const ContactsScreen = () => {
     const objectId = '001';
-    const {selectedHubId, setIsLoading, isLoading} = useStore();
+    const {selectedHubId} = useStore();
 
+    const [isLoading, setIsLoading] = useState(true);
     const [contacts, setContacts] = useState<Contact[]>();
     const [contact, setContact] = useState<Contact>();
     const [contactsCache, setContactsCache] = useState([]);
@@ -22,24 +23,26 @@ export const ContactsScreen = () => {
         const contactsCacheParsed = contactsCache;
         if (contactsCacheParsed[hubId]) {
             setContacts(contactsCacheParsed[hubId]);
-            setContact(contactsCacheParsed[hubId][objectId]);
-            setIsLoading(false);
-        } else {
-            try {
-                const contactsData = await readFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`);
-                setContactsCache({...contactsCacheParsed, [hubId]: contactsData});
-                setContacts(contactsData);
-                setContact(contactsData[objectId]);
-                setIsLoading(false);
-            } catch (error) {
-                console.error('Error fetching contacts:', error);
-                setIsLoading(false);
+            if (contactsCacheParsed[hubId][objectId]) {
+                setContact(contactsCacheParsed[hubId][objectId]);
             }
         }
+        try {
+            const contactsData = await readFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`);
+            setContactsCache({...contactsCacheParsed, [hubId]: contactsData});
+            setContacts([contactsData]);
+            setContact(contactsData);
+        } catch (error) {
+            console.error('Error fetching contacts:', error);
+            setIsLoading(false);
+        }
+        setIsLoading(false);
     };
 
     useEffect(() => {
-        fetchContacts(selectedHubId);
+        if (selectedHubId) {
+            fetchContacts(selectedHubId);
+        }
     }, [selectedHubId]);
 
 
@@ -48,6 +51,7 @@ export const ContactsScreen = () => {
             const updatedContacts = {...contacts, [objectId]: updatedContact};
             setContacts(updatedContacts);
             setContact(updatedContact);
+            console.log('updatedContact', updatedContact);
             await updateFirebase(`devices/${hubId}/desired/configs/contacts/${objectId}`, updatedContact);
         } catch (error) {
             console.error('Error updating contact:', error);
@@ -63,9 +67,11 @@ export const ContactsScreen = () => {
         }
     };
 
+    if (isLoading) {
+        return <Loader/>;
+    }
     return (
         <Screen>
-            {isLoading && <Loader/>}
             <ListItem containerStyle={[$listItem, {paddingVertical: spacing.xxs}]}>
                 <SwitchRow
                     labelText={'callOut'}
